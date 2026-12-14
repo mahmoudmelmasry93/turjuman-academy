@@ -959,3 +959,62 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
     note.textContent=t().tDone; e.target.reset();
   }catch(ex){ err.textContent=ex.message; } };
 (async()=>{ applyLang(); await loadSettings(); await restoreSession(); showPublic(); })();
+
+const READER={
+ fatiha:{n:1,verses:[
+  ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","Bismillah ir-Rahman ir-Rahim","In the name of Allah, the Most Gracious, the Most Merciful."],
+  ["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","Alhamdu lillahi Rabbil-'alamin","All praise is for Allah, Lord of the worlds."],
+  ["الرَّحْمَٰنِ الرَّحِيمِ","Ar-Rahman ir-Rahim","The Most Gracious, the Most Merciful."],
+  ["مَالِكِ يَوْمِ الدِّينِ","Maliki yawmid-din","Master of the Day of Judgement."],
+  ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyaka na'budu wa iyyaka nasta'in","You alone we worship, and You alone we ask for help."],
+  ["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Ihdinas-siratal-mustaqim","Guide us along the Straight Path."],
+  ["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Siratal-ladhina an'amta 'alayhim, ghayril-maghdubi 'alayhim wa lad-dallin","The path of those You have blessed — not those who earned Your anger, nor those who went astray."]]},
+ ikhlas:{n:112,verses:[
+  ["قُلْ هُوَ اللَّهُ أَحَدٌ","Qul huwallahu ahad","Say: He is Allah, the One."],
+  ["اللَّهُ الصَّمَدُ","Allahus-samad","Allah, the Eternal Refuge."],
+  ["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yulad","He neither begets nor is born."],
+  ["وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ","Wa lam yakul-lahu kufuwan ahad","And there is nothing like Him."]]},
+ falaq:{n:113,verses:[
+  ["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","Qul a'udhu bi Rabbil-falaq","Say: I seek refuge with the Lord of the daybreak."],
+  ["مِن شَرِّ مَا خَلَقَ","Min sharri ma khalaq","From the evil of what He created."],
+  ["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min sharri ghasiqin idha waqab","And from the evil of the darkness when it settles."],
+  ["وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","Wa min sharrin-naffathati fil-'uqad","And from the evil of the blowers on knots."],
+  ["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min sharri hasidin idha hasad","And from the evil of the envier when he envies."]]},
+ nas:{n:114,verses:[
+  ["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Qul a'udhu bi Rabbin-nas","Say: I seek refuge with the Lord of mankind."],
+  ["مَلِكِ النَّاسِ","Malikin-nas","The King of mankind."],
+  ["إِلَٰهِ النَّاسِ","Ilahin-nas","The God of mankind."],
+  ["مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Min sharril-waswasil-khannas","From the evil of the retreating whisperer."],
+  ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladhi yuwaswisu fi sudurin-nas","Who whispers into the chests of mankind."],
+  ["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal-jinnati wan-nas","From among jinn and mankind."]]}
+};
+let readerFont=30, showTrans=true, showTranslit=true;
+function renderReader(){
+  const sel=document.getElementById("readerSurah"); if(!sel) return;
+  const data=READER[sel.value];
+  document.getElementById("readerVerses").innerHTML=data.verses.map((v,i)=>
+   `<div class="card" style="margin-bottom:10px">
+      <div dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v[0]} <span class="chip">${i+1}</span></div>
+      ${showTranslit?`<p class="muted"><em>${v[1]}</em></p>`:""}
+      ${showTrans?`<p>${v[2]}</p>`:""}
+      <button class="btn gold small" type="button" onclick="playVerse(${data.n},${i+1})">▶ Listen &amp; repeat</button>
+    </div>`).join("");
+}
+window.playVerse=(surah,ayah)=>{
+  const audio=document.getElementById("readerAudio");
+  const pad=n=>String(n).padStart(3,"0");
+  let left=Number(document.getElementById("repeatCount").value||1);
+  audio.src=`https://everyayah.com/data/Alafasy_128kbps/${pad(surah)}${pad(ayah)}.mp3`;
+  audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
+  audio.play();
+};
+document.addEventListener("DOMContentLoaded",()=>{
+  const sel=document.getElementById("readerSurah"); if(!sel) return;
+  sel.onchange=renderReader; renderReader();
+  document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
+  document.getElementById("toggleTranslit").onclick=()=>{showTranslit=!showTranslit;renderReader();};
+  document.getElementById("fontPlus").onclick=()=>{readerFont=Math.min(48,readerFont+3);renderReader();};
+  document.getElementById("fontMinus").onclick=()=>{readerFont=Math.max(20,readerFont-3);renderReader();};
+  document.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{
+    document.getElementById("quizMsg").textContent=b.dataset.ok==="1"?"Correct! Baa — one dot below. Well done.":"Try again — look at the dots under the letter.";});
+});
