@@ -290,7 +290,7 @@ async function createAccount(payload){
     if(d.users.some(u=>u.username===payload.username)) throw new Error("Username already exists");
     const id="u-"+Date.now();
     d.users.push({id,username:payload.username,password:payload.password,role:payload.role,full_name:payload.full_name,active:true});
-    if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:"active"});
+    if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:payload.status||"active"});
     demoSave(d); return;
   }
   const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
@@ -329,7 +329,7 @@ async function renderPortal(){
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
   const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status!=="trial");
-  const tabHtml=me.role==="teacher"?`<div class="card" style="margin-bottom:16px"><h3>طلابي</h3><div class="row" style="gap:8px"><button type="button" class="btn gold" data-teacher-tab="trial">طلاب تجريبي (${trialSt.length})</button><button type="button" class="btn" data-teacher-tab="main">طلاب أساسيين (${mainSt.length})</button></div><div id="teacherTabList" style="margin-top:12px">${trialSt.length?trialSt.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):'<p class="muted">لا طلاب تجريبيين بعد</p>'}</div></div>`:"";
+  const tabHtml=me.role==="teacher"?`<div class="card" style="margin-bottom:16px"><h3>طلابي</h3><div class="row" style="gap:8px"><button type="button" class="btn gold" data-student-tab="trial">طلاب تجريبي (${trialSt.length})</button><button type="button" class="btn" data-student-tab="main">طلاب أساسيين (${mainSt.length})</button></div><div id="teacherTabList" style="margin-top:12px">${trialSt.length?trialSt.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):'<p class="muted">لا طلاب تجريبيين بعد</p>'}</div></div>`:"";
   if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
   if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
   if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
@@ -363,6 +363,11 @@ async function renderPortal(){
   if(me.role==="admin") wireAdmin(users);
   const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
   wireStudentCards();
+  document.querySelectorAll("[data-student-tab]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-student-tab]").forEach(x=>x.classList.toggle("gold",x===b));
+    const list=b.dataset.studentTab==="trial"?trialSt:mainSt;
+    const el=$("#teacherTabList"); if(el) el.innerHTML=list.length?list.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):`<p class="muted">${b.dataset.studentTab==="trial"?"لا طلاب تجريبيين بعد":"لا طلاب أساسيين بعد"}</p>`;
+  });
   document.querySelectorAll("[data-teacher-tab]").forEach(b=>b.onclick=()=>{
     currentTab=b.dataset.teacherTab;
     if(selectedStudent){ renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); $("#studentDetail").scrollIntoView({behavior:"smooth"}); }
@@ -944,10 +949,10 @@ function wireAdmin(){
     const username=((r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,12)||"student")+Math.floor(100+Math.random()*900);
     const password="Tq"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*90);
     try{
-      await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:f.get("teacher_id"),parent_id:null});
+      await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:f.get("teacher_id"),parent_id:null,status:"trial"});
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:r.name,username,password,phone:r.whatsapp||null,role:"student"}); }catch(_){}
         const {data:stu}=await sb.from("students").select("*").eq("full_name",r.name).order("created_at",{ascending:false}).limit(1);
-        if(stu&&stu[0]) await sb.from("lessons").insert({student_id:stu[0].id,teacher_id:f.get("teacher_id"),title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,status:"scheduled"});
+        if(stu&&stu[0]){ await sb.from("students").update({status:"trial",teacher_id:f.get("teacher_id")}).eq("id",stu[0].id); await sb.from("lessons").insert({student_id:stu[0].id,teacher_id:f.get("teacher_id"),title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,status:"scheduled"}); }
       }
       const when=new Date(f.get("starts_at")).toLocaleString();
       const msg=`Assalamu alaikum ${r.name}, your free trial class at Turjuman Al-Quran Academy is confirmed on ${when}.\nWebsite: ${location.origin}${location.pathname}\nUsername: ${username}\nPassword: ${password}\nSign in from the Students button before your class. Barakallahu feek.`;
