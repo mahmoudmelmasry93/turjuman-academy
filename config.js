@@ -8,8 +8,8 @@
 // While they still contain YOUR_ placeholders the site runs in DEMO mode
 // (sample data stored in this browser only) so the design can be reviewed.
 window.TURJUMAN_CONFIG = {
-  SUPABASE_URL: "https://YOUR_PROJECT_REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_KEY",
+  SUPABASE_URL: "https://etbidwoyqkptwlljzflh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_o6f7sFnbswBySF2PadNY6w_zZPlp44b",
   // Username logins are mapped to synthetic emails: username@this-domain.
   // It does not need to be a real mailbox; accounts are created by admin.
   USERNAME_DOMAIN: "turjuman.local",
