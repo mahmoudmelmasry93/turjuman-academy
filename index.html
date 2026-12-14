@@ -153,6 +153,11 @@
       <label><span data-i18n="tAvailability">Availability (days &amp; times, your timezone)</span><input name="availability"></label>
       <label class="wide"><span data-i18n="tAbout">About yourself &amp; qualifications</span><textarea name="about" rows="4"></textarea></label>
       <label class="wide"><span data-i18n="tCv">Upload your CV (PDF, max 10MB)</span><input name="cv" type="file" accept="application/pdf" required></label>
+      <div class="wide card" style="border-top-color:#123D32">
+        <h3>إقرار وتعهد رسمي — آلية التواصل وحماية بيانات الطلاب</h3>
+        <p>أُقسم بالله العظيم وأتعهد التزامًا كاملًا بأن يكون تواصلي مع جميع الطلاب أو أولياء الأمور من خلال المنصة والقنوات الرسمية للأكاديمية فقط، وأن لا أطلب أو أستقبل أو أُعطي أي بيانات تواصل شخصية (رقم هاتف، واتساب، تليجرام، بريد شخصي، أو حسابات تواصل اجتماعي) خارج النظام المعتمد. وأقرّ بأن مخالفة هذا التعهد إخلال بضوابط العمل داخل الأكاديمية وتعرّض حسابي للمراجعة أو الإيقاف وفق لائحة المنصة.</p>
+        <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="oath" required style="width:auto"> أُقسم بالله العظيم وأوافق على هذا التعهد وألتزم به في جميع التعاملات.</label>
+      </div>
       <div class="wide row"><button class="btn gold" type="submit" data-i18n="tSubmit">Submit application</button>
       <span class="error" id="teacherError"></span></div>
       <p class="muted wide" id="teacherNote"></p>
@@ -302,6 +307,8 @@
       <details class="card"><summary><strong>How do I submit recitation homework?</strong></summary><p>Record a short audio in the Recitation room section and send it to your teacher, then check your post-session evaluation notes.</p></details>
       <details class="card"><summary><strong>How do I check my renewal date?</strong></summary><p>Your profile shows your next renewal date and plan status, and you receive reminders before it is due.</p></details>
   </section>
+      <details class="card"><summary><strong>Class attendance &amp; make-up policy</strong></summary>
+      <p>The teacher waits 10 minutes after the scheduled start. If you join within 10 minutes, the class runs for the remaining time. If you are more than 10 minutes late or absent without at least 4 hours' advance notice, the session counts as used. With at least 4 hours' notice, a make-up session is scheduled. If the teacher is more than 10 minutes late or unavailable, you receive a full make-up class free. Technical issues on the platform or teacher side are made up.</p></details>
   <section class="section alt" id="blog">
     <h2 data-i18n="blogTitle">Learning articles</h2>
     <div class="grid3">
