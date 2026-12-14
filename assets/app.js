@@ -1077,7 +1077,7 @@ window.playVerse=i=>{
   audio.src=readerData[3].ayahs[i].audio;
   audio.playbackRate=Number(document.getElementById("readerSpeed").value||1);
   audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
-  audio.play();
+  audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert("اضغط زر التشغيل في مشغل الصوت أسفل الآيات"); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
   if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
