@@ -192,3 +192,26 @@ create policy trials_admin_update on public.trial_requests for update
 -- After that, sign in on the site as  admin  and create every other
 -- account from the Administration portal. Disable public sign-ups:
 -- Authentication → Providers → Email → turn OFF "Allow new users to sign up".
+
+
+-- ---------- lessons: schedule, Google Meet, reminders ----------
+create table if not exists public.lessons (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid not null references public.students(id) on delete cascade,
+  teacher_id uuid references public.profiles(id) on delete set null,
+  title text not null default 'Qur''an lesson',
+  starts_at timestamptz not null default now(),
+  duration_minutes int not null default 45 check (duration_minutes between 10 and 240),
+  meet_url text check (meet_url is null or meet_url like 'https://meet.google.com/%'),
+  status text not null default 'scheduled' check (status in ('scheduled','live','ended','cancelled')),
+  started_at timestamptz,
+  ended_at timestamptz,
+  created_at timestamptz not null default now()
+);
+alter table public.lessons enable row level security;
+drop policy if exists lessons_select on public.lessons;
+create policy lessons_select on public.lessons for select using (public.can_see_student(student_id));
+drop policy if exists lessons_write on public.lessons;
+create policy lessons_write on public.lessons for all
+  using (public.can_edit_student(student_id)) with check (public.can_edit_student(student_id));
+grant select, insert, update, delete on public.lessons to authenticated;
