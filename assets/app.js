@@ -801,6 +801,15 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
    ["متابعة بعد الحصة التجريبية",`Assalamu alaikum [Name], we hope you enjoyed your free trial class at Turjuman Al-Quran Academy.\nTo continue, choose your plan here: ${siteUrl} (Subscribe & pay section).\nPlans start from $20/month for 8 one-to-one classes. We would be honored to teach you.`],
    ["تأكيد اشتراك ودفع",`Assalamu alaikum [Name], your subscription at Turjuman Al-Quran Academy is confirmed. Barakallahu feek.\nYour classes start on [Day, Date] at [Time] with teacher [Teacher name].\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["اعتذار وتأجيل حصة",`Assalamu alaikum [Name], we apologize — your class scheduled for [Day, Date] at [Time] needs to be rescheduled.\nPlease tell us a time that suits you, and we will confirm the new appointment right away. Jazakumullahu khairan for your understanding.`],
+   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية ترجمان القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر بدء الحصة، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
+   ["تفعيل حساب طالب (English)",`السلام عليكم ورحمة الله وبركاته — Welcome, [Student Name]!\nYour account is now active at Turjuman Al-Quran Academy. Class times are shown in your local time zone. Log in 3 minutes before your session and click Join Class. Send short audio recordings of your homework to your teacher, and view your progress and next renewal date from your profile. May Allah bless your Quran journey!\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
+   ["تذكير تجديد اشتراك (English)",`Subscription Renewal Reminder, [Student Name]\nYour current plan renews on [Renewal Date] ([Days] day(s) remaining) so your classes continue without interruption.\nPlan: [Plan / classes] — Amount due: [Amount]\nRenew here: ${siteUrl} (Subscribe & pay) or reply to this message.`],
+   ["تأكيد حصة تجريبية للطالب (English)",`السلام عليكم ورحمة الله وبركاته — Your Free Trial Class is Confirmed, [Student Name]!\nYour complimentary Quran session is scheduled with [Teacher Name].\nDate & Time: [Date] at [Time in your local time zone]\nDuration: 30 minutes\nClass link: [Join Class Link]\nPlease join 3 minutes early from a quiet place with a stable internet connection. We look forward to meeting you!`],
+   ["إسناد حصة تجريبية للمعلم",`إسناد حصة تجريبية مجانية جديدة، أستاذ/ [اسم المعلم]\nالطالب: [اسم الطالب] — اللغة: [لغة الطالب] — المستوى: [مبتدئ / يقرأ / يحتاج تجويد]\nالموعد بتوقيتك: [التاريخ] الساعة [الوقت]\nرابط غرفة التلاوة: [رابط الحصة]\nيرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.`],
+   ["متابعة بعد الحصة التجريبية (English)",`السلام عليكم ورحمة الله وبركاته — How was your trial class, [Student Name]?\nBased on today's class with [Teacher Name], we recommend: [Recommended Plan].\nPlans: 8 classes/month — $20 · 12 classes — $30 · 16 classes — $40 (30-minute one-to-one classes).\nChoose your plan here: ${siteUrl} (Subscribe & pay). Questions? Just reply.`],
+   ["متابعة ثانية بعد 24-48 ساعة (English)",`Assalamu Alaikum, [Student Name]\nYour teacher [Teacher Name] still has open slots in your preferred time window. Consistent short sessions make learning the Quran much smoother.\nLock in your spot here: ${siteUrl} (Subscribe & pay). Need help choosing? We're happy to help!`],
+   ["تنبيه تأخر طالب 5 دقائق (English)",`Assalamu Alaikum, [Student Name]\nYour class with [Teacher Name] started 5 minutes ago and we noticed you haven't joined yet.\nJoin now: [Class Link]\nIf you have a technical issue or need to reschedule, let us know right away.`],
+   ["تنبيه تأخر معلم 5 دقائق (English)",`Assalamu Alaikum, [Student Name]\nWe apologize for the slight delay — [Teacher Name] is running a few minutes behind schedule. Please stay ready on the class page: [Class Link]. We are following up with the teacher and appreciate your patience!`],
   ];
   const templatesHtml=`<div class="card hidden" id="templatesCard" style="margin-top:26px"><h3>${t().templates}</h3>
     ${TEMPLATES.map(([title,text],i)=>`<p><strong>${esc(title)}</strong></p><p class="muted" style="white-space:pre-line">${esc(text)}</p>
@@ -812,7 +821,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   ${recordsHtml}
   <div class="card"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
-    <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option></select></label>
+    <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option><option value="coordinator">Booking coordinator / منسق الحجز</option></select></label>
     <label><span>${t().fullName}</span><input name="full_name" required></label>
     <label><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
     <label><span>${t().password}</span><span class="row"><input name="password" id="passInput" required minlength="8" style="flex:1"><button type="button" class="btn small outline" id="genPass">${t().genPass}</button></span></label>
@@ -1106,3 +1115,18 @@ document.addEventListener("click",async e=>{
   }
 });
 setInterval(()=>{ if(document.getElementById("finSummary")&&!document.getElementById("finSummary").dataset.loaded){document.getElementById("finSummary").dataset.loaded=1;loadFinance();} },1500);
+
+document.addEventListener("click",e=>{
+  if(e.target.id==="certBtn"){
+    const name=document.getElementById("certName").value||"Student";
+    const what=document.getElementById("certWhat").value||"Quran level";
+    document.getElementById("certOut").innerHTML=
+    `<div style="border:3px solid #D4AF72;border-radius:16px;padding:34px;text-align:center;background:#F7F4EC">
+      <div style="font-size:15px;letter-spacing:.15em;color:#123D32">TURJUMAN AL-QURAN ACADEMY</div>
+      <h2 style="color:#123D32;margin:10px 0">Certificate of Completion</h2>
+      <p>This is to certify that</p><h3 style="font-size:30px;color:#123D32">${name}</h3>
+      <p>has successfully completed</p><p style="font-size:22px"><strong>${what}</strong></p>
+      <p class="muted">${new Date().toLocaleDateString("en-GB")} · May Allah bless your Quran journey</p>
+      <button class="btn gold small" onclick="window.print()" type="button">Print / save as PDF</button></div>`;
+  }
+});
