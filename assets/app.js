@@ -757,6 +757,33 @@ function followUpHtml(users,students,an){
     ${teachers.length?`<div class="grid3">${cards}</div>`:`<p class="muted">${t().noData}</p>`}
     ${unassigned.length?`<p class="muted">${t().noTeacher}: ${unassigned.map(x=>esc(x.full_name)).join("، ")}</p>`:""}`;
 }
+
+const SITE_GUIDE=[
+ ["رابط الموقع","https://turjuman-academy.pages.dev/ — ده الرابط النهائي الشامل، ابعته لأي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
+ ["الواجهة الرئيسية","أول ما الزائر يشوفه: اسم الأكاديمية واللوجو ورؤية الأكاديمية والدورات والفئات العمرية. هدفها تقنع الزائر يحجز حصة تجريبية مجانية."],
+ ["الحصة التجريبية المجانية","نموذج الطالب الجديد: الاسم والعمر والبلد والإيميل والواتساب واختيار معلم أو معلمة وملحوظة ولي الأمر عن مستوى الطالب وشخصيته. الطلب بيوصلك في الإدارة في «طلاب جدد»."],
+ ["اشترك وادفع","الباقات: Starter ‏8 حصص بـ20$، Foundation ‏12 بـ30$ (الأكثر شيوعًا)، Tajweed & Fluency ‏12 بـ30$، Memorization & Revision ‏16 بـ40$، كل حصة 30 دقيقة فردية. الطالب يملأ النموذج (فيه كوبون خصم وإحالة صديق) ثم يدفع من رابط PayPal أو تحويل بنكي ويرسل الإيصال واتساب."],
+ ["قارئ القرآن التفاعلي","كل السور الـ114 من مصدر موثوق: نص عربي وترجمة إنجليزية وترجمة صوتية لاتينية تظهر وتختفي، استماع لكل آية وتكرارها وسرعة بطيئة تعليمية وتظليل الآية أثناء التلاوة وزر «حفظت الآية» وتمرين حروف."],
+ ["غرفة التلاوة والتقييم","غرفة Jitsi صوت وصورة من المتصفح، تسجيل تلاوة الطالب من المتصفح، عبارات توجيهية جاهزة للمعلم، ونموذج التقييم السريع بعد الحصة (نوع الحصة ونطاق التلاوة والواجب ونقاط التركيز) بيطلع رسالة جاهزة للنسخ. وشهادة إتمام باسم الطالب."],
+ ["المعلمون وآراء الطلاب والأسئلة والمقالات","أقسام تسويقية في الواجهة: تعريف بالمعلمين، آراء الطلاب، أسئلة شائعة (فيها سياسة الحضور والتعويض)، ومقالات تعليمية مربوطة بمواد PDF."],
+ ["قدّم كمعلم","نموذج انضمام المعلمين المستقلين مع رفع CV وقسم التعهد واليمين الإجباري بعدم التواصل خارج المنصة. الطلبات بتظهر لك في الإدارة في «طلبات المعلمين» وتراجعها وتعتمدها."],
+ ["أزرار البوابات","الإدارة / المعلمون / الطلاب / أولياء الأمور في الواجهة، كل زر يفتح دخول بوابته، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
+ ["لوحة الإدارة — الإحصائيات والمالية","أعلى الإدارة: عدد المعلمين والطلاب وعدّاد طلبات الحصص التجريبية المنتظرة معلمًا، وحاسبة عمولات، ونظام أجر كل معلم (نسبة مئوية أو مبلغ ثابت لكل حصة أو لكل طالب)، وتسجيل فلوس داخلة من طالب وخارجة لمعلم مع موعد التجديد (بيتحسب +30 يومًا لو سبته فاضي)، وملخص المحصّل والمصروف والرصيد والمستحقات القريبة."],
+ ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل وزر «تحويل لطالب»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
+ ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
+ ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
+ ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
+ ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
+ ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
+ ["لوحة المعلم","أزرار خدماته أول ما يدخل: مكتبة المعلم (16 ملف PDF عربي وإنجليزي على الموقع نفسه ومصادر رسمية)، دروس جاهزة، منهج المعلم بالفئات العمرية، حصصي، السبورة المشتركة، إضافة مادة تدريس، الواجبات، وزر «بدء الدرس» جنب كل طالب يفتح Zoom أو Google Meet."],
+ ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة للتقويم، الواجبات وتعليم الإنجاز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. ولي الأمر يشوف أولاده للعرض فقط."],
+ ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، بدء اجتماع Zoom أو Google Meet أو Jitsi ولصق الرابط فيظهر عند الطالب زر دخول، وإلغاء وإنهاء، وسجل حضور."],
+ ["الأدوار والصلاحيات","إدارة: كل شيء والمالية والإعدادات. مشرف ومنسق حجز: متابعة الحجوزات والمواعيد دون صرف مالي. معلم: طلابه وحصصه ومستحقاته فقط. طالب: حصصه واشتراكه فقط. ولي أمر: متابعة أولاده."],
+ ["الدفع","رابط PayPal.Me محفوظ في إعدادات الموقع ويظهر للطالب بعد الاشتراك، مع بيانات تحويل بنكي لو أضفتها. رسوم سحب البطاقة في السعودية نحو 19 ريالًا فجمّع المبلغ قبل السحب."],
+ ["اختصار الإدارة في Muse","«إدارة أكاديمية ترجمان» في الشريط الجانبي: إنشاء حسابات وبيانات ومتابعة وطلبات ورسائل جاهزة من هنا دون فتح الموقع. وتطبيق «صفحاتي ومشاريعي» فيه حساباتك ومشاريعك."],
+ ["ملحوظات مهمة","التسويق موقوف بقرارك حتى تطلب استئنافه. الإرسال التلقائي الكامل للواتساب والإيميل يحتاج خدمة مدفوعة، فالأزرار تفتح الرسالة جاهزة وأنت تضغط إرسال. الموقع مجاني بالكامل على GitHub وCloudflare وSupabase بحساباتك، وملكية الكود والبيانات لك."]
+];
+
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const statsHtml=`<div class="card" style="margin-bottom:16px"><h3>Academy statistics & teacher commissions</h3>
   <p>Teachers: <strong>${users.filter(u=>u.role==="teacher").length}</strong> · Students: <strong>${students.length}</strong> · Free trial requests waiting for a teacher: <span class="chip" style="font-size:16px">${trials.length}</span> · Teacher applications: <strong>${teacherApps.length}</strong> · Lessons scheduled: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · Lessons completed: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
@@ -819,7 +846,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
   </div>`;
   window._templates=TEMPLATES;
-  return statsHtml+`<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button></div>
+  return statsHtml+`<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
   <div class="card"><h3>${t().createAccount}</h3>
@@ -915,6 +942,7 @@ function wireAdmin(){
         ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class is confirmed — Turjuman Al-Quran Academy")}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
       </div>`;
     }catch(err){ out.innerHTML=`<p class="error">${esc(err.message)}</p>`; } });
+  const gb=$("#guideBtn"); if(gb) gb.onclick=()=>{ const c=$("#guideCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   const tb=$("#tplBtn"); if(tb) tb.onclick=()=>{ const c=$("#templatesCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   document.querySelectorAll("[data-copy-tpl]").forEach(b=>b.onclick=async()=>{ await navigator.clipboard.writeText((window._templates||[])[Number(b.dataset.copyTpl)]?.[1]||""); b.textContent=t().copied; });
   const db=$("#dataBtn"); if(db) db.onclick=()=>{ const c=$("#recordsCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
