@@ -855,7 +855,9 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
   </div>`;
   window._templates=TEMPLATES;
-  return statsHtml+`<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3><div class="row" style="flex-wrap:wrap;gap:8px">
+  ${[["📊 الإحصائيات والمالية","finSummary"],["👤 إنشاء حسابات","createForm"],["🎓 طلاب جدد","trialsCard"],["👨‍🏫 المعلمون والطلاب","accountsCard"],["📋 طلبات المعلمين","teacherAppsCard"],["📈 المتابعة","followCard"],["⚙️ إعدادات الموقع","settingsCard"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
+  </div></div>`+statsHtml+`<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
   <div class="card"><h3>${t().createAccount}</h3>
@@ -1150,6 +1152,8 @@ async function loadFinance(){
   }catch(e){ box.textContent="Finance tables are being set up."; }
 }
 document.addEventListener("click",async e=>{
+  const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
+  if(nav){ const el=document.getElementById(nav.dataset.adminNav)||document.querySelector("h3"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); return; }
   if(e.target.id==="dueCalc"){
     const lessons=Number(document.getElementById("dueLessons").value||0), mins=Number(document.getElementById("dueMins").value||30);
     const paid=Number(document.getElementById("duePaid").value||0), ded=Number(document.getElementById("dueDeduct").value||0);
