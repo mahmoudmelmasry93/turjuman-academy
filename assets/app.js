@@ -27,12 +27,12 @@ liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / tea
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
 teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",
-overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
+overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",teacherLibrary:"Teacher library",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
 loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
 startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
-lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Design your curriculum material",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF or image, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB."},
+lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Design your curriculum material",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF or image, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source"},
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
@@ -54,12 +54,12 @@ liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"د
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
 teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",
-overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
+overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",teacherLibrary:"مكتبة المعلم",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
 startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
-lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"صمّم مادة المنهج بتاعتك",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB."}
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"صمّم مادة المنهج بتاعتك",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي"}
 };
 const t = () => T[lang];
 const $ = s => document.querySelector(s);
@@ -73,6 +73,34 @@ const STARTER_VIDEOS=[
 ["Arabic letters 3: Qaaf to Yaa","https://www.youtube.com/watch?v=m2kNCT7FJWA"],
 ["Makharij — articulation points of the letters","https://www.youtube.com/watch?v=_YCBbJk31fk"]];
 const ytId=url=>{const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null;};
+const TEACHER_LIBRARY=[
+["المصحف والتلاوة — Mushaf & recitation",[
+["مجمع الملك فهد لطباعة المصحف الشريف","المصحف الرسمي وترجمات المعاني وإصدارات المجمع","https://qurancomplex.gov.sa/"],
+["تلاوات مجمع الملك فهد","تلاوات معتمدة من قراء المجمع","https://audio.qurancomplex.gov.sa/"],
+["Quran.com","قراءة واستماع وترجمة وتفسير آية بآية","https://quran.com/"],
+["Tanzil","نص القرآن العثماني وبحث دقيق","https://tanzil.net/"]]],
+["كتب التجويد والمتون — Tajweed books",[
+["متن تحفة الأطفال ومتن الجزرية","المتون المعتمدة في التجويد نصًا كاملًا","https://archive.org/stream/to7fa-jazrya/to7fa-jazrya_djvu.txt"],
+["التعريف بمتون التجويد والقراءات","ترتيب دراسة تحفة الأطفال والجزرية والشاطبية","https://archive-1446.islamqa.info/index.php/ar/answers/372355/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81-%D8%A8%D8%A8%D8%B9%D8%B6-%D9%85%D8%AA%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF-%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA"],
+["المكتبة الشاملة","كتب التجويد والقراءات والتفسير واللغة","https://shamela.ws/"],
+["الدرر السنية","موسوعة علمية موثقة في التفسير والحديث والسيرة","https://dorar.net/"]]],
+["مواد صوتية — Audio",[
+["EveryAyah","تلاوة آية بآية بأصوات قراء كثيرين للتحفيظ والترديد","https://everyayah.com/"],
+["MP3Quran","مصاحف صوتية كاملة وإذاعات قرآنية","https://mp3quran.net/"],
+["QuranicAudio","تلاوات مرتبة بالسورة والقارئ","https://quranicaudio.com/"],
+["تلاوات مجمع الملك فهد الصوتية","المصدر الرسمي لتلاوات المجمع","https://audio.qurancomplex.gov.sa/"]]],
+["القاعدة النورانية والعربية — Qaida & Arabic",[
+["IslamHouse","كتب ومواد تعليم الإسلام والعربية بلغات كثيرة","https://islamhouse.com/"],
+["دروس العربية — Madinah Arabic","سلسلة دروس اللغة العربية لغير الناطقين بها","https://www.lqtoronto.com/"],
+["Quran.com — Word by word","معاني كلمات القرآن كلمة كلمة","https://quran.com/"]]],
+["تفسير وترجمة — Tafsir & translation",[
+["ترجمات مجمع الملك فهد","ترجمات معاني القرآن المعتمدة بلغات العالم","https://qurancomplex.gov.sa/"],
+["Quran.com Tafsir","تفاسير متعددة مع كل آية","https://quran.com/"],
+["المكتبة الشاملة — التفسير","أمهات كتب التفسير","https://shamela.ws/"]]],
+["أذكار وسيرة وأدوات المعلم — Duas, seerah & tools",[
+["حصن المسلم — IslamHouse","الأذكار اليومية بلغات متعددة","https://islamhouse.com/"],
+["الدرر السنية — السيرة","السيرة النبوية موسعة وموثقة","https://dorar.net/"],
+["خطوط المصحف — مجمع الملك فهد","خطوط عثمانية رسمية لإعداد أوراق العمل","https://qurancomplex.gov.sa/"]]]];
 const CURRICULUM_LIBRARY={
 "4-6":[["Letters & sounds",["Arabic alphabet song & shapes","Letters ا ب ت ث with pictures","Letters ج ح خ د ذ","Letters ر ز س ش"]],["First reading",["Short vowels: fatha","Kasra & damma","Joining two letters","Reading simple words"]],["Short surahs",["Al-Fatiha memorization","Al-Ikhlas & Al-Falaq","An-Nas & Al-Kawthar","Revision & listening"]],["Daily Islam",["Daily duas","Wudu steps (fun)","Prayer movements","Islamic manners stories"]]],
 "7-9":[["Noorani Qaida 1",["Letters & articulation points","Short vowels","Tanween","Long vowels (madd)"]],["Noorani Qaida 2",["Sukoon","Shadda","Lam shamsiyya & qamariyya","Reading full sentences"]],["Memorization",["Juz Amma: An-Nas to Al-Fil","Juz Amma: Al-Humaza to At-Takathur","Juz Amma: Al-Qaria to Ad-Duha","Revision & tests"]],["Tajweed basics",["Noon sakinah rules intro","Madd rules intro","Qalqalah","Waqf signs"]]],
@@ -251,7 +279,7 @@ async function renderStudentDetail(s,nameOf){
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
   const canEdit = me.role==="admin"||me.role==="teacher";
-  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -336,6 +364,17 @@ async function renderStudentDetail(s,nameOf){
       ${(m.kind==="pdf"||m.kind==="image")?`<button class="btn small gold" data-open-material="${m.id}">${t().openMaterial}</button><div id="matView-${m.id}" style="margin-top:10px"></div>`:""}
       </div>`).join(""):`<p class="muted">${t().noData}</p>`);
   }
+  if(currentTab==="teacherLibrary"&&canEdit){
+    body=`<div class="card" style="margin-bottom:14px"><h3>${t().teacherLibrary}</h3>
+      <input id="libSearch" placeholder="${t().searchLibrary}" style="width:100%"></div>
+      <div class="card" style="margin-bottom:14px"><h3>${t().videoLibrary}</h3><div id="libPlayer" style="margin-bottom:12px"></div>
+      ${STARTER_VIDEOS.map(([title,url])=>`<div class="row" style="justify-content:space-between;margin-bottom:8px" data-lib-item="${esc(title.toLowerCase())}"><span>${esc(title)}</span>
+        <button class="btn small gold" data-lib-video="${esc(url)}">${t().play}</button></div>`).join("")}</div>`
+    +TEACHER_LIBRARY.map(([cat,items])=>`<div class="card" style="margin-bottom:14px" data-lib-cat><h3>${esc(cat)}</h3>
+      ${items.map(([title,desc,url])=>`<div class="row" style="justify-content:space-between;margin-bottom:10px" data-lib-item="${esc((title+" "+desc).toLowerCase())}">
+        <span><strong>${esc(title)}</strong><br><span class="muted">${esc(desc)} · ${t().officialSource}</span></span>
+        <a class="btn small gold" href="${esc(url)}" target="_blank" rel="noopener">${t().openMaterial}</a></div>`).join("")}</div>`).join("");
+  }
   if(currentTab==="lessons"){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     body=(canEdit?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
@@ -352,7 +391,7 @@ async function renderStudentDetail(s,nameOf){
       ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
-  if(canEdit && !["overview","lessons","homework","level","library","board","materials"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
+  if(canEdit && !["overview","lessons","homework","level","library","board","materials","teacherLibrary"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
     <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
     ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
     ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
@@ -492,6 +531,15 @@ async function renderStudentDetail(s,nameOf){
         ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
         :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
           <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+  }
+  if(currentTab==="teacherLibrary"){
+    const search=$("#libSearch");
+    if(search) search.oninput=()=>{ const q=search.value.trim().toLowerCase();
+      box.querySelectorAll("[data-lib-item]").forEach(el=>el.classList.toggle("hidden",!!q&&!el.dataset.libItem.includes(q))); };
+    box.querySelectorAll("[data-lib-video]").forEach(b=>b.onclick=()=>{
+      const id=ytId(b.dataset.libVideo); if(!id) return;
+      $("#libPlayer").innerHTML=`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`;
+      $("#libPlayer").scrollIntoView({behavior:"smooth"}); });
   }
   clearTimeout(window._lessonPoll);
   if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
