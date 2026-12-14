@@ -232,6 +232,46 @@
       <p id="quizMsg" class="muted"></p>
     </div>
   </section>
+  <section class="section" id="tools">
+    <h2>Recitation room &amp; quick evaluation</h2>
+    <div class="grid3">
+      <article class="card"><h3>Live room (Jitsi)</h3>
+        <p>Free audio &amp; video room in the browser — no app to install. Camera can stay off for privacy or slow internet.</p>
+        <label>Room name <input id="jitsiRoom" value="turjuman-lesson"></label>
+        <p><button class="btn gold" id="jitsiBtn" type="button">Open live room</button></p></article>
+      <article class="card"><h3>Record your recitation</h3>
+        <p>Record a short recitation and send it to your teacher for correction between lessons.</p>
+        <div class="row"><button class="btn gold small" id="recStart" type="button">● Start recording</button>
+        <button class="btn small" id="recStop" type="button" disabled>■ Stop</button></div>
+        <audio id="recAudio" controls style="width:100%;margin-top:10px"></audio>
+        <p><a class="btn small hidden" id="recDownload" download="my-recitation.webm">Download recording</a></p>
+        <p class="muted small">Send the file to your teacher on WhatsApp, or upload it in your student portal.</p></article>
+      <article class="card"><h3>Quick phrases for teachers</h3>
+        <p class="muted">Tap to copy:</p>
+        <div class="row" id="phraseRow"></div>
+        <p id="phraseMsg" class="muted small"></p></article>
+    </div>
+    <div class="card" style="margin-top:22px">
+      <h3>Quick post-session evaluation (under 2 minutes)</h3>
+      <form id="evalForm" class="form">
+        <label>Student name <input name="student" required></label>
+        <label>Session date <input name="date" type="date" required></label>
+        <label>Session type <select name="type"><option>Foundation &amp; Reading</option><option>New Memorization</option><option>Revision</option><option>Recitation &amp; Tajweed</option></select></label>
+        <label>Overall <select name="overall"><option>Excellent — Strong mastery</option><option>Very Good — Minor focus needed</option><option>Fair — Needs more repetition</option><option>Needs Extra Practice</option></select></label>
+        <label>Recited today (surah &amp; verses) <input name="recited" placeholder="Al-Mulk 1-5"></label>
+        <label>New memorization homework <input name="homework" placeholder="Al-Mulk 6-10"></label>
+        <label>Revision homework <input name="revision" placeholder="Juz Amma / Al-Mulk"></label>
+        <label>Focus points <select name="focus" multiple size="5">
+          <option>Letter Articulation (Makharij)</option><option>Short &amp; Long Vowels (Harakat &amp; Madd)</option>
+          <option>Tajweed Rules (Ghunnah / Madd / Izhar / Ikhfa / Idgham / Qalqalah)</option>
+          <option>Stopping &amp; Starting (Waqf &amp; Ibtida)</option><option>Reading Pace — slower &amp; clearer</option></select></label>
+        <label class="wide">Extra teacher note <input name="note"></label>
+        <div class="wide row"><button class="btn gold" type="submit">Create evaluation message</button>
+        <button class="btn" type="button" id="evalCopy">Copy message</button></div>
+      </form>
+      <textarea id="evalOut" rows="9" style="width:100%;margin-top:12px" readonly></textarea>
+    </div>
+  </section>
   <section class="section" id="faq">
     <h2 data-i18n="faqTitle">Frequently asked questions</h2>
     <div class="grid2">
