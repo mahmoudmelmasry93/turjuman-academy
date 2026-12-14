@@ -765,7 +765,24 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label>Academy commission % <input id="commPct" type="number" min="0" max="100" value="30" style="max-width:100px"></label>
     <button class="btn gold small" id="commCalc" type="button">Calculate teacher payout</button>
     <strong id="commResult"></strong></div>
-  <p class="muted">Independent teachers join after administration review and approval of their application and CV. Payouts are calculated per student payment after the academy commission.</p></div>`;
+  <p class="muted">Independent teachers join after administration review and approval of their application and CV.</p>
+  <h4>Teacher pay system (per teacher)</h4>
+  <div class="row" style="flex-wrap:wrap;align-items:end">
+    <label>Teacher <select id="payTeacher">${users.filter(u=>u.role==="teacher").map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("")}</select></label>
+    <label>System <select id="payType"><option value="percent">Percentage % of student payment</option><option value="fixed_lesson">Fixed amount per completed lesson</option><option value="fixed_student">Fixed amount per student / month</option></select></label>
+    <label>Value <input id="payValue" type="number" min="0" value="70" style="max-width:100px"></label>
+    <button class="btn gold small" id="paySave" type="button">Save pay system</button>
+  </div>
+  <h4>Record money in / out</h4>
+  <div class="row" style="flex-wrap:wrap;align-items:end">
+    <label>Type <select id="finType"><option value="student_payment">Student payment (in)</option><option value="teacher_payout">Teacher payout (out)</option></select></label>
+    <label>Person <select id="finPerson">${users.map(u=>`<option value="${u.id}">${esc(u.full_name)} (${u.role})</option>`).join("")}</select></label>
+    <label>Amount ($) <input id="finAmount" type="number" min="0" style="max-width:110px"></label>
+    <label>Due / renewal date <input id="finDue" type="date"></label>
+    <label>Note <input id="finNote" placeholder="Package / month"></label>
+    <button class="btn gold small" id="finSave" type="button">Record</button>
+  </div>
+  <div id="finSummary" class="muted">Loading finance summary…</div></div>`;
   setTimeout(()=>{ const b=document.getElementById("commCalc"); if(b) b.onclick=()=>{
     const amt=Number(document.getElementById("commAmount").value||0), pct=Number(document.getElementById("commPct").value||0);
     document.getElementById("commResult").textContent="Teacher payout: $"+(amt*(100-pct)/100).toFixed(2)+" · Academy: $"+(amt*pct/100).toFixed(2); }; },50);
@@ -1061,3 +1078,31 @@ Well done today. Keep listening to the reciter and repeating the verses before t
   if(ec) ec.onclick=async()=>{const t=document.getElementById("evalOut").value;
     if(t){try{await navigator.clipboard.writeText(t);ec.textContent="Copied ✓";}catch(e){}}};
 });
+
+async function loadFinance(){
+  const box=document.getElementById("finSummary"); if(!box||!sb) return;
+  try{
+    const {data:rows}=await sb.from("finance_records").select("*").order("created_at",{ascending:false}).limit(200);
+    const {data:settings}=await sb.from("teacher_pay_settings").select("*");
+    const inn=(rows||[]).filter(r=>r.record_type==="student_payment").reduce((a,r)=>a+Number(r.amount),0);
+    const out=(rows||[]).filter(r=>r.record_type==="teacher_payout").reduce((a,r)=>a+Number(r.amount),0);
+    const soon=(rows||[]).filter(r=>r.due_date && new Date(r.due_date)<=new Date(Date.now()+7*864e5));
+    box.innerHTML=`<p><strong>Money in:</strong> $${inn.toFixed(2)} · <strong>Paid out to teachers:</strong> $${out.toFixed(2)} · <strong>Balance:</strong> $${(inn-out).toFixed(2)}</p>
+    <p><strong>Due within 7 days / overdue:</strong> ${soon.length}</p>
+    <p><strong>Teacher pay systems:</strong> ${(settings||[]).map(x=>`${x.pay_type} = ${x.pay_value}`).join(" · ")||"none set yet"}</p>
+    ${(rows||[]).slice(0,10).map(r=>`<div>${r.record_type==="student_payment"?"⬇ In":"⬆ Out"} $${Number(r.amount).toFixed(2)} — ${esc(r.note||"")} ${r.due_date?"· due "+r.due_date:""}</div>`).join("")}`;
+  }catch(e){ box.textContent="Finance tables are being set up."; }
+}
+document.addEventListener("click",async e=>{
+  if(e.target.id==="paySave"&&sb){
+    const teacher_id=document.getElementById("payTeacher").value;
+    if(!teacher_id){alert("No teacher yet.");return;}
+    const {error}=await sb.from("teacher_pay_settings").upsert({teacher_id,pay_type:document.getElementById("payType").value,pay_value:Number(document.getElementById("payValue").value||0),updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
+    alert(error?error.message:"Pay system saved."); loadFinance();
+  }
+  if(e.target.id==="finSave"&&sb){
+    const {error}=await sb.from("finance_records").insert({record_type:document.getElementById("finType").value,person_id:document.getElementById("finPerson").value,amount:Number(document.getElementById("finAmount").value||0),due_date:document.getElementById("finDue").value||null,note:document.getElementById("finNote").value});
+    alert(error?error.message:"Recorded."); loadFinance();
+  }
+});
+setInterval(()=>{ if(document.getElementById("finSummary")&&!document.getElementById("finSummary").dataset.loaded){document.getElementById("finSummary").dataset.loaded=1;loadFinance();} },1500);
