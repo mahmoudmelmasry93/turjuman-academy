@@ -219,7 +219,7 @@ function planList(){ const raw=SITE_SETTINGS.plans||"";
   const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
   return list.length?list:(lang==="ar"
     ?[["حصة تجريبية","مجانية"],["8 حصص شهريًا (حصتان أسبوعيًا × 30 دقيقة)","$20 / شهر"],["12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$30 / شهر"],["16 حصة شهريًا (4 حصص أسبوعيًا × 30 دقيقة)","$40 / شهر"]]
-    :[["Trial class","Free"],["8 classes / month (2 per week × 30 min)","$20 / month"],["12 classes / month (3 per week × 30 min)","$30 / month"],["16 classes / month (4 per week × 30 min)","$40 / month"]]); }
+    :[["Free Trial Class","Free"],["Starter Plan — 8 classes/month (2/week × 30 min) · Arabic letters, vowels & basic spelling","$20 / month"],["Foundation Plan ★ Most Popular — 12 classes/month (3/week × 30 min) · Smooth Mushaf reading","$30 / month"],["Tajweed & Fluency Plan — 12 classes/month (3/week × 30 min) · Articulation, Madd, Ghunnah, stopping rules","$30 / month"],["Memorization & Revision Plan — 16 classes/month (4/week × 30 min) · Structured Hifz & daily revision","$40 / month"]]); }
 function renderPlans(){ const plans=planList();
   const g=$("#planGrid"); if(g) g.innerHTML=plans.map(([n,pr])=>`<div class="card"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p></div>`).join("");
   const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
@@ -810,6 +810,9 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
    ["متابعة ثانية بعد 24-48 ساعة (English)",`Assalamu Alaikum, [Student Name]\nYour teacher [Teacher Name] still has open slots in your preferred time window. Consistent short sessions make learning the Quran much smoother.\nLock in your spot here: ${siteUrl} (Subscribe & pay). Need help choosing? We're happy to help!`],
    ["تنبيه تأخر طالب 5 دقائق (English)",`Assalamu Alaikum, [Student Name]\nYour class with [Teacher Name] started 5 minutes ago and we noticed you haven't joined yet.\nJoin now: [Class Link]\nIf you have a technical issue or need to reschedule, let us know right away.`],
    ["تنبيه تأخر معلم 5 دقائق (English)",`Assalamu Alaikum, [Student Name]\nWe apologize for the slight delay — [Teacher Name] is running a few minutes behind schedule. Please stay ready on the class page: [Class Link]. We are following up with the teacher and appreciate your patience!`],
+   ["تنبيه تأخر تجديد (English)",`Assalamu Alaikum, [Student Name]\nYour plan ([Plan Name]) expired on [Renewal Date] and we haven't received your renewal yet.\nAmount due: [Amount] — Status: Renewal Overdue\nRenew here to keep your schedule with [Teacher Name]: ${siteUrl} (Subscribe & pay). If you already paid, please reply.`],
+   ["تنبيه مبلغ متبقي (English)",`Assalamu Alaikum, [Student Name]\nPlan: [Plan Name] — Total: [Total] — Paid: [Paid] — Remaining balance: [Remaining] (due [Due Date]).\nSettle here: ${siteUrl} (Subscribe & pay). Thank you, and may Allah bless your Quran learning!`],
+   ["تأكيد اشتراك ودفع (English)",`السلام عليكم ورحمة الله وبركاته — Welcome to your Monthly Quran Plan, [Student Name]!\nPayment confirmed and your regular classes are active.\nPlan: [Plan Name] — Classes: [Number]/month — Teacher: [Teacher Name] — Paid: [Amount] — Next renewal: [Date]\nJoin each session 3 minutes early. May Allah bless your journey!`],
   ];
   const templatesHtml=`<div class="card hidden" id="templatesCard" style="margin-top:26px"><h3>${t().templates}</h3>
     ${TEMPLATES.map(([title,text],i)=>`<p><strong>${esc(title)}</strong></p><p class="muted" style="white-space:pre-line">${esc(text)}</p>
@@ -821,7 +824,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   ${recordsHtml}
   <div class="card"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
-    <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option><option value="coordinator">Booking coordinator / منسق الحجز</option></select></label>
+    <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option><option value="coordinator">Booking coordinator / منسق الحجز</option><option value="supervisor">Supervisor / مشرف</option></select></label>
     <label><span>${t().fullName}</span><input name="full_name" required></label>
     <label><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
     <label><span>${t().password}</span><span class="row"><input name="password" id="passInput" required minlength="8" style="flex:1"><button type="button" class="btn small outline" id="genPass">${t().genPass}</button></span></label>
@@ -1110,7 +1113,7 @@ document.addEventListener("click",async e=>{
     alert(error?error.message:"Pay system saved."); loadFinance();
   }
   if(e.target.id==="finSave"&&sb){
-    const {error}=await sb.from("finance_records").insert({record_type:document.getElementById("finType").value,person_id:document.getElementById("finPerson").value,amount:Number(document.getElementById("finAmount").value||0),due_date:document.getElementById("finDue").value||null,note:document.getElementById("finNote").value});
+    const {error}=await sb.from("finance_records").insert({record_type:document.getElementById("finType").value,person_id:document.getElementById("finPerson").value,amount:Number(document.getElementById("finAmount").value||0),due_date:document.getElementById("finDue").value||new Date(Date.now()+30*864e5).toISOString().slice(0,10),note:document.getElementById("finNote").value});
     alert(error?error.message:"Recorded."); loadFinance();
   }
 });
