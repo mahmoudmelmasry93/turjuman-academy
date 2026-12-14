@@ -9,7 +9,7 @@ const T = {
 en:{brand:"Turjuman Al-Quran Academy",brandSub:"Qur'an for non-Arabic speakers",courses:"Courses",ages:"Age groups",portals:"Portals",trial:"Free trial",contact:"Contact",login:"Sign in",logout:"Sign out",
 eyebrow:"One-to-one online lessons · Children & adults",heroTitle:"Learn to read the Qur'an, step by step, from zero.",
 heroLead:"Live online classes with a personal teacher, a clear curriculum, regular tests and revision — and a parent portal so families can follow every step of progress.",
-bookTrial:"Book a free trial class",archText:"Read · Understand · Memorize",whyTitle:"Why Turjuman?",
+bookTrial:"Book a free trial class",archText:"Read · Understand · Memorize",whyTitle:"Why Turjuman?",vision:"Our vision",visionTitle:"Our vision",visionText:"Our vision is to bring the light of the Qur'an to every Muslim home in the world: that every student, young or old and wherever they live, reads the Book of Allah correctly with Tajweed, understands its meanings, and memorizes it firmly — guided by qualified teachers through a clear, step-by-step curriculum.",missionTitle:"Our mission",missionText:"Teaching the Qur'an online to non-Arabic speakers through live one-to-one classes and a gradual curriculum — from Noorani Qaida to recitation, Tajweed, memorization and Ijazah — with continuous follow-up and parents involved in every step of progress.",valuesTitle:"Our values",valuesList:[["Mastery","Correct reading from the very first letter."],["Patience & gentleness","Every student learns at their own pace, without pressure."],["Honesty","Clear, truthful progress reports."],["Consistency","Organized revision until memorization is firm."]],
 coursesTitle:"Our courses",agesTitle:"Age groups & levels",
 agesLead:"Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.",
 portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
@@ -26,7 +26,7 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
@@ -36,7 +36,7 @@ lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google 
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
-bookTrial:"احجز حصة تجريبية مجانية",archText:"اقرأ · افهم · احفظ",whyTitle:"ليه ترجمان؟",
+bookTrial:"احجز حصة تجريبية مجانية",archText:"اقرأ · افهم · احفظ",whyTitle:"ليه ترجمان؟",vision:"رؤية الأكاديمية",visionTitle:"رؤية أكاديمية ترجمان القرآن",visionText:"رؤيتنا أن يصل نور القرآن الكريم إلى كل بيت مسلم في العالم، وأن يقرأ كل طالب — صغيرًا كان أو كبيرًا، وأينما كان — كتاب الله قراءة صحيحة مجوّدة، ويفهم معانيه، ويحفظه بثبات، على يد معلمين متقنين وبمنهج واضح خطوة بخطوة.",missionTitle:"رسالتنا",missionText:"تعليم القرآن الكريم لغير الناطقين بالعربية أون لاين، بحصص فردية مباشرة، ومنهج متدرج من القاعدة النورانية إلى التلاوة والتجويد والحفظ والإجازة، مع متابعة مستمرة للطالب وإشراك ولي الأمر في كل خطوة من التقدم.",valuesTitle:"قيمنا",valuesList:[["الإتقان","قراءة صحيحة من أول حرف."],["الصبر والرفق","كل طالب يتعلم بسرعته دون ضغط."],["الصدق والأمانة","تقارير تقدم حقيقية وواضحة."],["الاستمرارية","مراجعة منظمة حتى يثبت الحفظ."]],
 coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
 agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
 portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
@@ -53,7 +53,7 @@ welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في �
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وارفع سيرتك الذاتية وستتواصل معك الإدارة.",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
@@ -116,7 +116,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(t()[k]) el.textContent=t()[k]; });
   $("#langBtn").textContent = lang==="ar" ? "English" : "العربية";
   const cards=(id,list,cls="")=>{ $(id).innerHTML=list.map(([h,p])=>`<div class="card ${cls}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""); };
-  cards("#whyGrid",t().why); cards("#courseGrid",t().courseList); cards("#portalGrid",t().portalList);
+  cards("#valuesGrid",t().valuesList); cards("#whyGrid",t().why); cards("#courseGrid",t().courseList); cards("#portalGrid",t().portalList);
   $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
   $("#trialCourse").innerHTML=t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("");
   $("#demoHint").textContent = DEMO ? t().demoHint : "";
@@ -171,12 +171,13 @@ async function restoreSession(){
   if(data.session){ const {data:p}=await sb.from("profiles").select("*").eq("id",data.session.user.id).single(); if(p&&p.active) me=p; }
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials}; }
-  const [users,students,trials]=await Promise.all([
+  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[]}; }
+  const [users,students,trials,teacherApps]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
-    me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
-  return {users:users.data||[],students:students.data||[],trials:trials.data||[]};
+    me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    me.role==="admin"?sb.from("teacher_applications").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
+  return {users:users.data||[],students:students.data||[],trials:trials.data||[],teacherApps:teacherApps.data||[]};
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
@@ -240,7 +241,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
 let currentTab="overview", selectedStudent=null;
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {users,students,trials}=await fetchAll();
+  const {users,students,trials,teacherApps}=await fetchAll();
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
@@ -249,7 +250,7 @@ async function renderPortal(){
   if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
 
   let html="";
-  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf);
+  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps);
   const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
   if(me.role!=="student"){
     html+=`<h3>${listTitle}</h3><div class="row" style="margin-bottom:12px">
@@ -580,7 +581,7 @@ async function renderStudentDetail(s,nameOf){
       notes:["progress_notes",{student_id:s.id,note:f.get("title")}]};
     try{ await addRow(...rows[currentTab]); renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
 }
-function adminHtml(users,students,trials,nameOf){
+function adminHtml(users,students,trials,nameOf,teacherApps=[]){
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   return `<div class="card"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
@@ -601,7 +602,14 @@ function adminHtml(users,students,trials,nameOf){
   ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
   <h3 style="margin-top:26px">${t().trials} (${trials.length})</h3>
   ${trials.length?`<table><tr><th>${t().fullName}</th><th>${t().age}</th><th>${t().country}</th><th>${t().course}</th><th>${t().date}</th></tr>
-  ${trials.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.age)}</td><td>${esc(r.country)}</td><td>${esc(r.course)}</td><td>${esc(String(r.created_at||"").slice(0,10))}</td></tr>`).join("")}</table>`:`<p class="muted">${t().noData}</p>`}`;
+  ${trials.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.age)}</td><td>${esc(r.country)}</td><td>${esc(r.course)}</td><td>${esc(String(r.created_at||"").slice(0,10))}</td></tr>`).join("")}</table>`:`<p class="muted">${t().noData}</p>`}
+  <h3 style="margin-top:26px">${t().teacherApps} (${teacherApps.length})</h3>
+  ${teacherApps.length?teacherApps.map(a=>`<div class="card" style="margin-bottom:10px"><strong>${esc(a.name)}</strong> · ${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>
+    <span class="muted" dir="ltr">${esc(a.email||"")} · ${esc(a.whatsapp||"")}</span><br>
+    ${esc(a.country||"")} · ${esc(a.languages||"")} · ${t().tIjazah} ${a.has_ijazah?"✓":"—"}<br>
+    <span class="muted">${esc(a.age_groups||"")} · ${esc(a.availability||"")}</span>
+    ${a.about?`<p>${esc(a.about)}</p>`:""}
+    ${a.cv_path?`<button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`}`;
 }
 function wireAdmin(){
   const roleSel=$("#roleSel");
@@ -609,6 +617,9 @@ function wireAdmin(){
   roleSel.onchange=sync; sync();
   $("#genPass").onclick=()=>{ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
     $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
+  document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=async()=>{
+    const {data,error}=await sb.storage.from("teacher-cvs").createSignedUrl(b.dataset.cv,3600);
+    if(error){ alert(error.message); return; } window.open(data.signedUrl,"_blank"); });
   $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
     const payload={role:f.get("role"),full_name:f.get("full_name"),username:f.get("username").trim().toLowerCase(),password:f.get("password"),
       age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
@@ -636,4 +647,25 @@ $("#trialForm").onsubmit=async e=>{ e.preventDefault(); await saveTrial();
 $("#trialEmail").onclick=async()=>{ await saveTrial();
   location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent("Free trial class")}&body=${encodeURIComponent(trialText())}`; };
 
+$("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  const note=$("#teacherNote"), err=$("#teacherError"); err.textContent="";
+  try{
+    const cv=f.get("cv");
+    if(!cv||!cv.size) throw new Error(t().tCv);
+    if(cv.size>10*1024*1024) throw new Error("CV max 10MB");
+    let cvPath=null;
+    if(!DEMO){
+      cvPath=`${Date.now()}-${cv.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+      const {error:upErr}=await sb.storage.from("teacher-cvs").upload(cvPath,cv);
+      if(upErr) throw upErr;
+      const {error}=await sb.from("teacher_applications").insert({
+        name:f.get("name"),email:f.get("email"),whatsapp:f.get("whatsapp"),country:f.get("country"),
+        languages:f.get("languages"),specialization:f.get("specialization"),
+        experience_years:Number(f.get("experience_years"))||0,has_ijazah:f.get("has_ijazah")==="yes",
+        age_groups:f.get("age_groups")||null,availability:f.get("availability")||null,
+        about:f.get("about")||null,cv_path:cvPath});
+      if(error) throw error;
+    }
+    note.textContent=t().tDone; e.target.reset();
+  }catch(ex){ err.textContent=ex.message; } };
 (async()=>{ applyLang(); await restoreSession(); showPublic(); })();
