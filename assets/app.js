@@ -1074,7 +1074,7 @@ window.playVerse=i=>{
   let left=Number(document.getElementById("repeatCount").value||1);
   document.querySelectorAll(".verse-card").forEach(c=>c.style.outline="");
   const card=document.getElementById("verse-"+(i+1)); if(card){card.style.outline="3px solid #D4AF72";card.scrollIntoView({behavior:"smooth",block:"center"});}
-  audio.src=readerData[3].ayahs[i].audio;
+  const sn=String(readerData[0].number).padStart(3,"0"), an=String(i+1).padStart(3,"0"); audio.src=`https://everyayah.com/data/Alafasy_128kbps/${sn}${an}.mp3`; audio.onerror=()=>{audio.src=readerData[3].ayahs[i].audio;audio.load();audio.play().catch(()=>{});};
   audio.playbackRate=Number(document.getElementById("readerSpeed").value||1);
   audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert("اضغط زر التشغيل في مشغل الصوت أسفل الآيات"); });
