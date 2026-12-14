@@ -78,6 +78,15 @@ const STARTER_VIDEOS=[
 ["Makharij — articulation points of the letters","https://www.youtube.com/watch?v=_YCBbJk31fk"]];
 const ytId=url=>{const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null;};
 const TEACHER_LIBRARY=[
+["مواد الأكاديمية PDF — تصفح مباشر على الموقع",[
+["القاعدة النورانية — دروس التأسيس PDF","الحروف والحركات والتنوين والسكون والشدة والمد وخطة ١٧ درسًا","assets/materials/qaida.pdf"],
+["أحكام التجويد الأساسية PDF","النون الساكنة والميم الساكنة والمدود والقلقلة والوقف","assets/materials/tajweed-rules.pdf"],
+["مخارج الحروف وصفاتها PDF","المخارج الخمسة وصفات الحروف وأخطاء الأعاجم الشائعة","assets/materials/makharij.pdf"],
+["خطة الحفظ والمراجعة PDF","السبق والسبقي والمنزل وخطة جزء عم في ١٢ أسبوعًا","assets/materials/memorization-plan.pdf"],
+["أوراق عمل للأطفال PDF","حروف وحركات وقصار سور وأذكار للطباعة","assets/materials/kids-worksheets.pdf"],
+["الدروس الجاهزة — تحضير المعلم PDF","١٢ درسًا بأهداف وخطوات وتوزيع زمن الحصة","assets/materials/ready-lessons.pdf"],
+["المنهج بحسب الفئات العمرية PDF","من ٤ سنوات حتى الكبار والمسلمين الجدد","assets/materials/curriculum-ages.pdf"],
+["نماذج التقييم والاختبارات PDF","تقييم مستوى واختبار شهري وتقرير تقدم","assets/materials/assessment.pdf"]]],
 ["المصحف والتلاوة — Mushaf & recitation",[
 ["مجمع الملك فهد لطباعة المصحف الشريف","المصحف الرسمي وترجمات المعاني وإصدارات المجمع","https://qurancomplex.gov.sa/"],
 ["تلاوات مجمع الملك فهد","تلاوات معتمدة من قراء المجمع","https://audio.qurancomplex.gov.sa/"],
