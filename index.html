@@ -104,7 +104,27 @@
         <option value="female" data-i18n="prefFemale">Female teacher</option>
       </select></label>
       
-      <label class="wide"><span data-i18n="fMsg">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
+      <label><span data-i18n="fParent">Parent / guardian name</span><input name="parent_name" autocomplete="name"></label>
+      <label><span data-i18n="fLevel">Student level</span><select name="level">
+        <option value="zero" data-i18n="lvlZero">Complete beginner (from zero)</option>
+        <option value="letters" data-i18n="lvlLetters">Knows some letters</option>
+        <option value="reading" data-i18n="lvlReading">Reads slowly</option>
+        <option value="fluent" data-i18n="lvlFluent">Reads well, needs Tajweed</option>
+        <option value="memorizing" data-i18n="lvlMem">Memorizing already</option>
+      </select></label>
+      <label><span data-i18n="fMemorized">Memorized so far</span><input name="memorized" placeholder="e.g. Juz Amma / 5 surahs / none"></label>
+      <label><span data-i18n="fFocus">Focus on</span><select name="focus">
+        <option value="reading" data-i18n="focReading">Reading from zero</option>
+        <option value="tajweed" data-i18n="focTajweed">Tajweed & pronunciation</option>
+        <option value="memorization" data-i18n="focMem">Memorization</option>
+        <option value="revision" data-i18n="focRev">Revision (keeps forgetting)</option>
+        <option value="motivation" data-i18n="focMot">Motivation & discipline (lazy / distracted)</option>
+        <option value="arabic" data-i18n="focArabic">Qur'anic Arabic</option>
+      </select></label>
+      <label><span data-i18n="fTimes">Preferred days & times</span><input name="times" placeholder="e.g. Mon/Wed/Fri 6pm"></label>
+      <label><span data-i18n="fTimezone">Timezone / city</span><input name="timezone" placeholder="e.g. London, GMT"></label>
+      <label class="wide"><span data-i18n="fParentNote">Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)</span><textarea name="parent_note" rows="3"></textarea></label>
+      <label class="wide"><span data-i18n="fMsg">Message (optional)</span><textarea name="message" rows="2"></textarea></label>
       <div class="wide row">
         <button class="btn gold" type="submit" data-i18n="sendWhats">Send via WhatsApp</button>
         <button class="btn outline" type="button" id="trialEmail" data-i18n="sendEmail">Send via email</button>
