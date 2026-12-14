@@ -328,6 +328,8 @@ async function renderPortal(){
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
+  const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status!=="trial");
+  const tabHtml=me.role==="teacher"?`<div class="card" style="margin-bottom:16px"><h3>طلابي</h3><div class="row" style="gap:8px"><button type="button" class="btn gold" data-teacher-tab="trial">طلاب تجريبي (${trialSt.length})</button><button type="button" class="btn" data-teacher-tab="main">طلاب أساسيين (${mainSt.length})</button></div><div id="teacherTabList" style="margin-top:12px">${trialSt.length?trialSt.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):'<p class="muted">لا طلاب تجريبيين بعد</p>'}</div></div>`:"";
   if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
   if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
   if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
@@ -348,6 +350,7 @@ async function renderPortal(){
     ${myLessons.length?myLessons.slice(0,5).map(l=>`<p>${esc(nameOf(students.find(x=>x.id===l.student_id)?.profile_id)||students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(new Date(l.starts_at).toLocaleString())}</p>`).join(""):`<p class="muted">${t().noStudentsYet}</p>`}
     </div><div id="teacherStandalone"></div>`;
   }
+  html+=tabHtml;
   if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records});
   const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
   if(me.role!=="student"){
@@ -1206,3 +1209,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
     const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
+
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-teacher-tab]"); if(!b) return;
+  document.querySelectorAll("[data-teacher-tab]").forEach(x=>x.classList.toggle("gold",x===b));
+  const box=document.getElementById("teacherTabList"); if(box) box.innerHTML=b.dataset.teacherTab==="trial"?(window.__trialHtml||box.innerHTML):(window.__mainHtml||box.innerHTML); });
