@@ -1022,3 +1022,42 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{
     document.getElementById("quizMsg").textContent=b.dataset.ok==="1"?"Correct! Baa — one dot below. Well done.":"Try again — look at the dots under the letter.";});
 });
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const jb=document.getElementById("jitsiBtn");
+  if(jb) jb.onclick=()=>{const r=(document.getElementById("jitsiRoom").value||"turjuman-lesson").replace(/[^a-zA-Z0-9-]/g,"-");
+    window.open("https://meet.jit.si/"+r,"_blank");};
+  const phrases=["Repeat the verse slowly.","Watch the kasrah (short i sound).","Excellent, may Allah bless you.","Listen to the reciter and repeat.","Slow down a little and read clearly."];
+  const pr=document.getElementById("phraseRow");
+  if(pr) pr.innerHTML=phrases.map(x=>`<button class="btn small phrase" type="button">${x}</button>`).join("");
+  document.querySelectorAll(".phrase").forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.textContent);document.getElementById("phraseMsg").textContent="Copied: "+b.textContent;}catch(e){}});
+  let rec,chunks=[];
+  const rs=document.getElementById("recStart"), rp=document.getElementById("recStop");
+  if(rs) rs.onclick=async()=>{
+    try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      rec=new MediaRecorder(stream); chunks=[];
+      rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{const blob=new Blob(chunks,{type:"audio/webm"});const url=URL.createObjectURL(blob);
+        document.getElementById("recAudio").src=url;
+        const dl=document.getElementById("recDownload"); dl.href=url; dl.classList.remove("hidden");
+        stream.getTracks().forEach(t=>t.stop());};
+      rec.start(); rs.disabled=true; rp.disabled=false;
+    }catch(e){ alert("Microphone permission is needed to record."); }};
+  if(rp) rp.onclick=()=>{ if(rec&&rec.state!=="inactive") rec.stop(); rs.disabled=false; rp.disabled=true; };
+  const ef=document.getElementById("evalForm");
+  if(ef) ef.onsubmit=e=>{e.preventDefault(); const f=new FormData(ef);
+    const focus=[...ef.querySelector('[name=focus]').selectedOptions].map(o=>o.value).join(", ")||"—";
+    document.getElementById("evalOut").value=
+`Turjuman Al-Quran Academy — Session Evaluation
+Student: ${f.get("student")} · Date: ${f.get("date")} · Type: ${f.get("type")}
+Recited today: ${f.get("recited")||"—"}
+New memorization homework: ${f.get("homework")||"—"}
+Revision homework: ${f.get("revision")||"—"}
+Overall: ${f.get("overall")}
+Focus points: ${focus}
+Well done today. Keep listening to the reciter and repeating the verses before the next class.${f.get("note")?"\nTeacher note: "+f.get("note"):""}`;};
+  const ec=document.getElementById("evalCopy");
+  if(ec) ec.onclick=async()=>{const t=document.getElementById("evalOut").value;
+    if(t){try{await navigator.clipboard.writeText(t);ec.textContent="Copied ✓";}catch(e){}}};
+});
