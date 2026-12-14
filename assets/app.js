@@ -26,7 +26,7 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
@@ -53,7 +53,7 @@ welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في �
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وارفع سيرتك الذاتية وستتواصل معك الإدارة.",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وارفع سيرتك الذاتية وستتواصل معك الإدارة.",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
@@ -116,7 +116,7 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(t()[k]) el.textContent=t()[k]; });
   $("#langBtn").textContent = lang==="ar" ? "English" : "العربية";
   const cards=(id,list,cls="")=>{ $(id).innerHTML=list.map(([h,p])=>`<div class="card ${cls}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""); };
-  cards("#valuesGrid",t().valuesList); cards("#whyGrid",t().why); cards("#courseGrid",t().courseList); cards("#portalGrid",t().portalList);
+  cards("#valuesGrid",t().valuesList); renderPlans(); cards("#whyGrid",t().why); cards("#courseGrid",t().courseList); cards("#portalGrid",t().portalList);
   $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
   $("#trialCourse").innerHTML=t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("");
   $("#demoHint").textContent = DEMO ? t().demoHint : "";
@@ -169,6 +169,30 @@ async function restoreSession(){
   if(DEMO){ const id=sessionStorage.getItem("turjuman-demo-user"); if(id){ const u=demoDb().users.find(x=>x.id===id); if(u) me={id:u.id,username:u.username,role:u.role,full_name:u.full_name}; } return; }
   const {data}=await sb.auth.getSession();
   if(data.session){ const {data:p}=await sb.from("profiles").select("*").eq("id",data.session.user.id).single(); if(p&&p.active) me=p; }
+}
+let SITE_SETTINGS={};
+function planList(){ const raw=SITE_SETTINGS.plans||"";
+  const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
+  return list.length?list:(lang==="ar"?[["حصة تجريبية","مجانية"],["باقة شهرية","تواصل معنا للسعر"]]:[["Trial class","Free"],["Monthly plan","Contact us for price"]]); }
+function renderPlans(){ const plans=planList();
+  const g=$("#planGrid"); if(g) g.innerHTML=plans.map(([n,pr])=>`<div class="card"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p></div>`).join("");
+  const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
+  const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
+async function loadSettings(){
+  if(DEMO) return;
+  try{ const {data}=await sb.from("site_settings").select("*");
+    (data||[]).forEach(r=>SITE_SETTINGS[r.key]=r.value);
+    if(SITE_SETTINGS.whatsapp) CFG.WHATSAPP=SITE_SETTINGS.whatsapp.replace(/[^0-9]/g,"");
+    if(SITE_SETTINGS.email) CFG.EMAIL=SITE_SETTINGS.email;
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
+      const u=new URL(a.href); a.href=`https://wa.me/${CFG.WHATSAPP}`+(u.search||"");
+      if(/\+?[0-9][0-9 ]{7,}/.test(a.textContent)) a.innerHTML=a.innerHTML.replace(/\+?[0-9][0-9 ]{7,}/,"+"+CFG.WHATSAPP); });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{ a.href="mailto:"+CFG.EMAIL;
+      if(a.textContent.includes("@")) a.textContent=CFG.EMAIL; });
+    if(SITE_SETTINGS.announcement){ const bar=document.createElement("div");
+      bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
+      bar.textContent=SITE_SETTINGS.announcement; document.body.prepend(bar); }
+  }catch{}
 }
 async function fetchAll(){
   if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[]}; }
@@ -597,6 +621,18 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[]){
     <div class="wide row"><button class="btn gold">${t().createAccount}</button><span class="error" id="createError"></span></div>
     <div class="wide hidden" id="loginCard"></div>
   </form></div>
+  <div class="card" style="margin-top:26px"><h3>${t().siteSettings}</h3>
+  <form id="settingsForm" class="form">
+    <label><span>${t().setWhatsapp}</span><input name="whatsapp" dir="ltr" value="${esc(SITE_SETTINGS.whatsapp||CFG.WHATSAPP||"")}"></label>
+    <label><span>${t().setEmail}</span><input name="email" type="email" dir="ltr" value="${esc(SITE_SETTINGS.email||CFG.EMAIL||"")}"></label>
+    <label><span>${t().setBrandEn}</span><input name="brand_en" dir="ltr" value="${esc(SITE_SETTINGS.brand_en||"Turjuman Al-Quran Academy")}"></label>
+    <label><span>${t().setBrandAr}</span><input name="brand_ar" value="${esc(SITE_SETTINGS.brand_ar||"أكاديمية ترجمان القرآن")}"></label>
+    <label class="wide"><span>${t().setAnnouncement}</span><input name="announcement" value="${esc(SITE_SETTINGS.announcement||"")}"></label>
+    <label class="wide"><span>${t().setPayLink}</span><input name="payment_link" dir="ltr" placeholder="https://paypal.me/… or Wise link" value="${esc(SITE_SETTINGS.payment_link||"")}"></label>
+    <label class="wide"><span>${t().setBank}</span><textarea name="bank_details" rows="3" style="width:100%">${esc(SITE_SETTINGS.bank_details||"")}</textarea></label>
+    <label class="wide"><span>${t().setPlans}</span><textarea name="plans" rows="4" style="width:100%" placeholder="Monthly 8 classes | $80">${esc(SITE_SETTINGS.plans||"")}</textarea></label>
+    <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
+  </form></div>
   <h3 style="margin-top:26px">${t().users} (${users.length})</h3>
   <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th></tr>
   ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
@@ -617,6 +653,12 @@ function wireAdmin(){
   roleSel.onchange=sync; sync();
   $("#genPass").onclick=()=>{ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
     $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
+  const sf=$("#settingsForm");
+  if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
+    const rows=["whatsapp","email","brand_en","brand_ar","announcement","payment_link","bank_details","plans"].map(k=>({key:k,value:String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
+    const {error}=await sb.from("site_settings").upsert(rows,{onConflict:"key"});
+    $("#settingsNote").textContent=error?error.message:t().settingsSaved;
+    if(!error){ rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); await loadSettings(); } };
   document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=async()=>{
     const {data,error}=await sb.storage.from("teacher-cvs").createSignedUrl(b.dataset.cv,3600);
     if(error){ alert(error.message); return; } window.open(data.signedUrl,"_blank"); });
@@ -647,6 +689,20 @@ $("#trialForm").onsubmit=async e=>{ e.preventDefault(); await saveTrial();
 $("#trialEmail").onclick=async()=>{ await saveTrial();
   location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent("Free trial class")}&body=${encodeURIComponent(trialText())}`; };
 
+$("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  const note=$("#subNote"), err=$("#subError"); err.textContent="";
+  try{
+    if(!DEMO){ const {error}=await sb.from("subscription_requests").insert({
+      name:f.get("name"),email:f.get("email"),whatsapp:f.get("whatsapp"),country:f.get("country"),
+      course:f.get("course"),plan:f.get("plan")}); if(error) throw error; }
+    const link=SITE_SETTINGS.payment_link, bank=SITE_SETTINGS.bank_details;
+    note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br>
+      ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}</a><br><br>`:""}
+      ${bank?`<span>${t().payBank}</span><pre dir="ltr" style="white-space:pre-wrap">${esc(bank)}</pre>`:""}
+      <span>${t().payReceipt}</span><br>
+      <a class="btn outline" href="https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent("Subscription: "+f.get("name")+" — "+f.get("plan"))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+    note.scrollIntoView({behavior:"smooth"});
+  }catch(ex){ err.textContent=ex.message; } };
 $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
   const note=$("#teacherNote"), err=$("#teacherError"); err.textContent="";
   try{
@@ -668,4 +724,4 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
     }
     note.textContent=t().tDone; e.target.reset();
   }catch(ex){ err.textContent=ex.message; } };
-(async()=>{ applyLang(); await restoreSession(); showPublic(); })();
+(async()=>{ applyLang(); await loadSettings(); await restoreSession(); showPublic(); })();
