@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-</head>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123D32"></head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><img class="brand-mark" src="assets/logo-icon.png" alt="Turjuman Al-Quran Academy logo"><span><strong data-i18n="brand">Turjuman Al-Quran Academy</strong><small data-i18n="brandSub">Qur'an for non-Arabic speakers</small></span></a>
@@ -211,6 +211,7 @@
       <button class="btn small" id="toggleTranslit" type="button">Show / hide transliteration</button>
       <button class="btn small" id="fontMinus" type="button">A-</button>
       <button class="btn small" id="fontPlus" type="button">A+</button>
+      <label>Speed <select id="readerSpeed"><option value="0.6">Slow 0.6x</option><option value="0.8">0.8x</option><option value="1" selected>Normal</option></select></label>
       <label>Repeat verse <select id="repeatCount"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
     </div>
     <div id="readerVerses"></div>
