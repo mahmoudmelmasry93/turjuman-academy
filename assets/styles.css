@@ -21,7 +21,8 @@ body{margin:0;font-family:Inter,Manrope,"IBM Plex Sans Arabic",system-ui,-apple-
 .verse{font-size:24px;color:var(--emerald);font-weight:700}
 .arch{margin:auto;width:min(300px,80vw);aspect-ratio:.78;background:linear-gradient(180deg,var(--emerald2),var(--deep));border:3px solid var(--gold);border-radius:150px 150px 18px 18px;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}
 .arch-q{display:block;font-size:110px;color:var(--gold);line-height:1}
-.section{padding:44px 6vw}.section.alt{background:#efe9da}
+.section{padding:44px 6vw;scroll-margin-top:110px}.section.alt{background:#efe9da}
+.verse-text{font-family:"Amiri Quran","Scheherazade New",serif}
 .section h2{color:var(--deep);font-size:clamp(24px,3.4vw,36px);margin-top:0}
 .grid2,.grid3,.grid4,.grid5{display:grid;gap:16px}
 .grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}

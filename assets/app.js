@@ -1044,7 +1044,7 @@ function renderReader(){
   document.getElementById("readerVerses").innerHTML=ar.ayahs.map((v,i)=>{
     const key=ar.number+":"+v.numberInSurah;
     return `<div class="card verse-card" id="verse-${v.numberInSurah}" style="margin-bottom:10px">
-      <div lang="ar" dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v.text} <span class="chip">${v.numberInSurah}</span></div>
+      <div class="verse-text" lang="ar" dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v.text} <span class="chip">${v.numberInSurah}</span></div>
       ${showTranslit?`<p class="muted"><em>${tl.ayahs[i].text}</em></p>`:""}
       ${showTrans?`<p>${tr.ayahs[i].text}</p>`:""}
       <div class="row">
@@ -1081,8 +1081,11 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 document.addEventListener("DOMContentLoaded",()=>{
-  const jb=document.getElementById("jitsiBtn");
-  if(jb) jb.onclick=()=>{const r=(document.getElementById("jitsiRoom").value||"turjuman-lesson").replace(/[^a-zA-Z0-9-]/g,"-");
+  const jb=document.getElementById("jitsiBtn"), jr=document.getElementById("jitsiRoom");
+  const privateRoom=()=>"turjuman-"+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>b.toString(16).padStart(2,"0")).join("");
+  if(jr&&(!jr.value||jr.value==="turjuman-lesson")) jr.value=privateRoom();
+  if(jb) jb.onclick=()=>{let r=(jr.value||"").replace(/[^a-zA-Z0-9-]/g,"-").replace(/^-+|-+$/g,"");
+    if(!r||r==="turjuman-lesson"){r=privateRoom();jr.value=r;}
     window.open("https://meet.jit.si/"+r,"_blank");};
   const phrases=["Repeat the verse slowly.","Watch the kasrah (short i sound).","Excellent, may Allah bless you.","Listen to the reciter and repeat.","Slow down a little and read clearly."];
   const pr=document.getElementById("phraseRow");
@@ -1090,17 +1093,21 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.querySelectorAll(".phrase").forEach(b=>b.onclick=async()=>{
     try{await navigator.clipboard.writeText(b.textContent);document.getElementById("phraseMsg").textContent="Copied: "+b.textContent;}catch(e){}});
   let rec,chunks=[];
-  const rs=document.getElementById("recStart"), rp=document.getElementById("recStop");
+  const rs=document.getElementById("recStart"), rp=document.getElementById("recStop"), rm=document.getElementById("recMsg");
+  const recSay=t=>{if(rm)rm.textContent=t;};
   if(rs) rs.onclick=async()=>{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+      recSay("Recording is not supported in this browser. Please open this page in Chrome or Edge, or send a voice note to your teacher on WhatsApp.");return;}
+    recSay("Allow microphone access when your browser asks…");
     try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
       rec=new MediaRecorder(stream); chunks=[];
       rec.ondataavailable=e=>chunks.push(e.data);
       rec.onstop=()=>{const blob=new Blob(chunks,{type:"audio/webm"});const url=URL.createObjectURL(blob);
         document.getElementById("recAudio").src=url;
         const dl=document.getElementById("recDownload"); dl.href=url; dl.classList.remove("hidden");
-        stream.getTracks().forEach(t=>t.stop());};
-      rec.start(); rs.disabled=true; rp.disabled=false;
-    }catch(e){ alert("Microphone permission is needed to record."); }};
+        stream.getTracks().forEach(t=>t.stop()); recSay("Recording ready — listen above, or download it and send it to your teacher.");};
+      rec.start(); rs.disabled=true; rp.disabled=false; recSay("Recording… tap Stop when you finish.");
+    }catch(e){ recSay("Microphone permission was not given, so recording did not start. Allow the microphone in your browser settings and try again, or send a voice note to your teacher on WhatsApp."); }};
   if(rp) rp.onclick=()=>{ if(rec&&rec.state!=="inactive") rec.stop(); rs.disabled=false; rp.disabled=true; };
   const ef=document.getElementById("evalForm");
   if(ef) ef.onsubmit=e=>{e.preventDefault(); const f=new FormData(ef);
