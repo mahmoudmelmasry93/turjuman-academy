@@ -330,7 +330,7 @@ async function renderPortal(){
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
-  const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status!=="trial");
+  const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status==="active");
   const tabHtml=me.role==="teacher"?`<div class="card" style="margin-bottom:16px"><h3>طلابي</h3><div class="row" style="gap:8px"><button type="button" class="btn gold" data-student-tab="trial">طلاب تجريبي (${trialSt.length})</button><button type="button" class="btn" data-student-tab="main">طلاب أساسيين (${mainSt.length})</button></div><div id="teacherTabList" style="margin-top:12px">${trialSt.length?trialSt.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):'<p class="muted">لا طلاب تجريبيين بعد</p>'}</div></div>`:"";
   if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
   if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
@@ -582,6 +582,11 @@ async function renderStudentDetail(s,nameOf){
       <label class="wide"><span>${t().ratingNote}</span><input name="note"></label>
       <div class="wide row"><button class="btn gold small">${t().sendRating}</button><span class="muted" id="ratingNote2"></span></div>
     </form>`:""}
+    ${s.status==="trial_done"&&(me.role==="student"||me.role==="parent")?`<form id="noSubForm" class="form" style="margin-top:12px">
+      <p class="wide"><strong>We hope you enjoyed your free trial class 🌿</strong><br><span class="muted">If you are not ready to subscribe yet, tell us why — it helps us improve. / لو لسه مش جاهز تشترك، قولنا السبب.</span></p>
+      <label class="wide"><span>Why haven't you subscribed yet? / ليه ما اشتركتش لسه؟</span><textarea name="reason" rows="3" required placeholder="e.g. price, timing, need to think…">${esc(s.non_subscription_reason||"")}</textarea></label>
+      <div class="wide row"><button class="btn gold">Send / إرسال</button><span class="muted" id="noSubNote"></span></div>
+    </form>`:""}
     <form id="meetForm" class="form hidden" style="margin-top:12px">
       <p class="wide muted">${t().meetStep}</p>
       <input type="hidden" name="lesson_id">
@@ -614,6 +619,12 @@ async function renderStudentDetail(s,nameOf){
     try{ if(!DEMO){ const {error}=await sb.from("teacher_ratings").insert({teacher_id:s.teacher_id,student_id:s.id,lesson_id:last?.id||null,rating:Number(f.get("rating")),note:f.get("note")||null}); if(error) throw error; }
       $("#ratingNote2").textContent=t().ratingThanks; rf.querySelector("button").disabled=true;
     }catch(err){ $("#ratingNote2").textContent=err.message; } };
+  const nsf=$("#noSubForm");
+  if(nsf) nsf.onsubmit=async e=>{ e.preventDefault(); const reason=new FormData(nsf).get("reason");
+    try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st) st.non_subscription_reason=reason; demoSave(d); }
+      else { const {error}=await sb.from("students").update({non_subscription_reason:reason}).eq("id",s.id); if(error) throw error; }
+      s.non_subscription_reason=reason; $("#noSubNote").textContent="Thank you, your message reached the administration. / وصلت رسالتك للإدارة، شكرًا لك.";
+    }catch(err){ $("#noSubNote").textContent=err.message; } };
   const mf=$("#meetForm");
   mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf); let url=String(f.get("meet_url")||"").trim();
     if(url&&!/^https?:\/\//i.test(url)) url="https://"+url;
@@ -624,7 +635,10 @@ async function renderStudentDetail(s,nameOf){
       else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,status:"live",started_at:new Date().toISOString()});
       renderStudentDetail(s,nameOf);
     }catch(err){ $("#meetError").textContent=err.message; } };
-  box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.endLesson,{status:"ended",ended_at:new Date().toISOString()}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.endLesson,{status:"ended",ended_at:new Date().toISOString()});
+    if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
+      else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } s.status="trial_done"; }catch(err){ alert("انتهت الحصة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
+    renderStudentDetail(s,nameOf); });
   box.querySelectorAll("[data-cancel-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.cancelLesson,{status:"cancelled"}); renderStudentDetail(s,nameOf); });
   box.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>{
     const l=(d.lessons||[]).find(x=>x.id===b.dataset.ics); if(!l) return;
@@ -882,7 +896,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   </div>`;
   window._templates=TEMPLATES;
   return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3><div class="row" style="flex-wrap:wrap;gap:8px">
-  ${[["📊 الإحصائيات والمالية","stats"],["👤 إنشاء حسابات","create"],["🎓 طلاب جدد","trials"],["👨‍🏫 المعلمون والطلاب","accounts"],["📋 طلبات المعلمين","apps"],["📈 المتابعة","follow"],["⚙️ إعدادات الموقع","settings"],["🗂️ بيانات","data"],["✉️ رسائل جاهزة","tpl"],["🌐 موقعي","guide"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
+  ${[["📊 الإحصائيات والمالية","stats"],["👤 إنشاء حسابات","create"],["🎓 طلاب جدد","trials"],["🚫 طلاب تم إحالتهم ولم يشتركوا","notsub"],["👨‍🏫 المعلمون والطلاب","accounts"],["📋 طلبات المعلمين","apps"],["📈 المتابعة","follow"],["⚙️ إعدادات الموقع","settings"],["🗂️ بيانات","data"],["✉️ رسائل جاهزة","tpl"],["🌐 موقعي","guide"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
   </div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
@@ -934,6 +948,15 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
       <div class="wide assign-result"></div>
     </form></div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
+  </div><div class="hidden" data-admin-sec="notsub"><h3 style="margin-top:26px">طلاب تم إحالتهم ولم يشتركوا (${students.filter(x=>x.status==="trial_done").length})</h3>
+  <p class="muted">الطالب بيتنقل هنا تلقائيًا بعد ما يحضر الحصة التجريبية مع المعلم وتنتهي، وبيتشال من «طلاب تجريبي» عند المعلم. لو اشترك فعّله من الزر فيبقى طالبًا أساسيًا ويتشال من هنا.</p>
+  ${students.filter(x=>x.status==="trial_done").length?`<div class="grid3">${students.filter(x=>x.status==="trial_done").map(x=>{const tr=trials.find(r=>r.name===x.full_name);const rec=(an.records||[]).find(r=>r.full_name===x.full_name);const phone=x.contact_phone||tr?.whatsapp||rec?.phone||"";const email=x.contact_email||tr?.email||"";return `<div class="card"><strong>${esc(x.full_name)}</strong>
+    <p class="muted">${esc(x.course||"")} · ${esc(x.country||"")} · المعلم: ${esc(nameOf(x.teacher_id))}${x.trial_attended_at?" · حضر التجريبية: "+esc(String(x.trial_attended_at).slice(0,10)):""}</p>
+    ${phone?`<p dir="ltr">📱 ${esc(phone)}</p>`:`<p class="muted">📱 لا رقم مسجل</p>`}
+    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ لا إيميل مسجل</p>`}
+    <p><strong>ليه ما اشتركش؟</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):'<span class="muted">لسه ما كتبش سبب</span>'}</p>
+    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">واتساب</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">إيميل</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">اشترك — تفعيل كطالب أساسي</button></div>
+  </div>`}).join("")}</div>`:`<p class="muted">لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.</p>`}
   </div><div class="hidden" data-admin-sec="apps"><h3 style="margin-top:26px">${t().teacherApps} (${teacherApps.length})</h3>
   ${teacherApps.length?teacherApps.map(a=>`<div class="card" style="margin-bottom:10px"><strong>${esc(a.name)}</strong> · ${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>
     <span class="muted" dir="ltr">${esc(a.email||"")} · ${esc(a.whatsapp||"")}</span><br>
@@ -963,6 +986,10 @@ function wireAdmin(){
     if(r.course) form.course.value=r.course;
     form.username.value=(r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,15)||"student";
     form.scrollIntoView({behavior:"smooth"}); }catch(_){} });
+  document.querySelectorAll("[data-activate-student]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===b.dataset.activateStudent); if(st) st.status="active"; demoSave(d); }
+      else { const {error}=await sb.from("students").update({status:"active"}).eq("id",b.dataset.activateStudent); if(error) throw error; }
+      renderPortal(); }catch(err){ alert(err.message); b.disabled=false; } });
   document.querySelectorAll(".assign-form").forEach(form=>form.onsubmit=async e=>{ e.preventDefault();
     const r=JSON.parse(form.dataset.trial); const f=new FormData(form); const out=form.querySelector(".assign-result");
     const username=((r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,12)||"student")+Math.floor(100+Math.random()*900);
@@ -971,14 +998,14 @@ function wireAdmin(){
       const teacherId=f.get("teacher_id");
       if(!teacherId) throw new Error("اختر المعلم أولًا قبل إحالة الطالب");
       out.innerHTML="<p>جارٍ إحالة الطالب للمعلم…</p>";
-      const created=await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:teacherId,parent_id:null,status:"trial"});
+      const created=await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:teacherId,parent_id:null,status:"trial",contact_phone:r.whatsapp||null,contact_email:r.email||null});
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:r.name,username,password,phone:r.whatsapp||null,role:"student"}); }catch(_){}
         let studentId=created?.student_id||null;
         if(!studentId&&created?.profile_id){ const {data:byProfile}=await sb.from("students").select("id").eq("profile_id",created.profile_id).maybeSingle(); studentId=byProfile?.id||null; }
         if(!studentId){ const {data:prof}=await sb.from("profiles").select("id").eq("username",username).maybeSingle();
           if(prof){ const {data:byProfile}=await sb.from("students").select("id").eq("profile_id",prof.id).maybeSingle(); studentId=byProfile?.id||null; } }
         if(!studentId) throw new Error("تم إنشاء حساب الطالب لكن تعذّر العثور على ملفه لإحالته للمعلم — راجع قائمة الطلاب واربطه بمعلم من زر «ربط بمعلم»");
-        const {data:linked,error:linkErr}=await sb.from("students").update({status:"trial",teacher_id:teacherId}).eq("id",studentId).select("id,full_name,status,teacher_id").single();
+        const {data:linked,error:linkErr}=await sb.from("students").update({status:"trial",teacher_id:teacherId,contact_phone:r.whatsapp||null,contact_email:r.email||null}).eq("id",studentId).select("id,full_name,status,teacher_id").single();
         if(linkErr) throw new Error("تعذّرت إحالة الطالب للمعلم: "+linkErr.message);
         if(!linked||linked.teacher_id!==teacherId||linked.status!=="trial") throw new Error("لم تتأكد إحالة الطالب للمعلم في قاعدة البيانات");
         window.__trialRoom=autoRoomUrl();
