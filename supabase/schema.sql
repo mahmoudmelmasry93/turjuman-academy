@@ -215,3 +215,14 @@ drop policy if exists lessons_write on public.lessons;
 create policy lessons_write on public.lessons for all
   using (public.can_edit_student(student_id)) with check (public.can_edit_student(student_id));
 grant select, insert, update, delete on public.lessons to authenticated;
+-- ---------- homework ----------
+create table if not exists public.homework (id uuid primary key default gen_random_uuid(), student_id uuid not null references public.students(id) on delete cascade, title text not null, details text, due_date date, status text not null default 'pending' check (status in ('pending','done')), created_at timestamptz not null default now());
+alter table public.homework enable row level security;
+drop policy if exists homework_select on public.homework;
+create policy homework_select on public.homework for select using (public.can_see_student(student_id));
+drop policy if exists homework_write on public.homework;
+create policy homework_write on public.homework for all using (public.can_edit_student(student_id)) with check (public.can_edit_student(student_id));
+drop policy if exists homework_student_done on public.homework;
+create policy homework_student_done on public.homework for update using (exists (select 1 from public.students s where s.id=student_id and s.profile_id=auth.uid())) with check (exists (select 1 from public.students s where s.id=student_id and s.profile_id=auth.uid()));
+grant select, insert, update, delete on public.homework to authenticated;
+select 'homework table ready' as result;
