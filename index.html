@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turjuman Al-Quran Academy — Online Qur'an Classes for Non-Arabic Speakers</title>
+<meta name="description" content="Turjuman Al-Quran Academy: one-to-one online Qur'an classes for non-Arabic speakers. Noorani Qaida, Tajweed, memorization and Qur'anic Arabic for children and adults. Book a free trial class. أكاديمية ترجمان القرآن لتعليم القرآن للأعاجم.">
+<meta name="keywords" content="online Quran classes, learn Quran online, Noorani Qaida, Tajweed classes, Quran for kids, Quran for new Muslims, أكاديمية ترجمان القرآن">
+<meta property="og:title" content="Turjuman Al-Quran Academy">
+<meta property="og:description" content="Online Qur'an classes for non-Arabic speakers — children and adults. Free trial class.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23065f46'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23d4af37'%3E%D9%82%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark">ق</span><span><strong data-i18n="brand">Turjuman Al-Quran Academy</strong><small data-i18n="brandSub">Qur'an for non-Arabic speakers</small></span></a>
+  <nav class="nav">
+    <a href="#courses" data-i18n="courses">Courses</a>
+    <a href="#ages" data-i18n="ages">Age groups</a>
+    <a href="#portals" data-i18n="portals">Portals</a>
+    <a href="#trial" data-i18n="trial">Free trial</a>
+    <a href="#contact" data-i18n="contact">Contact</a>
+  </nav>
+  <div class="top-actions">
+    <button id="langBtn" class="btn ghost" type="button">العربية</button>
+    <button id="loginBtn" class="btn gold" type="button" data-i18n="login">Sign in</button>
+    <button id="logoutBtn" class="btn ghost hidden" type="button" data-i18n="logout">Sign out</button>
+  </div>
+</header>
+
+<main id="publicView">
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <p class="eyebrow" data-i18n="eyebrow">One-to-one online lessons · Children &amp; adults</p>
+      <h1 data-i18n="heroTitle">Learn to read the Qur'an, step by step, from zero.</h1>
+      <p class="lead" data-i18n="heroLead">Live online classes with a personal teacher, a clear curriculum, regular tests and revision — and a parent portal so families can follow every step of progress.</p>
+      <div class="hero-cta">
+        <a class="btn gold big" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
+        <a class="btn outline big" href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <p class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="arch"><div class="arch-inner"><span class="arch-q">ق</span><span data-i18n="archText">Read · Understand · Memorize</span></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <h2 data-i18n="whyTitle">Why Turjuman?</h2>
+    <div class="grid3" id="whyGrid"></div>
+  </section>
+
+  <section class="section alt" id="courses">
+    <h2 data-i18n="coursesTitle">Our courses</h2>
+    <div class="grid3" id="courseGrid"></div>
+  </section>
+
+  <section class="section" id="ages">
+    <h2 data-i18n="agesTitle">Age groups &amp; levels</h2>
+    <p class="muted" data-i18n="agesLead">Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.</p>
+    <div class="grid5" id="ageGrid"></div>
+  </section>
+
+  <section class="section alt" id="portals">
+    <h2 data-i18n="portalsTitle">One link, four portals</h2>
+    <p class="muted" data-i18n="portalsLead">Administration creates every account. Teachers, students and parents sign in with the username and password they receive.</p>
+    <div class="grid4" id="portalGrid"></div>
+  </section>
+
+  <section class="section" id="trial">
+    <h2 data-i18n="trialTitle">Book your free trial class</h2>
+    <form id="trialForm" class="card form">
+      <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="fAge">Student age</span><input name="age" type="number" min="3" max="99" required></label>
+      <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
+      <label><span data-i18n="fCourse">Course</span><select name="course" id="trialCourse"></select></label>
+      <label class="wide"><span data-i18n="fMsg">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
+      <div class="wide row">
+        <button class="btn gold" type="submit" data-i18n="sendWhats">Send via WhatsApp</button>
+        <button class="btn outline" type="button" id="trialEmail" data-i18n="sendEmail">Send via email</button>
+      </div>
+      <p class="muted wide" id="trialNote"></p>
+    </form>
+  </section>
+
+  <section class="section alt" id="contact">
+    <h2 data-i18n="contactTitle">Contact us</h2>
+    <div class="grid2">
+      <a class="card contact-card" href="https://wa.me/966548797417" target="_blank" rel="noopener"><strong>WhatsApp</strong><span dir="ltr">+966 54 879 7417</span></a>
+      <a class="card contact-card" href="mailto:Mahmoudm.Elmasry93@gmail.com"><strong data-i18n="email">Email</strong><span>Mahmoudm.Elmasry93@gmail.com</span></a>
+    </div>
+  </section>
+</main>
+
+<main id="appView" class="hidden">
+  <section class="section app-head">
+    <div><p class="eyebrow" id="roleLabel"></p><h2 id="welcomeTitle"></h2><p class="muted" id="modeNote"></p></div>
+    <button class="btn outline" id="backHome" type="button" data-i18n="backHome">Back to website</button>
+  </section>
+  <section class="section" id="portalContent"></section>
+</main>
+
+<dialog id="loginDialog">
+  <form id="loginForm" class="form">
+    <h3 data-i18n="loginTitle">Sign in to your portal</h3>
+    <label><span data-i18n="username">Username</span><input name="username" required autocomplete="username" dir="ltr"></label>
+    <label><span data-i18n="password">Password</span><input name="password" type="password" required autocomplete="current-password"></label>
+    <p class="error" id="loginError"></p>
+    <div class="row"><button class="btn gold" type="submit" data-i18n="login">Sign in</button>
+    <button class="btn ghost" type="button" id="loginCancel" data-i18n="cancel">Cancel</button></div>
+    <p class="muted small" id="demoHint"></p>
+  </form>
+</dialog>
+
+<footer>
+  <strong data-i18n="brand">Turjuman Al-Quran Academy</strong>
+  <span data-i18n="footerText">Online Qur'an classes for non-Arabic speakers · Free trial class</span>
+  <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
+  <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
