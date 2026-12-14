@@ -11,6 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="assets/logo-icon.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -238,12 +239,14 @@
     <div class="grid3">
       <article class="card"><h3>Live room (Jitsi)</h3>
         <p>Free audio &amp; video room in the browser — no app to install. Camera can stay off for privacy or slow internet.</p>
-        <label>Room name <input id="jitsiRoom" value="turjuman-lesson"></label>
+        <label>Room name <input id="jitsiRoom" value=""></label>
+        <p class="muted small">A private room name is generated for each visit. Share it only with your student or teacher.</p>
         <p><button class="btn gold" id="jitsiBtn" type="button">Open live room</button></p></article>
       <article class="card"><h3>Record your recitation</h3>
         <p>Record a short recitation and send it to your teacher for correction between lessons.</p>
         <div class="row"><button class="btn gold small" id="recStart" type="button">● Start recording</button>
         <button class="btn small" id="recStop" type="button" disabled>■ Stop</button></div>
+        <p class="muted small" id="recMsg" role="status"></p>
         <audio id="recAudio" controls style="width:100%;margin-top:10px"></audio>
         <p><a class="btn small hidden" id="recDownload" download="my-recitation.webm">Download recording</a></p>
         <p class="muted small">Send the file to your teacher on WhatsApp, or upload it in your student portal.</p></article>
