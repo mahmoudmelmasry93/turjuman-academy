@@ -800,6 +800,15 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label>Value <input id="payValue" type="number" min="0" value="70" style="max-width:100px"></label>
     <button class="btn gold small" id="paySave" type="button">Save pay system</button>
   </div>
+  <h4>حساب مستحق المعلم تلقائيًا — Teacher monthly due (auto)</h4>
+  <div class="row" style="flex-wrap:wrap;align-items:end">
+    <label>عدد الحصص هذا الشهر <input id="dueLessons" type="number" min="0" value="12" style="max-width:100px"></label>
+    <label>مدة الحصة (دقيقة) <input id="dueMins" type="number" min="1" value="30" style="max-width:100px"></label>
+    <label>إجمالي مدفوعات الطلاب ($) <input id="duePaid" type="number" min="0" value="30" style="max-width:120px"></label>
+    <label>خصومات ($) <input id="dueDeduct" type="number" min="0" value="0" style="max-width:100px"></label>
+    <label>سبب الخصم <select id="dueReason"><option>بدون خصم</option><option>تأخير عن الحصة</option><option>عدم التزام بالموعد</option><option>غياب بدون إشعار</option><option>عدم كتابة تقرير الحصة</option><option>شكوى طالب</option><option>سبب آخر</option></select></label>
+    <button class="btn gold small" id="dueCalc" type="button">احسب المستحق</button>
+  </div><p id="dueResult" class="lead"></p>
   <h4>Record money in / out</h4>
   <div class="row" style="flex-wrap:wrap;align-items:end">
     <label>Type <select id="finType"><option value="student_payment">Student payment (in)</option><option value="teacher_payout">Teacher payout (out)</option></select></label>
@@ -1141,6 +1150,16 @@ async function loadFinance(){
   }catch(e){ box.textContent="Finance tables are being set up."; }
 }
 document.addEventListener("click",async e=>{
+  if(e.target.id==="dueCalc"){
+    const lessons=Number(document.getElementById("dueLessons").value||0), mins=Number(document.getElementById("dueMins").value||30);
+    const paid=Number(document.getElementById("duePaid").value||0), ded=Number(document.getElementById("dueDeduct").value||0);
+    const type=document.getElementById("payType").value, val=Number(document.getElementById("payValue").value||0);
+    let gross= type==="percent" ? paid*val/100 : type==="fixed_lesson" ? lessons*val : val;
+    const net=Math.max(0,gross-ded), hours=(lessons*mins/60).toFixed(1);
+    document.getElementById("dueResult").innerHTML=`عدد الساعات هذا الشهر: <strong>${hours} ساعة</strong> (${lessons} حصة) · المستحق قبل الخصم: <strong>$${gross.toFixed(2)}</strong> · خصومات: <strong>$${ded.toFixed(2)}</strong> (${esc(document.getElementById("dueReason").value)}) · <strong>الصافي المستحق: $${net.toFixed(2)}</strong>`;
+    const amt=document.getElementById("finAmount"); if(amt) amt.value=net.toFixed(2);
+    const note=document.getElementById("finNote"); if(note) note.value=`${lessons} lessons · ${hours}h · deduct $${ded} (${document.getElementById("dueReason").value})`;
+  }
   if(e.target.id==="paySave"&&sb){
     const teacher_id=document.getElementById("payTeacher").value;
     if(!teacher_id){alert("No teacher yet.");return;}
