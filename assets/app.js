@@ -960,57 +960,61 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
   }catch(ex){ err.textContent=ex.message; } };
 (async()=>{ applyLang(); await loadSettings(); await restoreSession(); showPublic(); })();
 
-const READER={
- fatiha:{n:1,verses:[
-  ["بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ","Bismillah ir-Rahman ir-Rahim","In the name of Allah, the Most Gracious, the Most Merciful."],
-  ["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","Alhamdu lillahi Rabbil-'alamin","All praise is for Allah, Lord of the worlds."],
-  ["الرَّحْمَٰنِ الرَّحِيمِ","Ar-Rahman ir-Rahim","The Most Gracious, the Most Merciful."],
-  ["مَالِكِ يَوْمِ الدِّينِ","Maliki yawmid-din","Master of the Day of Judgement."],
-  ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","Iyyaka na'budu wa iyyaka nasta'in","You alone we worship, and You alone we ask for help."],
-  ["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Ihdinas-siratal-mustaqim","Guide us along the Straight Path."],
-  ["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Siratal-ladhina an'amta 'alayhim, ghayril-maghdubi 'alayhim wa lad-dallin","The path of those You have blessed — not those who earned Your anger, nor those who went astray."]]},
- ikhlas:{n:112,verses:[
-  ["قُلْ هُوَ اللَّهُ أَحَدٌ","Qul huwallahu ahad","Say: He is Allah, the One."],
-  ["اللَّهُ الصَّمَدُ","Allahus-samad","Allah, the Eternal Refuge."],
-  ["لَمْ يَلِدْ وَلَمْ يُولَدْ","Lam yalid wa lam yulad","He neither begets nor is born."],
-  ["وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ","Wa lam yakul-lahu kufuwan ahad","And there is nothing like Him."]]},
- falaq:{n:113,verses:[
-  ["قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ","Qul a'udhu bi Rabbil-falaq","Say: I seek refuge with the Lord of the daybreak."],
-  ["مِن شَرِّ مَا خَلَقَ","Min sharri ma khalaq","From the evil of what He created."],
-  ["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wa min sharri ghasiqin idha waqab","And from the evil of the darkness when it settles."],
-  ["وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ","Wa min sharrin-naffathati fil-'uqad","And from the evil of the blowers on knots."],
-  ["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wa min sharri hasidin idha hasad","And from the evil of the envier when he envies."]]},
- nas:{n:114,verses:[
-  ["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","Qul a'udhu bi Rabbin-nas","Say: I seek refuge with the Lord of mankind."],
-  ["مَلِكِ النَّاسِ","Malikin-nas","The King of mankind."],
-  ["إِلَٰهِ النَّاسِ","Ilahin-nas","The God of mankind."],
-  ["مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","Min sharril-waswasil-khannas","From the evil of the retreating whisperer."],
-  ["الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","Alladhi yuwaswisu fi sudurin-nas","Who whispers into the chests of mankind."],
-  ["مِنَ الْجِنَّةِ وَالنَّاسِ","Minal-jinnati wan-nas","From among jinn and mankind."]]}
-};
-let readerFont=30, showTrans=true, showTranslit=true;
-function renderReader(){
+
+let readerFont=30, showTrans=true, showTranslit=true, readerData=null;
+async function loadSurahList(){
   const sel=document.getElementById("readerSurah"); if(!sel) return;
-  const data=READER[sel.value];
-  document.getElementById("readerVerses").innerHTML=data.verses.map((v,i)=>
-   `<div class="card" style="margin-bottom:10px">
-      <div dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v[0]} <span class="chip">${i+1}</span></div>
-      ${showTranslit?`<p class="muted"><em>${v[1]}</em></p>`:""}
-      ${showTrans?`<p>${v[2]}</p>`:""}
-      <button class="btn gold small" type="button" onclick="playVerse(${data.n},${i+1})">▶ Listen &amp; repeat</button>
-    </div>`).join("");
+  try{
+    const r=await fetch("https://api.alquran.cloud/v1/surah"); const j=await r.json();
+    sel.innerHTML=j.data.map(x=>`<option value="${x.number}">${x.number}. ${x.englishName} (${x.numberOfAyahs} verses)</option>`).join("");
+  }catch(e){ sel.innerHTML=[1,112,113,114].map(n=>`<option value="${n}">Surah ${n}</option>`).join(""); }
+  sel.value=localStorage.getItem("turjuman-surah")||"1";
+  sel.onchange=()=>{localStorage.setItem("turjuman-surah",sel.value);loadReader();};
+  loadReader();
 }
-window.playVerse=(surah,ayah)=>{
+async function loadReader(){
+  const sel=document.getElementById("readerSurah"); const box=document.getElementById("readerVerses");
+  box.innerHTML='<p class="muted">Loading verses…</p>';
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/surah/${sel.value}/editions/quran-uthmani,en.sahih,en.transliteration,ar.alafasy`);
+    const j=await r.json(); readerData=j.data; renderReader();
+  }catch(e){ box.innerHTML='<p class="error">Could not load verses. Check your connection and try again.</p>'; }
+}
+function renderReader(){
+  if(!readerData) return;
+  const [ar,tr,tl,audio]=readerData;
+  const mem=JSON.parse(localStorage.getItem("turjuman-memorized")||"{}");
+  document.getElementById("readerVerses").innerHTML=ar.ayahs.map((v,i)=>{
+    const key=ar.number+":"+v.numberInSurah;
+    return `<div class="card verse-card" id="verse-${v.numberInSurah}" style="margin-bottom:10px">
+      <div lang="ar" dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v.text} <span class="chip">${v.numberInSurah}</span></div>
+      ${showTranslit?`<p class="muted"><em>${tl.ayahs[i].text}</em></p>`:""}
+      ${showTrans?`<p>${tr.ayahs[i].text}</p>`:""}
+      <div class="row">
+      <button class="btn gold small" type="button" onclick="playVerse(${i})">▶ Listen &amp; repeat</button>
+      <button class="btn small" type="button" onclick="toggleMemorized('${key}')">${mem[key]?"✓ Memorized":"Mark memorized"}</button>
+      </div></div>`;}).join("");
+}
+window.toggleMemorized=async key=>{
+  const mem=JSON.parse(localStorage.getItem("turjuman-memorized")||"{}");
+  mem[key]=!mem[key]; localStorage.setItem("turjuman-memorized",JSON.stringify(mem)); renderReader();
+  try{ if(sb&&me){ const [surah,ayah]=key.split(":").map(Number);
+    await sb.from("memorization_progress").upsert({student_id:me.id,surah_number:surah,ayah_number:ayah,status:mem[key]?"memorized":"in_progress",mastery_score:mem[key]?100:50,repetition_count:1,last_reviewed_at:new Date().toISOString(),next_review_at:new Date(Date.now()+864e5).toISOString()},{onConflict:"student_id,surah_number,ayah_number"}); } }catch(e){}
+};
+window.playVerse=i=>{
   const audio=document.getElementById("readerAudio");
-  const pad=n=>String(n).padStart(3,"0");
   let left=Number(document.getElementById("repeatCount").value||1);
-  audio.src=`https://everyayah.com/data/Alafasy_128kbps/${pad(surah)}${pad(ayah)}.mp3`;
+  document.querySelectorAll(".verse-card").forEach(c=>c.style.outline="");
+  const card=document.getElementById("verse-"+(i+1)); if(card){card.style.outline="3px solid #D4AF72";card.scrollIntoView({behavior:"smooth",block:"center"});}
+  audio.src=readerData[3].ayahs[i].audio;
+  audio.playbackRate=Number(document.getElementById("readerSpeed").value||1);
   audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
   audio.play();
 };
 document.addEventListener("DOMContentLoaded",()=>{
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
-  sel.onchange=renderReader; renderReader();
+  loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
   document.getElementById("toggleTranslit").onclick=()=>{showTranslit=!showTranslit;renderReader();};
   document.getElementById("fontPlus").onclick=()=>{readerFont=Math.min(48,readerFont+3);renderReader();};
