@@ -31,7 +31,8 @@ overview:"Overview",curriculum:"Curriculum",exams:"Exams",revision:"Revision",at
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
 loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
-startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile."},
+startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
+lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson"},
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
@@ -57,7 +58,8 @@ overview:"نظرة عامة",curriculum:"المنهج",exams:"الاختبارا
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
-startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله."}
+startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن"}
 };
 const t = () => T[lang];
 const $ = s => document.querySelector(s);
@@ -95,7 +97,8 @@ function demoSeed(){
     revision:[{id:"r1",student_id:"s1",title:"Revise Al-Fatiha",status:"pending"}],
     attendance:[{id:"a1",student_id:"s1",session_date:"2026-12-12",present:true,note:"Great focus"}],
     notes:[{id:"n1",student_id:"s1",note:"Homework: practice letters page 12",created_at:"2026-12-12"}],
-    trials:[]
+    trials:[],
+    lessons:[{id:"l1",student_id:"s1",teacher_id:"u-teacher",title:"Qur'an lesson",starts_at:new Date(Date.now()+86400000).toISOString(),duration_minutes:45,meet_url:null,status:"scheduled",created_at:new Date().toISOString()}]
   };
 }
 const demoDb=()=>{ try{return JSON.parse(localStorage.getItem(DEMO_KEY))||demoSeed()}catch{return demoSeed()} };
@@ -131,17 +134,22 @@ async function fetchAll(){
   return {users:users.data||[],students:students.data||[],trials:trials.data||[]};
 }
 async function fetchStudentDetail(studentId){
-  if(DEMO){ const d=demoDb(); const f=k=>d[k].filter(x=>x.student_id===studentId);
-    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes")}; }
+  if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons")}; }
   const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
-  const [c,e,r,a,n]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at")]);
-  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[]};
+  const [c,e,r,a,n,l]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at")]);
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[]};
 }
 async function addRow(table,row){
-  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes"};
+  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons"};
     d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
   const {error}=await sb.from(table).insert(row); if(error) throw error;
 }
+async function updateLesson(id,patch){
+  if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(l) Object.assign(l,patch); demoSave(d); return; }
+  const {error}=await sb.from("lessons").update(patch).eq("id",id); if(error) throw error;
+}
+const fmtDT=iso=>new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso));
 async function createAccount(payload){
   if(DEMO){
     const d=demoDb();
@@ -213,7 +221,7 @@ async function renderStudentDetail(s,nameOf){
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
   const canEdit = me.role==="admin"||me.role==="teacher";
-  const tabs=[["overview",t().overview],["curriculum",t().curriculum],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -226,14 +234,81 @@ async function renderStudentDetail(s,nameOf){
   if(currentTab==="revision") body=table(d.revision,[[t().title,r=>r.title],[t().status,r=>r.status]]);
   if(currentTab==="attendance") body=table(d.attendance,[[t().date,r=>r.session_date],[t().status,r=>r.present?t().present:t().absent],[t().note,r=>r.note||""]]);
   if(currentTab==="notes") body=table(d.notes,[[t().note,r=>r.note],[t().date,r=>String(r.created_at||"").slice(0,10)]]);
-  if(canEdit && currentTab!=="overview") body+=`<form id="addForm" class="card form" style="margin-top:14px">
+  if(currentTab==="lessons"){
+    const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+    body=(canEdit?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
+      <label><span>${t().lessonTitle}</span><input name="title" value="${esc(t().lessonDefault)}"></label>
+      <label><span>${t().lessonTime}</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${t().duration}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option ${m===45?"selected":""}>${m}</option>`).join("")}</select></label>
+      <div class="wide"><button class="btn gold small">${t().scheduleLesson}</button></div></form>`:"")
+    +(rows.length?rows.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(l.title||t().lessonDefault)}</h3>
+      <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
+      <div class="row">
+      ${l.status==="live"&&l.meet_url?`<a class="btn gold small" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${t().joinLesson}</a>`:""}
+      ${canEdit&&l.status==="scheduled"?`<button class="btn gold small" data-start-lesson="${l.id}">${t().startLesson}</button><button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
+      ${canEdit&&l.status==="live"?`<button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
+      </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
+  }
+  if(canEdit && currentTab!=="overview" && currentTab!=="lessons") body+=`<form id="addForm" class="card form" style="margin-top:14px">
     <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
     ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
     ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
     ${(currentTab==="curriculum"||currentTab==="revision")?`<label><span>${t().status}</span><select name="status"><option>pending</option><option>in_progress</option><option>completed</option></select></label>`:""}
     <div class="wide"><button class="btn gold small">${t().add}</button></div></form>`;
-  box.innerHTML=`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>
-    <div class="tabs">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
+  const now=Date.now();
+  const liveLesson=(d.lessons||[]).find(l=>l.status==="live");
+  const nextLesson=(d.lessons||[]).filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>now-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
+  const soon=nextLesson && new Date(nextLesson.starts_at)-now<86400000;
+  if(nextLesson && new Date(nextLesson.starts_at)-now<900000 && "Notification" in window && Notification.permission==="granted" && sessionStorage.getItem("notified-"+nextLesson.id)!=="1"){
+    sessionStorage.setItem("notified-"+nextLesson.id,"1"); new Notification(t().reminderSoon,{body:`${nextLesson.title||t().lessonDefault} · ${fmtDT(nextLesson.starts_at)}`});
+  }
+  const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#c9a227)">
+    ${liveLesson?`<h3>🔴 ${t().lessonLive}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
+      <div class="row"><a class="btn gold" href="${esc(liveLesson.meet_url)}" target="_blank" rel="noopener">${t().joinLesson}</a>
+      ${canEdit?`<button class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
+    :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
+      ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
+      <div class="row">${canEdit?`<button class="btn gold" data-start-lesson="${nextLesson.id}">${t().startLesson}</button>`:`<span class="muted">${t().lessonWaiting}</span>`}
+      <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button>
+      ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
+    :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
+    ${canEdit&&!liveLesson?`<div class="row" style="margin-top:10px"><button class="btn gold" data-start-lesson="">${t().startLesson}</button></div>`:""}
+    <form id="meetForm" class="form hidden" style="margin-top:12px">
+      <p class="wide muted">${t().meetStep}</p>
+      <input type="hidden" name="lesson_id">
+      <label class="wide"><span>Google Meet</span><input name="meet_url" dir="ltr" placeholder="https://meet.google.com/abc-defg-hij" required></label>
+      <div class="wide row"><button class="btn gold">${t().sendToStudent}</button><span class="error" id="meetError"></span></div>
+    </form></div>`;
+  box.innerHTML=`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
+    <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
+  const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
+  box.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{
+    window.open("https://meet.google.com/new","_blank","noopener");
+    const f=$("#meetForm"); f.classList.remove("hidden"); f.lesson_id.value=b.dataset.startLesson||""; f.meet_url.focus(); });
+  const mf=$("#meetForm");
+  mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf); const url=String(f.get("meet_url")||"").trim();
+    if(!/^https:\/\/meet\.google\.com\/[a-z0-9-]+/i.test(url)){ $("#meetError").textContent=t().meetInvalid; return; }
+    try{
+      if(f.get("lesson_id")) await updateLesson(f.get("lesson_id"),{meet_url:url,status:"live",started_at:new Date().toISOString()});
+      else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,status:"live",started_at:new Date().toISOString()});
+      renderStudentDetail(s,nameOf);
+    }catch(err){ $("#meetError").textContent=err.message; } };
+  box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.endLesson,{status:"ended",ended_at:new Date().toISOString()}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-cancel-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.cancelLesson,{status:"cancelled"}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>{
+    const l=(d.lessons||[]).find(x=>x.id===b.dataset.ics); if(!l) return;
+    const dt=iso=>new Date(iso).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+    const end=new Date(new Date(l.starts_at).getTime()+(l.duration_minutes||45)*60000).toISOString();
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Turjuman Academy//EN","BEGIN:VEVENT",`UID:${l.id}@turjuman-academy`,`DTSTAMP:${dt(new Date().toISOString())}`,`DTSTART:${dt(l.starts_at)}`,`DTEND:${dt(end)}`,`SUMMARY:${l.title||t().lessonDefault} — Turjuman Al-Quran Academy`,"BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY",`DESCRIPTION:${t().reminderSoon}`,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="turjuman-lesson.ics"; a.click(); });
+  const sf=$("#scheduleForm");
+  if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
+    try{ await addRow("lessons",{student_id:s.id,teacher_id:s.teacher_id||me.id,title:f.get("title")||t().lessonDefault,
+      starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:Number(f.get("duration_minutes"))||45,status:"scheduled"});
+      renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+  clearTimeout(window._lessonPoll);
+  if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
   box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
   const form=$("#addForm");
   if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form); const today=new Date().toISOString().slice(0,10);
