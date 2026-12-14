@@ -758,6 +758,17 @@ function followUpHtml(users,students,an){
     ${unassigned.length?`<p class="muted">${t().noTeacher}: ${unassigned.map(x=>esc(x.full_name)).join("، ")}</p>`:""}`;
 }
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
+  const statsHtml=`<div class="card" style="margin-bottom:16px"><h3>Academy statistics & teacher commissions</h3>
+  <p>Teachers: <strong>${users.filter(u=>u.role==="teacher").length}</strong> · Students: <strong>${students.length}</strong> · New trial requests: <strong>${trials.length}</strong> · Teacher applications: <strong>${teacherApps.length}</strong> · Lessons scheduled: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · Lessons completed: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
+  <div class="row" style="flex-wrap:wrap;align-items:end">
+    <label>Student payment ($) <input id="commAmount" type="number" min="0" value="40" style="max-width:120px"></label>
+    <label>Academy commission % <input id="commPct" type="number" min="0" max="100" value="30" style="max-width:100px"></label>
+    <button class="btn gold small" id="commCalc" type="button">Calculate teacher payout</button>
+    <strong id="commResult"></strong></div>
+  <p class="muted">Independent teachers join after administration review and approval of their application and CV. Payouts are calculated per student payment after the academy commission.</p></div>`;
+  setTimeout(()=>{ const b=document.getElementById("commCalc"); if(b) b.onclick=()=>{
+    const amt=Number(document.getElementById("commAmount").value||0), pct=Number(document.getElementById("commPct").value||0);
+    document.getElementById("commResult").textContent="Teacher payout: $"+(amt*(100-pct)/100).toFixed(2)+" · Academy: $"+(amt*pct/100).toFixed(2); }; },50);
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   const recs=an.records||[];
   const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3>${t().recordsTitle} (${recs.length})</h3>
@@ -779,7 +790,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
   </div>`;
   window._templates=TEMPLATES;
-  return `<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button></div>
+  return statsHtml+`<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button></div>
   ${templatesHtml}
   ${recordsHtml}
   <div class="card"><h3>${t().createAccount}</h3>
