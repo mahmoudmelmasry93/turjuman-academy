@@ -19,7 +19,7 @@ agesLead:"Every student starts with a free level assessment and follows a curric
 portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
 trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
-loginTitle:"Sign in to your portal",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
+loginTitle:"Sign in to your portal",addMaterial:"Add teaching material",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
 footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
 why:[["Personal teacher","One-to-one live lessons at times that suit your timezone."],["Clear curriculum","A step-by-step plan for your age group, with tests and revision built in."],["Parents can follow","Attendance, test results and progress are visible in the parent portal."]],
 courseList:[["Noorani Qaida","Arabic letters and sounds from zero — the foundation of reading."],["Recitation & Tajweed","Read the Qur'an correctly with the rules of Tajweed."],["Memorization & Revision","Memorize with a steady plan and structured revision."],["Ijazah with Sanad","Advanced recitation certification path for qualified students."],["Qur'anic Arabic","Understand the words of the Qur'an as you read."],["Qur'an for Children","Gentle, fun lessons designed for young learners."]],
@@ -46,7 +46,7 @@ agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع �
 portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
 trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
-loginTitle:"الدخول إلى بوابتك",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
+loginTitle:"الدخول إلى بوابتك",addMaterial:"إضافة مادة تدريس",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
 footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
 why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
 courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."]],
@@ -320,7 +320,7 @@ async function renderPortal(){
       <button class="btn gold" data-teacher-tab="library">${t().library}</button>
       <button class="btn" data-teacher-tab="lessons">${t().myLessons} (${myLessons.length})</button>
       <button class="btn" data-teacher-tab="board">${t().board}</button>
-      <button class="btn" data-teacher-tab="materials">${t().materials}</button>
+      <button class="btn gold" data-teacher-tab="materials">${t().addMaterial}</button>
       <button class="btn" data-teacher-tab="homework">${t().homework}</button>
     </div>
     ${myLessons.length?myLessons.slice(0,5).map(l=>`<p>${esc(nameOf(students.find(x=>x.id===l.student_id)?.profile_id)||students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(new Date(l.starts_at).toLocaleString())}</p>`).join(""):`<p class="muted">${t().noStudentsYet}</p>`}
