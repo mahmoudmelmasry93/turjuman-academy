@@ -214,7 +214,8 @@ async function restoreSession(){
   if(data.session){ const {data:p}=await sb.from("profiles").select("*").eq("id",data.session.user.id).single(); if(p&&p.active) me=p; }
 }
 let SITE_SETTINGS={};
-function joinLabel(url){ return /zoom\.us/i.test(url||"")?t().joinZoom:/meet\.google\.com/i.test(url||"")?t().joinMeet:t().joinLesson; }
+function joinLabel(url){ return /zoom\.us/i.test(url||"")?t().joinZoom:/meet\.google\.com/i.test(url||"")?t().joinMeet:/meet\.jit\.si/i.test(url||"")?"دخول غرفة الحصة":t().joinLesson; }
+function autoRoomUrl(){ const r=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); return "https://meet.jit.si/Turjuman-"+r; }
 function planList(){ const raw=SITE_SETTINGS.plans||"";
   const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
   return list.length?list:(lang==="ar"
@@ -545,8 +546,8 @@ async function renderStudentDetail(s,nameOf){
     +(rows.length?rows.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(l.title||t().lessonDefault)}</h3>
       <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
       <div class="row">
-      ${l.status==="live"&&l.meet_url?`<a class="btn gold small" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${joinLabel(l.meet_url)}</a>`:""}
-      ${canEdit&&l.status==="scheduled"?`<button class="btn gold small" data-start-lesson="${l.id}" data-platform="meet">${t().startMeet}</button><button class="btn gold small" data-start-lesson="${l.id}" data-platform="zoom">${t().startZoom}</button><button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
+      ${(l.status==="live"||l.status==="scheduled")&&l.meet_url?`<a class="btn gold small" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${joinLabel(l.meet_url)}</a>`:""}
+      ${canEdit&&l.status==="scheduled"?`<button class="btn gold small" data-start-lesson="${l.id}" data-platform="auto">بدء فورًا برابط تلقائي</button><button class="btn gold small" data-start-lesson="${l.id}" data-platform="meet">${t().startMeet}</button><button class="btn gold small" data-start-lesson="${l.id}" data-platform="zoom">${t().startZoom}</button><button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
       ${canEdit&&l.status==="live"?`<button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
       ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
@@ -570,11 +571,11 @@ async function renderStudentDetail(s,nameOf){
       ${canEdit?`<button class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
     :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
       ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
-      <div class="row">${canEdit?`<button class="btn gold" data-start-lesson="${nextLesson.id}" data-platform="meet">${t().startMeet}</button><button class="btn gold" data-start-lesson="${nextLesson.id}" data-platform="zoom">${t().startZoom}</button>`:`<span class="muted">${t().lessonWaiting}</span>`}
+      <div class="row">${nextLesson.meet_url?`<a class="btn gold" href="${esc(nextLesson.meet_url)}" target="_blank" rel="noopener">${joinLabel(nextLesson.meet_url)}</a>`:""}${canEdit?`<button class="btn gold" data-start-lesson="${nextLesson.id}" data-platform="auto">بدء فورًا برابط تلقائي</button><button class="btn gold" data-start-lesson="${nextLesson.id}" data-platform="meet">${t().startMeet}</button><button class="btn gold" data-start-lesson="${nextLesson.id}" data-platform="zoom">${t().startZoom}</button>`:`<span class="muted">${t().lessonWaiting}</span>`}
       <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button>
       ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
     :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
-    ${canEdit&&!liveLesson?`<div class="row" style="margin-top:10px"><button class="btn gold" data-start-lesson="" data-platform="meet">${t().startMeet}</button><button class="btn gold" data-start-lesson="" data-platform="zoom">${t().startZoom}</button></div>`:""}
+    ${canEdit&&!liveLesson?`<div class="row" style="margin-top:10px"><button class="btn gold" data-start-lesson="" data-platform="auto">بدء فورًا برابط تلقائي</button><button class="btn gold" data-start-lesson="" data-platform="meet">${t().startMeet}</button><button class="btn gold" data-start-lesson="" data-platform="zoom">${t().startZoom}</button></div>`:""}
     ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?`<form id="ratingForm" class="form" style="margin-top:12px">
       <h3 class="wide">${t().rateTeacher}</h3>
       <label><span>${t().teacherRating}</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${"★".repeat(n)} (${n})</option>`).join("")}</select></label>
@@ -590,9 +591,23 @@ async function renderStudentDetail(s,nameOf){
   box.innerHTML=`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
     <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
   const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
-  box.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{
+  box.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=async()=>{
+    if(b.dataset.platform==="auto"){
+      const existing=(d.lessons||[]).find(x=>x.id===b.dataset.startLesson);
+      const url=existing?.meet_url||autoRoomUrl();
+      window.open(url,"_blank","noopener");
+      b.disabled=true;
+      try{
+        if(b.dataset.startLesson) await updateLesson(b.dataset.startLesson,{meet_url:url,status:"live",started_at:new Date().toISOString()});
+        else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,status:"live",started_at:new Date().toISOString()});
+        renderStudentDetail(s,nameOf);
+      }catch(err){ alert("تعذّر حفظ رابط الحصة: "+err.message); b.disabled=false; }
+      return;
+    }
     window.open(b.dataset.platform==="zoom"?"https://zoom.us/start/videomeeting":"https://meet.google.com/new","_blank","noopener");
-    const f=$("#meetForm"); f.classList.remove("hidden"); f.lesson_id.value=b.dataset.startLesson||""; f.meet_url.focus(); });
+    const f=$("#meetForm"); f.classList.remove("hidden"); f.lesson_id.value=b.dataset.startLesson||""; f.meet_url.focus();
+    const step=f.querySelector("p"); if(step) step.textContent=b.dataset.platform==="zoom"?"١) سجّل دخول Zoom وابدأ اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا وابعه للطالب، أو استخدم «بدء فورًا برابط تلقائي» من غير نسخ.":"١) اتفتح Google Meet — انسخ رابط الاجتماع (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا وابعه للطالب، أو استخدم «بدء فورًا برابط تلقائي» من غير نسخ.";
+  });
   const rf=$("#ratingForm");
   if(rf) rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
     const last=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at))[0];
@@ -600,8 +615,10 @@ async function renderStudentDetail(s,nameOf){
       $("#ratingNote2").textContent=t().ratingThanks; rf.querySelector("button").disabled=true;
     }catch(err){ $("#ratingNote2").textContent=err.message; } };
   const mf=$("#meetForm");
-  mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf); const url=String(f.get("meet_url")||"").trim();
-    if(!/^https:\/\/(meet\.google\.com\/[a-z0-9-]+|([a-z0-9-]+\.)?zoom\.us\/(j|my|s)\/[^\s]+)/i.test(url)){ $("#meetError").textContent=t().meetInvalid; return; }
+  mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf); let url=String(f.get("meet_url")||"").trim();
+    if(url&&!/^https?:\/\//i.test(url)) url="https://"+url;
+    if(/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(url)) url="https://meet.google.com/"+url.toLowerCase();
+    if(!/^https:\/\/(meet\.google\.com\/[a-z0-9-]+(\?[^\s]*)?|([a-z0-9-]+\.)?zoom\.us\/(j|my|s|w)\/[^\s]+|meet\.jit\.si\/[^\s]+)/i.test(url)){ $("#meetError").textContent=t().meetInvalid; return; }
     try{
       if(f.get("lesson_id")) await updateLesson(f.get("lesson_id"),{meet_url:url,status:"live",started_at:new Date().toISOString()});
       else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,status:"live",started_at:new Date().toISOString()});
@@ -618,7 +635,7 @@ async function renderStudentDetail(s,nameOf){
   const sf=$("#scheduleForm");
   if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
     try{ await addRow("lessons",{student_id:s.id,teacher_id:s.teacher_id||me.id,title:f.get("title")||t().lessonDefault,
-      starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:Number(f.get("duration_minutes"))||45,status:"scheduled"});
+      starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:Number(f.get("duration_minutes"))||45,meet_url:autoRoomUrl(),status:"scheduled"});
       renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
   const hf=$("#homeworkForm");
   if(hf) hf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(hf);
@@ -964,12 +981,13 @@ function wireAdmin(){
         const {data:linked,error:linkErr}=await sb.from("students").update({status:"trial",teacher_id:teacherId}).eq("id",studentId).select("id,full_name,status,teacher_id").single();
         if(linkErr) throw new Error("تعذّرت إحالة الطالب للمعلم: "+linkErr.message);
         if(!linked||linked.teacher_id!==teacherId||linked.status!=="trial") throw new Error("لم تتأكد إحالة الطالب للمعلم في قاعدة البيانات");
-        const {error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,status:"scheduled"});
+        window.__trialRoom=autoRoomUrl();
+        const {error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,meet_url:window.__trialRoom,status:"scheduled"});
         if(lessonErr) throw new Error("تمت إحالة الطالب للمعلم، لكن تعذّرت جدولة الحصة: "+lessonErr.message);
         if(r.id){ const {error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id); if(trialErr) console.warn(trialErr); }
       }
       const when=new Date(f.get("starts_at")).toLocaleString();
-      const msg=`Assalamu alaikum ${r.name}, your free trial class at Turjuman Al-Quran Academy is confirmed on ${when}.\nWebsite: ${location.origin}${location.pathname}\nUsername: ${username}\nPassword: ${password}\nSign in from the Students button before your class. Barakallahu feek.`;
+      const msg=`Assalamu alaikum ${r.name}, your free trial class at Turjuman Al-Quran Academy is confirmed on ${when}.\nWebsite: ${location.origin}${location.pathname}\nUsername: ${username}\nPassword: ${password}\nClass link: ${window.__trialRoom||""}\nSign in from the Students button before your class. Barakallahu feek.`;
       out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p><div class="row">
         ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}">${t().sendWa}</a>`:""}
         ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class is confirmed — Turjuman Al-Quran Academy")}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
