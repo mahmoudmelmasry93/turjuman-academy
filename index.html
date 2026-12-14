@@ -26,6 +26,7 @@
     <a href="#trial" data-i18n="trial">Free trial</a>
     <a href="#contact" data-i18n="contact">Contact</a>
     <a href="#apply-teacher" data-i18n="applyTeacher">Apply as a teacher</a>
+    <a href="#subscribe" data-i18n="subscribe">Subscribe &amp; pay</a>
   </nav>
   <div class="top-actions">
     <button id="langBtn" class="btn ghost" type="button">العربية</button>
@@ -119,6 +120,23 @@
       <div class="wide row"><button class="btn gold" type="submit" data-i18n="tSubmit">Submit application</button>
       <span class="error" id="teacherError"></span></div>
       <p class="muted wide" id="teacherNote"></p>
+    </form>
+  </section>
+
+  <section class="section" id="subscribe">
+    <h2 data-i18n="subscribeTitle">Subscribe &amp; pay</h2>
+    <p class="muted" data-i18n="subscribeLead">Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.</p>
+    <div class="grid3" id="planGrid" style="margin-bottom:14px"></div>
+    <form id="subscribeForm" class="card form">
+      <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
+      <label><span>Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label><span>WhatsApp</span><input name="whatsapp" required dir="ltr" placeholder="+1…"></label>
+      <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
+      <label><span data-i18n="fCourse">Course</span><select name="course" id="subCourse"></select></label>
+      <label><span data-i18n="plan">Plan</span><select name="plan" id="subPlan"></select></label>
+      <div class="wide row"><button class="btn gold" type="submit" data-i18n="subscribeBtn">Subscribe &amp; pay</button>
+      <span class="error" id="subError"></span></div>
+      <div class="wide" id="subNote"></div>
     </form>
   </section>
 
