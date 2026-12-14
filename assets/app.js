@@ -785,7 +785,7 @@ const SITE_GUIDE=[
 ];
 
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
-  const statsHtml=`<div class="card" style="margin-bottom:16px"><h3>Academy statistics & teacher commissions</h3>
+  const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>Academy statistics & teacher commissions</h3>
   <p>Teachers: <strong>${users.filter(u=>u.role==="teacher").length}</strong> · Students: <strong>${students.length}</strong> · Free trial requests waiting for a teacher: <span class="chip" style="font-size:16px">${trials.length}</span> · Teacher applications: <strong>${teacherApps.length}</strong> · Lessons scheduled: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · Lessons completed: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
   <div class="row" style="flex-wrap:wrap;align-items:end">
     <label>Student payment ($) <input id="commAmount" type="number" min="0" value="40" style="max-width:120px"></label>
@@ -856,11 +856,11 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   </div>`;
   window._templates=TEMPLATES;
   return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3><div class="row" style="flex-wrap:wrap;gap:8px">
-  ${[["📊 الإحصائيات والمالية","finSummary"],["👤 إنشاء حسابات","createForm"],["🎓 طلاب جدد","trialsCard"],["👨‍🏫 المعلمون والطلاب","accountsCard"],["📋 طلبات المعلمين","teacherAppsCard"],["📈 المتابعة","followCard"],["⚙️ إعدادات الموقع","settingsCard"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
-  </div></div>`+statsHtml+`<div class="row" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  ${[["📊 الإحصائيات والمالية","stats"],["👤 إنشاء حسابات","create"],["🎓 طلاب جدد","trials"],["👨‍🏫 المعلمون والطلاب","accounts"],["📋 طلبات المعلمين","apps"],["📈 المتابعة","follow"],["⚙️ إعدادات الموقع","settings"],["🗂️ بيانات","data"],["✉️ رسائل جاهزة","tpl"],["🌐 موقعي","guide"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
+  </div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
-  <div class="card"><h3>${t().createAccount}</h3>
+  <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
     <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option><option value="coordinator">Booking coordinator / منسق الحجز</option><option value="supervisor">Supervisor / مشرف</option></select></label>
     <label><span>${t().fullName}</span><input name="full_name" required></label>
@@ -875,7 +875,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <div class="wide row"><button class="btn gold">${t().createAccount}</button><span class="error" id="createError"></span></div>
     <div class="wide hidden" id="loginCard"></div>
   </form></div>
-  <div class="card" style="margin-top:26px"><h3>${t().siteSettings}</h3>
+  <div class="card hidden" data-admin-sec="settings" style="margin-top:26px"><h3>${t().siteSettings}</h3>
   <form id="settingsForm" class="form">
     <label><span>${t().setWhatsapp}</span><input name="whatsapp" dir="ltr" value="${esc(SITE_SETTINGS.whatsapp||CFG.WHATSAPP||"")}"></label>
     <label><span>${t().setEmail}</span><input name="email" type="email" dir="ltr" value="${esc(SITE_SETTINGS.email||CFG.EMAIL||"")}"></label>
@@ -887,11 +887,11 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label class="wide"><span>${t().setPlans}</span><textarea name="plans" rows="4" style="width:100%" placeholder="Monthly 8 classes | $80">${esc(SITE_SETTINGS.plans||"")}</textarea></label>
     <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
   </form></div>
-  ${followUpHtml(users,students,an)}
-  <h3 style="margin-top:26px">${t().users} (${users.length})</h3>
+  <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
+  <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px">${t().users} (${users.length})</h3>
   <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th></tr>
   ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
-  <h3 style="margin-top:26px">${t().newStudents} (${trials.length})</h3>
+  </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px">${t().newStudents} (${trials.length})</h3>
   ${trials.length?`<div class="grid3">${trials.map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
@@ -907,13 +907,13 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
       <div class="wide assign-result"></div>
     </form></div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
-  <h3 style="margin-top:26px">${t().teacherApps} (${teacherApps.length})</h3>
+  </div><div class="hidden" data-admin-sec="apps"><h3 style="margin-top:26px">${t().teacherApps} (${teacherApps.length})</h3>
   ${teacherApps.length?teacherApps.map(a=>`<div class="card" style="margin-bottom:10px"><strong>${esc(a.name)}</strong> · ${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>
     <span class="muted" dir="ltr">${esc(a.email||"")} · ${esc(a.whatsapp||"")}</span><br>
     ${esc(a.country||"")} · ${esc(a.languages||"")} · ${t().tIjazah} ${a.has_ijazah?"✓":"—"}<br>
     <span class="muted">${esc(a.age_groups||"")} · ${esc(a.availability||"")}</span>
     ${a.about?`<p>${esc(a.about)}</p>`:""}
-    ${a.cv_path?`<button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`}`;
+    ${a.cv_path?`<button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
 function wireAdmin(){
   const roleSel=$("#roleSel");
@@ -1153,7 +1153,13 @@ async function loadFinance(){
 }
 document.addEventListener("click",async e=>{
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
-  if(nav){ const el=document.getElementById(nav.dataset.adminNav)||document.querySelector("h3"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(nav){ const k=nav.dataset.adminNav;
+    document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
+    if(k==="data"){const b=document.getElementById("dataBtn"); if(b) b.click();}
+    if(k==="tpl"){const b=document.getElementById("tplBtn"); if(b) b.click();}
+    if(k==="guide"){const b=document.getElementById("guideBtn"); if(b) b.click();}
+    const el=document.querySelector(`[data-admin-sec="${k}"]`); if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    return; }
   if(e.target.id==="dueCalc"){
     const lessons=Number(document.getElementById("dueLessons").value||0), mins=Number(document.getElementById("dueMins").value||30);
     const paid=Number(document.getElementById("duePaid").value||0), ded=Number(document.getElementById("dueDeduct").value||0);
