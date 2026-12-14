@@ -173,7 +173,9 @@ async function restoreSession(){
 let SITE_SETTINGS={};
 function planList(){ const raw=SITE_SETTINGS.plans||"";
   const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
-  return list.length?list:(lang==="ar"?[["حصة تجريبية","مجانية"],["باقة شهرية","تواصل معنا للسعر"]]:[["Trial class","Free"],["Monthly plan","Contact us for price"]]); }
+  return list.length?list:(lang==="ar"
+    ?[["حصة تجريبية","مجانية"],["8 حصص شهريًا (حصتان أسبوعيًا × 30 دقيقة)","$20 / شهر"],["12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$30 / شهر"],["16 حصة شهريًا (4 حصص أسبوعيًا × 30 دقيقة)","$40 / شهر"]]
+    :[["Trial class","Free"],["8 classes / month (2 per week × 30 min)","$20 / month"],["12 classes / month (3 per week × 30 min)","$30 / month"],["16 classes / month (4 per week × 30 min)","$40 / month"]]); }
 function renderPlans(){ const plans=planList();
   const g=$("#planGrid"); if(g) g.innerHTML=plans.map(([n,pr])=>`<div class="card"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p></div>`).join("");
   const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
