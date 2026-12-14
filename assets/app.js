@@ -759,7 +759,7 @@ function followUpHtml(users,students,an){
 }
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const statsHtml=`<div class="card" style="margin-bottom:16px"><h3>Academy statistics & teacher commissions</h3>
-  <p>Teachers: <strong>${users.filter(u=>u.role==="teacher").length}</strong> · Students: <strong>${students.length}</strong> · New trial requests: <strong>${trials.length}</strong> · Teacher applications: <strong>${teacherApps.length}</strong> · Lessons scheduled: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · Lessons completed: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
+  <p>Teachers: <strong>${users.filter(u=>u.role==="teacher").length}</strong> · Students: <strong>${students.length}</strong> · Free trial requests waiting for a teacher: <span class="chip" style="font-size:16px">${trials.length}</span> · Teacher applications: <strong>${teacherApps.length}</strong> · Lessons scheduled: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · Lessons completed: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
   <div class="row" style="flex-wrap:wrap;align-items:end">
     <label>Student payment ($) <input id="commAmount" type="number" min="0" value="40" style="max-width:120px"></label>
     <label>Academy commission % <input id="commPct" type="number" min="0" max="100" value="30" style="max-width:100px"></label>
