@@ -324,6 +324,16 @@
       <a class="card contact-card" href="mailto:Mahmoudm.Elmasry93@gmail.com"><strong data-i18n="email">Email</strong><span>Mahmoudm.Elmasry93@gmail.com</span></a>
     </div>
   </section>
+  <section class="section" id="placement"><h2>Placement test — اختبار تحديد المستوى</h2>
+  <div class="card"><p>Can you read Arabic letters?</p><label><input type="radio" name="pq" value="0"> No, I am a complete beginner</label><br>
+  <label><input type="radio" name="pq" value="1"> Yes, slowly with spelling</label><br>
+  <label><input type="radio" name="pq" value="2"> Yes, I read the Qur'an and want Tajweed / memorization</label><br><br>
+  <button class="btn gold" type="button" onclick="var v=document.querySelector('input[name=pq]:checked');document.getElementById('pres').textContent=v?['Recommended: Starter Plan — book a free trial.','Recommended: Foundation Plan — book a free trial.','Recommended: Tajweed & Fluency or Memorization Plan — book a free trial.'][+v.value]:'Please choose an answer.'">Show my level</button>
+  <p id="pres" class="lead"></p></div></section>
+  <section class="section alt" id="policies"><h2>Policies — السياسات</h2>
+  <details class="card"><summary><strong>Privacy Policy — سياسة الخصوصية</strong></summary><p>We collect only the contact and learning information needed to run classes. Children's data is handled through parents/guardians. We do not sell personal data. Contact us on WhatsApp to access or delete your data.</p></details>
+  <details class="card"><summary><strong>Terms &amp; Conditions — الشروط والأحكام</strong></summary><p>Classes are one-to-one online, 30 minutes unless stated otherwise. Attendance and make-up rules follow the policy in the FAQ. Communication with teachers stays through official academy channels.</p></details>
+  <details class="card"><summary><strong>Refund Policy — سياسة الاسترداد</strong></summary><p>Unused paid classes may be refunded or credited by contacting the academy on WhatsApp; completed classes are non-refundable. Quarterly, half-yearly and yearly plans are available on request with the same monthly class structure.</p></details></section>
 </main>
 
 <main id="appView" class="hidden">
