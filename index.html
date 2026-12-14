@@ -90,6 +90,12 @@
       <label><span data-i18n="fAge">Student age</span><input name="age" type="number" min="3" max="99" required></label>
       <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
       <label><span data-i18n="fCourse">Course</span><select name="course" id="trialCourse"></select></label>
+      <label><span data-i18n="fTeacherPref">I prefer to study with</span><select name="teacher_gender">
+        <option value="any" data-i18n="prefAny">No preference</option>
+        <option value="male" data-i18n="prefMale">Male teacher</option>
+        <option value="female" data-i18n="prefFemale">Female teacher</option>
+      </select></label>
+      
       <label class="wide"><span data-i18n="fMsg">Message (optional)</span><textarea name="message" rows="3"></textarea></label>
       <div class="wide row">
         <button class="btn gold" type="submit" data-i18n="sendWhats">Send via WhatsApp</button>
@@ -134,6 +140,12 @@
       <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
       <label><span data-i18n="fCourse">Course</span><select name="course" id="subCourse"></select></label>
       <label><span data-i18n="plan">Plan</span><select name="plan" id="subPlan"></select></label>
+      <label><span data-i18n="fTeacherPref">I prefer to study with</span><select name="teacher_gender">
+        <option value="any" data-i18n="prefAny">No preference</option>
+        <option value="male" data-i18n="prefMale">Male teacher</option>
+        <option value="female" data-i18n="prefFemale">Female teacher</option>
+      </select></label>
+      
       <div class="wide row"><button class="btn gold" type="submit" data-i18n="subscribeBtn">Subscribe &amp; pay</button>
       <span class="error" id="subError"></span></div>
       <div class="wide" id="subNote"></div>
