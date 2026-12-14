@@ -1,0 +1,303 @@
+"use strict";
+const CFG = window.TURJUMAN_CONFIG || {};
+const DEMO = !CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("YOUR_") || !CFG.SUPABASE_ANON_KEY || CFG.SUPABASE_ANON_KEY.includes("YOUR_");
+const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+let lang = localStorage.getItem("turjuman-lang") || "en";
+let me = null; // {id, username, role, full_name}
+
+const T = {
+en:{brand:"Turjuman Al-Quran Academy",brandSub:"Qur'an for non-Arabic speakers",courses:"Courses",ages:"Age groups",portals:"Portals",trial:"Free trial",contact:"Contact",login:"Sign in",logout:"Sign out",
+eyebrow:"One-to-one online lessons · Children & adults",heroTitle:"Learn to read the Qur'an, step by step, from zero.",
+heroLead:"Live online classes with a personal teacher, a clear curriculum, regular tests and revision — and a parent portal so families can follow every step of progress.",
+bookTrial:"Book a free trial class",archText:"Read · Understand · Memorize",whyTitle:"Why Turjuman?",
+coursesTitle:"Our courses",agesTitle:"Age groups & levels",
+agesLead:"Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.",
+portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
+trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",
+sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
+loginTitle:"Sign in to your portal",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
+footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
+why:[["Personal teacher","One-to-one live lessons at times that suit your timezone."],["Clear curriculum","A step-by-step plan for your age group, with tests and revision built in."],["Parents can follow","Attendance, test results and progress are visible in the parent portal."]],
+courseList:[["Noorani Qaida","Arabic letters and sounds from zero — the foundation of reading."],["Recitation & Tajweed","Read the Qur'an correctly with the rules of Tajweed."],["Memorization & Revision","Memorize with a steady plan and structured revision."],["Ijazah with Sanad","Advanced recitation certification path for qualified students."],["Qur'anic Arabic","Understand the words of the Qur'an as you read."],["Qur'an for Children","Gentle, fun lessons designed for young learners."]],
+ageList:[["4–6","Little learners: letters, sounds and short surahs."],["7–9","Reading foundations and first memorization."],["10–12","Fluent reading, Tajweed basics and memorization."],["13–17","Teens: recitation, memorization and understanding."],["18+","Adults and new Muslims, from zero to fluency."]],
+portalList:[["Administration","Creates teacher, student and parent accounts and assigns students."],["Teachers","Their students, curriculum, tests, revision and attendance."],["Students","Their course, teacher, curriculum and progress."],["Parents","Their children's progress, attendance and test results."]],
+roles:{admin:"Administration portal",teacher:"Teacher portal",student:"Student portal",parent:"Parent portal"},
+welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Supabase keys in config.js to go live.",
+liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
+badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
+createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",
+overview:"Overview",curriculum:"Curriculum",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
+add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
+progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
+loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
+startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile."},
+ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
+eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
+heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
+bookTrial:"احجز حصة تجريبية مجانية",archText:"اقرأ · افهم · احفظ",whyTitle:"ليه ترجمان؟",
+coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
+agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
+portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
+trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",
+sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
+loginTitle:"الدخول إلى بوابتك",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
+footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
+why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
+courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."]],
+ageList:[["4–6","الصغار: حروف وأصوات وقصار السور."],["7–9","أساسيات القراءة وأول الحفظ."],["10–12","قراءة بطلاقة وأساسيات تجويد وحفظ."],["13–17","المراهقون: تلاوة وحفظ وفهم."],["18+","الكبار والمسلمون الجدد من الصفر للإتقان."]],
+portalList:[["الإدارة","تنشئ حسابات المعلم والطالب وولي الأمر وتسند الطلاب."],["المعلمون","طلابهم والمنهج والاختبارات والمراجعة والحضور."],["الطلاب","دورتهم ومعلمهم ومنهجهم وتقدمهم."],["أولياء الأمور","تقدم أبنائهم وحضورهم ونتائج اختباراتهم."]],
+roles:{admin:"بوابة الإدارة",teacher:"بوابة المعلم",student:"بوابة الطالب",parent:"بوابة ولي الأمر"},
+welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في هذا المتصفح فقط. ضع مفاتيح Supabase في config.js للإطلاق الفعلي.",
+liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
+badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
+createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",
+overview:"نظرة عامة",curriculum:"المنهج",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
+add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
+progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
+loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
+startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله."}
+};
+const t = () => T[lang];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ageGroupOf = age => age<=6?"4-6":age<=9?"7-9":age<=12?"10-12":age<=17?"13-17":"18+";
+
+/* ---------- i18n / public page ---------- */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(t()[k]) el.textContent=t()[k]; });
+  $("#langBtn").textContent = lang==="ar" ? "English" : "العربية";
+  const cards=(id,list,cls="")=>{ $(id).innerHTML=list.map(([h,p])=>`<div class="card ${cls}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""); };
+  cards("#whyGrid",t().why); cards("#courseGrid",t().courseList); cards("#portalGrid",t().portalList);
+  $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
+  $("#trialCourse").innerHTML=t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("");
+  $("#demoHint").textContent = DEMO ? t().demoHint : "";
+  localStorage.setItem("turjuman-lang",lang);
+}
+$("#langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); if(me) renderPortal(); };
+
+/* ---------- demo data ---------- */
+const DEMO_KEY="turjuman-demo-v1";
+function demoSeed(){
+  const curr=[["Arabic letters 1","completed"],["Arabic letters 2","completed"],["Short vowels","in_progress"],["Long vowels","pending"],["Sukoon & shadda","pending"]];
+  return {
+    users:[
+      {id:"u-admin",username:"admin",password:"demo1234",role:"admin",full_name:"Mahmoud Elmasry",active:true},
+      {id:"u-teacher",username:"teacher",password:"demo1234",role:"teacher",full_name:"Teacher Ahmad",active:true},
+      {id:"u-student",username:"student",password:"demo1234",role:"student",full_name:"Yusuf Ali",active:true},
+      {id:"u-parent",username:"parent",password:"demo1234",role:"parent",full_name:"Ali (father)",active:true}],
+    students:[{id:"s1",profile_id:"u-student",full_name:"Yusuf Ali",age:8,age_group:"7-9",country:"United Kingdom",course:"Noorani Qaida",teacher_id:"u-teacher",parent_id:"u-parent",start_date:"2026-12-01",status:"active"}],
+    curriculum:curr.map(([title,status],i)=>({id:"c"+i,student_id:"s1",title,status,sort:i})),
+    exams:[{id:"e1",student_id:"s1",title:"Letters test",score:"18/20",exam_date:"2026-12-10"}],
+    revision:[{id:"r1",student_id:"s1",title:"Revise Al-Fatiha",status:"pending"}],
+    attendance:[{id:"a1",student_id:"s1",session_date:"2026-12-12",present:true,note:"Great focus"}],
+    notes:[{id:"n1",student_id:"s1",note:"Homework: practice letters page 12",created_at:"2026-12-12"}],
+    trials:[]
+  };
+}
+const demoDb=()=>{ try{return JSON.parse(localStorage.getItem(DEMO_KEY))||demoSeed()}catch{return demoSeed()} };
+const demoSave=d=>localStorage.setItem(DEMO_KEY,JSON.stringify(d));
+
+/* ---------- data layer ---------- */
+async function login(username,password){
+  if(DEMO){
+    const d=demoDb(); const u=d.users.find(x=>x.username===username.trim().toLowerCase()&&x.password===password&&x.active);
+    if(!u) throw new Error(t().badLogin);
+    me={id:u.id,username:u.username,role:u.role,full_name:u.full_name};
+    sessionStorage.setItem("turjuman-demo-user",u.id); demoSave(d); return;
+  }
+  const email=username.includes("@")?username.trim():`${username.trim().toLowerCase()}@${CFG.USERNAME_DOMAIN}`;
+  const {data,error}=await sb.auth.signInWithPassword({email,password});
+  if(error) throw new Error(t().badLogin);
+  const {data:profile,error:pErr}=await sb.from("profiles").select("*").eq("id",data.user.id).single();
+  if(pErr||!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
+  me=profile;
+}
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); me=null; showPublic(); }
+async function restoreSession(){
+  if(DEMO){ const id=sessionStorage.getItem("turjuman-demo-user"); if(id){ const u=demoDb().users.find(x=>x.id===id); if(u) me={id:u.id,username:u.username,role:u.role,full_name:u.full_name}; } return; }
+  const {data}=await sb.auth.getSession();
+  if(data.session){ const {data:p}=await sb.from("profiles").select("*").eq("id",data.session.user.id).single(); if(p&&p.active) me=p; }
+}
+async function fetchAll(){
+  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials}; }
+  const [users,students,trials]=await Promise.all([
+    sb.from("profiles").select("*").order("created_at"),
+    sb.from("students").select("*").order("created_at"),
+    me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
+  return {users:users.data||[],students:students.data||[],trials:trials.data||[]};
+}
+async function fetchStudentDetail(studentId){
+  if(DEMO){ const d=demoDb(); const f=k=>d[k].filter(x=>x.student_id===studentId);
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes")}; }
+  const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
+  const [c,e,r,a,n]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at")]);
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[]};
+}
+async function addRow(table,row){
+  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes"};
+    d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
+  const {error}=await sb.from(table).insert(row); if(error) throw error;
+}
+async function createAccount(payload){
+  if(DEMO){
+    const d=demoDb();
+    if(d.users.some(u=>u.username===payload.username)) throw new Error("Username already exists");
+    const id="u-"+Date.now();
+    d.users.push({id,username:payload.username,password:payload.password,role:payload.role,full_name:payload.full_name,active:true});
+    if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:"active"});
+    demoSave(d); return;
+  }
+  const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
+  if(error) throw error; if(data?.error) throw new Error(data.error);
+}
+
+/* ---------- views ---------- */
+function showPublic(){ $("#publicView").classList.remove("hidden"); $("#appView").classList.add("hidden");
+  $("#loginBtn").classList.toggle("hidden",!!me); $("#logoutBtn").classList.toggle("hidden",!me); }
+function showApp(){ $("#publicView").classList.add("hidden"); $("#appView").classList.remove("hidden");
+  $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden");
+  $("#roleLabel").textContent=t().roles[me.role]; $("#welcomeTitle").textContent=`${t().welcome}, ${me.full_name}`;
+  $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); }
+$("#backHome").onclick=showPublic;
+$("#logoutBtn").onclick=logout;
+$("#loginBtn").onclick=()=>{ if(me){showApp();renderPortal();} else $("#loginDialog").showModal(); };
+$("#loginCancel").onclick=()=>$("#loginDialog").close();
+$("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  try{ await login(f.get("username"),f.get("password")); $("#loginDialog").close(); showApp(); renderPortal(); }
+  catch(err){ $("#loginError").textContent=err.message; } };
+
+let currentTab="overview", selectedStudent=null;
+async function renderPortal(){
+  const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
+  const {users,students,trials}=await fetchAll();
+  const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
+  let visible=students;
+  if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
+  if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
+  if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
+  if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
+
+  let html="";
+  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf);
+  const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
+  if(me.role!=="student"){
+    html+=`<h3>${listTitle}</h3><div class="row" style="margin-bottom:12px">
+      <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
+      <div id="studentList">${studentCards(visible,nameOf)}</div>`;
+  }
+  html+=`<div id="studentDetail"></div>`;
+  box.innerHTML=html;
+  if(me.role==="admin") wireAdmin(users);
+  const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
+  wireStudentCards();
+  if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+  else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
+
+  function wireStudentCards(){ document.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
+    renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); }); }
+}
+function studentCards(list,nameOf){
+  if(!list.length) return `<p class="muted">${t().noData}</p>`;
+  return `<div class="grid3">${list.map(s=>`<div class="card"><h3>${esc(s.full_name)}</h3>
+    <p><span class="chip">${esc(s.age_group)}</span> <span class="chip">${esc(s.course||"")}</span></p>
+    <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))} · ${esc(s.country||"")}</p>
+    <button class="btn small gold" data-student="${s.id}">${t().overview}</button></div>`).join("")}</div>`;
+}
+async function renderStudentDetail(s,nameOf){
+  const box=$("#studentDetail"); if(!s){box.innerHTML="";return;}
+  const d=await fetchStudentDetail(s.id);
+  const done=d.curriculum.filter(c=>c.status==="completed").length;
+  const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
+  const canEdit = me.role==="admin"||me.role==="teacher";
+  const tabs=[["overview",t().overview],["curriculum",t().curriculum],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  let body="";
+  if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
+    <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
+    <p>${t().course}: ${esc(s.course||"—")} · ${t().teacher}: ${esc(nameOf(s.teacher_id))} · ${t().parent}: ${esc(nameOf(s.parent_id))}</p>
+    <p>${t().startDate}: ${esc(s.start_date||"—")} · ${t().status}: ${esc(s.status||"active")}</p>
+    <p><strong>${t().progress}: ${pct}%</strong></p><div class="progress"><div style="width:${pct}%"></div></div></div>`;
+  const table=(rows,cols)=>rows.length?`<table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</table>`:`<p class="muted">${t().noData}</p>`;
+  if(currentTab==="curriculum") body=table(d.curriculum,[[t().title,r=>r.title],[t().status,r=>r.status]]);
+  if(currentTab==="exams") body=table(d.exams,[[t().title,r=>r.title],[t().score,r=>r.score],[t().date,r=>r.exam_date]]);
+  if(currentTab==="revision") body=table(d.revision,[[t().title,r=>r.title],[t().status,r=>r.status]]);
+  if(currentTab==="attendance") body=table(d.attendance,[[t().date,r=>r.session_date],[t().status,r=>r.present?t().present:t().absent],[t().note,r=>r.note||""]]);
+  if(currentTab==="notes") body=table(d.notes,[[t().note,r=>r.note],[t().date,r=>String(r.created_at||"").slice(0,10)]]);
+  if(canEdit && currentTab!=="overview") body+=`<form id="addForm" class="card form" style="margin-top:14px">
+    <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
+    ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
+    ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
+    ${(currentTab==="curriculum"||currentTab==="revision")?`<label><span>${t().status}</span><select name="status"><option>pending</option><option>in_progress</option><option>completed</option></select></label>`:""}
+    <div class="wide"><button class="btn gold small">${t().add}</button></div></form>`;
+  box.innerHTML=`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>
+    <div class="tabs">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
+  box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
+  const form=$("#addForm");
+  if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form); const today=new Date().toISOString().slice(0,10);
+    const rows={curriculum:["curriculum_items",{student_id:s.id,title:f.get("title"),status:f.get("status"),sort:d.curriculum.length}],
+      exams:["exams",{student_id:s.id,title:f.get("title"),score:f.get("score"),exam_date:today}],
+      revision:["revision_items",{student_id:s.id,title:f.get("title"),status:f.get("status")}],
+      attendance:["attendance",{student_id:s.id,session_date:today,present:f.get("present")==="true",note:f.get("title")}],
+      notes:["progress_notes",{student_id:s.id,note:f.get("title")}]};
+    try{ await addRow(...rows[currentTab]); renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+}
+function adminHtml(users,students,trials,nameOf){
+  const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
+  return `<div class="card"><h3>${t().createAccount}</h3>
+  <form id="createForm" class="form">
+    <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option></select></label>
+    <label><span>${t().fullName}</span><input name="full_name" required></label>
+    <label><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
+    <label><span>${t().password}</span><span class="row"><input name="password" id="passInput" required minlength="8" style="flex:1"><button type="button" class="btn small outline" id="genPass">${t().genPass}</button></span></label>
+    <label class="student-only hidden"><span>${t().age}</span><input name="age" type="number" min="3" max="99"></label>
+    <label class="student-only hidden"><span>${t().country}</span><input name="country"></label>
+    <label class="student-only hidden"><span>${t().course}</span><select name="course">${t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    <label class="student-only hidden"><span>${t().teacher}</span><select name="teacher_id"><option value="">—</option>${opts("teacher")}</select></label>
+    <label class="student-only hidden"><span>${t().parent}</span><select name="parent_id"><option value="">—</option>${opts("parent")}</select></label>
+    <div class="wide row"><button class="btn gold">${t().createAccount}</button><span class="error" id="createError"></span></div>
+    <div class="wide hidden" id="loginCard"></div>
+  </form></div>
+  <h3 style="margin-top:26px">${t().users} (${users.length})</h3>
+  <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th></tr>
+  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
+  <h3 style="margin-top:26px">${t().trials} (${trials.length})</h3>
+  ${trials.length?`<table><tr><th>${t().fullName}</th><th>${t().age}</th><th>${t().country}</th><th>${t().course}</th><th>${t().date}</th></tr>
+  ${trials.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.age)}</td><td>${esc(r.country)}</td><td>${esc(r.course)}</td><td>${esc(String(r.created_at||"").slice(0,10))}</td></tr>`).join("")}</table>`:`<p class="muted">${t().noData}</p>`}`;
+}
+function wireAdmin(){
+  const roleSel=$("#roleSel");
+  const sync=()=>document.querySelectorAll(".student-only").forEach(el=>el.classList.toggle("hidden",roleSel.value!=="student"));
+  roleSel.onchange=sync; sync();
+  $("#genPass").onclick=()=>{ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
+  $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+    const payload={role:f.get("role"),full_name:f.get("full_name"),username:f.get("username").trim().toLowerCase(),password:f.get("password"),
+      age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
+      teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null};
+    try{ await createAccount(payload);
+      const card=$("#loginCard"); card.classList.remove("hidden");
+      card.innerHTML=`<div class="card"><strong>${t().loginCard}</strong><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${t().password}: <b dir="ltr">${esc(payload.password)}</b><br>
+      <button type="button" class="btn small gold" id="copyCard">${t().copy}</button></div>`;
+      $("#copyCard").onclick=async()=>{ await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().username}: ${payload.username}\n${t().password}: ${payload.password}`);
+        $("#copyCard").textContent=t().copied; };
+      setTimeout(renderPortal,4000);
+    }catch(err){ $("#createError").textContent=err.message; } };
+}
+
+/* ---------- trial form ---------- */
+function trialText(){ const f=new FormData($("#trialForm"));
+  return `Free trial class — Turjuman Al-Quran Academy\nName: ${f.get("name")}\nAge: ${f.get("age")}\nCountry: ${f.get("country")}\nCourse: ${f.get("course")}\n${f.get("message")||""}`; }
+async function saveTrial(){ const f=new FormData($("#trialForm"));
+  const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("country"),course:f.get("course"),message:f.get("message")||null};
+  if(DEMO){ const d=demoDb(); d.trials.unshift({id:"t"+Date.now(),...row,created_at:new Date().toISOString()}); demoSave(d); }
+  else { try{ await sb.from("trial_requests").insert(row); }catch{} }
+  $("#trialNote").textContent=t().trialSaved; }
+$("#trialForm").onsubmit=async e=>{ e.preventDefault(); await saveTrial();
+  window.open(`https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(trialText())}`,"_blank"); };
+$("#trialEmail").onclick=async()=>{ await saveTrial();
+  location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent("Free trial class")}&body=${encodeURIComponent(trialText())}`; };
+
+(async()=>{ applyLang(); await restoreSession(); showPublic(); })();
