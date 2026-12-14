@@ -296,6 +296,7 @@ async function createAccount(payload){
   const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
   if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(msg); }
   if(data?.error) throw new Error(data.error);
+  return data;
 }
 
 /* ---------- views ---------- */
@@ -880,6 +881,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label class="student-only hidden"><span>${t().course}</span><select name="course">${t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("")}</select></label>
     <label class="student-only hidden"><span>${t().teacher}</span><select name="teacher_id"><option value="">—</option>${opts("teacher")}</select></label>
     <label class="student-only hidden"><span>${t().parent}</span><select name="parent_id"><option value="">—</option>${opts("parent")}</select></label>
+    <label class="student-only hidden"><span>حالة الطالب</span><select name="status"><option value="trial">طالب تجريبي (يُحال للمعلم)</option><option value="active">طالب أساسي</option></select></label>
     <div class="wide row"><button class="btn gold">${t().createAccount}</button><span class="error" id="createError"></span></div>
     <div class="wide hidden" id="loginCard"></div>
   </form></div>
@@ -899,8 +901,8 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px">${t().users} (${users.length})</h3>
   <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th></tr>
   ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
-  </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px">${t().newStudents} (${trials.length})</h3>
-  ${trials.length?`<div class="grid3">${trials.map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
+  </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</h3>
+  ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
     ${r.message?`<p>${esc(r.message)}</p>`:""}
@@ -909,7 +911,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class — Turjuman Al-Quran Academy")}">${t().contactMail}</a>`:""}
       <button type="button" class="btn small" data-convert='${esc(JSON.stringify({name:r.name,age:r.age,country:r.country,course:r.course,phone:r.whatsapp||""}))}'>${t().convertStudent}</button>
     </div>
-    <form class="form assign-form" data-trial='${esc(JSON.stringify({name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||""}))}' style="margin-top:10px">
+    <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||""}))}' style="margin-top:10px">
       <label><span>${t().chooseTeacher}</span><select name="teacher_id" required><option value="">—</option>${opts("teacher")}</select></label>
       <label><span>${t().chooseTime}</span><input name="starts_at" type="datetime-local" required></label>
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
@@ -949,14 +951,26 @@ function wireAdmin(){
     const username=((r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,12)||"student")+Math.floor(100+Math.random()*900);
     const password="Tq"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*90);
     try{
-      await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:f.get("teacher_id"),parent_id:null,status:"trial"});
+      const teacherId=f.get("teacher_id");
+      if(!teacherId) throw new Error("اختر المعلم أولًا قبل إحالة الطالب");
+      out.innerHTML="<p>جارٍ إحالة الطالب للمعلم…</p>";
+      const created=await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:teacherId,parent_id:null,status:"trial"});
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:r.name,username,password,phone:r.whatsapp||null,role:"student"}); }catch(_){}
-        const {data:stu}=await sb.from("students").select("*").eq("full_name",r.name).order("created_at",{ascending:false}).limit(1);
-        if(stu&&stu[0]){ await sb.from("students").update({status:"trial",teacher_id:f.get("teacher_id")}).eq("id",stu[0].id); await sb.from("lessons").insert({student_id:stu[0].id,teacher_id:f.get("teacher_id"),title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,status:"scheduled"}); }
+        let studentId=created?.student_id||null;
+        if(!studentId&&created?.profile_id){ const {data:byProfile}=await sb.from("students").select("id").eq("profile_id",created.profile_id).maybeSingle(); studentId=byProfile?.id||null; }
+        if(!studentId){ const {data:prof}=await sb.from("profiles").select("id").eq("username",username).maybeSingle();
+          if(prof){ const {data:byProfile}=await sb.from("students").select("id").eq("profile_id",prof.id).maybeSingle(); studentId=byProfile?.id||null; } }
+        if(!studentId) throw new Error("تم إنشاء حساب الطالب لكن تعذّر العثور على ملفه لإحالته للمعلم — راجع قائمة الطلاب واربطه بمعلم من زر «ربط بمعلم»");
+        const {data:linked,error:linkErr}=await sb.from("students").update({status:"trial",teacher_id:teacherId}).eq("id",studentId).select("id,full_name,status,teacher_id").single();
+        if(linkErr) throw new Error("تعذّرت إحالة الطالب للمعلم: "+linkErr.message);
+        if(!linked||linked.teacher_id!==teacherId||linked.status!=="trial") throw new Error("لم تتأكد إحالة الطالب للمعلم في قاعدة البيانات");
+        const {error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,status:"scheduled"});
+        if(lessonErr) throw new Error("تمت إحالة الطالب للمعلم، لكن تعذّرت جدولة الحصة: "+lessonErr.message);
+        if(r.id){ const {error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id); if(trialErr) console.warn(trialErr); }
       }
       const when=new Date(f.get("starts_at")).toLocaleString();
       const msg=`Assalamu alaikum ${r.name}, your free trial class at Turjuman Al-Quran Academy is confirmed on ${when}.\nWebsite: ${location.origin}${location.pathname}\nUsername: ${username}\nPassword: ${password}\nSign in from the Students button before your class. Barakallahu feek.`;
-      out.innerHTML=`<p><strong>${t().confirmReady}</strong></p><div class="row">
+      out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p><div class="row">
         ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}">${t().sendWa}</a>`:""}
         ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class is confirmed — Turjuman Al-Quran Academy")}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
       </div>`;
@@ -970,9 +984,11 @@ function wireAdmin(){
   $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
     const payload={role:f.get("role"),full_name:f.get("full_name"),username:f.get("username").trim().toLowerCase(),password:f.get("password"),
       age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
-      teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null};
+      teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null,status:f.get("status")||"active"};
     payload.phone=f.get("phone")||null;
-    try{ await createAccount(payload);
+    if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا عشان الطالب التجريبي يتحال له ويظهر عنده"; return; }
+    try{ const createdAcc=await createAccount(payload);
+      if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}); }catch(_){} }
       const card=$("#loginCard"); card.classList.remove("hidden");
       card.innerHTML=`<div class="card"><strong>${t().loginCard}</strong><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${t().password}: <b dir="ltr">${esc(payload.password)}</b><br>
