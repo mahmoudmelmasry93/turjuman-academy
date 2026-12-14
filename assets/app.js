@@ -17,7 +17,7 @@ bookTrial:"Book a free trial class",archText:"Read · Understand · Memorize",wh
 coursesTitle:"Our courses",agesTitle:"Age groups & levels",
 agesLead:"Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.",
 portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
-trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
+trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Preferred days & times",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
 loginTitle:"Sign in to your portal",addMaterial:"Add teaching material",linkTeacher:"Link to teacher",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
 footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
@@ -44,7 +44,7 @@ bookTrial:"احجز حصة تجريبية مجانية",archText:"اقرأ · ا
 coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
 agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
 portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
-trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
+trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"الأيام والأوقات المفضلة",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
 loginTitle:"الدخول إلى بوابتك",addMaterial:"إضافة مادة تدريس",linkTeacher:"ربط بمعلم",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
 footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
@@ -888,10 +888,13 @@ function wireAdmin(){
 }
 
 /* ---------- trial form ---------- */
+function trialDetails(f){ return [`Parent: ${f.get("parent_name")||"-"}`,`Level: ${f.get("level")||"-"}`,`Memorized: ${f.get("memorized")||"-"}`,
+ `Focus: ${f.get("focus")||"-"}`,`Preferred times: ${f.get("times")||"-"}`,`Timezone: ${f.get("timezone")||"-"}`,
+ `Parent note: ${f.get("parent_note")||"-"}`].join("\n"); }
 function trialText(){ const f=new FormData($("#trialForm"));
-  return `Free trial class — Turjuman Al-Quran Academy\nName: ${f.get("name")}\nAge: ${f.get("age")}\nCountry: ${f.get("country")}\nCourse: ${f.get("course")}\nTeacher preference: ${f.get("teacher_gender")||"any"}\n${f.get("message")||""}`; }
+  return `Free trial class — Turjuman Al-Quran Academy\nName: ${f.get("name")}\nAge: ${f.get("age")}\nCountry: ${f.get("country")}\nCourse: ${f.get("course")}\nTeacher preference: ${f.get("teacher_gender")||"any"}\n${trialDetails(f)}\n${f.get("message")||""}`; }
 async function saveTrial(){ const f=new FormData($("#trialForm"));
-  const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("country"),course:f.get("course"),teacher_gender:f.get("teacher_gender")||"any",email:f.get("email")||null,whatsapp:f.get("whatsapp")||null,message:f.get("message")||null};
+  const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("country"),course:f.get("course"),teacher_gender:f.get("teacher_gender")||"any",email:f.get("email")||null,whatsapp:f.get("whatsapp")||null,message:[trialDetails(f),f.get("message")||""].filter(Boolean).join("\n")||null};
   if(DEMO){ const d=demoDb(); d.trials.unshift({id:"t"+Date.now(),...row,created_at:new Date().toISOString()}); demoSave(d); }
   else { try{ await sb.from("trial_requests").insert(row); }catch{} }
   $("#trialNote").textContent=t().trialSaved; }
