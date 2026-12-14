@@ -27,12 +27,12 @@ liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / tea
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
 teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",
-overview:"Overview",curriculum:"Curriculum",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
+overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
 loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
 startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
-lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson"},
+lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group"},
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
@@ -54,17 +54,23 @@ liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"د
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
 teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",
-overview:"نظرة عامة",curriculum:"المنهج",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
+overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
 startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
-lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن"}
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده"}
 };
 const t = () => T[lang];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ageGroupOf = age => age<=6?"4-6":age<=9?"7-9":age<=12?"10-12":age<=17?"13-17":"18+";
+const CURRICULUM_LIBRARY={
+"4-6":[["Letters & sounds",["Arabic alphabet song & shapes","Letters ا ب ت ث with pictures","Letters ج ح خ د ذ","Letters ر ز س ش"]],["First reading",["Short vowels: fatha","Kasra & damma","Joining two letters","Reading simple words"]],["Short surahs",["Al-Fatiha memorization","Al-Ikhlas & Al-Falaq","An-Nas & Al-Kawthar","Revision & listening"]],["Daily Islam",["Daily duas","Wudu steps (fun)","Prayer movements","Islamic manners stories"]]],
+"7-9":[["Noorani Qaida 1",["Letters & articulation points","Short vowels","Tanween","Long vowels (madd)"]],["Noorani Qaida 2",["Sukoon","Shadda","Lam shamsiyya & qamariyya","Reading full sentences"]],["Memorization",["Juz Amma: An-Nas to Al-Fil","Juz Amma: Al-Humaza to At-Takathur","Juz Amma: Al-Qaria to Ad-Duha","Revision & tests"]],["Tajweed basics",["Noon sakinah rules intro","Madd rules intro","Qalqalah","Waqf signs"]]],
+"10-12":[["Fluent reading",["Reading Juz Amma fluently","Reading short surahs with tajweed","Speed & accuracy drills","Common reading mistakes"]],["Tajweed",["Noon sakinah & tanween","Meem sakinah","Madd types","Makharij & sifat"]],["Memorization",["Juz Amma complete","Juz Tabarak","Revision system (sabaq/sabqi/manzil)","Memorization tests"]],["Understanding",["Meanings of Juz Amma","Stories of the prophets","Daily duas with meanings","Islamic values"]]],
+"13-17":[["Recitation",["Tajweed applied: full rules","Recitation of Al-Baqarah selections","Waqf & ibtida","Voice & performance"]],["Memorization",["Memorization plan: 1 page/day","Juz 1-5","Revision & mutashabihat","Cumulative tests"]],["Qur'anic Arabic",["Common Qur'anic words","Grammar basics from verses","Understanding Al-Fatiha deeply","Short surah tafseer"]],["Ijazah path",["Ijazah requirements","Sanad & chains","Advanced tajweed texts","Mock ijazah exam"]]],
+"18+":[["Reading from zero",["Alphabet & sounds","Vowels & joining","Noorani Qaida complete","Reading Al-Fatiha correctly"]],["Tajweed",["Makharij al-huroof","Noon & meem sakinah","Madd & qalqalah","Waqf signs & rules"]],["Memorization",["Juz Amma","Al-Mulk, Al-Kahf, Ya-Sin","Personal memorization plan","Revision & retention"]],["Understanding",["Qur'anic Arabic vocabulary","Tafseer of short surahs","Seerah essentials","Ijazah path for qualified students"]]]};
 
 /* ---------- i18n / public page ---------- */
 function applyLang(){
@@ -98,6 +104,7 @@ function demoSeed(){
     attendance:[{id:"a1",student_id:"s1",session_date:"2026-12-12",present:true,note:"Great focus"}],
     notes:[{id:"n1",student_id:"s1",note:"Homework: practice letters page 12",created_at:"2026-12-12"}],
     trials:[],
+    homework:[{id:"h1",student_id:"s1",title:"Practice letters page 12",details:"Read aloud 3 times",due_date:new Date(Date.now()+2*86400000).toISOString().slice(0,10),status:"pending",created_at:new Date().toISOString()}],
     lessons:[{id:"l1",student_id:"s1",teacher_id:"u-teacher",title:"Qur'an lesson",starts_at:new Date(Date.now()+86400000).toISOString(),duration_minutes:45,meet_url:null,status:"scheduled",created_at:new Date().toISOString()}]
   };
 }
@@ -135,15 +142,19 @@ async function fetchAll(){
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
-    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons")}; }
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework")}; }
   const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
-  const [c,e,r,a,n,l]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at")]);
-  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[]};
+  const [c,e,r,a,n,l,h]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at")]);
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[]};
 }
 async function addRow(table,row){
-  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons"};
+  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework"};
     d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
   const {error}=await sb.from(table).insert(row); if(error) throw error;
+}
+async function updateHomework(id,patch){
+  if(DEMO){ const d=demoDb(); const h=(d.homework||[]).find(x=>x.id===id); if(h) Object.assign(h,patch); demoSave(d); return; }
+  const {error}=await sb.from("homework").update(patch).eq("id",id); if(error) throw error;
 }
 async function updateLesson(id,patch){
   if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(l) Object.assign(l,patch); demoSave(d); return; }
@@ -221,7 +232,7 @@ async function renderStudentDetail(s,nameOf){
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
   const canEdit = me.role==="admin"||me.role==="teacher";
-  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -234,6 +245,38 @@ async function renderStudentDetail(s,nameOf){
   if(currentTab==="revision") body=table(d.revision,[[t().title,r=>r.title],[t().status,r=>r.status]]);
   if(currentTab==="attendance") body=table(d.attendance,[[t().date,r=>r.session_date],[t().status,r=>r.present?t().present:t().absent],[t().note,r=>r.note||""]]);
   if(currentTab==="notes") body=table(d.notes,[[t().note,r=>r.note],[t().date,r=>String(r.created_at||"").slice(0,10)]]);
+  if(currentTab==="homework"){
+    const rows=[...(d.homework||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    body=(canEdit?`<form id="homeworkForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().homework}</h3>
+      <label><span>${t().homeworkTitle}</span><input name="title" required></label>
+      <label><span>${t().dueDate}</span><input name="due_date" type="date"></label>
+      <label class="wide"><span>${t().homeworkDetails}</span><input name="details"></label>
+      <div class="wide"><button class="btn gold small">${t().add}</button></div></form>`:"")
+    +(rows.length?rows.map(h=>`<div class="card" style="margin-bottom:10px"><h3>${esc(h.title)}</h3>
+      ${h.details?`<p>${esc(h.details)}</p>`:""}<p class="muted">${t().dueDate}: ${esc(h.due_date||"—")} · <span class="chip">${h.status==="done"?t().done:t().pendingHw}</span></p>
+      ${h.status!=="done"?`<button class="btn gold small" data-hw-done="${h.id}">${t().markDone}</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`);
+  }
+  if(currentTab==="level"){
+    const scores=d.exams.map(e=>{const m=String(e.score||"").match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);return m?Number(m[1])/Number(m[2])*100:null;}).filter(v=>v!==null);
+    const examAvg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+    const att=d.attendance.length?Math.round(d.attendance.filter(a=>a.present).length/d.attendance.length*100):null;
+    const overall=Math.round((pct+(examAvg??pct)+(att??pct))/3);
+    const lvl=overall>=85?"Advanced":overall>=65?"Upper-intermediate":overall>=45?"Intermediate":overall>=25?"Elementary":"Beginner";
+    const next=d.curriculum.find(c=>c.status!=="completed");
+    const bar=(label,v)=>`<p><strong>${label}: ${v===null?"—":v+"%"}</strong></p><div class="progress"><div style="width:${v||0}%"></div></div>`;
+    body=`<div class="card"><h3>${t().levelTitle}: ${lvl} (${overall}%)</h3>
+      ${bar(t().curriculumProgress,pct)}${bar(t().examAvg,examAvg)}${bar(t().attendanceRate,att)}
+      <p style="margin-top:12px"><strong>${t().nextMilestone}:</strong> ${esc(next?next.title:"—")}</p>
+      <p class="muted">${t().ageGroup}: ${esc(s.age_group)} · ${t().course}: ${esc(s.course||"—")}</p></div>`;
+  }
+  if(currentTab==="library"){
+    body=Object.entries(CURRICULUM_LIBRARY).map(([grp,units])=>`<div class="card" style="margin-bottom:14px;${grp===s.age_group?"border:2px solid var(--gold,#c9a227)":""}">
+      <h3>${t().ageGroup} ${esc(grp)}${grp===s.age_group?` <span class="chip">${t().currentAgeGroup}</span>`:""}</h3>
+      <p class="muted">${units.length} ${t().units} · ${units.reduce((n,u)=>n+u[1].length,0)} ${t().lessonsCount}</p>
+      ${units.map(([unit,lessons],ui)=>`<h4>${ui+1}. ${esc(unit)}</h4><ol>${lessons.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>
+      ${canEdit?`<button class="btn small gold" data-add-unit="${esc(grp)}|${ui}">${t().addToStudent}: ${esc(unit)}</button>`:""}`).join("")}
+      </div>`).join("");
+  }
   if(currentTab==="lessons"){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     body=(canEdit?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
@@ -250,7 +293,7 @@ async function renderStudentDetail(s,nameOf){
       ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
-  if(canEdit && currentTab!=="overview" && currentTab!=="lessons") body+=`<form id="addForm" class="card form" style="margin-top:14px">
+  if(canEdit && !["overview","lessons","homework","level","library"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
     <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
     ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
     ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
@@ -307,6 +350,17 @@ async function renderStudentDetail(s,nameOf){
     try{ await addRow("lessons",{student_id:s.id,teacher_id:s.teacher_id||me.id,title:f.get("title")||t().lessonDefault,
       starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:Number(f.get("duration_minutes"))||45,status:"scheduled"});
       renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+  const hf=$("#homeworkForm");
+  if(hf) hf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(hf);
+    try{ await addRow("homework",{student_id:s.id,title:f.get("title"),details:f.get("details")||null,due_date:f.get("due_date")||null,status:"pending"});
+      renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+  box.querySelectorAll("[data-hw-done]").forEach(b=>b.onclick=async()=>{ await updateHomework(b.dataset.hwDone,{status:"done"}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-add-unit]").forEach(b=>b.onclick=async()=>{
+    const [grp,ui]=b.dataset.addUnit.split("|"); const unit=CURRICULUM_LIBRARY[grp][Number(ui)];
+    b.disabled=true;
+    try{ let sort=d.curriculum.length;
+      for(const lesson of unit[1]) await addRow("curriculum_items",{student_id:s.id,title:`${unit[0]}: ${lesson}`,status:"pending",sort:sort++});
+      b.textContent=t().added; }catch(err){ alert(err.message); b.disabled=false; } });
   clearTimeout(window._lessonPoll);
   if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
   box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
