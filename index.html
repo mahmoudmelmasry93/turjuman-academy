@@ -29,7 +29,10 @@
     <a href="#subscribe" data-i18n="subscribe">Subscribe &amp; pay</a>
   </nav>
   <div class="top-actions">
-    <button id="langBtn" class="btn ghost" type="button">العربية</button>
+    <select id="langSelect" class="btn ghost" aria-label="Language" style="max-width:130px">
+      <option value="en">English</option><option value="ar">العربية</option>
+      <option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option></select>
+    <button id="langBtn" class="btn ghost hidden" type="button">العربية</button>
     <button id="loginBtn" class="btn gold" type="button" data-i18n="login">Sign in</button>
     <button id="logoutBtn" class="btn ghost hidden" type="button" data-i18n="logout">Sign out</button>
   </div>
@@ -178,10 +181,49 @@
         <option value="female" data-i18n="prefFemale">Female teacher</option>
       </select></label>
       
+      <label><span data-i18n="coupon">Discount coupon (optional)</span><input name="coupon" dir="ltr" placeholder="TURJUMAN10"></label>
+      <label><span data-i18n="referral">Referred by a friend? (name, optional)</span><input name="referral"></label>
       <div class="wide row"><button class="btn gold" type="submit" data-i18n="subscribeBtn">Subscribe &amp; pay</button>
       <span class="error" id="subError"></span></div>
       <div class="wide" id="subNote"></div>
     </form>
+  </section>
+
+  <section class="section" id="teachers">
+    <h2 data-i18n="teachersTitle">Our teachers</h2>
+    <p class="muted" data-i18n="teachersLead">Qualified male and female Qur'an teachers for children and adults. Choose a male or female teacher in your free trial form, and we assign the right teacher for your level and timezone.</p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="teacherMale">Male teachers</h3><p data-i18n="teacherMaleText">For boys and adult men: Noorani Qaida, Tajweed, memorization and Ijazah paths.</p></div>
+      <div class="card"><h3 data-i18n="teacherFemale">Female teachers</h3><p data-i18n="teacherFemaleText">For girls and women: gentle one-to-one classes at times that suit your family.</p></div>
+      <div class="card"><h3 data-i18n="teacherJoin">Teach with us</h3><p data-i18n="teacherJoinText">Are you a qualified Qur'an teacher?</p><a class="btn gold small" href="#apply-teacher" data-i18n="applyTeacher">Apply as a teacher</a></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="testimonials">
+    <h2 data-i18n="testimonialsTitle">Student reviews</h2>
+    <p class="muted" data-i18n="testimonialsLead">Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.</p>
+    <a class="btn gold" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
+  </section>
+
+  <section class="section" id="faq">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="grid2">
+      <div class="card"><h3 data-i18n="faq1q">How does the free trial work?</h3><p data-i18n="faq1a">Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.</p></div>
+      <div class="card"><h3 data-i18n="faq2q">Can I choose a male or female teacher?</h3><p data-i18n="faq2a">Yes. Tell us your preference in the form and we assign accordingly.</p></div>
+      <div class="card"><h3 data-i18n="faq3q">What ages do you teach?</h3><p data-i18n="faq3a">Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.</p></div>
+      <div class="card"><h3 data-i18n="faq4q">How do I pay?</h3><p data-i18n="faq4a">Monthly plans by secure payment link (PayPal / card) or bank transfer. Send the receipt on WhatsApp and your classes are activated.</p></div>
+      <div class="card"><h3 data-i18n="faq5q">Can I reschedule a class?</h3><p data-i18n="faq5a">Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.</p></div>
+      <div class="card"><h3 data-i18n="faq6q">Which timezones do you cover?</h3><p data-i18n="faq6a">Europe, the Americas and worldwide. Tell us your city and preferred times in the form.</p></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="blog">
+    <h2 data-i18n="blogTitle">Learning articles</h2>
+    <div class="grid3">
+      <div class="card"><h3>How to start reading the Qur'an from zero</h3><p>Noorani Qaida step by step: letters, vowels, joining, then short surahs.</p><a class="btn small gold" href="assets/materials/qaida-en.pdf" target="_blank" rel="noopener">Read PDF</a></div>
+      <div class="card"><h3>Tajweed rules every student needs</h3><p>Noon and meem rules, madd, qalqalah and stopping signs, explained simply.</p><a class="btn small gold" href="assets/materials/tajweed-rules-en.pdf" target="_blank" rel="noopener">Read PDF</a></div>
+      <div class="card"><h3>A memorization plan that sticks</h3><p>New lesson, recent revision and distant revision — Juz Amma in 12 weeks.</p><a class="btn small gold" href="assets/materials/memorization-plan-en.pdf" target="_blank" rel="noopener">Read PDF</a></div>
+    </div>
   </section>
 
   <section class="section alt" id="contact">
