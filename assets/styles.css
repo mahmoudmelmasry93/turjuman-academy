@@ -1,8 +1,8 @@
-:root{--emerald:#065f46;--emerald2:#0b7a5c;--deep:#04382a;--gold:#d4af37;--gold2:#b8912a;--cream:#faf6ec;--ink:#1c2b26;--muted:#5c6f68;--line:#e3dcc8;--card:#fffdf7;--err:#b3261e}
+:root{--emerald:#123D32;--emerald2:#1b5243;--deep:#0d2f26;--gold:#D4AF72;--gold2:#b8934f;--cream:#F7F4EC;--ink:#26332F;--muted:#5f6d67;--line:#e2dccb;--card:#fffdf7;--err:#b3261e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+body{margin:0;font-family:Inter,Manrope,"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
 .hidden{display:none!important}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 20px;background:#faf6ec;border-bottom:2px solid var(--gold)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 20px;background:var(--cream);border-bottom:2px solid var(--gold)}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--deep)}
 .brand-mark{width:44px;height:44px;border-radius:50%;background:var(--emerald);color:var(--gold);display:grid;place-items:center;font-size:24px;font-weight:700;border:2px solid var(--gold)}
 .brand small{display:block;color:var(--muted)}
@@ -21,7 +21,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-s
 .verse{font-size:24px;color:var(--emerald);font-weight:700}
 .arch{margin:auto;width:min(300px,80vw);aspect-ratio:.78;background:linear-gradient(180deg,var(--emerald2),var(--deep));border:3px solid var(--gold);border-radius:150px 150px 18px 18px;display:grid;place-items:center;color:#fff;text-align:center;padding:24px}
 .arch-q{display:block;font-size:110px;color:var(--gold);line-height:1}
-.section{padding:44px 6vw}.section.alt{background:#f3edda}
+.section{padding:44px 6vw}.section.alt{background:#efe9da}
 .section h2{color:var(--deep);font-size:clamp(24px,3.4vw,36px);margin-top:0}
 .grid2,.grid3,.grid4,.grid5{display:grid;gap:16px}
 .grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -55,3 +55,5 @@ th{color:var(--emerald)}
 footer{display:flex;gap:18px;flex-wrap:wrap;padding:26px 6vw;background:var(--deep);color:#e9e2cb}
 footer a{color:var(--gold)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.form{grid-template-columns:1fr}.nav{display:none}}
+
+h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:-.01em}

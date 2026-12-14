@@ -6,7 +6,7 @@ const authStorage={getItem:k=>rememberStore().getItem(k)??localStorage.getItem(k
  setItem:(k,v)=>{rememberStore().setItem(k,v);(rememberStore()===localStorage?sessionStorage:localStorage).removeItem(k);},
  removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
 const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:authStorage}});
-let lang = localStorage.getItem("turjuman-lang") || "en";
+let lang = "en"; localStorage.setItem("turjuman-lang","en");
 let me = null; // {id, username, role, full_name}
 
 const T = {
