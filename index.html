@@ -19,11 +19,13 @@
 <header class="topbar">
   <a class="brand" href="#home"><img class="brand-mark" src="assets/logo-icon.png" alt="Turjuman Al-Quran Academy logo"><span><strong data-i18n="brand">Turjuman Al-Quran Academy</strong><small data-i18n="brandSub">Qur'an for non-Arabic speakers</small></span></a>
   <nav class="nav">
+    <a href="#vision" data-i18n="vision">Our vision</a>
     <a href="#courses" data-i18n="courses">Courses</a>
     <a href="#ages" data-i18n="ages">Age groups</a>
     <a href="#portals" data-i18n="portals">Portals</a>
     <a href="#trial" data-i18n="trial">Free trial</a>
     <a href="#contact" data-i18n="contact">Contact</a>
+    <a href="#apply-teacher" data-i18n="applyTeacher">Apply as a teacher</a>
   </nav>
   <div class="top-actions">
     <button id="langBtn" class="btn ghost" type="button">العربية</button>
@@ -45,6 +47,17 @@
       <p class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
     </div>
     <div class="hero-card"><img src="assets/logo.png" alt="أكاديمية ترجمان القرآن — Turjuman Al-Quran Academy" style="width:100%;height:auto;border-radius:24px"></div>
+  </section>
+
+  <section class="section" id="vision">
+    <h2 data-i18n="visionTitle">Our vision</h2>
+    <div class="card">
+      <p class="lead" data-i18n="visionText">Our vision is to bring the light of the Qur'an to every Muslim home in the world: that every student, young or old and wherever they live, reads the Book of Allah correctly with Tajweed, understands its meanings, and memorizes it firmly — guided by qualified teachers through a clear, step-by-step curriculum.</p>
+      <h3 data-i18n="missionTitle">Our mission</h3>
+      <p data-i18n="missionText">Teaching the Qur'an online to non-Arabic speakers through live one-to-one classes and a gradual curriculum — from Noorani Qaida to recitation, Tajweed, memorization and Ijazah — with continuous follow-up and parents involved in every step of progress.</p>
+      <h3 data-i18n="valuesTitle">Our values</h3>
+      <div class="grid3" id="valuesGrid"></div>
+    </div>
   </section>
 
   <section class="section" id="why">
@@ -82,6 +95,30 @@
         <button class="btn outline" type="button" id="trialEmail" data-i18n="sendEmail">Send via email</button>
       </div>
       <p class="muted wide" id="trialNote"></p>
+    </form>
+  </section>
+
+  <section class="section alt" id="apply-teacher">
+    <h2 data-i18n="applyTeacherTitle">Apply as a teacher</h2>
+    <p class="muted" data-i18n="applyTeacherLead">Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.</p>
+    <form id="teacherForm" class="card form">
+      <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
+      <label><span>Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label><span>WhatsApp</span><input name="whatsapp" required dir="ltr" placeholder="+20…"></label>
+      <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
+      <label><span data-i18n="tLanguages">Languages you teach in</span><input name="languages" required placeholder="Arabic, English…"></label>
+      <label><span data-i18n="tSpecialization">Specialization</span><select name="specialization">
+        <option>Noorani Qaida</option><option>Tajweed &amp; recitation</option><option>Memorization (Hifz)</option>
+        <option>Ijazah</option><option>Qur'anic Arabic</option><option>Kids Qur'an</option></select></label>
+      <label><span data-i18n="tExperience">Years of experience</span><input name="experience_years" type="number" min="0" max="60" required></label>
+      <label><span data-i18n="tIjazah">Do you hold an Ijazah?</span><select name="has_ijazah"><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label><span data-i18n="tAgeGroups">Age groups you teach</span><input name="age_groups" placeholder="4-6, 7-9, adults…"></label>
+      <label><span data-i18n="tAvailability">Availability (days &amp; times, your timezone)</span><input name="availability"></label>
+      <label class="wide"><span data-i18n="tAbout">About yourself &amp; qualifications</span><textarea name="about" rows="4"></textarea></label>
+      <label class="wide"><span data-i18n="tCv">Upload your CV (PDF, max 10MB)</span><input name="cv" type="file" accept="application/pdf" required></label>
+      <div class="wide row"><button class="btn gold" type="submit" data-i18n="tSubmit">Submit application</button>
+      <span class="error" id="teacherError"></span></div>
+      <p class="muted wide" id="teacherNote"></p>
     </form>
   </section>
 
