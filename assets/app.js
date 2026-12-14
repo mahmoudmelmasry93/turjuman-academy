@@ -6,7 +6,7 @@ const authStorage={getItem:k=>rememberStore().getItem(k)??localStorage.getItem(k
  setItem:(k,v)=>{rememberStore().setItem(k,v);(rememberStore()===localStorage?sessionStorage:localStorage).removeItem(k);},
  removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
 const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:authStorage}});
-let lang = "en"; localStorage.setItem("turjuman-lang","en");
+let lang = localStorage.getItem("turjuman-lang")||"en"; if(!["ar","en"].includes(lang)) lang="en";
 let me = null; // {id, username, role, full_name}
 
 const T = {
@@ -156,7 +156,7 @@ function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
   document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(t()[k]) el.textContent=t()[k]; });
-  $("#langBtn").textContent = lang==="ar" ? "English" : "العربية";
+  localStorage.setItem("turjuman-lang",lang); const lb=$("#langBtn"); if(lb){ lb.classList.remove("hidden"); lb.textContent = lang==="ar" ? "English" : "العربية"; }
   const cards=(id,list,cls="")=>{ $(id).innerHTML=list.map(([h,p])=>`<div class="card ${cls}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""); };
   cards("#valuesGrid",t().valuesList); renderPlans(); cards("#whyGrid",t().why); cards("#courseGrid",t().courseList); cards("#portalGrid",t().portalList);
   $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
@@ -221,7 +221,7 @@ function planList(){ const raw=SITE_SETTINGS.plans||"";
     ?[["حصة تجريبية","مجانية"],["8 حصص شهريًا (حصتان أسبوعيًا × 30 دقيقة)","$20 / شهر"],["12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$30 / شهر"],["16 حصة شهريًا (4 حصص أسبوعيًا × 30 دقيقة)","$40 / شهر"]]
     :[["Free Trial Class","Free"],["Starter Plan — 8 classes/month (2/week × 30 min) · Arabic letters, vowels & basic spelling","$20 / month"],["Foundation Plan ★ Most Popular — 12 classes/month (3/week × 30 min) · Smooth Mushaf reading","$30 / month"],["Tajweed & Fluency Plan — 12 classes/month (3/week × 30 min) · Articulation, Madd, Ghunnah, stopping rules","$30 / month"],["Memorization & Revision Plan — 16 classes/month (4/week × 30 min) · Structured Hifz & daily revision","$40 / month"]]); }
 function renderPlans(){ const plans=planList();
-  const g=$("#planGrid"); if(g) g.innerHTML=plans.map(([n,pr])=>`<div class="card"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p></div>`).join("");
+  const g=$("#planGrid"); if(g) g.innerHTML=plans.map(([n,pr],i)=>`<div class="card" style="cursor:pointer" data-plan="${i}"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p></div>`).join(""); g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=()=>{ const sel=$("#subPlan"); if(sel) sel.selectedIndex=+c.dataset.plan; });
   const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
 async function loadSettings(){
