@@ -13,7 +13,7 @@ bookTrial:"Book a free trial class",archText:"Read · Understand · Memorize",wh
 coursesTitle:"Our courses",agesTitle:"Age groups & levels",
 agesLead:"Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.",
 portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
-trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",
+trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
 loginTitle:"Sign in to your portal",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
 footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
@@ -26,7 +26,7 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
@@ -36,11 +36,11 @@ lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Start with Go
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
-bookTrial:"احجز حصة تجريبية مجانية",archText:"اقرأ · افهم · احفظ",whyTitle:"ليه ترجمان؟",vision:"رؤية الأكاديمية",visionTitle:"رؤية أكاديمية ترجمان القرآن",visionText:"رؤيتنا أن يصل نور القرآن الكريم إلى كل بيت مسلم في العالم، وأن يقرأ كل طالب — صغيرًا كان أو كبيرًا، وأينما كان — كتاب الله قراءة صحيحة مجوّدة، ويفهم معانيه، ويحفظه بثبات، على يد معلمين متقنين وبمنهج واضح خطوة بخطوة.",missionTitle:"رسالتنا",missionText:"تعليم القرآن الكريم لغير الناطقين بالعربية أون لاين، بحصص فردية مباشرة، ومنهج متدرج من القاعدة النورانية إلى التلاوة والتجويد والحفظ والإجازة، مع متابعة مستمرة للطالب وإشراك ولي الأمر في كل خطوة من التقدم.",valuesTitle:"قيمنا",valuesList:[["الإتقان","قراءة صحيحة من أول حرف."],["الصبر والرفق","كل طالب يتعلم بسرعته دون ضغط."],["الصدق والأمانة","تقارير تقدم حقيقية وواضحة."],["الاستمرارية","مراجعة منظمة حتى يثبت الحفظ."]],
+bookTrial:"احجز حصة تجريبية مجانية",archText:"اقرأ · افهم · احفظ",whyTitle:"لماذا ترجمان؟",vision:"رؤية الأكاديمية",visionTitle:"رؤية أكاديمية ترجمان القرآن",visionText:"رؤيتنا أن يصل نور القرآن الكريم إلى كل بيت مسلم في العالم، وأن يقرأ كل طالب — صغيرًا كان أو كبيرًا، وأينما كان — كتاب الله قراءة صحيحة مجوّدة، ويفهم معانيه، ويحفظه بثبات، على يد معلمين متقنين وبمنهج واضح خطوة بخطوة.",missionTitle:"رسالتنا",missionText:"تعليم القرآن الكريم لغير الناطقين بالعربية أون لاين، بحصص فردية مباشرة، ومنهج متدرج من القاعدة النورانية إلى التلاوة والتجويد والحفظ والإجازة، مع متابعة مستمرة للطالب وإشراك ولي الأمر في كل خطوة من التقدم.",valuesTitle:"قيمنا",valuesList:[["الإتقان","قراءة صحيحة من أول حرف."],["الصبر والرفق","كل طالب يتعلم بسرعته دون ضغط."],["الصدق والأمانة","تقارير تقدم حقيقية وواضحة."],["الاستمرارية","مراجعة منظمة حتى يثبت الحفظ."]],
 coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
 agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
 portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
-trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",
+trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
 loginTitle:"الدخول إلى بوابتك",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
 footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
@@ -53,7 +53,7 @@ welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في �
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وارفع سيرتك الذاتية وستتواصل معك الإدارة.",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وارفع سيرتك الذاتية وستتواصل معك الإدارة.",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
@@ -199,12 +199,15 @@ async function loadSettings(){
 }
 async function fetchAll(){
   if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[]}; }
-  const [users,students,trials,teacherApps]=await Promise.all([
+  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
     me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
-    me.role==="admin"?sb.from("teacher_applications").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
-  return {users:users.data||[],students:students.data||[],trials:trials.data||[],teacherApps:teacherApps.data||[]};
+    me.role==="admin"?sb.from("teacher_applications").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    sb.from("lessons").select("*"),sb.from("homework").select("*"),sb.from("curriculum_items").select("*"),
+    sb.from("teacher_ratings").select("*").order("created_at",{ascending:false})]);
+  return {users:users.data||[],students:students.data||[],trials:trials.data||[],teacherApps:teacherApps.data||[],
+    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[]};
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
@@ -268,7 +271,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
 let currentTab="overview", selectedStudent=null;
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {users,students,trials,teacherApps}=await fetchAll();
+  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings}=await fetchAll();
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
@@ -277,7 +280,7 @@ async function renderPortal(){
   if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
 
   let html="";
-  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps);
+  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings});
   const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
   if(me.role!=="student"){
     html+=`<h3>${listTitle}</h3><div class="row" style="margin-bottom:12px">
@@ -458,6 +461,12 @@ async function renderStudentDetail(s,nameOf){
       ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
     :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
     ${canEdit&&!liveLesson?`<div class="row" style="margin-top:10px"><button class="btn gold" data-start-lesson="" data-platform="meet">${t().startMeet}</button><button class="btn gold" data-start-lesson="" data-platform="zoom">${t().startZoom}</button></div>`:""}
+    ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?`<form id="ratingForm" class="form" style="margin-top:12px">
+      <h3 class="wide">${t().rateTeacher}</h3>
+      <label><span>${t().teacherRating}</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${"★".repeat(n)} (${n})</option>`).join("")}</select></label>
+      <label class="wide"><span>${t().ratingNote}</span><input name="note"></label>
+      <div class="wide row"><button class="btn gold small">${t().sendRating}</button><span class="muted" id="ratingNote2"></span></div>
+    </form>`:""}
     <form id="meetForm" class="form hidden" style="margin-top:12px">
       <p class="wide muted">${t().meetStep}</p>
       <input type="hidden" name="lesson_id">
@@ -470,6 +479,12 @@ async function renderStudentDetail(s,nameOf){
   box.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{
     window.open(b.dataset.platform==="zoom"?"https://zoom.us/start/videomeeting":"https://meet.google.com/new","_blank","noopener");
     const f=$("#meetForm"); f.classList.remove("hidden"); f.lesson_id.value=b.dataset.startLesson||""; f.meet_url.focus(); });
+  const rf=$("#ratingForm");
+  if(rf) rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
+    const last=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at))[0];
+    try{ if(!DEMO){ const {error}=await sb.from("teacher_ratings").insert({teacher_id:s.teacher_id,student_id:s.id,lesson_id:last?.id||null,rating:Number(f.get("rating")),note:f.get("note")||null}); if(error) throw error; }
+      $("#ratingNote2").textContent=t().ratingThanks; rf.querySelector("button").disabled=true;
+    }catch(err){ $("#ratingNote2").textContent=err.message; } };
   const mf=$("#meetForm");
   mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf); const url=String(f.get("meet_url")||"").trim();
     if(!/^https:\/\/(meet\.google\.com\/[a-z0-9-]+|([a-z0-9-]+\.)?zoom\.us\/(j|my|s)\/[^\s]+)/i.test(url)){ $("#meetError").textContent=t().meetInvalid; return; }
@@ -608,7 +623,36 @@ async function renderStudentDetail(s,nameOf){
       notes:["progress_notes",{student_id:s.id,note:f.get("title")}]};
     try{ await addRow(...rows[currentTab]); renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
 }
-function adminHtml(users,students,trials,nameOf,teacherApps=[]){
+function followUpHtml(users,students,an){
+  const teachers=users.filter(u=>u.role==="teacher");
+  const bar=pct=>`<div class="progress"><div style="width:${pct}%"></div></div>`;
+  const cards=teachers.map(tc=>{
+    const mine=students.filter(x=>x.teacher_id===tc.id), ids=mine.map(x=>x.id);
+    const ls=(an.allLessons||[]).filter(l=>l.teacher_id===tc.id||ids.includes(l.student_id));
+    const ended=ls.filter(l=>l.status==="ended").length, cancelled=ls.filter(l=>l.status==="cancelled").length;
+    const commit=(ended+cancelled)?Math.round(ended/(ended+cancelled)*100):100;
+    const hw=(an.allHw||[]).filter(h=>ids.includes(h.student_id));
+    const hwPct=hw.length?Math.round(hw.filter(h=>h.status==="done").length/hw.length*100):0;
+    const curr=(an.allCurr||[]).filter(c=>ids.includes(c.student_id));
+    const prog=curr.length?Math.round(curr.filter(c=>c.status==="completed").length/curr.length*100):0;
+    const rs=(an.allRatings||[]).filter(r=>r.teacher_id===tc.id);
+    const avg=rs.length?(rs.reduce((a,r)=>a+Number(r.rating||0),0)/rs.length).toFixed(1):"—";
+    const stars=rs.length?"★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg)):"";
+    return `<div class="card"><h3>${esc(tc.full_name)}</h3>
+      <p><strong>${t().teacherRating}: ${avg} ${stars}</strong> <span class="muted">(${rs.length} ${t().ratingsCount})</span></p>
+      <p>${t().studentsWith} (${mine.length}): ${mine.map(x=>esc(x.full_name)).join("، ")||"—"}</p>
+      <p>${t().lessonsDone}: ${ended} · ${t().lessonsCancelled}: ${cancelled}</p>
+      <p>${t().commitment}: ${commit}%</p>${bar(commit)}
+      <p>${t().hwRate}: ${hwPct}%</p>${bar(hwPct)}
+      <p>${t().avgProgress}: ${prog}%</p>${bar(prog)}
+      ${rs.slice(0,3).map(r=>`<p class="muted">${"★".repeat(Number(r.rating)||0)} ${esc(r.note||"")} <span>${esc(String(r.created_at||"").slice(0,10))}</span></p>`).join("")}
+    </div>`; }).join("");
+  const unassigned=students.filter(x=>!x.teacher_id);
+  return `<h3 style="margin-top:26px">${t().followUp}</h3>
+    ${teachers.length?`<div class="grid3">${cards}</div>`:`<p class="muted">${t().noData}</p>`}
+    ${unassigned.length?`<p class="muted">${t().noTeacher}: ${unassigned.map(x=>esc(x.full_name)).join("، ")}</p>`:""}`;
+}
+function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   return `<div class="card"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
@@ -636,6 +680,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[]){
     <label class="wide"><span>${t().setPlans}</span><textarea name="plans" rows="4" style="width:100%" placeholder="Monthly 8 classes | $80">${esc(SITE_SETTINGS.plans||"")}</textarea></label>
     <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
   </form></div>
+  ${followUpHtml(users,students,an)}
   <h3 style="margin-top:26px">${t().users} (${users.length})</h3>
   <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th></tr>
   ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
@@ -681,9 +726,9 @@ function wireAdmin(){
 
 /* ---------- trial form ---------- */
 function trialText(){ const f=new FormData($("#trialForm"));
-  return `Free trial class — Turjuman Al-Quran Academy\nName: ${f.get("name")}\nAge: ${f.get("age")}\nCountry: ${f.get("country")}\nCourse: ${f.get("course")}\n${f.get("message")||""}`; }
+  return `Free trial class — Turjuman Al-Quran Academy\nName: ${f.get("name")}\nAge: ${f.get("age")}\nCountry: ${f.get("country")}\nCourse: ${f.get("course")}\nTeacher preference: ${f.get("teacher_gender")||"any"}\n${f.get("message")||""}`; }
 async function saveTrial(){ const f=new FormData($("#trialForm"));
-  const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("country"),course:f.get("course"),message:f.get("message")||null};
+  const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("country"),course:f.get("course"),teacher_gender:f.get("teacher_gender")||"any",message:f.get("message")||null};
   if(DEMO){ const d=demoDb(); d.trials.unshift({id:"t"+Date.now(),...row,created_at:new Date().toISOString()}); demoSave(d); }
   else { try{ await sb.from("trial_requests").insert(row); }catch{} }
   $("#trialNote").textContent=t().trialSaved; }
@@ -697,7 +742,7 @@ $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData
   try{
     if(!DEMO){ const {error}=await sb.from("subscription_requests").insert({
       name:f.get("name"),email:f.get("email"),whatsapp:f.get("whatsapp"),country:f.get("country"),
-      course:f.get("course"),plan:f.get("plan")}); if(error) throw error; }
+      course:f.get("course"),plan:f.get("plan"),teacher_gender:f.get("teacher_gender")||"any"}); if(error) throw error; }
     const link=SITE_SETTINGS.payment_link, bank=SITE_SETTINGS.bank_details;
     note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br>
       ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}</a><br><br>`:""}
