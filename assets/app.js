@@ -19,7 +19,7 @@ agesLead:"Every student starts with a free level assessment and follows a curric
 portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
 trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Preferred days & times",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
-loginTitle:"Sign in to your portal",addMaterial:"Add teaching material",linkTeacher:"Link to teacher",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
+loginTitle:"Sign in to your portal",addMaterial:"Add teaching material",linkTeacher:"Link to teacher",startLessonBtn:"Start lesson",joinEarly:"Teacher can join 5 minutes early; the class starts on time.",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
 footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
 why:[["Personal teacher","One-to-one live lessons at times that suit your timezone."],["Clear curriculum","A step-by-step plan for your age group, with tests and revision built in."],["Parents can follow","Attendance, test results and progress are visible in the parent portal."]],
 courseList:[["Noorani Qaida","Arabic letters and sounds from zero — the foundation of reading."],["Recitation & Tajweed","Read the Qur'an correctly with the rules of Tajweed."],["Memorization & Revision","Memorize with a steady plan and structured revision."],["Ijazah with Sanad","Advanced recitation certification path for qualified students."],["Qur'anic Arabic","Understand the words of the Qur'an as you read."],["Qur'an for Children","Gentle, fun lessons designed for young learners."]],
@@ -46,7 +46,7 @@ agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع �
 portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
 trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"الأيام والأوقات المفضلة",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
-loginTitle:"الدخول إلى بوابتك",addMaterial:"إضافة مادة تدريس",linkTeacher:"ربط بمعلم",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
+loginTitle:"الدخول إلى بوابتك",addMaterial:"إضافة مادة تدريس",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
 footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
 why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
 courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."]],
@@ -371,6 +371,9 @@ async function renderPortal(){
 
   function wireStudentCards(){ document.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
     renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); });
+    document.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.startLesson; currentTab="lessons";
+      renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+      setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
     document.querySelectorAll("[data-link-teacher]").forEach(b=>b.onclick=()=>{
       const sid=b.dataset.linkTeacher, box3=document.getElementById("linkBox-"+sid); if(!box3) return;
       box3.innerHTML=`<p style="margin-top:10px"><strong>${t().chooseTeacherList}</strong></p>`+
@@ -398,7 +401,9 @@ function studentCards(list,nameOf){
     <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
     ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(new Date(next.starts_at).toLocaleString())} · ${esc(next.title||"")}</p>`:""}
     <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
-    ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}</div>
+    ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}
+    ${me&&(me.role==="teacher"||me.role==="admin")?`<button class="btn small gold" data-start-lesson="${s.id}">${t().startLessonBtn}</button>`:""}</div>
+    ${me&&me.role==="teacher"?`<p class="muted small">${t().joinEarly}</p>`:""}
     <div id="linkBox-${s.id}"></div></div>`;}).join("")}</div>`;
 }
 async function renderStudentDetail(s,nameOf){
