@@ -27,12 +27,12 @@ liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / tea
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
 teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",
-overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
+overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
 loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
 startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
-lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group"},
+lessons:"Lessons & schedule",startLesson:"Start lesson",joinLesson:"Join Google Meet",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"When your teacher starts the lesson, the Google Meet button will appear here.",meetStep:"1) A Google Meet tab opened — copy its link. 2) Paste it here and send it to the student.",pasteMeet:"Paste Google Meet link",sendToStudent:"Send to student",meetInvalid:"Please paste a valid Google Meet link (meet.google.com/…).",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",ended:"Ended",cancelled:"Cancelled",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Design your curriculum material",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF or image, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB."},
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"البوابات",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
@@ -54,17 +54,25 @@ liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"د
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
 teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",
-overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
+overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
 startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
-lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده"}
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",joinLesson:"دخول Google Meet",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"لما المعلم يبدأ الحصة هيظهر هنا زر دخول Google Meet.",meetStep:"١) اتفتحت صفحة Google Meet — انسخ رابطها. ٢) الصقه هنا وابعه للطالب.",pasteMeet:"الصق رابط Google Meet",sendToStudent:"إرسال للطالب",meetInvalid:"الصق رابط Google Meet صحيح (meet.google.com/…).",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",ended:"انتهت",cancelled:"ملغية",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"صمّم مادة المنهج بتاعتك",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB."}
 };
 const t = () => T[lang];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ageGroupOf = age => age<=6?"4-6":age<=9?"7-9":age<=12?"10-12":age<=17?"13-17":"18+";
+const STARTER_VIDEOS=[
+["Noorani Qaida — Full course (17 lessons)","https://www.youtube.com/watch?v=xuLBce8GZQs"],
+["Noorani Qaida Lesson 1 — Arabic alphabet (English-guided)","https://www.youtube.com/watch?v=xa70yXFKxls"],
+["Arabic letters 1: Alif to Raa","https://www.youtube.com/watch?v=3-exsR66wFE"],
+["Arabic letters 2: Zaa to Faa","https://www.youtube.com/watch?v=aAa5MYBYGxY"],
+["Arabic letters 3: Qaaf to Yaa","https://www.youtube.com/watch?v=m2kNCT7FJWA"],
+["Makharij — articulation points of the letters","https://www.youtube.com/watch?v=_YCBbJk31fk"]];
+const ytId=url=>{const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null;};
 const CURRICULUM_LIBRARY={
 "4-6":[["Letters & sounds",["Arabic alphabet song & shapes","Letters ا ب ت ث with pictures","Letters ج ح خ د ذ","Letters ر ز س ش"]],["First reading",["Short vowels: fatha","Kasra & damma","Joining two letters","Reading simple words"]],["Short surahs",["Al-Fatiha memorization","Al-Ikhlas & Al-Falaq","An-Nas & Al-Kawthar","Revision & listening"]],["Daily Islam",["Daily duas","Wudu steps (fun)","Prayer movements","Islamic manners stories"]]],
 "7-9":[["Noorani Qaida 1",["Letters & articulation points","Short vowels","Tanween","Long vowels (madd)"]],["Noorani Qaida 2",["Sukoon","Shadda","Lam shamsiyya & qamariyya","Reading full sentences"]],["Memorization",["Juz Amma: An-Nas to Al-Fil","Juz Amma: Al-Humaza to At-Takathur","Juz Amma: Al-Qaria to Ad-Duha","Revision & tests"]],["Tajweed basics",["Noon sakinah rules intro","Madd rules intro","Qalqalah","Waqf signs"]]],
@@ -104,6 +112,7 @@ function demoSeed(){
     attendance:[{id:"a1",student_id:"s1",session_date:"2026-12-12",present:true,note:"Great focus"}],
     notes:[{id:"n1",student_id:"s1",note:"Homework: practice letters page 12",created_at:"2026-12-12"}],
     trials:[],
+    videos:[], materials:[], board:{student_id:"s1",strokes:[]},
     homework:[{id:"h1",student_id:"s1",title:"Practice letters page 12",details:"Read aloud 3 times",due_date:new Date(Date.now()+2*86400000).toISOString().slice(0,10),status:"pending",created_at:new Date().toISOString()}],
     lessons:[{id:"l1",student_id:"s1",teacher_id:"u-teacher",title:"Qur'an lesson",starts_at:new Date(Date.now()+86400000).toISOString(),duration_minutes:45,meet_url:null,status:"scheduled",created_at:new Date().toISOString()}]
   };
@@ -142,15 +151,25 @@ async function fetchAll(){
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
-    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework")}; }
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
   const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
-  const [c,e,r,a,n,l,h]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at")]);
-  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[]};
+  const [c,e,r,a,n,l,h,v,m,b]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle()]);
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],board:b.data||{strokes:[]}};
 }
 async function addRow(table,row){
-  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework"};
+  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework",lesson_videos:"videos",lesson_materials:"materials"};
     d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
   const {error}=await sb.from(table).insert(row); if(error) throw error;
+}
+async function saveBoard(studentId,strokes){
+  if(DEMO){ const d=demoDb(); d.board={student_id:studentId,strokes}; demoSave(d); return; }
+  const {error}=await sb.from("whiteboards").upsert({student_id:studentId,strokes,updated_by:me.id,updated_at:new Date().toISOString()},{onConflict:"student_id"});
+  if(error) throw error;
+}
+async function fetchBoard(studentId){
+  if(DEMO){ const d=demoDb(); return d.board&&d.board.student_id===studentId?d.board:{strokes:[]}; }
+  const {data}=await sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle();
+  return data||{strokes:[]};
 }
 async function updateHomework(id,patch){
   if(DEMO){ const d=demoDb(); const h=(d.homework||[]).find(x=>x.id===id); if(h) Object.assign(h,patch); demoSave(d); return; }
@@ -232,7 +251,7 @@ async function renderStudentDetail(s,nameOf){
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
   const canEdit = me.role==="admin"||me.role==="teacher";
-  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -277,6 +296,46 @@ async function renderStudentDetail(s,nameOf){
       ${canEdit?`<button class="btn small gold" data-add-unit="${esc(grp)}|${ui}">${t().addToStudent}: ${esc(unit)}</button>`:""}`).join("")}
       </div>`).join("");
   }
+  if(currentTab==="board"){
+    const allVideos=[...STARTER_VIDEOS.map(([title,url],i)=>({id:"starter"+i,title,url})),...(d.videos||[])];
+    body=`<div class="card" style="margin-bottom:14px"><h3>${t().board}</h3><p class="muted">${canEdit?t().boardHint:t().boardReadOnly}</p>
+    ${canEdit?`<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
+      ${[["pen",t().pen],["eraser",t().eraser],["line",t().line],["rect",t().rect],["circle",t().circle]].map(([k,label])=>`<button class="btn small ${k==="pen"?"gold":"outline"}" data-tool="${k}">${label}</button>`).join("")}
+      <label style="display:flex;align-items:center;gap:6px">${t().color} <input type="color" id="boardColor" value="#14532d" style="width:44px;height:34px;padding:2px"></label>
+      <label style="display:flex;align-items:center;gap:6px">${t().brush} <input type="range" id="boardSize" min="2" max="18" value="4"></label>
+      <button class="btn small outline" id="boardUndo">${t().undo}</button>
+      <button class="btn small outline" id="boardClear">${t().clearBoard}</button></div>`:""}
+    <canvas id="whiteboard" width="1200" height="700" style="width:100%;height:auto;background:#fff;border:2px solid var(--gold,#c9a227);border-radius:12px;touch-action:none"></canvas></div>
+    <div class="card"><h3>${t().videoLibrary}</h3>
+    <div id="videoPlayer" style="margin-bottom:12px"></div>
+    ${allVideos.map(v=>`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span>${esc(v.title)}</span>
+      <button class="btn small gold" data-play-video="${esc(v.url)}">${t().play}</button></div>`).join("")}
+    ${canEdit?`<form id="videoForm" class="form" style="margin-top:14px"><h4 class="wide">${t().addVideo}</h4>
+      <label><span>${t().videoTitle}</span><input name="title" required></label>
+      <label><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" required></label>
+      <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="videoError"></span></div></form>`:""}
+    </div>`;
+  }
+  if(currentTab==="materials"){
+    const kindLabel={text:t().matText,pdf:t().matPdf,image:t().matImage,video:t().matVideo,link:t().matLink};
+    body=(canEdit?`<form id="materialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().designCurriculum}</h3>
+      <label><span>${t().title}</span><input name="title" required></label>
+      <label><span>${t().role}</span><select name="kind" id="matKind">
+        <option value="text">${t().matText}</option><option value="pdf">${t().matPdf}</option>
+        <option value="image">${t().matImage}</option><option value="video">${t().matVideo}</option>
+        <option value="link">${t().matLink}</option></select></label>
+      <label class="wide" data-mat="text"><span>${t().matBody}</span><textarea name="body" rows="6" style="width:100%"></textarea></label>
+      <label class="wide hidden" data-mat="file"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*"></label>
+      <label class="wide hidden" data-mat="url"><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://…"></label>
+      <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="matError"></span></div></form>`:"")
+    +((d.materials||[]).length?[...d.materials].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(m=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
+      ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
+      ${m.kind==="video"&&ytId(m.url)?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}?rel=0" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`:""}
+      ${m.kind==="link"&&m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
+      ${(m.kind==="pdf"||m.kind==="image")?`<button class="btn small gold" data-open-material="${m.id}">${t().openMaterial}</button><div id="matView-${m.id}" style="margin-top:10px"></div>`:""}
+      </div>`).join(""):`<p class="muted">${t().noData}</p>`);
+  }
   if(currentTab==="lessons"){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     body=(canEdit?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
@@ -293,7 +352,7 @@ async function renderStudentDetail(s,nameOf){
       ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
-  if(canEdit && !["overview","lessons","homework","level","library"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
+  if(canEdit && !["overview","lessons","homework","level","library","board","materials"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
     <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
     ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
     ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
@@ -361,6 +420,79 @@ async function renderStudentDetail(s,nameOf){
     try{ let sort=d.curriculum.length;
       for(const lesson of unit[1]) await addRow("curriculum_items",{student_id:s.id,title:`${unit[0]}: ${lesson}`,status:"pending",sort:sort++});
       b.textContent=t().added; }catch(err){ alert(err.message); b.disabled=false; } });
+  if(currentTab==="board"){
+    const canvas=$("#whiteboard"), ctx=canvas.getContext("2d");
+    let strokes=Array.isArray(d.board?.strokes)?[...d.board.strokes]:[];
+    let tool="pen", drawing=null, saveTimer=null;
+    const drawStroke=st=>{ ctx.strokeStyle=st.color; ctx.lineWidth=st.width; ctx.lineCap="round"; ctx.lineJoin="round";
+      ctx.beginPath();
+      if(st.tool==="line"){ ctx.moveTo(st.x1*canvas.width,st.y1*canvas.height); ctx.lineTo(st.x2*canvas.width,st.y2*canvas.height); ctx.stroke(); }
+      else if(st.tool==="rect"){ ctx.strokeRect(st.x1*canvas.width,st.y1*canvas.height,(st.x2-st.x1)*canvas.width,(st.y2-st.y1)*canvas.height); }
+      else if(st.tool==="circle"){ ctx.ellipse((st.x1+st.x2)/2*canvas.width,(st.y1+st.y2)/2*canvas.height,Math.abs(st.x2-st.x1)*canvas.width/2,Math.abs(st.y2-st.y1)*canvas.height/2,0,0,Math.PI*2); ctx.stroke(); }
+      else { st.points.forEach(([x,y],i)=>i?ctx.lineTo(x*canvas.width,y*canvas.height):ctx.moveTo(x*canvas.width,y*canvas.height)); ctx.stroke(); } };
+    const redraw=()=>{ ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height); strokes.forEach(drawStroke); if(drawing) drawStroke(drawing); };
+    redraw();
+    const queueSave=()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>saveBoard(s.id,strokes).catch(()=>{}),600); };
+    if(canEdit){
+      box.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{ tool=b.dataset.tool;
+        box.querySelectorAll("[data-tool]").forEach(x=>x.className="btn small "+(x===b?"gold":"outline")); });
+      const pos=e=>{ const r=canvas.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+      canvas.onpointerdown=e=>{ canvas.setPointerCapture(e.pointerId); const [x,y]=pos(e);
+        const color=tool==="eraser"?"#ffffff":$("#boardColor").value;
+        const width=Number($("#boardSize").value)*(tool==="eraser"?4:1);
+        drawing=["line","rect","circle"].includes(tool)?{tool,color,width,x1:x,y1:y,x2:x,y2:y}:{tool,color,width,points:[[x,y]]}; redraw(); };
+      canvas.onpointermove=e=>{ if(!drawing) return; const [x,y]=pos(e);
+        if(drawing.points) drawing.points.push([x,y]); else { drawing.x2=x; drawing.y2=y; } redraw(); };
+      canvas.onpointerup=()=>{ if(!drawing) return; strokes.push(drawing); drawing=null; redraw(); queueSave(); };
+      $("#boardUndo").onclick=()=>{ strokes.pop(); redraw(); queueSave(); };
+      $("#boardClear").onclick=()=>{ strokes=[]; redraw(); queueSave(); };
+    } else {
+      clearInterval(window._boardPoll);
+      window._boardPoll=setInterval(async()=>{ if(currentTab!=="board"||selectedStudent!==s.id){clearInterval(window._boardPoll);return;}
+        const fresh=await fetchBoard(s.id); const next=Array.isArray(fresh.strokes)?fresh.strokes:[];
+        if(JSON.stringify(next)!==JSON.stringify(strokes)){ strokes=next; redraw(); } },4000);
+    }
+    box.querySelectorAll("[data-play-video]").forEach(b=>b.onclick=()=>{
+      const id=ytId(b.dataset.playVideo); if(!id) return;
+      $("#videoPlayer").innerHTML=`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="video" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`;
+      $("#videoPlayer").scrollIntoView({behavior:"smooth"}); });
+    const vf=$("#videoForm");
+    if(vf) vf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(vf);
+      if(!ytId(f.get("url"))){ $("#videoError").textContent=t().ytInvalid; return; }
+      try{ await addRow("lesson_videos",{student_id:s.id,title:f.get("title"),url:String(f.get("url")).trim()}); renderStudentDetail(s,nameOf); }
+      catch(err){ $("#videoError").textContent=err.message; } };
+  }
+  if(currentTab==="materials"){
+    const kindSel=$("#matKind");
+    if(kindSel){ const sync=()=>{ const k=kindSel.value;
+      document.querySelectorAll("[data-mat]").forEach(el=>el.classList.toggle("hidden",
+        !(el.dataset.mat===k||(el.dataset.mat==="file"&&(k==="pdf"||k==="image"))||(el.dataset.mat==="url"&&(k==="video"||k==="link"))))); };
+      kindSel.onchange=sync; sync(); }
+    const mf2=$("#materialForm");
+    if(mf2) mf2.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf2); const kind=f.get("kind");
+      try{
+        let filePath=null; const file=f.get("file");
+        if((kind==="pdf"||kind==="image")&&file&&file.size){
+          if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
+          if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
+          filePath=`${s.id}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+          const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
+          if(upErr) throw upErr;
+        }
+        if(kind==="video"&&!ytId(f.get("url"))) throw new Error(t().ytInvalid);
+        await addRow("lesson_materials",{student_id:s.id,title:f.get("title"),kind,
+          body:kind==="text"?f.get("body"):null,url:(kind==="video"||kind==="link")?String(f.get("url")||"").trim():null,file_path:filePath});
+        renderStudentDetail(s,nameOf);
+      }catch(err){ $("#matError").textContent=err.message; } };
+    box.querySelectorAll("[data-open-material]").forEach(b=>b.onclick=async()=>{
+      const m=(d.materials||[]).find(x=>x.id===b.dataset.openMaterial); if(!m||!m.file_path) return;
+      const {data,error}=await sb.storage.from("materials").createSignedUrl(m.file_path,3600);
+      if(error){ alert(error.message); return; }
+      $("#matView-"+m.id).innerHTML=m.kind==="image"
+        ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
+          <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+  }
   clearTimeout(window._lessonPoll);
   if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
   box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
