@@ -1044,7 +1044,7 @@ function wireAdmin(){
     form.full_name.value=r.name||""; form.age.value=r.age||""; form.country.value=r.country||""; form.phone.value=r.phone||"";
     if(r.course) form.course.value=r.course;
     form.username.value=(r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,15)||"student";
-    form.scrollIntoView({behavior:"smooth"}); }catch(_){} });
+    form.scrollIntoView({behavior:"smooth"}); alert(lang==="ar"?"اتملت بيانات الطالب في نموذج إنشاء الحساب ✅ راجعها واضغط إنشاء":"Student details filled in the create form ✅ Review and press Create"); }catch(_){} });
   document.querySelectorAll("[data-activate-student]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===b.dataset.activateStudent); if(st) st.status="active"; demoSave(d); }
       else { const {error}=await sb.from("students").update({status:"active"}).eq("id",b.dataset.activateStudent); if(error) throw error; }
@@ -1115,7 +1115,8 @@ async function saveTrial(){ const f=new FormData($("#trialForm"));
   if(DEMO){ const d=demoDb(); d.trials.unshift({id:"t"+Date.now(),...row,created_at:new Date().toISOString()}); demoSave(d); }
   else { try{ await sb.from("trial_requests").insert(row); }catch{} }
   $("#trialNote").textContent=t().trialSaved; }
-$("#trialForm").onsubmit=async e=>{ e.preventDefault(); await saveTrial();
+let trialSending=false;
+$("#trialForm").onsubmit=async e=>{ e.preventDefault(); if(trialSending) return; trialSending=true; await saveTrial();
   window.open(`https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(trialText())}`,"_blank"); };
 $("#trialEmail").onclick=async()=>{ await saveTrial();
   location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent("Free trial class")}&body=${encodeURIComponent(trialText())}`; };
