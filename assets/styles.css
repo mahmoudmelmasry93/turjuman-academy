@@ -128,3 +128,5 @@ footer{background:linear-gradient(135deg,#173A5E,#14532D)}
 [data-home-nav]:active{transform:translateY(5px);box-shadow:0 1px 0 #14532D,0 4px 10px rgba(20,83,45,.25)!important}
 [data-home-nav].active,[data-admin-nav].active{background:linear-gradient(135deg,#C9A227,#A8861B)!important;color:#173A5E!important;border-color:#14532D!important}
 [data-home-nav].active strong{color:#173A5E}
+button:active,.btn:active{transform:translateY(3px)!important;filter:brightness(1.25)}
+[data-home-nav].active,[data-admin-nav].active,.btn.active{background:#C9A227!important;background-image:none!important;color:#173A5E!important}
