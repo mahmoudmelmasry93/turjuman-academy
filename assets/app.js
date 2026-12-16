@@ -20,7 +20,7 @@ portalsTitle:"One link, four portals",portalsLead:"Administration creates every 
 trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Preferred days & times",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
 loginTitle:"Sign in to your portal",addMaterial:"Add teaching material",linkTeacher:"Link to teacher",startLessonBtn:"Start lesson",coupon:"Discount coupon (optional)",referral:"Referred by a friend? (name, optional)",teachersTitle:"Our teachers",teachersLead:"Qualified male and female Qur'an teachers for children and adults. Choose a male or female teacher in your free trial form, and we assign the right teacher for your level and timezone.",teacherMale:"Male teachers",teacherMaleText:"For boys and adult men: Noorani Qaida, Tajweed, memorization and Ijazah paths.",teacherFemale:"Female teachers",teacherFemaleText:"For girls and women: gentle one-to-one classes at times that suit your family.",teacherJoin:"Teach with us",teacherJoinText:"Are you a qualified Qur'an teacher?",testimonialsTitle:"Student reviews",testimonialsLead:"Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.",faqTitle:"Frequently asked questions",faq1q:"How does the free trial work?",faq1a:"Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.",faq2q:"Can I choose a male or female teacher?",faq2a:"Yes. Tell us your preference in the form and we assign accordingly.",faq3q:"What ages do you teach?",faq3a:"Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.",faq4q:"How do I pay?",faq4a:"Monthly plans by secure payment link (PayPal / card) or bank transfer. Send the receipt on WhatsApp and your classes are activated.",faq5q:"Can I reschedule a class?",faq5a:"Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.",faq6q:"Which timezones do you cover?",faq6a:"Europe, the Americas and worldwide. Tell us your city and preferred times in the form.",blogTitle:"Learning articles",joinEarly:"Teacher can join 5 minutes early; the class starts on time.",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
-footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
+readerTitle:"Read, listen & repeat — Qur'an reader",readerLead:"Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.",surahLabel:"Surah",toggleTrans:"Show / hide translation",toggleTranslit:"Show / hide transliteration",speedLabel:"Speed",slowSpeed:"Slow 0.6x",normalSpeed:"Normal",repeatLabel:"Repeat verse",readerCard1t:"1 · Letters & makharij",readerCard1d:"Arabic letters, their shapes and articulation points, with clear audio for every letter and vowel.",readerCard2t:"2 · Tajweed basics",readerCard2d:"Practical rules with visual examples: madd, ghunnah, izhar and idgham — taught step by step in English.",readerCard3t:"3 · Memorization & review",readerCard3d:"Repeat any verse many times, follow your progress, and review with your teacher in live Zoom or Google Meet lessons.",quickPractice:"Quick practice",whichLetter:"Which letter is this?",loadingVerses:"Loading verses…",loadVersesError:"Could not load verses. Check your connection and try again.",listenRepeat:"▶ Listen & repeat",memorizedLabel:"✓ Memorized",markMemorized:"Mark memorized",versesWord:"verses",surahWord:"Surah",pressPlay:"Press the play button in the audio player below the verses",footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
 why:[["Personal teacher","One-to-one live lessons at times that suit your timezone."],["Clear curriculum","A step-by-step plan for your age group, with tests and revision built in."],["Parents can follow","Attendance, test results and progress are visible in the parent portal."]],
 courseList:[["Noorani Qaida","Arabic letters and sounds from zero — the foundation of reading."],["Recitation & Tajweed","Read the Qur'an correctly with the rules of Tajweed."],["Memorization & Revision","Memorize with a steady plan and structured revision."],["Ijazah with Sanad","Advanced recitation certification path for qualified students."],["Qur'anic Arabic","Understand the words of the Qur'an as you read."],["Qur'an for Children","Gentle, fun lessons designed for young learners."],["Islamic Basics","Prayer, duas, manners and seerah for new Muslims and children."],["Arabic Language","Speak, read and understand Arabic step by step."]],
 ageList:[["4–6","Little learners: letters, sounds and short surahs."],["7–9","Reading foundations and first memorization."],["10–12","Fluent reading, Tajweed basics and memorization."],["13–17","Teens: recitation, memorization and understanding."],["18+","Adults and new Muslims, from zero to fluency."]],
@@ -47,7 +47,7 @@ portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدا
 trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"الأيام والأوقات المفضلة",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
 loginTitle:"الدخول إلى بوابتك",addMaterial:"إضافة مادة تدريس",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. اختر معلمًا أو معلمة في فورم الحصة التجريبية، ونحن نسند لك المعلم المناسب لمستواك وتوقيتك.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ الفورم، نتواصل معك واتساب أو إيميل، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"هل أقدر أختار معلم أو معلمة؟",faq2a:"نعم، اكتب تفضيلك في الفورم ونسند لك حسبه.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية برابط دفع آمن (PayPal / بطاقة) أو تحويل بنكي. ابعت الإيصال واتساب وتتفعل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب مدينتك وأوقاتك المفضلة في الفورم.",blogTitle:"مقالات تعليمية",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
-footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
+readerTitle:"اقرأ واستمع وكرر — قارئ القرآن",readerLead:"نص قرآني واضح مع المعنى بالإنجليزية والنطق مكتوبًا للمبتدئين. استمع وكرر كل آية، وتعلّم قراءة الحروف العربية بنفسك خطوة بخطوة.",surahLabel:"السورة",toggleTrans:"إظهار / إخفاء الترجمة",toggleTranslit:"إظهار / إخفاء النطق",speedLabel:"السرعة",slowSpeed:"بطيئة 0.6x",normalSpeed:"عادية",repeatLabel:"تكرار الآية",readerCard1t:"١ · الحروف والمخارج",readerCard1d:"الحروف العربية وأشكالها ومخارجها، مع صوت واضح لكل حرف وحركة.",readerCard2t:"٢ · أساسيات التجويد",readerCard2d:"أحكام عملية بأمثلة مصورة: المد والغنة والإظهار والإدغام — خطوة بخطوة.",readerCard3t:"٣ · الحفظ والمراجعة",readerCard3d:"كرر أي آية مرات كثيرة، وتابع تقدمك، وراجع مع معلمك في حصص مباشرة على Zoom أو Google Meet.",quickPractice:"تدريب سريع",whichLetter:"ما هذا الحرف؟",loadingVerses:"جارٍ تحميل الآيات…",loadVersesError:"تعذّر تحميل الآيات. تحقق من الاتصال وحاول مرة أخرى.",listenRepeat:"▶ استمع وكرر",memorizedLabel:"✓ محفوظة",markMemorized:"علّمها محفوظة",versesWord:"آية",surahWord:"سورة",pressPlay:"اضغط زر التشغيل في مشغل الصوت أسفل الآيات",footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
 why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
 courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."],["أساسيات الإسلام","الصلاة والأذكار والآداب والسيرة للمسلمين الجدد والأطفال."],["اللغة العربية","تحدث واقرأ وافهم العربية خطوة بخطوة."]],
 ageList:[["4–6","الصغار: حروف وأصوات وقصار السور."],["7–9","أساسيات القراءة وأول الحفظ."],["10–12","قراءة بطلاقة وأساسيات تجويد وحفظ."],["13–17","المراهقون: تلاوة وحفظ وفهم."],["18+","الكبار والمسلمون الجدد من الصفر للإتقان."]],
@@ -174,8 +174,8 @@ function applyLang(){
   $("#demoHint").textContent = DEMO ? t().demoHint : "";
   localStorage.setItem("turjuman-lang",lang); translateHardcoded();
 }
-$("#langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); if(me) renderPortal(); };
-const langSel=$("#langSelect"); if(langSel){ langSel.value=lang; langSel.onchange=()=>{ lang=langSel.value; applyLang(); if(me) renderPortal(); }; }
+$("#langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); if(me) renderPortal(); if(document.getElementById("readerSurah")) loadSurahList(); };
+const langSel=$("#langSelect"); if(langSel){ langSel.value=lang; langSel.onchange=()=>{ lang=langSel.value; applyLang(); if(me) renderPortal(); if(document.getElementById("readerSurah")) loadSurahList(); }; }
 
 /* ---------- demo data ---------- */
 const DEMO_KEY="turjuman-demo-v1";
@@ -1127,9 +1127,9 @@ $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData
     if(!DEMO){ const {error}=await sb.from("subscription_requests").insert({
       name:f.get("name"),email:f.get("email"),whatsapp:f.get("whatsapp"),country:f.get("country"),
       course:f.get("course"),plan:f.get("plan")+(f.get("coupon")?` | coupon:${f.get("coupon")}`:"")+(f.get("referral")?` | referral:${f.get("referral")}`:""),teacher_gender:f.get("teacher_gender")||"any"}); if(error) throw error; }
-    const link=SITE_SETTINGS.payment_link, bank=SITE_SETTINGS.bank_details;
+    let link=SITE_SETTINGS.payment_link; const bank=SITE_SETTINGS.bank_details; const amt=(String(f.get("plan")||"").match(/\$(\d+(?:\.\d+)?)/)||[])[1]; if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
     note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br>
-      ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}</a><br><br>`:""}
+      ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}${amt?" $"+esc(amt):""}</a><br><br>`:""}
       ${bank?`<span>${t().payBank}</span><pre dir="ltr" style="white-space:pre-wrap">${esc(bank)}</pre>`:""}
       <span>${t().payReceipt}</span><br>
       <a class="btn outline" href="https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent("Subscription: "+f.get("name")+" — "+f.get("plan"))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
@@ -1164,19 +1164,19 @@ async function loadSurahList(){
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   try{
     const r=await fetch("https://api.alquran.cloud/v1/surah"); const j=await r.json();
-    sel.innerHTML=j.data.map(x=>`<option value="${x.number}">${x.number}. ${x.englishName} (${x.numberOfAyahs} verses)</option>`).join("");
-  }catch(e){ sel.innerHTML=[1,112,113,114].map(n=>`<option value="${n}">Surah ${n}</option>`).join(""); }
+    sel.innerHTML=j.data.map(x=>`<option value="${x.number}">${x.number}. ${lang==="ar"?x.name:x.englishName} (${x.numberOfAyahs} ${t().versesWord})</option>`).join("");
+  }catch(e){ sel.innerHTML=[1,112,113,114].map(n=>`<option value="${n}">${t().surahWord} ${n}</option>`).join(""); }
   sel.value=localStorage.getItem("turjuman-surah")||"1";
   sel.onchange=()=>{localStorage.setItem("turjuman-surah",sel.value);loadReader();};
   loadReader();
 }
 async function loadReader(){
   const sel=document.getElementById("readerSurah"); const box=document.getElementById("readerVerses");
-  box.innerHTML='<p class="muted">Loading verses…</p>';
+  box.innerHTML=`<p class="muted">${t().loadingVerses}</p>`;
   try{
     const r=await fetch(`https://api.alquran.cloud/v1/surah/${sel.value}/editions/quran-uthmani,en.sahih,en.transliteration,ar.alafasy`);
     const j=await r.json(); readerData=j.data; renderReader();
-  }catch(e){ box.innerHTML='<p class="error">Could not load verses. Check your connection and try again.</p>'; }
+  }catch(e){ box.innerHTML=`<p class="error">${t().loadVersesError}</p>`; }
 }
 function renderReader(){
   if(!readerData) return;
@@ -1189,8 +1189,8 @@ function renderReader(){
       ${showTranslit?`<p class="muted"><em>${tl.ayahs[i].text}</em></p>`:""}
       ${showTrans?`<p>${tr.ayahs[i].text}</p>`:""}
       <div class="row">
-      <button class="btn gold small" type="button" onclick="playVerse(${i})">▶ Listen &amp; repeat</button>
-      <button class="btn small" type="button" onclick="toggleMemorized('${key}')">${mem[key]?"✓ Memorized":"Mark memorized"}</button>
+      <button class="btn gold small" type="button" onclick="playVerse(${i})">${t().listenRepeat}</button>
+      <button class="btn small" type="button" onclick="toggleMemorized('${key}')">${mem[key]?t().memorizedLabel:t().markMemorized}</button>
       </div></div>`;}).join("");
 }
 window.toggleMemorized=async key=>{
@@ -1207,7 +1207,7 @@ window.playVerse=i=>{
   const sn=String(readerData[0].number).padStart(3,"0"), an=String(i+1).padStart(3,"0"); audio.src=`https://everyayah.com/data/Alafasy_128kbps/${sn}${an}.mp3`; audio.onerror=()=>{audio.src=readerData[3].ayahs[i].audio;audio.load();audio.play().catch(()=>{});};
   audio.playbackRate=Number(document.getElementById("readerSpeed").value||1);
   audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
-  audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert("اضغط زر التشغيل في مشغل الصوت أسفل الآيات"); });
+  audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
   if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
