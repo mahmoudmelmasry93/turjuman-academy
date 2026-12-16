@@ -225,7 +225,7 @@ async function restoreSession(){
 }
 let SITE_SETTINGS={};
 function joinLabel(url){ return /zoom\.us/i.test(url||"")?t().joinZoom:/meet\.google\.com/i.test(url||"")?t().joinMeet:/meet\.jit\.si/i.test(url||"")?"دخول غرفة الحصة":t().joinLesson; }
-function autoRoomUrl(){ const r=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); return "https://meet.jit.si/Turjuman-"+r; }
+function autoRoomUrl(){ const r=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4); return "https://talky.io/Turjuman-"+r; }
 function planList(){ const raw=SITE_SETTINGS.plans||"";
   const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
   return list.length?list:(lang==="ar"
@@ -1227,7 +1227,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(jr&&(!jr.value||jr.value==="turjuman-lesson")) jr.value=privateRoom();
   if(jb) jb.onclick=()=>{let r=(jr.value||"").replace(/[^a-zA-Z0-9-]/g,"-").replace(/^-+|-+$/g,"");
     if(!r||r==="turjuman-lesson"){r=privateRoom();jr.value=r;}
-    window.open("https://meet.jit.si/"+r,"_blank");};
+    window.open("https://talky.io/"+r,"_blank");};
   const phrases=["Repeat the verse slowly.","Watch the kasrah (short i sound).","Excellent, may Allah bless you.","Listen to the reciter and repeat.","Slow down a little and read clearly."];
   const pr=document.getElementById("phraseRow");
   if(pr) pr.innerHTML=phrases.map(x=>`<button class="btn small phrase" type="button">${x}</button>`).join("");
