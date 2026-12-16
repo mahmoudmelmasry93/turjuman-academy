@@ -805,7 +805,7 @@ function followUpHtml(users,students,an){
       <p><strong>${t().teacherRating}: ${avg} ${stars}</strong> <span class="muted">(${rs.length} ${t().ratingsCount})</span></p>
       <p>${t().studentsWith} (${mine.length}): ${mine.map(x=>esc(x.full_name)).join("، ")||"—"}</p>
       <p>${t().lessonsDone}: ${ended} · ${t().lessonsCancelled}: ${cancelled} · مجدولة: ${ls.filter(l=>l.status==="scheduled").length}</p>
-      ${ls.filter(l=>l.status==="scheduled"||l.status==="live").sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,3).map(l=>`<p>📅 ${esc(students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(fmtDT(l.starts_at))}${l.meet_url?` · <a href="${esc(l.meet_url)}" target="_blank" rel="noopener">رابط الحصة</a>`:""}</p>`).join("")}
+      ${ls.filter(l=>l.status==="scheduled"||l.status==="live").sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,5).map(l=>`<p>${l.status==="live"?"🔴 شغالة الآن":"📅 مجدولة"} · ${esc(students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(fmtDT(l.starts_at))}${l.meet_url?` · <a href="${esc(l.meet_url)}" target="_blank" rel="noopener">رابط الحصة</a>`:""}${l.status==="live"?` <button type="button" class="btn small outline" data-end-lesson-admin="${l.id}" data-student-id="${l.student_id}" data-student-status="${esc(students.find(x=>x.id===l.student_id)?.status||"")}">إنهاء الحصة</button>`:""}</p>`).join("")}
       <p>${t().commitment}: ${commit}%</p>${bar(commit)}
       <p>${t().hwRate}: ${hwPct}%</p>${bar(hwPct)}
       <p>${t().avgProgress}: ${prog}%</p>${bar(prog)}
@@ -985,6 +985,11 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     ${a.cv_path?`<button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
 function wireAdmin(){
+  document.querySelectorAll("[data-end-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ await updateLesson(b.dataset.endLessonAdmin,{status:"ended",ended_at:new Date().toISOString()});
+      if(b.dataset.studentStatus==="trial"&&!DEMO){ const {error}=await sb.rpc("mark_trial_attended",{sid:b.dataset.studentId}); if(error) throw error; }
+      renderPortal();
+    }catch(err){ alert("تعذّر إنهاء الحصة: "+err.message); b.disabled=false; } });
   const roleSel=$("#roleSel");
   const sync=()=>document.querySelectorAll(".student-only").forEach(el=>el.classList.toggle("hidden",roleSel.value!=="student"));
   roleSel.onchange=sync; sync();
