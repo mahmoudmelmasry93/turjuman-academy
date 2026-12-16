@@ -58,3 +58,37 @@ footer a{color:var(--gold)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.form{grid-template-columns:1fr}.nav{display:none}}
 
 h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:-.01em}
+
+/* Visual identity refresh 2026-12-16 — emerald & gold, arch motif */
+.hero{background:linear-gradient(135deg,var(--deep) 0%,var(--emerald) 55%,var(--emerald2) 100%);color:#f7f4ec;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 88% -10%,#d4af7233,transparent 60%),radial-gradient(500px 300px at -10% 110%,#d4af7222,transparent 60%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{color:#fffdf7}
+.hero .lead{color:#e9e2cb}
+.hero .eyebrow{color:var(--gold)}
+.hero .verse{color:var(--gold)}
+.hero .btn.outline{color:#f7f4ec;border-color:var(--gold)}
+.hero #portalButtons .btn{background:#ffffff14;color:#fffdf7;border-color:#d4af7288;backdrop-filter:blur(4px)}
+.hero #portalButtons .btn:hover{background:#d4af7233}
+.hero-card{background:transparent;border:none;box-shadow:none;padding:0!important}
+.hero-card img{border:3px solid var(--gold);border-radius:180px 180px 22px 22px!important;box-shadow:0 24px 60px #00000055;aspect-ratio:4/4.4;object-fit:cover}
+.hero-card h2{color:#fffdf7}
+.hero-card .muted{color:#e9e2cb}
+.benefits{padding:52px 6vw;background:var(--cream)}
+.benefits h2,.steps h2{text-align:center;color:var(--deep);font-size:clamp(24px,3.4vw,36px);margin:0 0 8px}
+.benefits .sub,.steps .sub{text-align:center;color:var(--muted);max-width:62ch;margin:0 auto 28px}
+.benefit-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 6px 24px #04382a14;transition:transform .25s,box-shadow .25s}
+.benefit-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px #04382a26}
+.benefit-card img{width:100%;aspect-ratio:4/2.6;object-fit:cover;display:block}
+.benefit-card div{padding:20px}
+.benefit-card h3{margin:.1em 0 .4em;color:var(--emerald);font-size:20px}
+.benefit-card p{margin:0;color:var(--muted)}
+.steps{padding:52px 6vw;background:linear-gradient(160deg,#efe9da,var(--cream))}
+.step-card{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 20px;box-shadow:0 6px 24px #04382a12}
+.step-num{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#241a02;background:linear-gradient(180deg,var(--gold),var(--gold2));border:3px solid #fffdf7;box-shadow:0 8px 20px #b8934f55}
+.step-card h3{margin:.1em 0 .4em;color:var(--emerald)}
+.step-card p{margin:0;color:var(--muted)}
+.section h2::after{content:"";display:block;width:72px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold2));margin-top:10px}
+.benefits h2::after,.steps h2::after{margin-inline:auto}
+.card{border-radius:18px}
+.topbar{background:#fffdf7ee;backdrop-filter:blur(8px)}
