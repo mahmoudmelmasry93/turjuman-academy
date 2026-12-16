@@ -1339,3 +1339,15 @@ document.addEventListener("DOMContentLoaded",()=>{
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-teacher-tab]"); if(!b) return;
   document.querySelectorAll("[data-teacher-tab]").forEach(x=>x.classList.toggle("gold",x===b));
   const box=document.getElementById("teacherTabList"); if(box) box.innerHTML=b.dataset.teacherTab==="trial"?(window.__trialHtml||box.innerHTML):(window.__mainHtml||box.innerHTML); });
+
+document.addEventListener("DOMContentLoaded",()=>{
+  if(document.getElementById("shareAcademyBtn")) return;
+  const b=document.createElement("button"); b.id="shareAcademyBtn"; b.type="button";
+  b.textContent=lang==="ar"?"🔗 شارك الأكاديمية":"🔗 Share the Academy";
+  b.style.cssText="position:fixed;bottom:18px;inset-inline-end:18px;z-index:999;padding:13px 20px;border-radius:999px;border:2px solid #C9A227;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;font-size:16px;font-weight:700;box-shadow:0 8px 20px rgba(20,83,45,.35);cursor:pointer";
+  b.onclick=async()=>{ const url="https://turjuman-academy.pages.dev/";
+    const data={title:"Turjuman Al-Quran Academy",text:lang==="ar"?"أكاديمية ترجمان القرآن — تعليم القرآن لغير الناطقين بالعربية، أول حصة تجريبية مجانية":"Turjuman Al-Quran Academy — Qur'an classes for non-Arabic speakers, first trial class free",url};
+    if(navigator.share){ try{ await navigator.share(data); }catch(_){} }
+    else{ try{ await navigator.clipboard.writeText(url); b.textContent=lang==="ar"?"✅ اتنسخ الرابط":"✅ Link copied"; setTimeout(()=>b.textContent=lang==="ar"?"🔗 شارك الأكاديمية":"🔗 Share the Academy",2000); }catch(_){ prompt("Copy:",url); } } };
+  document.body.appendChild(b);
+});
