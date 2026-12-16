@@ -60,7 +60,7 @@ footer a{color:var(--gold)}
 h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:-.01em}
 
 /* Visual identity refresh 2026-12-16 — emerald & gold, arch motif */
-.hero{background:linear-gradient(135deg,#2A5A86 0%,#1E6B4F 55%,#2E8B67 100%);color:#f7f4ec;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#3E7CB1 0%,#2E8B67 55%,#43A97C 100%);color:#f7f4ec;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 88% -10%,#d4af7233,transparent 60%),radial-gradient(500px 300px at -10% 110%,#d4af7222,transparent 60%);pointer-events:none}
 .hero>*{position:relative}
 .hero h1{color:#fffdf7}
@@ -106,3 +106,13 @@ h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;l
 .tab.active{background:var(--deep)}
 footer{background:linear-gradient(135deg,#173A5E,#14532D)}
 .hero-card img{border-color:var(--gold)}
+
+.step-img{width:100%;height:200px;object-fit:cover;border-radius:14px;margin-bottom:14px;border:2px solid var(--gold)}
+#homeNavGrid .card{color:var(--deep)}
+
+.admin-menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-menu .btn{width:100%;min-height:64px;border-radius:16px;font-size:17px;justify-content:center;text-align:center;line-height:1.35;box-shadow:0 4px 14px rgba(23,58,94,.12)}
+.admin-menu .btn:nth-child(odd){background:linear-gradient(135deg,#1E6B4F,#14532D);color:#fff;border-color:#14532D}
+.admin-menu .btn:nth-child(even){background:linear-gradient(135deg,#2A5A86,#173A5E);color:#fff;border-color:#173A5E}
+.admin-menu .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+@media(min-width:760px){.admin-menu{grid-template-columns:repeat(3,1fr)}}

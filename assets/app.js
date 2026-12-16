@@ -923,7 +923,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
   </div>`;
   window._templates=TEMPLATES;
-  return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3><div class="row" style="flex-wrap:wrap;gap:8px">
+  return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3><div class="admin-menu">
   ${[["📊 الإحصائيات والمالية","stats"],["👤 إنشاء حسابات","create"],["🎓 طلاب جدد","trials"],["🚫 طلاب تم إحالتهم ولم يشتركوا","notsub"],["👨‍🏫 المعلمون والطلاب","accounts"],["📋 طلبات المعلمين","apps"],["📈 المتابعة","follow"],["⚙️ إعدادات الموقع","settings"],["🗂️ بيانات","data"],["✉️ رسائل جاهزة","tpl"],["🌐 موقعي","guide"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
   </div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
@@ -1308,10 +1308,10 @@ document.addEventListener("click",e=>{
   }
 });
 
-const HOME_NAV=[["🆓","ابدأ حصتك التجريبية","Start your free trial","trial"],["🎓","دوراتنا","Our courses","courses"],["👶","الفئات العمرية","Age groups","ages"],["🧑‍🏫","معلمونا","Our teachers","teachers"],["⭐","لماذا ترجمان؟","Why Turjuman?","why"],["🌿","رؤيتنا","Our vision","vision"],["📖","قارئ القرآن","Qur'an reader","reader"],["🧰","أدوات التلاوة","Recitation tools","tools"],["🚪","بوابات الدخول","Portals","portals"],["💳","اشترك وادفع","Subscribe & pay","subscribe"],["👨‍🏫","قدّم كمعلم","Apply as a teacher","apply-teacher"],["💬","تقييم الطلاب","Student reviews","testimonials"]];
+const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/memorization.webp","دوراتنا","Our courses","courses"],["assets/kids-letters.webp","الفئات العمرية","Age groups","ages"],["assets/teacher-student.webp","معلمونا","Our teachers","teachers"],["assets/logo-square.png","لماذا ترجمان؟","Why Turjuman?","why"],["assets/hero-mushaf-design.webp","رؤيتنا","Our vision","vision"],["assets/hero-mushaf.jpg","قارئ القرآن","Qur'an reader","reader"],["assets/online-lesson.webp","أدوات التلاوة","Recitation tools","tools"],["assets/logo-icon.png","بوابات الدخول","Portals","portals"],["assets/step-progress.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/teacher-student.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/step-progress.webp","تقييم الطلاب","Student reviews","testimonials"]];
 document.addEventListener("DOMContentLoaded",()=>{
   const g=document.getElementById("homeNavGrid"); if(!g) return;
-  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><div style="font-size:44px">${ic}</div><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
   g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(!b) return;
     HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
     const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
