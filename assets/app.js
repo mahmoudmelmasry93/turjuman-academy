@@ -403,7 +403,8 @@ async function renderPortal(){
   if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
   else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
 
-  function wireStudentCards(){ document.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
+  function wireStudentCards(){ document.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async()=>{ if(!confirm((lang==="ar"?"حذف الطالب نهائيًا من الموقع؟ ":"Delete this student permanently? ")+b.dataset.studentName)) return; const {error}=await sb.from("students").delete().eq("id",b.dataset.deleteStudent); if(error){ alert(error.message); return; } alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅"); location.reload(); });
+    document.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
     renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); });
     document.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.startLesson; currentTab="lessons";
       renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
@@ -436,7 +437,8 @@ function studentCards(list,nameOf){
     ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(new Date(next.starts_at).toLocaleString())} · ${esc(next.title||"")}</p>`:""}
     <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
     ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}
-    ${me&&(me.role==="teacher"||me.role==="admin")?`<button class="btn small gold" data-start-lesson="${s.id}">${t().startLessonBtn}</button>`:""}</div>
+    ${me&&(me.role==="teacher"||me.role==="admin")?`<button class="btn small gold" data-start-lesson="${s.id}">${t().startLessonBtn}</button>`:""}
+    ${me&&me.role==="admin"?`<button class="btn small" style="background:#B3261E;color:#fff" data-delete-student="${s.id}" data-student-name="${esc(s.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`:""}</div>
     ${me&&me.role==="teacher"?`<p class="muted small">${t().joinEarly}</p>`:""}
     <div id="linkBox-${s.id}"></div></div>`;}).join("")}</div>`;
 }
