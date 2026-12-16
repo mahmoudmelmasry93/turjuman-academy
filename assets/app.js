@@ -804,7 +804,8 @@ function followUpHtml(users,students,an){
     return `<div class="card"><h3>${esc(tc.full_name)}</h3>
       <p><strong>${t().teacherRating}: ${avg} ${stars}</strong> <span class="muted">(${rs.length} ${t().ratingsCount})</span></p>
       <p>${t().studentsWith} (${mine.length}): ${mine.map(x=>esc(x.full_name)).join("، ")||"—"}</p>
-      <p>${t().lessonsDone}: ${ended} · ${t().lessonsCancelled}: ${cancelled}</p>
+      <p>${t().lessonsDone}: ${ended} · ${t().lessonsCancelled}: ${cancelled} · مجدولة: ${ls.filter(l=>l.status==="scheduled").length}</p>
+      ${ls.filter(l=>l.status==="scheduled"||l.status==="live").sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,3).map(l=>`<p>📅 ${esc(students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(fmtDT(l.starts_at))}${l.meet_url?` · <a href="${esc(l.meet_url)}" target="_blank" rel="noopener">رابط الحصة</a>`:""}</p>`).join("")}
       <p>${t().commitment}: ${commit}%</p>${bar(commit)}
       <p>${t().hwRate}: ${hwPct}%</p>${bar(hwPct)}
       <p>${t().avgProgress}: ${prog}%</p>${bar(prog)}
@@ -1033,7 +1034,8 @@ function wireAdmin(){
       }
       const when=new Date(f.get("starts_at")).toLocaleString();
       const msg=`Assalamu alaikum ${r.name}, your free trial class at Turjuman Al-Quran Academy is confirmed on ${when}.\nWebsite: ${location.origin}${location.pathname}\nUsername: ${username}\nPassword: ${password}\nClass link: ${window.__trialRoom||""}\nSign in from the Students button before your class. Barakallahu feek.`;
-      out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p><div class="row">
+      out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p>
+        <p>موعد الحصة: <strong>${esc(when)}</strong>${window.__trialRoom?` · رابط الحصة: <a href="${esc(window.__trialRoom)}" target="_blank" rel="noopener" dir="ltr">${esc(window.__trialRoom)}</a>`:""}</p><div class="row">
         ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}">${t().sendWa}</a>`:""}
         ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class is confirmed — Turjuman Al-Quran Academy")}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
       </div>`;
