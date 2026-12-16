@@ -374,15 +374,17 @@ async function renderPortal(){
   if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records});
   const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
   if(me.role!=="student"){
-    html+=`<h3>${listTitle}</h3><div class="row" style="margin-bottom:12px">
+    html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
+      <div id="studentsPanel" class="hidden"><div class="row" style="margin-bottom:12px">
       <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
-      <div id="studentList">${studentCards(visible,nameOf)}</div>`;
+      <div id="studentList">${studentCards(visible,nameOf)}</div></div>`;
   }
   html+=`<div id="studentDetail"></div>`;
   box.innerHTML=html;
   if(me.role==="admin") wireAdmin(users);
   const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
   wireStudentCards();
+  const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴"; };
   document.querySelectorAll("[data-student-tab]").forEach(b=>b.onclick=()=>{
     document.querySelectorAll("[data-student-tab]").forEach(x=>x.classList.toggle("gold",x===b));
     const list=b.dataset.studentTab==="trial"?trialSt:mainSt;
