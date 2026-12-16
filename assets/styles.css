@@ -130,5 +130,4 @@ footer{background:linear-gradient(135deg,#173A5E,#14532D)}
 [data-home-nav].active strong{color:#173A5E}
 button:active,.btn:active{transform:translateY(3px)!important;filter:brightness(1.25)}
 [data-home-nav].active,[data-admin-nav].active,.btn.active{background:#C9A227!important;background-image:none!important;color:#173A5E!important}
-.step-card,.card{border:3px solid #C9A227;border-radius:20px;box-shadow:0 6px 0 #14532D,0 12px 24px rgba(20,83,45,.18)}
-.step-card:active,.card:active{transform:translateY(4px);box-shadow:0 2px 0 #14532D}
+button.card,[data-home-nav],[data-admin-nav]{border:3px solid #C9A227!important;border-radius:20px!important;box-shadow:0 6px 0 #14532D,0 12px 24px rgba(20,83,45,.25)!important;cursor:pointer}
