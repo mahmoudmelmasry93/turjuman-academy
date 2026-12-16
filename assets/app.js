@@ -367,7 +367,7 @@ async function renderPortal(){
       <button class="btn gold" data-teacher-tab="materials">${t().addMaterial}</button>
       <button class="btn" data-teacher-tab="homework">${t().homework}</button>
     </div>
-    ${myLessons.length?myLessons.slice(0,5).map(l=>`<p>${esc(nameOf(students.find(x=>x.id===l.student_id)?.profile_id)||students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(new Date(l.starts_at).toLocaleString())}</p>`).join(""):`<p class="muted">${t().noStudentsYet}</p>`}
+    ${myLessons.length?myLessons.slice(0,5).map(l=>`<p>${esc(nameOf(students.find(x=>x.id===l.student_id)?.profile_id)||students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(new Date(l.starts_at).toLocaleString())}</p>`).join(""):`<p class="muted">${lang==="ar"?"لا توجد حصص مجدولة بعد.":"No lessons scheduled yet."}</p>`}
     </div><div id="teacherStandalone"></div>`;
   }
   html+=tabHtml;
@@ -894,7 +894,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const recs=an.records||[];
   const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3>${t().recordsTitle} (${recs.length})</h3>
     ${recs.length?recs.map(r=>`<p><strong>${esc(r.full_name)}</strong> <span class="muted">(${esc(t().roles[r.role]||r.role)})</span><br>
-      ${t().username}: <b dir="ltr">${esc(r.username)}</b> · ${t().password}: <b dir="ltr">${esc(r.password)}</b> · ${t().phone}: <b dir="ltr">${esc(r.phone||"—")}</b>
+      ${t().username}: <b dir="ltr">${esc(r.username)}</b> · ${t().password}: <b dir="ltr">••••••••</b> · ${t().phone}: <b dir="ltr">${esc(r.phone||"—")}</b>
       <button type="button" class="btn small outline" data-copy-rec="${esc(r.full_name)}|${esc(r.username)}|${esc(r.password)}|${esc(r.phone||"")}">${t().copy}</button></p>`).join(""):`<p class="muted">${t().noData}</p>`}
   </div>`;
   const siteUrl=location.origin+location.pathname;
