@@ -226,27 +226,27 @@
   </section>
 
   <section class="section alt" hidden" id="reader">
-    <h2>Read, listen &amp; repeat — Qur'an reader</h2>
-    <p class="lead">Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.</p>
+    <h2 data-i18n="readerTitle">Read, listen &amp; repeat — Qur'an reader</h2>
+    <p class="lead" data-i18n="readerLead">Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.</p>
     <div class="row" style="margin:14px 0">
-      <label>Surah <select id="readerSurah"><option value="fatiha">Al-Fatiha (1)</option><option value="ikhlas">Al-Ikhlas (112)</option><option value="falaq">Al-Falaq (113)</option><option value="nas">An-Nas (114)</option></select></label>
-      <button class="btn small" id="toggleTrans" type="button">Show / hide translation</button>
-      <button class="btn small" id="toggleTranslit" type="button">Show / hide transliteration</button>
+      <label><span data-i18n="surahLabel">Surah</span> <select id="readerSurah"><option value="fatiha">Al-Fatiha (1)</option><option value="ikhlas">Al-Ikhlas (112)</option><option value="falaq">Al-Falaq (113)</option><option value="nas">An-Nas (114)</option></select></label>
+      <button class="btn small" id="toggleTrans" type="button" data-i18n="toggleTrans">Show / hide translation</button>
+      <button class="btn small" id="toggleTranslit" type="button" data-i18n="toggleTranslit">Show / hide transliteration</button>
       <button class="btn small" id="fontMinus" type="button">A-</button>
       <button class="btn small" id="fontPlus" type="button">A+</button>
-      <label>Speed <select id="readerSpeed"><option value="0.6">Slow 0.6x</option><option value="0.8">0.8x</option><option value="1" selected>Normal</option></select></label>
-      <label>Repeat verse <select id="repeatCount"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
+      <label><span data-i18n="speedLabel">Speed</span> <select id="readerSpeed"><option value="0.6" data-i18n="slowSpeed">Slow 0.6x</option><option value="0.8">0.8x</option><option value="1" selected data-i18n="normalSpeed">Normal</option></select></label>
+      <label><span data-i18n="repeatLabel">Repeat verse</span> <select id="repeatCount"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
     </div>
     <div id="readerVerses"></div>
     <audio id="readerAudio" controls style="width:100%;margin-top:12px"></audio>
     <div class="grid3" style="margin-top:22px">
-      <article class="card"><h3>1 · Letters &amp; makharij</h3><p>Arabic letters, their shapes and articulation points, with clear audio for every letter and vowel.</p></article>
-      <article class="card"><h3>2 · Tajweed basics</h3><p>Practical rules with visual examples: madd, ghunnah, izhar and idgham — taught step by step in English.</p></article>
-      <article class="card"><h3>3 · Memorization &amp; review</h3><p>Repeat any verse many times, follow your progress, and review with your teacher in live Zoom or Google Meet lessons.</p></article>
+      <article class="card"><h3 data-i18n="readerCard1t">1 · Letters &amp; makharij</h3><p data-i18n="readerCard1d">Arabic letters, their shapes and articulation points, with clear audio for every letter and vowel.</p></article>
+      <article class="card"><h3 data-i18n="readerCard2t">2 · Tajweed basics</h3><p data-i18n="readerCard2d">Practical rules with visual examples: madd, ghunnah, izhar and idgham — taught step by step in English.</p></article>
+      <article class="card"><h3 data-i18n="readerCard3t">3 · Memorization &amp; review</h3><p data-i18n="readerCard3d">Repeat any verse many times, follow your progress, and review with your teacher in live Zoom or Google Meet lessons.</p></article>
     </div>
     <div class="card" style="margin-top:22px">
-      <h3>Quick practice</h3>
-      <p id="quizQ">Which letter is this? <span style="font-size:34px">ب</span></p>
+      <h3 data-i18n="quickPractice">Quick practice</h3>
+      <p id="quizQ"><span data-i18n="whichLetter">Which letter is this?</span> <span style="font-size:34px">ب</span></p>
       <div class="row" id="quizOpts">
         <button class="btn small quiz-opt" data-ok="1" type="button">Baa (b)</button>
         <button class="btn small quiz-opt" data-ok="0" type="button">Taa (t)</button>
