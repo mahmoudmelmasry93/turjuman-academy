@@ -116,3 +116,11 @@ footer{background:linear-gradient(135deg,#173A5E,#14532D)}
 .admin-menu .btn:nth-child(even){background:linear-gradient(135deg,#2A5A86,#173A5E);color:#fff;border-color:#173A5E}
 .admin-menu .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
 @media(min-width:760px){.admin-menu{grid-template-columns:repeat(3,1fr)}}
+
+.admin-nav-btn{width:100%;padding:15px 14px;font-size:1.05rem;border:2px solid #C9A227;border-radius:14px;color:#F8F3E7;margin-bottom:10px;text-align:start}
+.admin-wide{background:linear-gradient(135deg,#173A5E,#0F2A45);font-size:1.2rem;padding:18px;text-align:center}
+.admin-green{background:linear-gradient(135deg,#14532D,#0E3D21)}
+.admin-navy{background:linear-gradient(135deg,#173A5E,#0F2A45)}
+.admin-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-col-title{text-align:center;color:#5b5340;margin:6px 0 10px}
+@media(max-width:480px){.admin-nav-btn{font-size:.95rem;padding:13px 10px}}

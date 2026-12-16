@@ -927,9 +927,14 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
   </div>`;
   window._templates=TEMPLATES;
-  return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3><div class="admin-menu">
-  ${[["📊 الإحصائيات والمالية","stats"],["👤 إنشاء حسابات","create"],["🎓 طلاب جدد","trials"],["🚫 طلاب تم إحالتهم ولم يشتركوا","notsub"],["👨‍🏫 المعلمون والطلاب","accounts"],["📋 طلبات المعلمين","apps"],["📈 المتابعة","follow"],["⚙️ إعدادات الموقع","settings"],["🗂️ بيانات","data"],["✉️ رسائل جاهزة","tpl"],["🌐 موقعي","guide"]].map(([a,id])=>`<button type="button" class="btn gold" data-admin-nav="${id}">${a}</button>`).join("")}
-  </div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  const ab=(a,id,c)=>`<button type="button" class="btn admin-nav-btn ${c}" data-admin-nav="${id}">${a}</button>`;
+  return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3>
+  ${ab("👤 إنشاء حسابات","create","admin-wide")}
+  <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
+  ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("📋 طلبات المعلمين","apps","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
+  </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
+  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
+  </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
   <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
