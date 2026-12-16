@@ -126,3 +126,5 @@ footer{background:linear-gradient(135deg,#173A5E,#14532D)}
 @media(max-width:480px){.admin-nav-btn{font-size:.95rem;padding:13px 10px}}
 [data-home-nav]{border:3px solid #C9A227!important;border-radius:20px!important;box-shadow:0 6px 0 #14532D,0 12px 24px rgba(20,83,45,.25)!important;background:#FDFBF4!important;transition:transform .12s,box-shadow .12s}
 [data-home-nav]:active{transform:translateY(5px);box-shadow:0 1px 0 #14532D,0 4px 10px rgba(20,83,45,.25)!important}
+[data-home-nav].active,[data-admin-nav].active{background:linear-gradient(135deg,#C9A227,#A8861B)!important;color:#173A5E!important;border-color:#14532D!important}
+[data-home-nav].active strong{color:#173A5E}

@@ -152,6 +152,16 @@ const CURRICULUM_LIBRARY={
 "18+":[["Reading from zero",["Alphabet & sounds","Vowels & joining","Noorani Qaida complete","Reading Al-Fatiha correctly"]],["Tajweed",["Makharij al-huroof","Noon & meem sakinah","Madd & qalqalah","Waqf signs & rules"]],["Memorization",["Juz Amma","Al-Mulk, Al-Kahf, Ya-Sin","Personal memorization plan","Revision & retention"]],["Understanding",["Qur'anic Arabic vocabulary","Tafseer of short surahs","Seerah essentials","Ijazah path for qualified students"]]]};
 
 /* ---------- i18n / public page ---------- */
+
+const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","المعلمون والطلاب":"Teachers & students","طلبات المعلمين":"Teacher applications","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية ترجمان القرآن":"Turjuman Al-Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
+function translateHardcoded(){
+  const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
+  const map=lang==="en"?HARD_I18N:rev;
+  document.querySelectorAll("body *").forEach(el=>{ if(el.children.length) return; const tx=el.textContent.trim();
+    for(const [k,v] of Object.entries(map)){ if(tx===k||tx.endsWith(" "+k)){ el.textContent=tx.replace(k,v); break; } } });
+  const g=document.getElementById("homeNavGrid");
+  if(g&&typeof HOME_NAV!=="undefined") g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+}
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
@@ -162,7 +172,7 @@ function applyLang(){
   $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
   $("#trialCourse").innerHTML=t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("");
   $("#demoHint").textContent = DEMO ? t().demoHint : "";
-  localStorage.setItem("turjuman-lang",lang);
+  localStorage.setItem("turjuman-lang",lang); translateHardcoded();
 }
 $("#langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); if(me) renderPortal(); };
 const langSel=$("#langSelect"); if(langSel){ langSel.value=lang; langSel.onchange=()=>{ lang=langSel.value; applyLang(); if(me) renderPortal(); }; }
@@ -1273,7 +1283,7 @@ async function loadFinance(){
 document.addEventListener("click",async e=>{
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
   if(nav){ const k=nav.dataset.adminNav;
-    document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
+    document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
     if(k==="data"){const b=document.getElementById("dataBtn"); if(b) b.click();}
     if(k==="tpl"){const b=document.getElementById("tplBtn"); if(b) b.click();}
     if(k==="guide"){const b=document.getElementById("guideBtn"); if(b) b.click();}
@@ -1322,7 +1332,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const g=document.getElementById("homeNavGrid"); if(!g) return;
   g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
   g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(!b) return;
-    HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
+    document.querySelectorAll("[data-home-nav]").forEach(x=>x.classList.toggle("active",x===b)); HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
     const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
 
