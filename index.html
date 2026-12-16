@@ -348,8 +348,8 @@
 <dialog id="loginDialog">
   <form id="loginForm" class="form">
     <h3 id="loginTitle" data-i18n="loginTitle">Sign in to your portal</h3>
-    <label><span data-i18n="username">Username</span><input name="username" required autocomplete="username" dir="ltr"></label>
-    <label><span data-i18n="password">Password</span><input name="password" type="password" required autocomplete="current-password"></label>
+    <label><span data-i18n="username">Username</span><input id="loginUsername" name="username" required autocomplete="username" dir="ltr"></label>
+    <label><span data-i18n="password">Password</span><input id="loginPassword" name="password" type="password" required autocomplete="current-password"></label>
     <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="remember" checked style="width:auto"> <span data-i18n="rememberMe">Remember me — stay signed in on this device</span></label>
     <p class="error" id="loginError"></p>
     <div class="row"><button class="btn gold" type="submit" data-i18n="login">Sign in</button>
