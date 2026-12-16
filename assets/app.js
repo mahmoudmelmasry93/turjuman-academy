@@ -1308,10 +1308,10 @@ document.addEventListener("click",e=>{
   }
 });
 
-const HOME_NAV=[["📖","قارئ القرآن","Read & listen","reader"],["🎓","دوراتنا","Our courses","courses"],["👶","الفئات العمرية","Age groups","ages"],["🆓","حصة تجريبية مجانية","Free trial class","trial"],["💳","اشترك وادفع","Subscribe & pay","subscribe"],["👨‍🏫","قدّم كمعلم","Apply as a teacher","apply-teacher"],["🚪","بوابات الدخول","Portals","portals"],["🌿","رؤيتنا","Our vision","vision"],["⭐","لماذا نحن","Why us","why"],["🧑‍🏫","معلمونا","Our teachers","teachers"],["💬","آراء الطلاب","Testimonials","testimonials"],["🧰","أدوات التلاوة","Recitation tools","tools"]];
+const HOME_NAV=[["🆓","ابدأ حصتك التجريبية","Start your free trial","trial"],["🎓","دوراتنا","Our courses","courses"],["👶","الفئات العمرية","Age groups","ages"],["🧑‍🏫","معلمونا","Our teachers","teachers"],["⭐","لماذا ترجمان؟","Why Turjuman?","why"],["🌿","رؤيتنا","Our vision","vision"],["📖","قارئ القرآن","Qur'an reader","reader"],["🧰","أدوات التلاوة","Recitation tools","tools"],["🚪","بوابات الدخول","Portals","portals"],["💳","اشترك وادفع","Subscribe & pay","subscribe"],["👨‍🏫","قدّم كمعلم","Apply as a teacher","apply-teacher"],["💬","تقييم الطلاب","Student reviews","testimonials"]];
 document.addEventListener("DOMContentLoaded",()=>{
   const g=document.getElementById("homeNavGrid"); if(!g) return;
-  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><div style="font-size:44px">${ic}</div><strong>${ar}</strong><br><span class="muted">${en}</span></button>`).join("");
+  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><div style="font-size:44px">${ic}</div><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
   g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(!b) return;
     HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
     const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
