@@ -60,7 +60,7 @@ footer a{color:var(--gold)}
 h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:-.01em}
 
 /* Visual identity refresh 2026-12-16 — emerald & gold, arch motif */
-.hero{background:linear-gradient(135deg,#173A5E 0%,#14532D 55%,#1E6B4F 100%);color:#f7f4ec;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#2A5A86 0%,#1E6B4F 55%,#2E8B67 100%);color:#f7f4ec;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 88% -10%,#d4af7233,transparent 60%),radial-gradient(500px 300px at -10% 110%,#d4af7222,transparent 60%);pointer-events:none}
 .hero>*{position:relative}
 .hero h1{color:#fffdf7}
