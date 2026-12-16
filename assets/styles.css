@@ -1,8 +1,8 @@
-:root{--emerald:#123D32;--emerald2:#1b5243;--deep:#0d2f26;--gold:#D4AF72;--gold2:#b8934f;--cream:#F7F4EC;--ink:#26332F;--muted:#5f6d67;--line:#e2dccb;--card:#fffdf7;--err:#b3261e}
+:root{--emerald:#14532D;--emerald2:#1E6B4F;--deep:#173A5E;--gold:#C9A227;--gold2:#A8841C;--cream:#F8F3E7;--ink:#1E2A33;--muted:#5f6d67;--line:#e2dccb;--card:#fffdf7;--err:#b3261e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,Manrope,"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
 .hidden{display:none!important}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 20px;background:var(--cream);border-bottom:2px solid var(--gold)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 20px;background:var(--cream);border-bottom:3px solid var(--gold)}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--deep)}
 .brand-mark{width:44px;height:44px;border-radius:50%;background:var(--emerald);color:var(--gold);display:grid;place-items:center;font-size:24px;font-weight:700;border:2px solid var(--gold)}
 .brand small{display:block;color:var(--muted)}
@@ -60,7 +60,7 @@ footer a{color:var(--gold)}
 h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:-.01em}
 
 /* Visual identity refresh 2026-12-16 — emerald & gold, arch motif */
-.hero{background:linear-gradient(135deg,#1b5243 0%,#17503f 45%,#1f6a52 100%);color:#f7f4ec;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#173A5E 0%,#14532D 55%,#1E6B4F 100%);color:#f7f4ec;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 88% -10%,#d4af7233,transparent 60%),radial-gradient(500px 300px at -10% 110%,#d4af7222,transparent 60%);pointer-events:none}
 .hero>*{position:relative}
 .hero h1{color:#fffdf7}
@@ -92,3 +92,17 @@ h1,h2,h3{font-family:Manrope,Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;l
 .benefits h2::after,.steps h2::after{margin-inline:auto}
 .card{border-radius:18px}
 .topbar{background:#fffdf7ee;backdrop-filter:blur(8px)}
+
+
+/* Unified identity with approved logo: emerald, navy, gold, ivory */
+.topbar{background:#fffdf7f2}
+.brand strong{color:var(--deep)}
+.nav a{color:var(--deep)}
+.nav a:hover{color:var(--gold2)}
+.section h2{color:var(--deep)}
+.card h3,.benefit-card h3,.step-card h3{color:var(--emerald2)}
+.btn{border-color:var(--deep);color:var(--deep)}
+.btn:hover{border-color:var(--gold2)}
+.tab.active{background:var(--deep)}
+footer{background:linear-gradient(135deg,#173A5E,#14532D)}
+.hero-card img{border-color:var(--gold)}
