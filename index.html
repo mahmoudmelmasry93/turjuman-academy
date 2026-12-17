@@ -118,7 +118,8 @@
       <label><span data-i18n="fAge">Student age</span><input name="age" type="number" min="3" max="99" required></label>
       <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
       <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
-      <label><span data-i18n="fWhatsapp">WhatsApp number</span><input name="whatsapp" required autocomplete="tel" dir="ltr" placeholder="+1…"></label>
+      <label><span data-i18n="fStudentWhatsapp">Student WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="whatsapp_country" data-country-code aria-label="Country code"></select><input name="whatsapp" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+      <label><span data-i18n="fParentWhatsapp">Parent / guardian WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="parent_whatsapp_country" data-country-code aria-label="Country code"></select><input name="parent_whatsapp" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
       <label><span data-i18n="fCourse">Course</span><select name="course" id="trialCourse"></select></label>
       <label><span data-i18n="fTeacherPref">I prefer to study with</span><select name="teacher_gender">
         <option value="any" data-i18n="prefAny">No preference</option>
@@ -192,8 +193,9 @@
       <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
       <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
       <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
-      <label><span data-i18n="fWhatsapp">WhatsApp number</span><input name="whatsapp" required autocomplete="tel" dir="ltr" placeholder="+1…"></label>
-      <label><span data-i18n="fCourse">Course</span><select name="course" id="subCourse"></select></label>
+      <label><span data-i18n="fStudentWhatsapp">Student WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="whatsapp_country" data-country-code aria-label="Country code"></select><input name="whatsapp" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+            <label><span data-i18n="fParentWhatsapp">Parent / guardian WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="parent_whatsapp_country" data-country-code aria-label="Country code"></select><input name="parent_whatsapp" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+<label><span data-i18n="fCourse">Course</span><select name="course" id="subCourse"></select></label>
       <label><span data-i18n="plan">Plan</span><select name="plan" id="subPlan"></select></label>
       <label><span data-i18n="fTeacherPref">I prefer to study with</span><select name="teacher_gender">
         <option value="any" data-i18n="prefAny">No preference</option>
