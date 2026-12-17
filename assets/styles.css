@@ -131,3 +131,10 @@ footer{background:linear-gradient(135deg,#173A5E,#14532D)}
 button:active,.btn:active{transform:translateY(3px)!important;filter:brightness(1.25)}
 [data-home-nav].active,[data-admin-nav].active,.btn.active{background:#C9A227!important;background-image:none!important;color:#173A5E!important}
 button.card,[data-home-nav],[data-admin-nav]{border:3px solid #C9A227!important;border-radius:20px!important;box-shadow:0 6px 0 #14532D,0 12px 24px rgba(20,83,45,.25)!important;cursor:pointer}
+
+/* Phone fields with country flag + dial code picker */
+.phone-row{display:flex;gap:8px;direction:ltr}
+.phone-row .country-code{flex:0 0 46%;min-width:0;background:var(--cream);border-color:var(--gold);font-weight:600}
+.phone-row input{flex:1;min-width:0}
+.phone-row .country-code:focus,.phone-row input:focus{outline:2px solid var(--emerald2);outline-offset:1px}
+@media(max-width:760px){.phone-row .country-code{flex-basis:52%}}
