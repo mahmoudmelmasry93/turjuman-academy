@@ -1007,9 +1007,10 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
   </form></div>
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
-  <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px">${t().users} (${users.length})</h3>
-  <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th></tr>
-  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td></tr>`).join("")}</table>
+  <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
+  <p class="muted" id="accountsNote"></p>
+  <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
+  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td>${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</td></tr>`).join("")}</table>
   </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</h3>
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
@@ -1045,6 +1046,29 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     ${a.cv_path?`<button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
 function wireAdmin(){
+  document.querySelectorAll("[data-delete-account]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const note=document.getElementById("accountsNote");
+    try{
+      if(DEMO){ const d=demoDb(); d.users=d.users.filter(u=>u.id!==b.dataset.deleteAccount);
+        d.students=(d.students||[]).filter(x=>x.profile_id!==b.dataset.deleteAccount); demoSave(d); }
+      else{
+        const {data,error}=await sb.functions.invoke("admin-create-user",{body:{action:"delete_user",user_id:b.dataset.deleteAccount,username:b.dataset.username}});
+        if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(msg); }
+        if(data?.error) throw new Error(data.error);
+        if(!data?.ok||!data?.deleted) throw new Error(ar?"لم يتأكد حذف الحساب":"Account deletion was not confirmed");
+      }
+      const row=b.closest("tr"); if(row) row.remove();
+      const cnt=document.getElementById("accountsCount");
+      if(cnt){ const n=parseInt((cnt.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        cnt.textContent=`${t().users} (${Math.max(0,n-1)})`; }
+      if(note) note.textContent=(ar?"تم حذف الحساب نهائيًا ✅ ":"Account deleted permanently ✅ ")+b.dataset.username;
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+err.message; else alert(err.message); }
+  });
   document.querySelectorAll("[data-end-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ await updateLesson(b.dataset.endLessonAdmin,{status:"ended",ended_at:new Date().toISOString()});
       if(b.dataset.studentStatus==="trial"&&!DEMO){ const {error}=await sb.rpc("mark_trial_attended",{sid:b.dataset.studentId}); if(error) throw error; }
