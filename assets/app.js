@@ -1015,11 +1015,11 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
-    ${(()=>{const mt=trialMeta(r);return mt.studyLang?`<p>🌐 ${lang==="ar"?"لغة الدراسة":"Study language"}: <strong>${mt.studyLang==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English")}</strong> · ${lang==="ar"?"لغة الموقع":"Site language"}: ${mt.siteLang==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English")}</p>`:"";})()}
+    ${(()=>{const mt=trialMeta(r);const nm=v=>v==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English");return `<p>🌐 ${lang==="ar"?"لغة الدراسة":"Study language"}: <strong>${mt.studyLang?nm(mt.studyLang):(lang==="ar"?"غير مسجلة":"Not recorded")}</strong> · ${lang==="ar"?"لغة الموقع":"Site language"}: ${nm(mt.siteLang)}</p>`;})()}
     ${r.message?`<p>${esc(r.message)}</p>`:""}
     <div class="row">
       ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب: تأكيد الحجز":"WhatsApp: booking confirmation"}</a>`:""}
-      ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
+      ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}?text=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
       ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(bookingConfirmMsg(r).subject)}&body=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"إيميل: تأكيد الحجز":"Email: booking confirmation"}</a>`:""}
       <button type="button" class="btn small" data-convert='${esc(JSON.stringify({name:r.name,age:r.age,country:r.country,course:r.course,phone:r.whatsapp||""}))}'>${t().convertStudent}</button>
     </div>
@@ -1169,8 +1169,8 @@ function wireAdmin(){
 /* ---------- ready confirmation messages (manual send, student site language) ---------- */
 function trialMeta(r){ const m=String((r&&r.message)||"");
   const grab=l=>{const h=m.match(new RegExp("^"+l+":\\s*(.+)$","mi"));const v=h?h[1].trim():"";return v&&v!=="-"?v:"";};
-  const site=(r&&r.site_language)||grab("Site language");
-  const study=(r&&r.study_language)||grab("Study language");
+  const site=(r&&r.site_language)||grab("Site language")||grab("لغة الموقع");
+  const study=(r&&r.study_language)||grab("Study language")||grab("لغة الدراسة");
   return {siteLang:/^ar/i.test(site)?"ar":"en",
     studyLang:/^(ar|arabic|عربي)/i.test(study)?"ar":(/^(en|english|إنجليزي)/i.test(study)?"en":""),
     preferredTimes:grab("Preferred times"),timezone:grab("Timezone")}; }
@@ -1346,7 +1346,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=46").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
