@@ -1061,9 +1061,9 @@ function wireAdmin(){
         if(d.trials.length===before) throw new Error(ar?"لم يتم الحذف: الطلب غير موجود":"Not deleted: request not found");
         demoSave(d); }
       else{
-        const {data,error}=await sb.from("trial_requests").delete().eq("id",b.dataset.deleteTrial).select("id");
+        const {data,error}=await sb.rpc("delete_trial_request",{p_id:b.dataset.deleteTrial});
         if(error) throw error;
-        if(!data||!data.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الطلب غير موجود":"Not deleted: no permission or request not found");
+        if(data!==true) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الطلب غير موجود":"Not deleted: no permission or request not found");
       }
       const card=b.closest(".card"); if(card) card.remove();
       const cnt=document.getElementById("trialsCount");
@@ -1372,7 +1372,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=47").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=48").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
