@@ -1011,7 +1011,8 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <p class="muted" id="accountsNote"></p>
   <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
   ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td>${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</td></tr>`).join("")}</table>
-  </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</h3>
+  </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px"><span id="trialsCount">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</span></h3>
+  <p class="muted" id="trialsNote"></p>
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
@@ -1022,6 +1023,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}?text=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
       ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(bookingConfirmMsg(r).subject)}&body=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"إيميل: تأكيد الحجز":"Email: booking confirmation"}</a>`:""}
       <button type="button" class="btn small" data-convert='${esc(JSON.stringify({name:r.name,age:r.age,country:r.country,course:r.course,phone:r.whatsapp||""}))}'>${t().convertStudent}</button>
+      <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-trial="${esc(r.id)}" data-trial-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>
     </div>
     <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||"",timezone:trialMeta(r).timezone,site_language:trialMeta(r).siteLang,study_language:trialMeta(r).studyLang,message:r.message||""}))}' style="margin-top:10px">
       <label><span>${t().chooseTeacher}</span><select name="teacher_id" required><option value="">—</option>${opts("teacher")}</select></label>
@@ -1047,6 +1049,30 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     ${a.cv_path?`<button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
 function wireAdmin(){
+  document.querySelectorAll("[data-delete-trial]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const note=document.getElementById("trialsNote");
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d.trials||[]).length;
+        d.trials=(d.trials||[]).filter(x=>x.id!==b.dataset.deleteTrial);
+        if(d.trials.length===before) throw new Error(ar?"لم يتم الحذف: الطلب غير موجود":"Not deleted: request not found");
+        demoSave(d); }
+      else{
+        const {data,error}=await sb.from("trial_requests").delete().eq("id",b.dataset.deleteTrial).select("id");
+        if(error) throw error;
+        if(!data||!data.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الطلب غير موجود":"Not deleted: no permission or request not found");
+      }
+      const card=b.closest(".card"); if(card) card.remove();
+      const cnt=document.getElementById("trialsCount");
+      if(cnt){ const n=parseInt((cnt.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        cnt.textContent=`${t().newStudents} (${Math.max(0,n-1)})`; }
+      if(note) note.textContent=(ar?"تم حذف طلب الحصة التجريبية نهائيًا ✅ ":"Trial request deleted permanently ✅ ")+b.dataset.trialName;
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر حذف الطلب: ":"Could not delete request: ")+err.message; else alert(err.message); }
+  });
   document.querySelectorAll("[data-delete-account]").forEach(b=>b.onclick=async()=>{
     const ar=lang==="ar";
     if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
@@ -1346,7 +1372,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=46").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=47").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
