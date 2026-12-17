@@ -17,7 +17,7 @@ bookTrial:"Book a free trial class",benefitsTitle:"Everything you need to learn 
 coursesTitle:"Our courses",agesTitle:"Age groups & levels",
 agesLead:"Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.",
 portalsTitle:"One link, four portals",portalsLead:"Administration creates every account. Teachers, students and parents sign in with the username and password they receive.",
-trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Preferred days & times",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",
+trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Preferred days & times",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",fStudyLang:"I prefer to study in",studyAr:"Arabic",studyEn:"English",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
 loginTitle:"Sign in to your portal",addMaterial:"Add teaching material",linkTeacher:"Link to teacher",startLessonBtn:"Start lesson",coupon:"Discount coupon (optional)",referral:"Referred by a friend? (name, optional)",teachersTitle:"Our teachers",teachersLead:"Qualified male and female Qur'an teachers for children and adults. Choose a male or female teacher in your free trial form, and we assign the right teacher for your level and timezone.",teacherMale:"Male teachers",teacherMaleText:"For boys and adult men: Noorani Qaida, Tajweed, memorization and Ijazah paths.",teacherFemale:"Female teachers",teacherFemaleText:"For girls and women: gentle one-to-one classes at times that suit your family.",teacherJoin:"Teach with us",teacherJoinText:"Are you a qualified Qur'an teacher?",testimonialsTitle:"Student reviews",testimonialsLead:"Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.",faqTitle:"Frequently asked questions",faq1q:"How does the free trial work?",faq1a:"Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.",faq2q:"Can I choose a male or female teacher?",faq2a:"Yes. Tell us your preference in the form and we assign accordingly.",faq3q:"What ages do you teach?",faq3a:"Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.",faq4q:"How do I pay?",faq4a:"Monthly plans by secure payment link (PayPal / card) or bank transfer. Send the receipt on WhatsApp and your classes are activated.",faq5q:"Can I reschedule a class?",faq5a:"Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.",faq6q:"Which timezones do you cover?",faq6a:"Europe, the Americas and worldwide. Tell us your city and preferred times in the form.",blogTitle:"Learning articles",joinEarly:"Teacher can join 5 minutes early; the class starts on time.",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
 readerTitle:"Read, listen & repeat — Qur'an reader",readerLead:"Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.",surahLabel:"Surah",toggleTrans:"Show / hide translation",toggleTranslit:"Show / hide transliteration",speedLabel:"Speed",slowSpeed:"Slow 0.6x",normalSpeed:"Normal",repeatLabel:"Repeat verse",readerCard1t:"1 · Letters & makharij",readerCard1d:"Arabic letters, their shapes and articulation points, with clear audio for every letter and vowel.",readerCard2t:"2 · Tajweed basics",readerCard2d:"Practical rules with visual examples: madd, ghunnah, izhar and idgham — taught step by step in English.",readerCard3t:"3 · Memorization & review",readerCard3d:"Repeat any verse many times, follow your progress, and review with your teacher in live Zoom or Google Meet lessons.",quickPractice:"Quick practice",whichLetter:"Which letter is this?",loadingVerses:"Loading verses…",loadVersesError:"Could not load verses. Check your connection and try again.",listenRepeat:"▶ Listen & repeat",memorizedLabel:"✓ Memorized",markMemorized:"Mark memorized",versesWord:"verses",surahWord:"Surah",pressPlay:"Press the play button in the audio player below the verses",footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
@@ -28,7 +28,7 @@ portalList:[["Administration","Creates teacher, student and parent accounts and 
 roles:{admin:"Administration portal",teacher:"Teacher portal",student:"Student portal",parent:"Parent portal"},
 welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Supabase keys in config.js to go live.",
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
-badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",
+badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",trialEmailSent:"A booking confirmation email was sent to your inbox. Your exact class time and class link will arrive by email once your teacher is assigned.",trialEmailFailed:"Your booking was saved, but the confirmation email could not be sent automatically — we will still contact you on WhatsApp/email.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
 teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",convertStudent:"Convert to student",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet. Your library, ready lessons and curriculum are available below.",assignSend:"Assign to teacher & send confirmation",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian WhatsApp number",phone:"Contact phone",recordsTitle:"Account records",portalTeacher:"Teachers",portalStudent:"Students",portalParent:"Parents",loginAs:"Sign in — ",wrongPortal:"This account belongs to a different portal. Please use the correct portal button for this account.",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
@@ -44,7 +44,7 @@ bookTrial:"احجز حصة تجريبية مجانية",benefitsTitle:"كل ما
 coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
 agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
 portalsTitle:"رابط واحد، أربع بوابات",portalsLead:"الإدارة تنشئ كل الحسابات، والمعلم والطالب وولي الأمر يدخلون باليوزر وكلمة السر التي يستلمونها.",
-trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"الأيام والأوقات المفضلة",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",
+trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"الأيام والأوقات المفضلة",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",fStudyLang:"تفضّل الدراسة",studyAr:"عربي",studyEn:"إنجليزي",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
 loginTitle:"الدخول إلى بوابتك",addMaterial:"إضافة مادة تدريس",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. اختر معلمًا أو معلمة في فورم الحصة التجريبية، ونحن نسند لك المعلم المناسب لمستواك وتوقيتك.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ الفورم، نتواصل معك واتساب أو إيميل، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"هل أقدر أختار معلم أو معلمة؟",faq2a:"نعم، اكتب تفضيلك في الفورم ونسند لك حسبه.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية برابط دفع آمن (PayPal / بطاقة) أو تحويل بنكي. ابعت الإيصال واتساب وتتفعل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب مدينتك وأوقاتك المفضلة في الفورم.",blogTitle:"مقالات تعليمية",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"كلمة السر",cancel:"إلغاء",backHome:"عودة للموقع",
 readerTitle:"اقرأ واستمع وكرر — قارئ القرآن",readerLead:"نص قرآني واضح مع المعنى بالإنجليزية والنطق مكتوبًا للمبتدئين. استمع وكرر كل آية، وتعلّم قراءة الحروف العربية بنفسك خطوة بخطوة.",surahLabel:"السورة",toggleTrans:"إظهار / إخفاء الترجمة",toggleTranslit:"إظهار / إخفاء النطق",speedLabel:"السرعة",slowSpeed:"بطيئة 0.6x",normalSpeed:"عادية",repeatLabel:"تكرار الآية",readerCard1t:"١ · الحروف والمخارج",readerCard1d:"الحروف العربية وأشكالها ومخارجها، مع صوت واضح لكل حرف وحركة.",readerCard2t:"٢ · أساسيات التجويد",readerCard2d:"أحكام عملية بأمثلة مصورة: المد والغنة والإظهار والإدغام — خطوة بخطوة.",readerCard3t:"٣ · الحفظ والمراجعة",readerCard3d:"كرر أي آية مرات كثيرة، وتابع تقدمك، وراجع مع معلمك في حصص مباشرة على Zoom أو Google Meet.",quickPractice:"تدريب سريع",whichLetter:"ما هذا الحرف؟",loadingVerses:"جارٍ تحميل الآيات…",loadVersesError:"تعذّر تحميل الآيات. تحقق من الاتصال وحاول مرة أخرى.",listenRepeat:"▶ استمع وكرر",memorizedLabel:"✓ محفوظة",markMemorized:"علّمها محفوظة",versesWord:"آية",surahWord:"سورة",pressPlay:"اضغط زر التشغيل في مشغل الصوت أسفل الآيات",footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
@@ -55,7 +55,7 @@ portalList:[["الإدارة","تنشئ حسابات المعلم والطالب
 roles:{admin:"بوابة الإدارة",teacher:"بوابة المعلم",student:"بوابة الطالب",parent:"بوابة ولي الأمر"},
 welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في هذا المتصفح فقط. ضع مفاتيح Supabase في config.js للإطلاق الفعلي.",
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
-badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",
+badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسل إيميل تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالإيميل بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال إيميل التأكيد تلقائيًا — سنتواصل معك على الواتساب/الإيميل.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
 teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وارفع سيرتك الذاتية وستتواصل معك الإدارة.",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",convertStudent:"تحويل لطالب",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد. مكتبتك ودروسك الجاهزة والمنهج متاحة بالأسفل.",assignSend:"تحويل لمعلم وإرسال التأكيد",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم واتساب ولي الأمر",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",portalTeacher:"المعلمون",portalStudent:"الطلاب",portalParent:"أولياء الأمور",loginAs:"تسجيل دخول — ",wrongPortal:"هذا الحساب لبوابة أخرى. ادخل من زر البوابة الصحيحة لهذا الحساب.",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
@@ -1015,14 +1015,15 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
+    ${(()=>{const mt=trialMeta(r);return mt.studyLang?`<p>🌐 ${lang==="ar"?"لغة الدراسة":"Study language"}: <strong>${mt.studyLang==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English")}</strong> · ${lang==="ar"?"لغة الموقع":"Site language"}: ${mt.siteLang==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English")}</p>`:"";})()}
     ${r.message?`<p>${esc(r.message)}</p>`:""}
     <div class="row">
-      ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent("Assalamu alaikum "+r.name+", this is Turjuman Al-Quran Academy about your free trial class.")}">${t().contactWa}</a>`:""}
+      ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب: تأكيد الحجز":"WhatsApp: booking confirmation"}</a>`:""}
       ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
-      ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class — Turjuman Al-Quran Academy")}">${t().contactMail}</a>`:""}
+      ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(bookingConfirmMsg(r).subject)}&body=${encodeURIComponent(bookingConfirmMsg(r).text)}">${lang==="ar"?"إيميل: تأكيد الحجز":"Email: booking confirmation"}</a>`:""}
       <button type="button" class="btn small" data-convert='${esc(JSON.stringify({name:r.name,age:r.age,country:r.country,course:r.course,phone:r.whatsapp||""}))}'>${t().convertStudent}</button>
     </div>
-    <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||""}))}' style="margin-top:10px">
+    <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||"",timezone:trialMeta(r).timezone,site_language:trialMeta(r).siteLang,study_language:trialMeta(r).studyLang,message:r.message||""}))}' style="margin-top:10px">
       <label><span>${t().chooseTeacher}</span><select name="teacher_id" required><option value="">—</option>${opts("teacher")}</select></label>
       <label><span>${t().chooseTime}</span><input name="starts_at" type="datetime-local" required></label>
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
@@ -1128,12 +1129,16 @@ function wireAdmin(){
         if(lessonErr) throw new Error("تمت إحالة الطالب للمعلم، لكن تعذّرت جدولة الحصة: "+lessonErr.message);
         if(r.id){ const {error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id); if(trialErr) console.warn(trialErr); }
       }
+      const emailNote=`<p class="muted">📧 ${lang==="ar"?"ابعت التأكيد بنفسك من زراري الواتساب/الإيميل تحت — النص جاهز بلغة موقع الطالب.":"Send the confirmation yourself with the WhatsApp/email buttons below — the text is ready in the student's site language."}</p>`;
       const when=new Date(f.get("starts_at")).toLocaleString();
-      const msg=`Assalamu alaikum ${r.name}, your free trial class at Turjuman Al-Quran Academy is confirmed on ${when}.\nWebsite: ${location.origin}${location.pathname}\nUsername: ${username}\nPassword: ${password}\nClass link: ${window.__trialRoom||""}\nSign in from the Students button before your class. Barakallahu feek.`;
+      const teacherName2=form.querySelector('select[name="teacher_id"] option:checked')?.textContent?.trim()||"";
+      const conf=assignmentConfirmMsg(r,when,username,password,window.__trialRoom||"",teacherName2);
+      const msg=conf.text;
       out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p>
+        ${emailNote}
         <p>موعد الحصة: <strong>${esc(when)}</strong>${window.__trialRoom?` · رابط الحصة: <a href="${esc(window.__trialRoom)}" target="_blank" rel="noopener" dir="ltr">${esc(window.__trialRoom)}</a>`:""}</p><div class="row">
         ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}">${t().sendWa}</a>`:""}
-        ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent("Your free trial class is confirmed — Turjuman Al-Quran Academy")}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
+        ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(conf.subject)}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
       </div>`;
     }catch(err){ out.innerHTML=`<p class="error">${esc(err.message)}</p>`; } });
   const gb=$("#guideBtn"); if(gb) gb.onclick=()=>{ const c=$("#guideCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
@@ -1160,21 +1165,96 @@ function wireAdmin(){
     }catch(err){ $("#createError").textContent=err.message; } };
 }
 
+
+/* ---------- ready confirmation messages (manual send, student site language) ---------- */
+function trialMeta(r){ const m=String((r&&r.message)||"");
+  const grab=l=>{const h=m.match(new RegExp("^"+l+":\\s*(.+)$","mi"));const v=h?h[1].trim():"";return v&&v!=="-"?v:"";};
+  const site=(r&&r.site_language)||grab("Site language");
+  const study=(r&&r.study_language)||grab("Study language");
+  return {siteLang:/^ar/i.test(site)?"ar":"en",
+    studyLang:/^(ar|arabic|عربي)/i.test(study)?"ar":(/^(en|english|إنجليزي)/i.test(study)?"en":""),
+    preferredTimes:grab("Preferred times"),timezone:grab("Timezone")}; }
+function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTimes;
+  const study=mt.studyLang?(mt.siteLang==="ar"?(mt.studyLang==="ar"?"العربية":"الإنجليزية"):(mt.studyLang==="ar"?"Arabic":"English")):"";
+  if(mt.siteLang==="ar") return {subject:"تم حجز حصتك التجريبية — أكاديمية ترجمان القرآن",text:
+`السلام عليكم ورحمة الله وبركاته ${r.name||""}،
+
+بارك الله فيك! تم حجز حصتك التجريبية المجانية في أكاديمية ترجمان القرآن بنجاح ✅
+${times?`الأيام والأوقات التي اخترتها: ${times}\n`:""}${mt.timezone?`منطقتك الزمنية / مدينتك: ${mt.timezone}\n`:""}${study?`لغة الدراسة المفضلة: ${study}\n`:""}
+هذا تأكيد لاستلام حجزك، والموعد النهائي لم يُحدد بعد. بمجرد إسنادك إلى معلم وتحديد الموعد، سنرسل لك رسالة أخرى فيها الموعد المؤكد واسم المعلم ورابط الحصة وبيانات الدخول، إن شاء الله.
+
+لو تغيّرت الأوقات المناسبة لك، رد على هذه الرسالة أو كلّمنا واتساب وسنعدّلها لك.
+
+أكاديمية ترجمان القرآن — تعليم القرآن لغير الناطقين بالعربية
+https://turjuman-academy.pages.dev/`};
+  return {subject:"Your free trial class is booked — Turjuman Al-Quran Academy",text:
+`Assalamu alaikum ${r.name||""},
+
+Barakallahu feek! Your free trial class at Turjuman Al-Quran Academy has been booked successfully ✅
+${times?`Your chosen days & times: ${times}\n`:""}${mt.timezone?`Your timezone / city: ${mt.timezone}\n`:""}${study?`Preferred study language: ${study}\n`:""}
+This message confirms we received your booking; your exact class date and time are not fixed yet. As soon as we assign your teacher and set the appointment, we will send you another message with the confirmed date and time, your teacher's name, the class link, and your student login details, in sha Allah.
+
+If your preferred times change, just reply to this message or contact us on WhatsApp and we will adjust them for you.
+
+Turjuman Al-Quran Academy — Qur'an classes for non-Arabic speakers
+https://turjuman-academy.pages.dev/`}; }
+function assignmentConfirmMsg(r,when,username,password,room,teacherName){ const mt=trialMeta(r);
+  if(mt.siteLang==="ar") return {subject:"تم تأكيد موعد حصتك التجريبية — أكاديمية ترجمان القرآن",text:
+`السلام عليكم ورحمة الله وبركاته ${r.name||""}،
+
+تم تأكيد موعد حصتك التجريبية المجانية في أكاديمية ترجمان القرآن ✅
+${teacherName?`المعلم: ${teacherName}\n`:""}الموعد: ${when}
+المدة: 30 دقيقة
+${room?`رابط الحصة: ${room}\n`:""}
+بيانات دخولك:
+الموقع: ${location.origin}${location.pathname}
+اسم المستخدم: ${username}
+كلمة السر: ${password}
+
+ادخل من زر «الطلاب» قبل الحصة بدقائق، ثم افتح رابط الحصة في الموعد. لو احتجت تغيير الموعد كلّمنا قبل الحصة وسنرتبه لك، إن شاء الله.
+
+بارك الله فيك، ونراك في الحصة!
+أكاديمية ترجمان القرآن`};
+  return {subject:"Your free trial class is confirmed — Turjuman Al-Quran Academy",text:
+`Assalamu alaikum ${r.name||""},
+
+Your free trial class at Turjuman Al-Quran Academy is confirmed ✅
+${teacherName?`Teacher: ${teacherName}\n`:""}Date & time: ${when}
+Duration: 30 minutes
+${room?`Class link: ${room}\n`:""}
+Your student account:
+Website: ${location.origin}${location.pathname}
+Username: ${username}
+Password: ${password}
+
+Sign in from the "Students" button a few minutes before your class, then open the class link at the lesson time. If you need to reschedule, message us before your class and we will arrange it, in sha Allah.
+
+Barakallahu feek — see you in class!
+Turjuman Al-Quran Academy`}; }
+
 /* ---------- trial form ---------- */
 function trialDetails(f,form){ return [`Parent: ${f.get("parent_name")||"-"}`,`Parent WhatsApp: ${(form&&fullPhone(form,"parent_whatsapp"))||"-"}`,`Level: ${f.get("level")||"-"}`,`Memorized: ${f.get("memorized")||"-"}`,
- `Focus: ${f.get("focus")||"-"}`,`Preferred times: ${f.get("times")||"-"}`,`Timezone: ${f.get("timezone")||"-"}`,
+ `Focus: ${f.get("focus")||"-"}`,`Study language: ${f.get("study_language")==="ar"?"Arabic":"English"}`,`Site language: ${lang}`,`Preferred times: ${f.get("times")||"-"}`,`Timezone: ${f.get("timezone")||"-"}`,
  `Parent note: ${f.get("parent_note")||"-"}`].join("\n"); }
 function trialText(){ const form=$("#trialForm"); const f=new FormData(form);
   return `Free trial class — Turjuman Al-Quran Academy\nName: ${f.get("name")}\nAge: ${f.get("age")}\nCountry: ${f.get("country")}\nStudent WhatsApp: ${fullPhone(form,"whatsapp")}\nCourse: ${f.get("course")}\nTeacher preference: ${f.get("teacher_gender")||"any"}\n${trialDetails(f,form)}\n${f.get("message")||""}`; }
 async function saveTrial(){ const form=$("#trialForm"); const f=new FormData(form);
   const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("country"),course:f.get("course"),teacher_gender:f.get("teacher_gender")||"any",email:f.get("email")||null,whatsapp:fullPhone(form,"whatsapp")||null,message:[trialDetails(f,form),f.get("message")||""].filter(Boolean).join("\n")||null};
+  let note=t().trialSaved;
   if(DEMO){ const d=demoDb(); d.trials.unshift({id:"t"+Date.now(),...row,created_at:new Date().toISOString()}); demoSave(d); }
-  else { try{ await sb.from("trial_requests").insert(row); }catch{} }
-  $("#trialNote").textContent=t().trialSaved; }
+  else {
+    // Client-generated id: anon can insert but not select the row back, and
+    // the confirmation function verifies this id + email against the DB row.
+    const trialId=(crypto.randomUUID?crypto.randomUUID():null);
+    const {error:insErr}=await sb.from("trial_requests").insert(trialId?{id:trialId,...row}:row);
+    if(insErr) throw insErr;
+  }
+  $("#trialNote").textContent=note; }
 let trialSending=false;
-$("#trialForm").onsubmit=async e=>{ e.preventDefault(); if(trialSending) return; trialSending=true; await saveTrial();
+$("#trialForm").onsubmit=async e=>{ e.preventDefault(); if(trialSending) return; trialSending=true;
+  try{ await saveTrial(); }catch(err){ $("#trialNote").textContent=(lang==="ar"?"تعذّر حفظ الحجز: ":"Could not save your booking: ")+err.message; trialSending=false; return; }
   window.open(`https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(trialText())}`,"_blank"); };
-$("#trialEmail").onclick=async()=>{ await saveTrial();
+$("#trialEmail").onclick=async()=>{ try{ await saveTrial(); }catch(err){ console.warn(err); }
   location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent("Free trial class")}&body=${encodeURIComponent(trialText())}`; };
 
 $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
