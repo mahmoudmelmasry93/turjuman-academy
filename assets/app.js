@@ -1,9 +1,11 @@
 "use strict";
 const CFG = window.TURJUMAN_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("YOUR_") || !CFG.SUPABASE_ANON_KEY || CFG.SUPABASE_ANON_KEY.includes("YOUR_");
-const rememberStore=()=>localStorage.getItem("turjuman-remember")==="0"?sessionStorage:localStorage;
-const authStorage={getItem:k=>rememberStore().getItem(k)??localStorage.getItem(k)??sessionStorage.getItem(k),
- setItem:(k,v)=>{rememberStore().setItem(k,v);(rememberStore()===localStorage?sessionStorage:localStorage).removeItem(k);},
+/* Session always persists in localStorage: iOS (especially installed PWA)
+   clears sessionStorage when the app closes, which looked like a forced
+   logout after actions such as deleting a student. */
+const authStorage={getItem:k=>localStorage.getItem(k)??sessionStorage.getItem(k),
+ setItem:(k,v)=>{localStorage.setItem(k,v);sessionStorage.removeItem(k);},
  removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
 const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:authStorage}});
 let lang = localStorage.getItem("turjuman-lang")||"en"; if(!["ar","en"].includes(lang)) lang="en";
@@ -251,7 +253,8 @@ async function login(username,password){
 async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); me=null; showPublic(); }
 async function restoreSession(){
   if(DEMO){ const id=sessionStorage.getItem("turjuman-demo-user"); if(id){ const u=demoDb().users.find(x=>x.id===id); if(u) me={id:u.id,username:u.username,role:u.role,full_name:u.full_name}; } return; }
-  const {data}=await sb.auth.getSession();
+  let {data}=await sb.auth.getSession();
+  if(!data.session){ try{ const r=await sb.auth.refreshSession(); data=r.data; }catch(_){} }
   if(data.session){ const {data:p}=await sb.from("profiles").select("*").eq("id",data.session.user.id).single(); if(p&&p.active) me=p; }
 }
 let SITE_SETTINGS={};
@@ -444,7 +447,34 @@ async function renderPortal(){
   if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
   else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
 
-  function wireStudentCards(){ document.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async()=>{ if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete"; setTimeout(()=>{delete b.dataset.armed;},5000); return; } const sid=b.dataset.deleteStudent; for(const tbl of ["lessons","homework","whiteboards","memorization_progress"]){ await sb.from(tbl).delete().eq("student_id",sid); } let {data:del,error}=await sb.from("students").delete().eq("id",sid).select(); if(!error&&(!del||!del.length)){ const r2=await sb.from("trial_requests").delete().eq("id",sid).select(); del=r2.data; error=r2.error; } if(error){ alert(error.message); return; } if(!del||!del.length){ alert(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found"); return; } alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅"); const card=b.closest(".card")||b.parentElement; if(card) card.remove(); });
+  function wireStudentCards(){ document.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete"; setTimeout(()=>{delete b.dataset.armed;},5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+    const sid=b.dataset.deleteStudent;
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d.students||[]).length;
+        d.students=(d.students||[]).filter(x=>x.id!==sid); demoSave(d);
+        if(d.students.length===before) throw new Error(lang==="ar"?"لم يتم الحذف: الطالب غير موجود":"Not deleted: student not found"); }
+      else{
+        for(const tbl of ["lessons","homework","whiteboards","memorization_progress"]){
+          const {error}=await sb.from(tbl).delete().eq("student_id",sid);
+          if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw error; }
+        let {data:del,error}=await sb.from("students").delete().eq("id",sid).select();
+        if(!error&&(!del||!del.length)){ const r2=await sb.from("trial_requests").delete().eq("id",sid).select(); del=r2.data; error=r2.error; }
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found");
+        /* Confirm the admin session survived the delete; refresh it if the
+           token merely expired mid-delete. Never sign out here. */
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(lang==="ar"?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
+      }
+      const card=b.closest(".card")||b.parentElement; if(card) card.remove();
+      const tg=document.getElementById("studentsToggle");
+      if(tg){ const n=parseInt((tg.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        tg.innerHTML=tg.innerHTML.replace(/\(\d+\)/,"("+Math.max(0,n-1)+")"); }
+      alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅");
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(lang==="ar"?"حذف":"Delete"); alert(err.message||err); }
+  });
     document.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
     renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); });
     document.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.startLesson; currentTab="lessons";
@@ -479,7 +509,7 @@ function studentCards(list,nameOf){
     <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
     ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}
     ${me&&(me.role==="teacher"||me.role==="admin")?`<button class="btn small gold" data-start-lesson="${s.id}">${t().startLessonBtn}</button>`:""}
-    ${me&&me.role==="admin"?`<button class="btn small" style="background:#B3261E;color:#fff" data-delete-student="${s.id}" data-student-name="${esc(s.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`:""}</div>
+    ${me&&me.role==="admin"?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-student="${s.id}" data-student-name="${esc(s.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`:""}</div>
     ${me&&me.role==="teacher"?`<p class="muted small">${t().joinEarly}</p>`:""}
     <div id="linkBox-${s.id}"></div></div>`;}).join("")}</div>`;
 }
@@ -1318,7 +1348,7 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
     }
     note.textContent=t().tDone; e.target.reset();
   }catch(ex){ err.textContent=ex.message; } };
-(async()=>{ applyLang(); await loadSettings(); await restoreSession(); showPublic(); })();
+(async()=>{ applyLang(); await loadSettings(); await restoreSession(); if(me){ showApp(); renderPortal(); } else showPublic(); })();
 
 
 let readerFont=30, showTrans=true, showTranslit=true, readerData=null;
