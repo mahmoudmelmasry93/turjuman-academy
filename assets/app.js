@@ -1,47 +1,16 @@
 "use strict";
-/* TEMP DEBUG v53 — remove in the next version. Diagnostic bar for the
-   session-restore bug: key NAMES, event names and yes/no results only.
-   Never displays stored values, tokens or passwords. */
-const DBG={t0:Date.now(),events:[],errors:[],ops:[],getSession:"pending",profile:"pending",login:"-"};
-const dbgMs=()=>((Date.now()-DBG.t0)/1000).toFixed(1)+"s";
-function dbgKeys(store){ try{ const ks=[]; for(let i=0;i<store.length;i++) ks.push(store.key(i)); return ks.sort().join(", ")||"(none)"; }catch(e){ return "ERR "+e.message; } }
-function dbgHas(store,k){ try{ const v=store.getItem(k); return v==null?"no":"yes len="+v.length; }catch(e){ return "ERR "+e.message; } }
-function dbgRender(){
-  try{
-    if(!document.body) return;
-    let bar=document.getElementById("dbgBar");
-    if(!bar){ bar=document.createElement("div"); bar.id="dbgBar"; bar.dir="ltr";
-      bar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(10,10,10,.93);color:#7CFC9A;font:11px/1.5 monospace;padding:6px 8px;white-space:pre-wrap;word-break:break-all;max-height:42vh;overflow:hidden;pointer-events:none";
-      document.body.appendChild(bar); }
-    bar.textContent=[
-      "DEBUG v53 temporary | t="+dbgMs()+" | demo="+(DEMO?"yes":"no"),
-      "localStorage keys: "+dbgKeys(localStorage),
-      "sessionStorage keys: "+dbgKeys(sessionStorage),
-      "turjuman-auth-token local: "+dbgHas(localStorage,"turjuman-auth-token")+" | session: "+dbgHas(sessionStorage,"turjuman-auth-token"),
-      "turjuman-profile local: "+dbgHas(localStorage,"turjuman-profile")+" | turjuman-remember local: "+dbgHas(localStorage,"turjuman-remember"),
-      "auth events: "+(DBG.events.join(" ; ")||"(none yet)"),
-      "getSession: "+DBG.getSession,
-      "profile: "+DBG.profile+" | me: "+(me?("role="+me.role):"none")+" | login: "+DBG.login,
-      "authStorage ops: "+(DBG.ops.slice(-14).join(" ; ")||"(none)"),
-      "js errors: "+(DBG.errors.join(" ; ")||"(none)")
-    ].join("\n");
-  }catch(_){}
-}
-window.addEventListener("error",e=>{ DBG.errors.push(String(e.message||e.type)+" @"+dbgMs()); dbgRender(); });
-window.addEventListener("unhandledrejection",e=>{ DBG.errors.push("unhandledrejection: "+String((e.reason&&e.reason.message)||e.reason)+" @"+dbgMs()); dbgRender(); });
 const CFG = window.TURJUMAN_CONFIG || {};
 const DEMO = !CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("YOUR_") || !CFG.SUPABASE_ANON_KEY || CFG.SUPABASE_ANON_KEY.includes("YOUR_");
 /* Session always persists in localStorage: iOS (especially installed PWA)
    clears sessionStorage when the app closes, which looked like a forced
    logout after actions such as deleting a student. */
 const authStorage={getItem:k=>{let v=localStorage.getItem(k)??sessionStorage.getItem(k);
-   DBG.ops.push("get "+k+" -> "+(v==null?"no":"yes len="+v.length)+" @"+dbgMs());
    if(v==null&&k==="turjuman-auth-token"){ /* migrate session saved under the old default sb-*-auth-token key */
      for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);
        if(key&&/^sb-.*-auth-token$/.test(key)){v=localStorage.getItem(key);if(v!=null)break;}} }
    return v;},
- setItem:(k,v)=>{DBG.ops.push("set "+k+" len="+(v?v.length:0)+" @"+dbgMs());localStorage.setItem(k,v);sessionStorage.removeItem(k);},
- removeItem:k=>{DBG.ops.push("remove "+k+" @"+dbgMs());localStorage.removeItem(k);sessionStorage.removeItem(k);}};
+ setItem:(k,v)=>{localStorage.setItem(k,v);sessionStorage.removeItem(k);},
+ removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
 const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:authStorage,storageKey:"turjuman-auth-token"}});
 let lang = localStorage.getItem("turjuman-lang")||"en"; if(!["ar","en"].includes(lang)) lang="en";
 let me = null; // {id, username, role, full_name}
@@ -190,6 +159,9 @@ const CURRICULUM_LIBRARY={
 
 /* ---------- i18n / public page ---------- */
 
+/* Defined before any use: typeof on a later const throws (TDZ) and
+   previously crashed page init before session restore could run. */
+const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/memorization.webp","دوراتنا","Our courses","courses"],["assets/kids-letters.webp","الفئات العمرية","Age groups","ages"],["assets/teacher-student.webp","معلمونا","Our teachers","teachers"],["assets/logo-square.png","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/reader2.webp","قارئ القرآن","Qur'an reader","reader"],["assets/online-lesson.webp","أدوات التلاوة","Recitation tools","tools"],["assets/logo-icon.png","بوابات الدخول","Portals","portals"],["assets/step-progress.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/teacher-student.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/step-progress.webp","تقييم الطلاب","Student reviews","testimonials"]];
 const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","المعلمون والطلاب":"Teachers & students","طلبات المعلمين":"Teacher applications","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية ترجمان القرآن":"Turjuman Al-Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
@@ -197,7 +169,7 @@ function translateHardcoded(){
   document.querySelectorAll("body *").forEach(el=>{ if(el.children.length) return; const tx=el.textContent.trim();
     for(const [k,v] of Object.entries(map)){ if(tx===k||tx.endsWith(" "+k)){ el.textContent=tx.replace(k,v); break; } } });
   const g=document.getElementById("homeNavGrid");
-  if(g&&typeof HOME_NAV!=="undefined") g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+  if(g) g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
 }
 
 /* ---------- country dial-code picker (flag + name + code) ---------- */
@@ -280,10 +252,10 @@ async function login(username,password){
   }
   const email=username.includes("@")?username.trim():`${username.trim().toLowerCase()}@${CFG.USERNAME_DOMAIN}`;
   const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error){ DBG.login="signIn error: "+error.message+" @"+dbgMs(); dbgRender(); throw new Error(t().badLogin); }
+  if(error) throw new Error(t().badLogin);
   const profile=await fetchProfile(data.user.id);
-  if(!profile||!profile.active){ DBG.login="profile missing/inactive @"+dbgMs(); dbgRender(); await sb.auth.signOut(); throw new Error(t().badLogin); }
-  me=profile; cacheProfile(profile); DBG.login="ok role="+profile.role+" @"+dbgMs(); dbgRender();
+  if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
+  me=profile; cacheProfile(profile);
 }
 async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; showPublic(); }
 /* Profile fetch with retries: a single transient failure (network/RLS
@@ -316,9 +288,7 @@ async function adoptSession(session){
     const fetched=await fetchProfile(session.user.id);
     const cached=fetched?null:cachedProfile(session.user.id);
     const p=fetched||cached;
-    DBG.profile="fetch="+(fetched?("yes role="+fetched.role+" active="+!!fetched.active):"no")+" cached="+(cached?("yes role="+cached.role):"no")+" @"+dbgMs();
-    if(p&&p.active&&!me){ me=p; cacheProfile(p); dbgRender(); return true; }
-    dbgRender();
+    if(p&&p.active&&!me){ me=p; cacheProfile(p); return true; }
     return false;
   }finally{ adoptingSession=false; }
 }
@@ -333,7 +303,6 @@ async function restoreSession(){
      that lock and deadlocks session restore — the page then looks signed
      out after every reload. Defer adoption to a fresh task, outside the lock. */
   sb.auth.onAuthStateChange((event,session)=>{
-    DBG.events.push(event+"(session="+(session?"yes":"no")+") @"+dbgMs()); dbgRender();
     if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); return; }
     if(session&&!me) setTimeout(async()=>{
       if(!me&&await adoptSession(session)){ showApp(); renderPortal(); }
@@ -344,10 +313,8 @@ async function restoreSession(){
     let timedOut=false;
     const {data,error}=await Promise.race([sb.auth.getSession(),
       new Promise(r=>setTimeout(()=>{timedOut=true;r({data:{session:null}});},4000))]);
-    DBG.getSession=(timedOut?"timeout(4s)":"session="+(data.session?"yes":"no"))+(error?" error="+error.message:"")+" @"+dbgMs();
-    dbgRender();
     await adoptSession(data.session);
-  }catch(e){ DBG.getSession="threw: "+e.message+" @"+dbgMs(); dbgRender(); }
+  }catch(_){}
 }
 let SITE_SETTINGS={};
 function joinLabel(url){ return /zoom\.us/i.test(url||"")?t().joinZoom:/meet\.google\.com/i.test(url||"")?t().joinMeet:/meet\.jit\.si/i.test(url||"")?"دخول غرفة الحصة":t().joinLesson; }
@@ -1440,15 +1407,17 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
     }
     note.textContent=t().tDone; e.target.reset();
   }catch(ex){ err.textContent=ex.message; } };
-(async()=>{ applyLang();
+(async()=>{
+  /* Each init step is isolated: a failure in one (e.g. language rendering)
+     must never stop session restore — that previously left a signed-in
+     admin looking signed out after every reload. */
+  try{ applyLang(); }catch(_){}
   /* Restore the session before loading settings: a settings query first
      races Supabase auth initialization and can make getSession() miss
      the stored session, showing the public page as if signed out. */
   try{ await restoreSession(); }catch(_){}
-  if(me){ showApp(); renderPortal(); } else showPublic();
-  loadSettings();
-  /* TEMP DEBUG v53: refresh the bar as late events/results arrive. */
-  dbgRender(); [1000,3000,6000,10000].forEach(ms=>setTimeout(dbgRender,ms));
+  try{ if(me){ showApp(); renderPortal(); } else showPublic(); }catch(_){}
+  try{ loadSettings(); }catch(_){}
 })();
 
 
@@ -1503,7 +1472,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=53").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=54").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
@@ -1621,7 +1590,6 @@ document.addEventListener("click",e=>{
   }
 });
 
-const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/memorization.webp","دوراتنا","Our courses","courses"],["assets/kids-letters.webp","الفئات العمرية","Age groups","ages"],["assets/teacher-student.webp","معلمونا","Our teachers","teachers"],["assets/logo-square.png","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/reader2.webp","قارئ القرآن","Qur'an reader","reader"],["assets/online-lesson.webp","أدوات التلاوة","Recitation tools","tools"],["assets/logo-icon.png","بوابات الدخول","Portals","portals"],["assets/step-progress.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/teacher-student.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/step-progress.webp","تقييم الطلاب","Student reviews","testimonials"]];
 document.addEventListener("DOMContentLoaded",()=>{
   const g=document.getElementById("homeNavGrid"); if(!g) return;
   g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
