@@ -4,10 +4,14 @@ const DEMO = !CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("YOUR_") || !CFG.SUP
 /* Session always persists in localStorage: iOS (especially installed PWA)
    clears sessionStorage when the app closes, which looked like a forced
    logout after actions such as deleting a student. */
-const authStorage={getItem:k=>localStorage.getItem(k)??sessionStorage.getItem(k),
+const authStorage={getItem:k=>{let v=localStorage.getItem(k)??sessionStorage.getItem(k);
+   if(v==null&&k==="turjuman-auth-token"){ /* migrate session saved under the old default sb-*-auth-token key */
+     for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);
+       if(key&&/^sb-.*-auth-token$/.test(key)){v=localStorage.getItem(key);if(v!=null)break;}} }
+   return v;},
  setItem:(k,v)=>{localStorage.setItem(k,v);sessionStorage.removeItem(k);},
  removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
-const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,storage:authStorage}});
+const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:authStorage,storageKey:"turjuman-auth-token"}});
 let lang = localStorage.getItem("turjuman-lang")||"en"; if(!["ar","en"].includes(lang)) lang="en";
 let me = null; // {id, username, role, full_name}
 
@@ -246,16 +250,43 @@ async function login(username,password){
   const email=username.includes("@")?username.trim():`${username.trim().toLowerCase()}@${CFG.USERNAME_DOMAIN}`;
   const {data,error}=await sb.auth.signInWithPassword({email,password});
   if(error) throw new Error(t().badLogin);
-  const {data:profile,error:pErr}=await sb.from("profiles").select("*").eq("id",data.user.id).single();
-  if(pErr||!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
-  me=profile;
+  const profile=await fetchProfile(data.user.id);
+  if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
+  me=profile; cacheProfile(profile);
 }
-async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); me=null; showPublic(); }
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; showPublic(); }
+/* Profile fetch with retries: a single transient failure (network/RLS
+   timing right after reload) must not look like a forced logout. */
+async function fetchProfile(userId){
+  for(let attempt=0;attempt<3;attempt++){
+    try{ const {data,error}=await sb.from("profiles").select("*").eq("id",userId).maybeSingle();
+      if(!error&&data) return data;
+      if(!error&&!data) return null;
+    }catch(_){}
+    await new Promise(r=>setTimeout(r,600*(attempt+1)));
+  }
+  return null;
+}
+function cacheProfile(p){ try{localStorage.setItem("turjuman-profile",JSON.stringify({id:p.id,username:p.username,role:p.role,full_name:p.full_name,active:p.active}));}catch(_){} }
+function cachedProfile(userId){ try{const p=JSON.parse(localStorage.getItem("turjuman-profile")||"null");
+  return p&&p.id===userId&&p.active?p:null;}catch(_){return null;} }
+async function adoptSession(session){
+  if(!session||me) return !!me;
+  const p=await fetchProfile(session.user.id)||cachedProfile(session.user.id);
+  if(p&&p.active){ me=p; cacheProfile(p); return true; }
+  return false;
+}
 async function restoreSession(){
   if(DEMO){ const id=sessionStorage.getItem("turjuman-demo-user"); if(id){ const u=demoDb().users.find(x=>x.id===id); if(u) me={id:u.id,username:u.username,role:u.role,full_name:u.full_name}; } return; }
-  let {data}=await sb.auth.getSession();
-  if(!data.session){ try{ const r=await sb.auth.refreshSession(); data=r.data; }catch(_){} }
-  if(data.session){ const {data:p}=await sb.from("profiles").select("*").eq("id",data.session.user.id).single(); if(p&&p.active) me=p; }
+  /* Listen for the session Supabase restores asynchronously (INITIAL_SESSION)
+     and for later sign-in/token refresh, instead of relying on one
+     getSession() call at page load. Never call refreshSession() here:
+     with no/racing stored session it can clear a valid stored session. */
+  sb.auth.onAuthStateChange(async(event,session)=>{
+    if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); return; }
+    if(session&&!me&&await adoptSession(session)){ showApp(); renderPortal(); }
+  });
+  try{ const {data}=await sb.auth.getSession(); await adoptSession(data.session); }catch(_){}
 }
 let SITE_SETTINGS={};
 function joinLabel(url){ return /zoom\.us/i.test(url||"")?t().joinZoom:/meet\.google\.com/i.test(url||"")?t().joinMeet:/meet\.jit\.si/i.test(url||"")?"دخول غرفة الحصة":t().joinLesson; }
@@ -1348,7 +1379,13 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
     }
     note.textContent=t().tDone; e.target.reset();
   }catch(ex){ err.textContent=ex.message; } };
-(async()=>{ applyLang(); await loadSettings(); await restoreSession(); if(me){ showApp(); renderPortal(); } else showPublic(); })();
+(async()=>{ applyLang();
+  /* Restore the session before loading settings: a settings query first
+     races Supabase auth initialization and can make getSession() miss
+     the stored session, showing the public page as if signed out. */
+  try{ await restoreSession(); }catch(_){}
+  if(me){ showApp(); renderPortal(); } else showPublic();
+  loadSettings(); })();
 
 
 let readerFont=30, showTrans=true, showTranslit=true, readerData=null;
@@ -1402,7 +1439,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=49").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=51").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
