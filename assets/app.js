@@ -259,7 +259,10 @@ async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.remov
    timing right after reload) must not look like a forced logout. */
 async function fetchProfile(userId){
   for(let attempt=0;attempt<3;attempt++){
-    try{ const {data,error}=await sb.from("profiles").select("*").eq("id",userId).maybeSingle();
+    try{ /* Bound each attempt so a hung request cannot hang session restore. */
+      const {data,error}=await Promise.race([
+        sb.from("profiles").select("*").eq("id",userId).maybeSingle(),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error("profile timeout")),4000))]);
       if(!error&&data) return data;
       if(!error&&!data) return null;
     }catch(_){}
@@ -270,11 +273,19 @@ async function fetchProfile(userId){
 function cacheProfile(p){ try{localStorage.setItem("turjuman-profile",JSON.stringify({id:p.id,username:p.username,role:p.role,full_name:p.full_name,active:p.active}));}catch(_){} }
 function cachedProfile(userId){ try{const p=JSON.parse(localStorage.getItem("turjuman-profile")||"null");
   return p&&p.id===userId&&p.active?p:null;}catch(_){return null;} }
+let adoptingSession=false;
+/* Returns true only when this call signed the portal in, so callers do not
+   re-render a portal another path already opened. Concurrent calls wait for
+   the in-flight adoption instead of fetching the profile twice. */
 async function adoptSession(session){
-  if(!session||me) return !!me;
-  const p=await fetchProfile(session.user.id)||cachedProfile(session.user.id);
-  if(p&&p.active){ me=p; cacheProfile(p); return true; }
-  return false;
+  if(!session||me) return false;
+  if(adoptingSession){ while(adoptingSession) await new Promise(r=>setTimeout(r,100)); return false; }
+  adoptingSession=true;
+  try{
+    const p=await fetchProfile(session.user.id)||cachedProfile(session.user.id);
+    if(p&&p.active&&!me){ me=p; cacheProfile(p); return true; }
+    return false;
+  }finally{ adoptingSession=false; }
 }
 async function restoreSession(){
   if(DEMO){ const id=sessionStorage.getItem("turjuman-demo-user"); if(id){ const u=demoDb().users.find(x=>x.id===id); if(u) me={id:u.id,username:u.username,role:u.role,full_name:u.full_name}; } return; }
@@ -282,11 +293,22 @@ async function restoreSession(){
      and for later sign-in/token refresh, instead of relying on one
      getSession() call at page load. Never call refreshSession() here:
      with no/racing stored session it can clear a valid stored session. */
-  sb.auth.onAuthStateChange(async(event,session)=>{
+  /* Never call Supabase from inside this callback: supabase-js invokes it
+     while holding the auth lock, so a query here (fetchProfile) waits on
+     that lock and deadlocks session restore — the page then looks signed
+     out after every reload. Defer adoption to a fresh task, outside the lock. */
+  sb.auth.onAuthStateChange((event,session)=>{
     if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); return; }
-    if(session&&!me&&await adoptSession(session)){ showApp(); renderPortal(); }
+    if(session&&!me) setTimeout(async()=>{
+      if(!me&&await adoptSession(session)){ showApp(); renderPortal(); }
+    },0);
   });
-  try{ const {data}=await sb.auth.getSession(); await adoptSession(data.session); }catch(_){}
+  try{ /* Bound the wait so restore cannot hang the page; a session that
+          arrives later still opens the portal via the listener above. */
+    const {data}=await Promise.race([sb.auth.getSession(),
+      new Promise(r=>setTimeout(()=>r({data:{session:null}}),4000))]);
+    await adoptSession(data.session);
+  }catch(_){}
 }
 let SITE_SETTINGS={};
 function joinLabel(url){ return /zoom\.us/i.test(url||"")?t().joinZoom:/meet\.google\.com/i.test(url||"")?t().joinMeet:/meet\.jit\.si/i.test(url||"")?"دخول غرفة الحصة":t().joinLesson; }
@@ -1439,7 +1461,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=51").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=52").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
