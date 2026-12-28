@@ -35,7 +35,7 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",trialEmailSent:"A booking confirmation email was sent to your inbox. Your exact class time and class link will arrive by email once your teacher is assigned.",trialEmailFailed:"Your booking was saved, but the confirmation email could not be sent automatically — we will still contact you on WhatsApp/email.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher & send confirmation",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Interactive whiteboard",materials:"Educational materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
@@ -61,7 +61,7 @@ welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في �
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسل إيميل تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالإيميل بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال إيميل التأكيد تلقائيًا — سنتواصل معك على الواتساب/الإيميل.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم وإرسال التأكيد",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة التفاعلية",materials:"المواد التعليمية",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
@@ -210,7 +210,7 @@ function applyLang(){
   $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
   $("#trialCourse").innerHTML=t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("");
   $("#demoHint").textContent = DEMO ? t().demoHint : "";
-  localStorage.setItem("turjuman-lang",lang); buildCountryCodes(); translateHardcoded(); syncContactNotes();
+  localStorage.setItem("turjuman-lang",lang); buildCountryCodes(); translateHardcoded(); syncContactNotes(); if(typeof syncAdhkar==="function") syncAdhkar();
 }
 $("#langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); if(me) renderPortal(); if(document.getElementById("readerSurah")) loadSurahList(); };
 const langSel=$("#langSelect"); if(langSel){ langSel.value=lang; langSel.onchange=()=>{ lang=langSel.value; applyLang(); if(me) renderPortal(); if(document.getElementById("readerSurah")) loadSurahList(); }; }
@@ -419,7 +419,17 @@ async function fetchAll(){
     sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}),
     me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
-  return {users:users.data||[],students:students.data||[],trials:trials.data||[],teacherApps:teacherApps.data||[],
+  /* v78: existing student records created before the contact_email fix
+     may have it empty while the student's own profile holds the email/
+     phone entered at creation. Fill the gaps in memory only (no data
+     change) so the teacher's send buttons work; profiles are already
+     fetched above, and account_records (passwords, admin-only) is
+     never used for this. */
+  const profById={}; (users.data||[]).forEach(u=>profById[u.id]=u);
+  const enrichedStudents=(students.data||[]).map(s=>{ const pr=s.profile_id?profById[s.profile_id]:null;
+    if(!pr) return s;
+    return {...s,contact_email:s.contact_email||pr.email||null,contact_phone:s.contact_phone||pr.phone||null}; });
+  return {users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
     allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[],subs:subs.data||[]};
 }
 async function fetchStudentDetail(studentId){
@@ -459,7 +469,7 @@ async function createAccount(payload){
     if(d.users.some(u=>u.username===payload.username)) throw new Error("Username already exists");
     const id="u-"+Date.now();
     d.users.push({id,username:payload.username,password:payload.password,role:payload.role,full_name:payload.full_name,active:true});
-    if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:payload.status||"active",contact_method:payload.contact_method||null});
+    if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:payload.status||"active",contact_method:payload.contact_method||null,contact_email:payload.contact_email||payload.email||null,contact_phone:payload.contact_phone||payload.phone||null});
     demoSave(d); return;
   }
   const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
@@ -1591,12 +1601,16 @@ function wireAdmin(){
       renderPortal(); }catch(err){ alert(err.message); b.disabled=false; } });
   document.querySelectorAll(".assign-form").forEach(form=>form.onsubmit=async e=>{ e.preventDefault();
     const r=JSON.parse(form.dataset.trial); const f=new FormData(form); const out=form.querySelector(".assign-result");
+    const submitBtn=form.querySelector('button[type="submit"],button:not([type])');
+    if(submitBtn&&submitBtn.disabled) return; if(submitBtn) submitBtn.disabled=true;
     const username=((r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,12)||"student")+Math.floor(100+Math.random()*900);
     const password="Tq"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*90);
     try{
       const teacherId=f.get("teacher_id");
       if(!teacherId) throw new Error("اختر المعلم أولًا قبل إحالة الطالب");
       out.innerHTML="<p>جارٍ إحالة الطالب للمعلم…</p>";
+      const startsAt=new Date(f.get("starts_at"));
+      if(!f.get("starts_at")||isNaN(startsAt)) throw new Error(lang==="ar"?"اختر موعد الحصة أولًا قبل تحويل الطالب للمعلم":"Choose the class date & time before assigning the student to the teacher");
       const contactMethod=methodOf(f.get("contact_method"))||methodOf(r.contact_method)||"meet";
       const created=await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:teacherId,parent_id:null,status:"trial",contact_phone:r.whatsapp||null,contact_email:r.email||null,contact_method:contactMethod});
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:r.name,username,password,phone:r.whatsapp||null,role:"student"}); }catch(_){}
@@ -1609,29 +1623,47 @@ function wireAdmin(){
         if(linkErr) throw new Error("تعذّرت إحالة الطالب للمعلم: "+linkErr.message);
         if(!linked||linked.teacher_id!==teacherId||linked.status!=="trial") throw new Error("لم تتأكد إحالة الطالب للمعلم في قاعدة البيانات");
         window.__trialRoom="";
-        const {error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:30,meet_url:null,contact_method:contactMethod,status:"scheduled"});
-        if(lessonErr) throw new Error("تمت إحالة الطالب للمعلم، لكن تعذّرت جدولة الحصة: "+lessonErr.message);
-        if(r.id){ const {error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id); if(trialErr) console.warn(trialErr); }
+        const {data:lesson,error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:startsAt.toISOString(),duration_minutes:30,meet_url:null,contact_method:contactMethod,status:"scheduled"}).select("id,student_id,teacher_id,starts_at,contact_method,status").single();
+        if(lessonErr) throw new Error("تم ربط الطالب بالمعلم، لكن تعذّرت جدولة الحصة فلم يكتمل التحويل: "+lessonErr.message);
+        if(r.id){ const {data:trialUpd,error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id).select("id,status").maybeSingle();
+          if(trialErr) throw new Error("تم ربط الطالب والحصة بالمعلم، لكن تعذّر تحديث طلب الحجز فلم يكتمل التحويل: "+trialErr.message);
+          if(!trialUpd||trialUpd.status!=="assigned") throw new Error("تم ربط الطالب والحصة بالمعلم، لكن لم يتأكد تحديث طلب الحجز في قاعدة البيانات"); }
+        /* v77: re-read from the database before claiming success — the
+           student must already sit in this teacher's account (trial
+           list) with this scheduled lesson, method and time. */
+        const {data:verifyStudent,error:verifyErr}=await sb.from("students").select("id,full_name,status,teacher_id,contact_method").eq("id",studentId).maybeSingle();
+        if(verifyErr) throw new Error("تعذّر التأكد من وصول الطالب لحساب المعلم: "+verifyErr.message);
+        if(!verifyStudent||verifyStudent.teacher_id!==teacherId||verifyStudent.status!=="trial"||methodOf(verifyStudent.contact_method)!==contactMethod)
+          throw new Error("لم يتأكد وصول الطالب لحساب المعلم في قاعدة البيانات — لم يُعرض تأكيد نجاح");
+        const {data:verifyLesson,error:verifyLessonErr}=await sb.from("lessons").select("id,student_id,teacher_id,starts_at,contact_method,status").eq("id",lesson.id).maybeSingle();
+        if(verifyLessonErr) throw new Error("تعذّر التأكد من حصة الطالب عند المعلم: "+verifyLessonErr.message);
+        if(!verifyLesson||verifyLesson.student_id!==studentId||verifyLesson.teacher_id!==teacherId||verifyLesson.status!=="scheduled"||methodOf(verifyLesson.contact_method)!==contactMethod||new Date(verifyLesson.starts_at).getTime()!==startsAt.getTime())
+          throw new Error("لم تتأكد حصة الطالب عند المعلم في قاعدة البيانات — لم يُعرض تأكيد نجاح");
       }
-      const when=new Date(f.get("starts_at")).toLocaleString();
+      const when=startsAt.toLocaleString();
       const teacherName2=form.querySelector('select[name="teacher_id"] option:checked')?.textContent?.trim()||"";
       const conf=assignmentConfirmMsg(r,when,username,password,"",teacherName2,contactMethod);
       const msg=conf.text;
       const tc=await resolveTeacherContact(teacherId,teacherName2);
       const tconf=teacherAssignMsg(r,when,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:tc.password});
       const ar=lang==="ar";
-      const waBtn=(num,text,label)=>num?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(text)}">${label}</a>`:`<button type="button" class="btn small gold" disabled title="${ar?"لا يوجد رقم واتساب مسجل لهذا المعلم":"No WhatsApp number registered for this teacher"}">${label}</button>`;
-      const mailBtn=(addr,subject,text,label,cls="")=>addr?`<a class="btn small outline ${cls}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}">${label}</a>`:`<button type="button" class="btn small outline" disabled title="${ar?"لا يوجد إيميل مسجل لهذا المعلم":"No email registered for this teacher"}">${label}</button>`;
-      out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p>
+      /* v77 (Abu Aisha, 2026-12-28): after assigning a student to a
+         teacher, Abu Aisha himself sends the data with one of two big
+         buttons — email or WhatsApp. Nothing is sent automatically. */
+      const waBtn=(num,text,label,big)=>num?`<a class="btn ${big?"":"small "}gold" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}gold" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم":"⚠️ No WhatsApp number registered for this teacher"}</span></span>`;
+      const mailBtn=(addr,subject,text,label,cls="",big)=>addr?`<a class="btn ${big?"":"small "}outline ${cls}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}outline" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد إيميل مسجل لهذا المعلم":"⚠️ No email registered for this teacher"}</span></span>`;
+      out.innerHTML=`<p><strong>✅ ${ar?`تم تحويل الطالب ${esc(r.name)} إلى حساب المعلم ${esc(tc.name||teacherName2)} على موقع الأكاديمية، وسيظهر عنده مباشرة في «طلاب الحصص التجريبية» بحصته وموعدها ووسيلتها.`:`Student ${esc(r.name)} has been assigned to teacher ${esc(tc.name||teacherName2)}'s account on the academy website and will appear directly under “Trial class students” with the class, its time and contact method.`} ${t().confirmReady}</strong></p>
         <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل اللي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويبعته للطالب إيميل أو واتساب)</p>
-        <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للمعلم":"✉️ Confirmation to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
-          <p dir="ltr">📱 ${tc.phone?esc(tc.phone):(ar?"لا يوجد رقم واتساب مسجل لهذا المعلم":"No WhatsApp number registered for this teacher")}</p>
-          <p dir="ltr">✉️ ${tc.email?esc(tc.email):(ar?"لا يوجد إيميل مسجل لهذا المعلم":"No email registered for this teacher")}</p>
-          <p dir="ltr">👤 ${tc.username?esc(tc.username):(ar?"لا يوجد يوزر مسجل لهذا المعلم":"No username registered for this teacher")}</p>
+        <div class="card" style="margin-top:10px"><strong>${ar?"📤 إرسال البيانات للمعلم":"📤 Send the data to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
+          <p class="muted">${ar?"اختار إيميل أو واتس ودوس بنفسك عشان تبعت بيانات الطالب والحصة للمعلم.":"Choose email or WhatsApp and press it yourself to send the student and class data to the teacher."}</p>
+          <div class="teacher-data-wrap"><table class="teacher-data-table"><tbody>${tconf.rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+          <p style="margin-top:10px"><strong>${ar?"إيميل المعلم":"Teacher email"}:</strong> ${tc.email?`<span dir="ltr">${esc(tc.email)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد إيميل مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no email registered for this teacher; add it to the teacher's records first"}</span>`}<br>
+          <strong>${ar?"واتس المعلم":"Teacher WhatsApp"}:</strong> ${tc.phone?`<span dir="ltr">${esc(tc.phone)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no WhatsApp number registered for this teacher; add it to the teacher's records first"}</span>`}</p>
+          <p class="muted">${ar?"أكّد على المعلم بنفسك من الزرين اللي تحت:":"Confirm with the teacher yourself using the two buttons below:"}</p>
           ${tc.email&&tc.password?`<p class="muted">${ar?"الإيميل هيتضمن رابط الأكاديمية ويوزر المعلم وباسورده (الباسورد مش ظاهر هنا).":"The email will include the academy link and the teacher's username and password (the password is not shown here)."}</p>`:""}
           ${tc.email&&!tc.password?`<label>${ar?"باسورد المعلم (اختياري — للإيميل فقط)":"Teacher password (optional — for the email only)"}<input type="password" class="teacher-pass-input" autocomplete="off" placeholder="${ar?"اكتب باسورد المعلم هنا قبل إرسال الإيميل":"Type the teacher's password here before sending the email"}"></label>
           <p class="muted">${ar?"⚠️ باسورد هذا المعلم غير محفوظ في بيانات الأكاديمية، فمش هيظهر في الإيميل إلا لو كتبته هنا. اللي تكتبه هيتضمّن في نص الإيميل فقط، ومش هيتحفظ في قاعدة البيانات، وهيتمسح من الخانة بعد ما تدوس إرسال.":"⚠️ This teacher's password is not saved in the academy records, so it will only appear in the email if you type it here. What you type is included in the email text only, is not saved to the database, and is cleared from this field after you press send."}</p>`:""}
-          <div class="row">${waBtn(tc.phone,tconf.text,ar?"إرسال تأكيد واتساب للمعلم":"Send WhatsApp confirmation to teacher")}${mailBtn(tc.email,tconf.subject,tconf.emailText,ar?"إرسال تأكيد إيميل للمعلم":"Send email confirmation to teacher","teacher-mail-btn")}</div>
+          <div class="row">${mailBtn(tc.email,tconf.subject,tconf.emailText,ar?"إرسال البيانات للمعلم إيميل":"Send the data to the teacher by email","teacher-mail-btn",true)}${waBtn(tc.phone,tconf.text,ar?"إرسال البيانات للمعلم واتس":"Send the data to the teacher on WhatsApp",true)}</div>
         </div>
         <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للطالب":"✉️ Confirmation to the student"}: ${esc(r.name)}</strong>
           <p dir="ltr">📱 ${r.whatsapp?esc(r.whatsapp):(ar?"لا رقم مسجل":"No number registered")}</p>
@@ -1643,7 +1675,8 @@ function wireAdmin(){
           teacherMail.href=`mailto:${tc.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.emailText)}`; };
         passInput.addEventListener("input",syncTeacherMail);
         teacherMail.addEventListener("click",()=>setTimeout(()=>{ passInput.value=""; syncTeacherMail(); },0)); }
-    }catch(err){ out.innerHTML=`<p class="error">${esc(err.message)}</p>`; } });
+    }catch(err){ if(submitBtn) submitBtn.disabled=false;
+      out.innerHTML=`<p class="error">⚠️ ${lang==="ar"?"لم يكتمل تحويل الطالب للمعلم: ":"The student was not assigned to the teacher: "}${esc(err.message)}</p>`; } });
   const gb=$("#guideBtn"); if(gb) gb.onclick=()=>{ const c=$("#guideCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   const tb=$("#tplBtn"); if(tb) tb.onclick=()=>{ const c=$("#templatesCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   document.querySelectorAll("[data-copy-tpl]").forEach(b=>b.onclick=async()=>{ await navigator.clipboard.writeText((window._templates||[])[Number(b.dataset.copyTpl)]?.[1]||""); b.textContent=t().copied; });
@@ -1655,10 +1688,15 @@ function wireAdmin(){
       age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
       teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null,status:f.get("status")||"active"};
     payload.phone=f.get("phone")||null; payload.email=f.get("email")||null;
-    if(payload.role==="student") payload.contact_method=methodOf(f.get("contact_method"))||"meet";
+    if(payload.role==="student"){ payload.contact_method=methodOf(f.get("contact_method"))||"meet";
+      /* v78 fix: admin-create-user saves students.contact_email from
+         payload.contact_email only (phone had a payload.phone fallback,
+         email did not), so the form's email field never reached the
+         student record and the teacher's email button stayed disabled. */
+      payload.contact_email=payload.email||null; payload.contact_phone=payload.phone||null; }
     if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا عشان الطالب التجريبي يتحال له ويظهر عنده"; return; }
     try{ const createdAcc=await createAccount(payload);
-      if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id,contact_method:payload.contact_method||null}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
+      if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id,contact_method:payload.contact_method||null,contact_email:payload.contact_email||null,contact_phone:payload.contact_phone||null}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}); }catch(_){}
         if(createdAcc?.profile_id){ if(payload.phone){ try{ await sb.from("profiles").update({phone:payload.phone}).eq("id",createdAcc.profile_id); }catch(_){} }
           if(payload.email){ try{ await sb.from("profiles").update({email:payload.email}).eq("id",createdAcc.profile_id); }catch(_){} } } }
@@ -1704,14 +1742,74 @@ async function resolveTeacherContact(teacherId,fallbackName){
 function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
   const ar=lang==="ar";
   const cred=credentials||{};
-  const loginBlock=ar?`\n\nبيانات دخولك لبوابة المعلم:\nرابط الأكاديمية: https://turjuman-academy.pages.dev/${cred.username?`\nاسم المستخدم: ${cred.username}`:""}${cred.password?`\nكلمة السر: ${cred.password}`:""}`
-    :`\n\nYour teacher portal login:\nAcademy link: https://turjuman-academy.pages.dev/${cred.username?`\nUsername: ${cred.username}`:""}${cred.password?`\nPassword: ${cred.password}`:""}`;
-  const msg={ subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية ترجمان القرآن":"New trial class assigned — Turjuman Al-Quran Academy",
-    text:ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\nالطالب: ${r.name||""}${r.course?`\nالدورة: ${r.course}`:""}${r.country?`\nالبلد: ${r.country}`:""}\nالموعد: ${when}\nالمدة: 30 دقيقة\nوسيلة التواصل اللي اختارها الطالب: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nرابط الحصة: ${room}`:`\nبانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»`}\n\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
-    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\nStudent: ${r.name||""}${r.course?`\nCourse: ${r.course}`:""}${r.country?`\nCountry: ${r.country}`:""}\nDate & time: ${when}\nDuration: 30 minutes\nStudent's chosen contact method: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nClass link: ${room}`:`\nWaiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — add it from your \u201cGet the class link\u201d button, then send it to the student with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d`}\n\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy` };
-  /* Login details go in the email only — never in the WhatsApp text. */
-  msg.emailText=msg.text+loginBlock;
-  return msg;
+  const method=methodName(methodOf(contactMethod))||"Google Meet";
+  /* v77: one ordered row list drives both the designed table in the
+     admin card and the plain-text email/WhatsApp rows (mailto has no
+     HTML table). Password is never a table row. */
+  const baseRows=[
+    [ar?"الطالب":"Student",r.name||""],
+    ...(r.age?[[ar?"العمر":"Age",String(r.age)]]:[]),
+    ...(r.course?[[ar?"الدورة / موضوع الحصة":"Course / class topic",r.course]]:[]),
+    ...(r.country?[[ar?"البلد":"Country",r.country]]:[]),
+    [ar?"موعد الحصة":"Date & time",when],
+    [ar?"المدة":"Duration",ar?"30 دقيقة":"30 minutes"],
+    [ar?"وسيلة التواصل":"Contact method",method],
+    ...(room?[[ar?"رابط الحصة":"Class link",room]]:[]),
+    [ar?"المعلم":"Teacher",teacherName||""],
+  ];
+  const loginRows=[
+    ...(cred.username?[[ar?"يوزر المعلم":"Teacher username",cred.username]]:[]),
+    [ar?"رابط الأكاديمية":"Academy link","https://turjuman-academy.pages.dev/"],
+  ];
+  const rows=[...baseRows,...loginRows];
+  /* v77 (Abu Aisha, 2026-12-28 17:41): the data that actually reaches
+     the teacher must itself be a formatted table, not only the admin
+     preview. mailto/wa.me are plain text (no HTML table), so the
+     message carries a fixed-width text table: a clean frame, a
+     header row, and «label │ value» rows with the label column
+     padded to one width and long values wrapped under the value
+     column (URLs/long tokens are never broken). WhatsApp gets the
+     table in a monospace block so the columns line up; email keeps
+     the same frame without backticks. Arabic lines start with a
+     right-to-left mark so label │ value order survives in plain
+     text. Honest limit: in a proportional email font the pipes may
+     not align perfectly — the frame and row order still read as a
+     table on mobile. */
+  const dispW=s=>[...String(s)].reduce((n,ch)=>n+(/[\u064B-\u0652\u0670]/.test(ch)?0:1),0);
+  const padTo=(s,w)=>String(s)+" ".repeat(Math.max(0,w-dispW(s)));
+  const wrapText=(s,w)=>{ const words=String(s||"").split(/\s+/).filter(Boolean); if(!words.length) return [""];
+    const lines=[]; let cur="";
+    for(const word of words){ if(!cur) cur=word;
+      else if(dispW(cur)+1+dispW(word)<=w) cur+=" "+word;
+      else { lines.push(cur); cur=word; } }
+    if(cur) lines.push(cur); return lines; };
+  const rowsText=(list,mono)=>{
+    const labelW=Math.min(18,Math.max(ar?6:5,...list.map(([k])=>dispW(k))));
+    const valueW=26, mark=ar?"\u200F":"";
+    const border="─".repeat(labelW+2)+"┼"+"─".repeat(valueW+2);
+    const lines=[border,`${mark} ${padTo(ar?"البيان":"Field",labelW)} │ ${ar?"القيمة":"Value"}`,border];
+    for(const [k,v] of list){ const kl=wrapText(k,labelW), vl=wrapText(v,valueW);
+      for(let i=0;i<Math.max(kl.length,vl.length);i++)
+        lines.push(`${mark} ${padTo(kl[i]||"",labelW)} │ ${vl[i]||""}`.trimEnd()); }
+    lines.push(border);
+    const table=lines.join("\n");
+    return mono?"```\n"+table+"\n```":table; };
+  const tableTitle=ar?"📋 بيانات الطالب والحصة:\n":"📋 Student & class data:\n";
+  const waiting=room?"":(ar?`\nبانتظار رابط ${method} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»\n`
+    :`\nWaiting for the ${method} link — add it from your “Get the class link” button, then send it to the student with “Send to the student by email” or “Send to the student on WhatsApp”\n`);
+  const head=ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\n`
+    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\n`;
+  const foot=ar?`\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
+    :`\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy`;
+  const text=`${head}${tableTitle}${rowsText(baseRows,true)}\n${waiting}${foot}`;
+  /* Login details (username, academy link, password) go in the email
+     only — never in the WhatsApp text and never in the card table. */
+  const emailRows=[...baseRows,...loginRows.slice(0,cred.username?1:0),
+    ...(cred.password?[[ar?"كلمة سر المعلم":"Teacher password",cred.password]]:[]),
+    ...loginRows.slice(cred.username?1:0)];
+  const emailText=`${head}${tableTitle}${rowsText(emailRows,false)}\n${waiting}${foot}`;
+  return {subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية ترجمان القرآن":"New trial class assigned — Turjuman Al-Quran Academy",
+    text,emailText,rows};
 }
 function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTimes;
   const study=mt.studyLang?(mt.siteLang==="ar"?(mt.studyLang==="ar"?"العربية":"الإنجليزية"):(mt.studyLang==="ar"?"Arabic":"English")):"";
@@ -1912,7 +2010,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=76").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=78").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
@@ -2044,14 +2142,38 @@ document.addEventListener("DOMContentLoaded",()=>{
     const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
 
+/* v78: rotating adhkar where the fixed "Share the Academy" button was.
+   Four adhkar only (Abu Aisha, 2026-12-28), auto-rotating every 4s,
+   Arabic or English following the chosen site language, no sound.
+   Display only: pointer-events none so it never blocks buttons. */
+const ADHKAR=[
+  {ar:"سبحان الله",en:"SubhanAllah",meaning:"Glory be to Allah"},
+  {ar:"الحمد لله",en:"Alhamdulillah",meaning:"All praise is due to Allah"},
+  {ar:"الله أكبر",en:"Allahu Akbar",meaning:"Allah is the Greatest"},
+  {ar:"أستغفر الله",en:"Astaghfirullah",meaning:"I seek Allah's forgiveness"}
+];
+let adhkarIdx=0, adhkarTimer=null;
+function renderAdhkar(fade){
+  const box=document.getElementById("adhkarBox"); if(!box) return;
+  const main=box.querySelector(".adhkar-main"), sub=box.querySelector(".adhkar-sub"), dots=box.querySelectorAll(".adhkar-dot");
+  const d=ADHKAR[adhkarIdx%ADHKAR.length];
+  const apply=()=>{
+    if(lang==="ar"){ main.textContent=d.ar; main.dir="rtl"; sub.textContent=""; sub.style.display="none"; }
+    else{ main.textContent=d.en; main.dir="ltr"; sub.textContent=d.meaning; sub.style.display=""; }
+    dots.forEach((el,i)=>el.classList.toggle("on",i===adhkarIdx%ADHKAR.length));
+    box.style.opacity="1";
+  };
+  if(fade && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    box.style.opacity="0"; setTimeout(apply,450);
+  } else apply();
+}
+function syncAdhkar(){ renderAdhkar(false); }
 document.addEventListener("DOMContentLoaded",()=>{
-  if(document.getElementById("shareAcademyBtn")) return;
-  const b=document.createElement("button"); b.id="shareAcademyBtn"; b.type="button";
-  b.textContent=lang==="ar"?"🔗 شارك الأكاديمية":"🔗 Share the Academy";
-  b.style.cssText="position:fixed;bottom:18px;inset-inline-end:18px;z-index:999;padding:13px 20px;border-radius:999px;border:2px solid #C9A227;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;font-size:16px;font-weight:700;box-shadow:0 8px 20px rgba(20,83,45,.35);cursor:pointer";
-  b.onclick=async()=>{ const url="https://turjuman-academy.pages.dev/";
-    const data={title:"Turjuman Al-Quran Academy",text:lang==="ar"?"أكاديمية ترجمان القرآن — تعليم القرآن لغير الناطقين بالعربية، أول حصة تجريبية مجانية":"Turjuman Al-Quran Academy — Qur'an classes for non-Arabic speakers, first trial class free",url};
-    if(navigator.share){ try{ await navigator.share(data); }catch(_){} }
-    else{ try{ await navigator.clipboard.writeText(url); b.textContent=lang==="ar"?"✅ اتنسخ الرابط":"✅ Link copied"; setTimeout(()=>b.textContent=lang==="ar"?"🔗 شارك الأكاديمية":"🔗 Share the Academy",2000); }catch(_){ prompt("Copy:",url); } } };
-  document.body.appendChild(b);
+  if(document.getElementById("adhkarBox")) return;
+  const box=document.createElement("div"); box.id="adhkarBox";
+  box.setAttribute("aria-label",lang==="ar"?"أذكار":"Adhkar");
+  box.innerHTML='<div class="adhkar-main"></div><div class="adhkar-sub"></div><div class="adhkar-dots"><span class="adhkar-dot"></span><span class="adhkar-dot"></span><span class="adhkar-dot"></span><span class="adhkar-dot"></span></div>';
+  document.body.appendChild(box);
+  renderAdhkar(false);
+  adhkarTimer=setInterval(()=>{ adhkarIdx=(adhkarIdx+1)%ADHKAR.length; renderAdhkar(true); },4000);
 });
