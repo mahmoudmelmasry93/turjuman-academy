@@ -637,10 +637,15 @@ async function updateHomework(id,patch){
   const {error}=await sb.from("homework").update(patch).eq("id",id); if(error) throw error;
 }
 async function updateLesson(id,patch){
-  if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(l) Object.assign(l,patch); demoSave(d); return; }
-  const {data,error}=await sb.from("lessons").update(patch).eq("id",id).select("id");
+  if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(!l) throw new Error(lang==="ar"?"الحصة غير موجودة":"Lesson not found"); Object.assign(l,patch); demoSave(d); return l; }
+  const {data,error}=await sb.from("lessons").update(patch).eq("id",id).select("id,status");
   if(error) throw error;
-  if(!data||!data.length) throw new Error(lang==="ar"?"ما اتحفظش الرابط: مفيش صلاحية تعديل على الحصة دي — بلّغ الإدارة":"Link was not saved: no permission to update this lesson — tell the administration");
+  /* v98: an RLS-blocked update returns zero rows with NO error, so
+     verify the row really changed (and to the requested status)
+     instead of letting pause/end look like dead buttons. */
+  if(!data||!data.length) throw new Error(lang==="ar"?"ما اتنفذش: مفيش صلاحية تعديل على الحصة دي — بلّغ الإدارة":"Not saved: no permission to update this lesson — tell the administration");
+  if(patch.status&&data[0].status!==patch.status) throw new Error(lang==="ar"?"ما اتغيّرتش حالة الحصة — جرّب تاني أو بلّغ الإدارة":"Lesson status did not change — try again or tell the administration");
+  return data[0];
 }
 const fmtDT=iso=>new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso));
 async function createAccount(payload){
@@ -1217,8 +1222,8 @@ async function renderStudentDetail(s,nameOf){
       ${(l.status==="live"||l.status==="scheduled")?joinBtnHtml(s,l,"small"):""}
       ${canEdit&&me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
       ${canEdit?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-lesson="${l.id}">🗑 ${t().deleteBtn}</button>`:""}
-      ${canEdit&&l.status==="live"?`<button class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
-      ${canEdit&&l.status==="break"?`${urlMethod(l.meet_url)?`<button class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button>`:""}<button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${canEdit&&(l.status==="live"||l.status==="scheduled")?`<button type="button" class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${canEdit&&l.status==="break"?`<button type="button" class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
       ${me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
@@ -1253,13 +1258,23 @@ async function renderStudentDetail(s,nameOf){
       <div class="wide row">${startBtnHtml(s,linkLesson,"")}<button class="btn gold">${t().saveLink}</button><span id="meetSendWrap">${sendLinkBtnsHtml(s,linkLesson,"")}</span><span class="error" id="meetError"></span></div>
     </form>`
     :`<div class="row" style="margin-top:10px">${startBtnHtml(s,linkLesson,"")}</div>`;
+  /* v98 (Abu Aisha): «المعلم مش بيعرف يعمل ايقاف او انهاء للحصه من
+     الزراير». Root cause: pause/end rendered ONLY for live/break
+     lessons, and a lesson only turns live when the teacher pastes +
+     saves the meeting link — a scheduled lesson actually being taught
+     (link created/joined but not saved) had NO pause/end buttons at
+     all in the teacher view, and resume vanished in break without a
+     valid meet_url. Pause/end now show for scheduled too, resume
+     always shows in break, and the end handler no longer swallows
+     failures silently (see handlers below). */
   const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#c9a227)">
     ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:"🔴 "+t().lessonLive}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
       <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
-      ${canEdit&&liveLesson.status==="live"?`<button class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"&&urlMethod(liveLesson.meet_url)?`<button class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit?`<button class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
+      ${canEdit&&liveLesson.status==="live"?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
     :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
       ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
       <div class="row">${joinBtnHtml(s,nextLesson,"")}
+      ${canEdit?`<button type="button" class="btn" data-break-lesson="${nextLesson.id}">${t().breakBtn}</button><button type="button" class="btn outline" data-end-lesson="${nextLesson.id}">${t().endLesson}</button>`:""}
       <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button>
       ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
     :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
@@ -1375,20 +1390,36 @@ async function renderStudentDetail(s,nameOf){
         const wrap=$("#meetSendWrap");
         if(wrap) wrap.innerHTML=`<span class="muted">${t().linkSaved}</span> ${sendLinkBtnsHtml(s,lesson||{meet_url:url,contact_method:platform},"")}`; }
     }catch(err){ $("#meetError").textContent=err.message; } };
-  box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.endLesson,{status:"ended",ended_at:new Date().toISOString()});
-    if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
-      else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } s.status="trial_done"; }catch(err){ alert("انتهت الحصة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
-    if(me.role==="teacher"){ pendingReportLessonId=b.dataset.endLesson; currentTab="reports"; }
-    renderStudentDetail(s,nameOf);
-    if(me.role==="teacher") setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
-  box.querySelectorAll("[data-break-lesson]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+  /* v98: pause/end/resume share one guarded handler — every copy of
+     the button for that lesson disables with visible progress, a
+     failure alerts its real reason and re-enables (the old end
+     handler had no try/catch, so a failed update was an unhandled
+     rejection and the screen never changed: a dead button). Ending
+     still opens the v95 report form for the teacher. */
+  const lessonBtns=(attr,id)=>[...box.querySelectorAll(`[${attr}="${id}"]`)];
+  const setLessonBtns=(attr,id,disabled,label)=>lessonBtns(attr,id).forEach(x=>{ x.disabled=disabled; if(label) x.textContent=label; });
+  box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.endLesson, old=b.textContent;
+    setLessonBtns("data-end-lesson",id,true,lang==="ar"?"جارٍ إنهاء الحصة…":"Ending lesson…");
+    try{ await updateLesson(id,{status:"ended",ended_at:new Date().toISOString()});
+      if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
+        else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } s.status="trial_done"; }catch(err){ alert("انتهت الحصة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
+      if(me.role==="teacher"){ pendingReportLessonId=id; currentTab="reports"; }
+      renderStudentDetail(s,nameOf);
+      if(me.role==="teacher") setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300);
+    }catch(err){ setLessonBtns("data-end-lesson",id,false,old);
+      alert((lang==="ar"?"تعذّر إنهاء الحصة: ":"Could not end the lesson: ")+(err.message||err)); } });
+  box.querySelectorAll("[data-break-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.breakLesson, old=b.textContent;
+    setLessonBtns("data-break-lesson",id,true,lang==="ar"?"جارٍ الإيقاف…":"Pausing…");
     try{ if(window.__lessonWindow&&!window.__lessonWindow.closed) window.__lessonWindow.close(); }catch(_){}
-    try{ await updateLesson(b.dataset.breakLesson,{status:"break"}); renderStudentDetail(s,nameOf); }
-    catch(err){ alert("تعذّر بدء الاستراحة: "+err.message); b.disabled=false; } });
-  box.querySelectorAll("[data-resume-lesson]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ await updateLesson(id,{status:"break"}); renderStudentDetail(s,nameOf); }
+    catch(err){ setLessonBtns("data-break-lesson",id,false,old);
+      alert((lang==="ar"?"تعذّر إيقاف الحصة مؤقتًا: ":"Could not pause the lesson: ")+(err.message||err)); } });
+  box.querySelectorAll("[data-resume-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.resumeLesson, old=b.textContent;
+    setLessonBtns("data-resume-lesson",id,true,lang==="ar"?"جارٍ الاستئناف…":"Resuming…");
     if(b.dataset.url) window.__lessonWindow=window.open(b.dataset.url,"_blank","noopener");
-    try{ await updateLesson(b.dataset.resumeLesson,{status:"live"}); renderStudentDetail(s,nameOf); }
-    catch(err){ alert("تعذّر استئناف الحصة: "+err.message); b.disabled=false; } });
+    try{ await updateLesson(id,{status:"live"}); renderStudentDetail(s,nameOf); }
+    catch(err){ setLessonBtns("data-resume-lesson",id,false,old);
+      alert((lang==="ar"?"تعذّر استئناف الحصة: ":"Could not resume the lesson: ")+(err.message||err)); } });
   box.querySelectorAll("[data-cancel-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.cancelLesson,{status:"cancelled"}); renderStudentDetail(s,nameOf); });
   box.querySelectorAll("[data-delete-lesson]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
     if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
