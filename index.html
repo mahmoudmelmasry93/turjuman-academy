@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=63">
+<link rel="stylesheet" href="assets/styles.css?v=64">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="assets/logo-square.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123D32"></head>
@@ -23,7 +23,7 @@
     <a href="#vision" data-i18n="vision">Our vision</a>
     <a href="#courses" data-i18n="courses">Courses</a>
     <a href="#ages" data-i18n="ages">Age groups</a>
-    <a href="#portals" data-i18n="portals">Portals</a>
+    <a href="#login" id="navLogin" data-i18n="login">Sign in</a>
     <a href="#trial" data-i18n="trial">Free trial</a>
     <a href="#contact" data-i18n="contact">Contact</a>
     <a href="#apply-teacher" data-i18n="applyTeacher">Apply as a teacher</a>
@@ -46,11 +46,8 @@
         <a class="btn gold big" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
         <a class="btn outline big" href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div class="hero-cta" id="portalButtons">
-        <button class="btn big" type="button" data-portal="admin" data-i18n="portalAdmin">Administration</button>
-        <button class="btn big" type="button" data-portal="teacher" data-i18n="portalTeacher">Teachers</button>
-        <button class="btn big" type="button" data-portal="student" data-i18n="portalStudent">Students</button>
-        <button class="btn big" type="button" data-portal="parent" data-i18n="portalParent">Parents</button>
+      <div class="hero-cta">
+        <button class="btn gold big" type="button" id="heroLoginBtn" data-i18n="login">Sign in</button>
       </div>
       <p class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
     </div>
@@ -105,10 +102,10 @@
     <div class="grid5" id="ageGrid"></div>
   </section>
 
-  <section class="section alt" hidden" id="portals">
-    <h2 data-i18n="portalsTitle">One link, four portals</h2>
-    <p class="muted" data-i18n="portalsLead">Administration creates every account. Teachers, students and parents sign in with the username and password they receive.</p>
-    <div class="grid4" id="portalGrid"></div>
+  <section class="section alt" hidden" id="login">
+    <h2 data-i18n="loginTitle">Sign in</h2>
+    <p class="muted" data-i18n="loginLead">One sign-in for everyone: enter your username and password and you will go straight to your section.</p>
+    <button class="btn gold big" type="button" data-login-open data-i18n="login">Sign in</button>
   </section>
 
   <section class="section" hidden" id="trial">
@@ -330,7 +327,8 @@
 
 <dialog id="loginDialog">
   <form id="loginForm" class="form">
-    <h3 id="loginTitle" data-i18n="loginTitle">Sign in to your portal</h3>
+    <h3 id="loginTitle" data-i18n="loginTitle">Sign in</h3>
+    <p class="muted small" data-i18n="loginHint">Enter your username or email and you will go straight to your section.</p>
     <label><span data-i18n="username">Username</span><input id="loginUsername" name="username" required autocomplete="username" dir="ltr"></label>
     <label><span data-i18n="password">Password</span><input id="loginPassword" name="password" type="password" required autocomplete="current-password"></label>
     <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="remember" checked style="width:auto"> <span data-i18n="rememberMe">Remember me — stay signed in on this device</span></label>
@@ -347,6 +345,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=63"></script>
+<script src="assets/app.js?v=64"></script>
 </body>
 </html>
