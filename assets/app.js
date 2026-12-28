@@ -863,7 +863,12 @@ async function renderPortal(){
        with its own delete button. Existing lesson_materials + private
        "materials" storage bucket (20MB limit) — no new service. */
     const ids=visible.map(s=>s.id);
-    let mats=[];
+    let mats=[], matsError=null;
+    /* v93: show the section immediately (never leave the previous
+       section on screen while loading) — Sara had 0 students and
+       «مظهرش»: the old trial list stayed visible during the fetch. */
+    sec.innerHTML=`<h3>📚 ${t().myMaterials}</h3><p class="muted">${lang==="ar"?"جارٍ تحميل المواد التعليمية…":"Loading educational materials…"}</p>`;
+    sec.scrollIntoView({behavior:"smooth",block:"start"});
     /* v89 (Abu Aisha, 2026-12-28): «اعملي في الاداره زر اسمه تحميل
        كتب، لما احمل تظهر تلقائيا عند المعلمين كانهم هما اللي
        محملينا». Admin-uploaded books are lesson_materials rows with
@@ -871,13 +876,28 @@ async function renderPortal(){
        teacher's «المواد التعليمية» list exactly like his own uploads.
        If the SQL has not run yet the query simply returns none. */
     if(DEMO) mats=(demoDb().materials||[]).filter(m=>ids.includes(m.student_id)||!m.student_id);
-    else { const {data}=await sb.from("lesson_materials").select("*").or(ids.length?`student_id.in.(${ids.join(",")}),student_id.is.null`:"student_id.is.null").order("created_at",{ascending:false}); mats=data||[]; }
+    else {
+      /* v93: two plain queries merged — admin materials (student_id
+         NULL) ALWAYS, even with 0 students, plus own students'
+         materials. Errors are surfaced, never swallowed into an
+         empty list (v92 ignored the error, so any RLS/query failure
+         looked like «no materials»). */
+      const [adm,own]=await Promise.all([
+        sb.from("lesson_materials").select("*").is("student_id",null).order("created_at",{ascending:false}),
+        ids.length?sb.from("lesson_materials").select("*").in("student_id",ids).order("created_at",{ascending:false}):Promise.resolve({data:[],error:null})
+      ]);
+      if(adm.error) matsError=adm.error;
+      if(own.error&&!matsError) matsError=own.error;
+      const seen=new Set();
+      mats=[...(adm.data||[]),...(own.data||[])].filter(m=>!seen.has(m.id)&&seen.add(m.id))
+        .sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    }
     const kindLabel={text:t().matText,pdf:t().matBook,image:t().matImage,video:t().matVideoFile,link:t().matLink};
-    /* v92 (Abu Aisha): «المواد التعليمية المواد اللي انضافت» — added
+    /* v93 keeps v92 list-first; v92 (Abu Aisha): «المواد التعليمية المواد اللي انضافت» — added
        materials list first (admin + own, with count), then the
        «إضافة مواد تعليمية» form. Admin materials have no delete
        button here; teacher deletes only his own (student_id set). */
-    sec.innerHTML=`<h3>📚 ${t().myMaterials} (${mats.length})</h3><p class="muted">${lang==="ar"?"دي المواد اللي انضافت فعلًا — مواد الإدارة وموادك — وتقدر تضيف موادك من نموذج «إضافة مواد تعليمية» تحت.":"These are the materials actually added — administration materials and yours — and you can add yours from the “Add Educational Materials” form below."}</p>`+(mats.length?mats.map(m=>`<div class="card" style="margin-bottom:10px">
+    sec.innerHTML=`<h3>📚 ${t().myMaterials} (${mats.length})</h3>`+(matsError?`<p class="error">${lang==="ar"?"تعذّر تحميل بعض المواد التعليمية: ":"Could not load some educational materials: "}${esc(matsError.message||matsError)}</p>`:"")+`<p class="muted">${lang==="ar"?"دي المواد اللي انضافت فعلًا — مواد الإدارة وموادك — وتقدر تضيف موادك من نموذج «إضافة مواد تعليمية» تحت.":"These are the materials actually added — administration materials and yours — and you can add yours from the “Add Educational Materials” form below."}</p>`+(mats.length?mats.map(m=>`<div class="card" style="margin-bottom:10px">
       <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
       <p class="muted">${esc(visible.find(s=>s.id===m.student_id)?.full_name||"")}</p>
       ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
@@ -887,8 +907,9 @@ async function renderPortal(){
       ${m.file_path?`<button type="button" class="btn small gold" data-open-own-material="${esc(m.id)}">${t().openMaterial}</button>`:""}
       ${m.student_id?delBtn("data-delete-own-material",m.id):""}
       </div><div id="tMatView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
-      :`<p class="muted">${t().noData}</p>`)+(visible.length?`<form id="teacherMaterialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().addMaterial}</h3>
-      <label><span>${t().materialStudent}</span><select name="student_id" required>${visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("")}</select></label>
+      :`<p class="muted">${lang==="ar"?"لا مواد تعليمية مضافة بعد.":"No educational materials added yet."}</p>`)+(`<form id="teacherMaterialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().addMaterial}</h3>
+      ${visible.length?"":`<p class="muted wide">${lang==="ar"?"مواد الإدارة ظاهرة فوق وتقدر تفتحها دلوقتي. إضافة مادة جديدة من عندك تحتاج طالبًا مسندًا إليك تربط المادة به — أول ما يتسند لك طالب هيتفعّل النموذج.":"Administration materials are listed above and open now. Adding your own material needs a student assigned to you to attach it to — this form activates as soon as a student is assigned."}</p>`}
+      <label><span>${t().materialStudent}</span><select name="student_id" required ${visible.length?"":"disabled"}>${visible.length?visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join(""):`<option value="">${lang==="ar"?"لا طلاب مسندون إليك بعد":"No students assigned yet"}</option>`}</select></label>
       <label><span>${t().title}</span><input name="title" required></label>
       <label><span>${t().materialKind}</span><select name="kind" id="tMatKind">
         <option value="pdf">${t().matBook}</option><option value="image">${t().matImage}</option>
@@ -896,8 +917,7 @@ async function renderPortal(){
       <label class="wide" id="tMatFileWrap"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*">
         <span class="muted">${t().materialFileHint}</span></label>
       <label class="wide hidden" id="tMatUrlWrap"><span>${lang==="ar"?"الرابط":"Link"}</span><input name="url" dir="ltr" placeholder="https://…"></label>
-      <div class="wide row"><button class="btn gold small">${t().uploadMaterial}</button><span class="error" id="tMatError"></span></div></form>`
-      :`<p class="muted">${t().noStudentsYet}</p>`);
+      <div class="wide row"><button class="btn gold small" ${visible.length?"":"disabled"}>${t().uploadMaterial}</button><span class="error" id="tMatError"></span></div></form>`);
     const kindSel=$("#tMatKind");
     if(kindSel){ const sync=()=>{ const isUrl=kindSel.value==="video"||kindSel.value==="link"; $("#tMatUrlWrap").classList.toggle("hidden",!isUrl); const fw=$("#tMatFileWrap"); if(fw) fw.classList.toggle("hidden",kindSel.value==="link"); };
       kindSel.onchange=sync; sync(); }
