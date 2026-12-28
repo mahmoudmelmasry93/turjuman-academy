@@ -744,8 +744,14 @@ async function renderPortal(){
        "materials" storage bucket (20MB limit) — no new service. */
     const ids=visible.map(s=>s.id);
     let mats=[];
-    if(DEMO) mats=(demoDb().materials||[]).filter(m=>ids.includes(m.student_id));
-    else if(ids.length){ const {data}=await sb.from("lesson_materials").select("*").in("student_id",ids).order("created_at",{ascending:false}); mats=data||[]; }
+    /* v89 (Abu Aisha, 2026-12-28): «اعملي في الاداره زر اسمه تحميل
+       كتب، لما احمل تظهر تلقائيا عند المعلمين كانهم هما اللي
+       محملينا». Admin-uploaded books are lesson_materials rows with
+       student_id NULL (see admin-books-v89.sql); they merge into every
+       teacher's «موادي التعليمية» list exactly like his own uploads.
+       If the SQL has not run yet the query simply returns none. */
+    if(DEMO) mats=(demoDb().materials||[]).filter(m=>ids.includes(m.student_id)||!m.student_id);
+    else { const {data}=await sb.from("lesson_materials").select("*").or(ids.length?`student_id.in.(${ids.join(",")}),student_id.is.null`:"student_id.is.null").order("created_at",{ascending:false}); mats=data||[]; }
     const kindLabel={text:t().matText,pdf:t().matBook,image:t().matImage,video:t().matVideoFile,link:t().matLink};
     sec.innerHTML=(visible.length?`<form id="teacherMaterialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().addMaterial}</h3>
       <label><span>${t().materialStudent}</span><select name="student_id" required>${visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("")}</select></label>
@@ -767,7 +773,7 @@ async function renderPortal(){
       ${m.kind==="link"&&m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
       <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
       ${m.file_path?`<button type="button" class="btn small gold" data-open-own-material="${esc(m.id)}">${t().openMaterial}</button>`:""}
-      ${delBtn("data-delete-own-material",m.id)}
+      ${m.student_id?delBtn("data-delete-own-material",m.id):""}
       </div><div id="tMatView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
       :`<p class="muted">${t().noData}</p>`);
     const kindSel=$("#tMatKind");
@@ -1357,6 +1363,7 @@ const SITE_GUIDE=[
  ["تسجيل الدخول","واجهة دخول واحدة للجميع وزرها في المنتصف في الواجهة العامة: اسم المستخدم والرقم السري فقط، وكل شخص يدخل تلقائيًا إلى قسمه حسب دوره (صاحب الموقع / معلم / طالب / ولي أمر) دون اختيار بوابة، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
  ["لوحة الإدارة — الإحصائيات والمالية","عدد المعلمين والطلاب وطلبات التجريبية، وجدول ماليات لكل معلم بأربعة أعمدة: اسم المعلم وعدد الساعات (يتحسب تلقائيًا من الحصص المنتهية) وقيمة الساعة (تدخلها الإدارة وتتحفظ) والإجمالي للمعلم. والمعلم يشوف جدوله هو بس في زر الماليات عنده للمتابعة دون تعديل."],
  ["لوحة الإدارة — طلاب المعلمين","زر «طلاب المعلمين» مكان «طلبات المعلمين» القديم: جدول تلقائي صف لكل معلم فيه اسم المعلم وعدد الطلاب المسندين إليه وأسماؤهم، وصف أخير للطلاب بلا معلم إن وجدوا. العدد والأسماء يتحدثان تلقائيًا مع كل إسناد أو حذف."],
+ ["لوحة الإدارة — تحميل كتب","زر «📚 تحميل كتب» في قسم المعلمين والإدارة: الإدارة تحمل كتاب PDF (حتى 20MB) أو رابط كتاب بعنوان، فيظهر تلقائيًا عند كل المعلمين في «موادي التعليمية» كأنهم هم اللي محملينه، ويفتحوه ويحملوه من هناك. الحذف من الإدارة بس، والمعلم ما يقدرش يحذف كتب الإدارة."],
  ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
  ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
  ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
@@ -1521,7 +1528,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3>
   ${ab("👤 إنشاء حسابات","create","admin-wide")}
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
-  ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
+  ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 تحميل كتب":"📚 Upload books","books","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
   ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
   </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
@@ -1601,9 +1608,100 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
   </div><div class="hidden" data-admin-sec="teacherstudents"><h3 style="margin-top:26px">${lang==="ar"?"طلاب المعلمين":"Teachers' students"} (${finTeachers.length})</h3>
   ${teacherStudentsTableHtml(users,students)}
-  </div>`;
+  </div><div class="hidden" data-admin-sec="books"><div class="card" style="margin-top:26px"><h3>${lang==="ar"?"📚 تحميل كتب للمعلمين":"📚 Upload books for teachers"}</h3>
+  <p class="muted">${lang==="ar"?"الكتاب اللي تحمله هنا هيظهر تلقائيًا عند كل المعلمين في «موادي التعليمية» كأنهم هم اللي محملينه، من غير أي خطوة منهم.":"A book uploaded here appears automatically for every teacher in “My educational materials”, as if they uploaded it themselves."}</p>
+  <form id="adminBookForm" class="form">
+    <label><span>${t().title}</span><input name="title" required></label>
+    <label><span>${t().materialKind}</span><select name="kind" id="aBookKind"><option value="pdf">${t().matBook}</option><option value="link">${t().matLink}</option><option value="image">${t().matImage}</option><option value="video">${t().matVideoFile}</option></select></label>
+    <label class="wide" id="aBookFileWrap"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*"><span class="muted">${t().materialFileHint}</span></label>
+    <label class="wide hidden" id="aBookUrlWrap"><span>${lang==="ar"?"رابط الكتاب":"Book link"}</span><input name="url" dir="ltr" placeholder="https://…"></label>
+    <div class="wide row"><button class="btn gold small">${lang==="ar"?"تحميل الكتاب":"Upload book"}</button><span class="error" id="aBookError"></span><span class="muted" id="aBookNote"></span></div>
+  </form></div>
+  <h3 style="margin-top:20px">${lang==="ar"?"الكتب المحملة للمعلمين":"Books uploaded for teachers"} (<span id="aBooksCount">…</span>)</h3>
+  <div id="adminBooksList"><p class="muted">…</p></div></div>`;
 }
 function wireAdmin(users=[]){
+  /* v89: admin books — lesson_materials rows with student_id NULL,
+     shown to every teacher as his own materials. Requires
+     admin-books-v89.sql (nullable student_id + RLS/storage policies);
+     without it, upload/list fail with a clear message, nothing breaks. */
+  const aBookAr=lang==="ar";
+  async function loadAdminBooks(){
+    const list=document.getElementById("adminBooksList"); if(!list) return;
+    let books=[];
+    try{
+      if(DEMO) books=(demoDb().materials||[]).filter(m=>!m.student_id);
+      else { const {data,error}=await sb.from("lesson_materials").select("*").is("student_id",null).order("created_at",{ascending:false});
+        if(error) throw error; books=data||[]; }
+    }catch(err){ list.innerHTML=`<p class="error">${aBookAr?"تعذّر تحميل قائمة الكتب — شغّل ملف admin-books-v89.sql في Supabase الأول: ":"Could not load books — run admin-books-v89.sql in Supabase first: "}${esc(err.message||err)}</p>`; return; }
+    const cnt=document.getElementById("aBooksCount"); if(cnt) cnt.textContent=books.length;
+    const kindLabel={pdf:t().matBook,link:t().matLink,image:t().matImage,video:t().matVideoFile,text:t().matText};
+    list.innerHTML=books.length?books.map(m=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
+      <p class="muted">${esc(String(m.created_at||"").slice(0,10))}</p>
+      <div class="row" style="flex-wrap:wrap;gap:6px">
+      ${m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
+      ${m.file_path?`<button type="button" class="btn small gold" data-open-admin-book="${esc(m.id)}">${t().openMaterial}</button>`:""}
+      <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-admin-book="${esc(m.id)}">🗑 ${t().deleteBtn}</button>
+      </div><div id="aBookView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
+      :`<p class="muted">${aBookAr?"لا كتب محملة بعد.":"No books uploaded yet."}</p>`;
+    list.querySelectorAll("[data-open-admin-book]").forEach(b=>b.onclick=async()=>{
+      const m=books.find(x=>x.id===b.dataset.openAdminBook); if(!m||!m.file_path) return;
+      const {data,error}=await sb.storage.from("materials").createSignedUrl(m.file_path,3600);
+      if(error){ alert(error.message); return; }
+      document.getElementById("aBookView-"+m.id).innerHTML=m.kind==="image"
+        ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :m.kind==="video"
+        ?`<video controls src="${data.signedUrl}" style="width:100%;border-radius:12px"></video>`
+        :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
+          <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+    list.querySelectorAll("[data-delete-admin-book]").forEach(b=>b.onclick=async()=>{
+      if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=aBookAr?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+        setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+t().deleteBtn; } },5000); return; }
+      delete b.dataset.armed; b.disabled=true; b.textContent=aBookAr?"جارٍ الحذف…":"Deleting…";
+      try{
+        const m=books.find(x=>x.id===b.dataset.deleteAdminBook); if(!m) return;
+        if(DEMO){ const d=demoDb(); d.materials=(d.materials||[]).filter(x=>x.id!==m.id); demoSave(d); }
+        else{
+          if(m.file_path){ const {error:rmErr}=await sb.storage.from("materials").remove([m.file_path]); if(rmErr) throw rmErr; }
+          const {data:del,error}=await sb.from("lesson_materials").delete().eq("id",m.id).is("student_id",null).select();
+          if(error) throw error;
+          if(!del||!del.length) throw new Error(aBookAr?"لم يتم الحذف: لا صلاحية أو الكتاب غير موجود":"Not deleted: no permission or book not found"); }
+        loadAdminBooks();
+      }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
+  }
+  const aBookKind=document.getElementById("aBookKind");
+  if(aBookKind){ const sync=()=>{ const isLink=aBookKind.value==="link";
+      document.getElementById("aBookUrlWrap").classList.toggle("hidden",!isLink);
+      document.getElementById("aBookFileWrap").classList.toggle("hidden",isLink); };
+    aBookKind.onchange=sync; sync(); }
+  const aBookForm=document.getElementById("adminBookForm");
+  if(aBookForm) aBookForm.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(aBookForm);
+    const kind=f.get("kind"), file=f.get("file"), url=String(f.get("url")||"").trim();
+    const errBox=document.getElementById("aBookError"), note=document.getElementById("aBookNote");
+    errBox.textContent=""; note.textContent="";
+    try{
+      let filePath=null;
+      if(kind==="link"){ if(!/^https?:\/\//i.test(url)) throw new Error(aBookAr?"الصق رابط كتاب صحيح يبدأ بـ https://":"Paste a valid book link starting with https://"); }
+      else{
+        if(!file||!file.size) throw new Error(aBookAr?"اختر ملف الكتاب أولًا":"Choose the book file first");
+        if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
+        const okType=kind==="pdf"?file.type==="application/pdf":kind==="image"?file.type.startsWith("image/"):file.type.startsWith("video/");
+        if(!okType) throw new Error(aBookAr?"نوع الملف لا يناسب نوع المادة المختار":"File type does not match the chosen type");
+        if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
+        filePath=`admin-books/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+        const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
+        if(upErr) throw upErr;
+      }
+      try{ await addRow("lesson_materials",{student_id:null,title:f.get("title"),kind,
+        body:null,url:kind==="link"?url:null,file_path:filePath}); }
+      catch(err){ if(filePath&&!DEMO) await sb.storage.from("materials").remove([filePath]).catch(()=>{});
+        throw new Error((aBookAr?"ما اتحفظش الكتاب — شغّل ملف admin-books-v89.sql في Supabase الأول. السبب: ":"Book was not saved — run admin-books-v89.sql in Supabase first. Reason: ")+(err.message||err)); }
+      aBookForm.reset(); if(aBookKind){ aBookKind.value="pdf"; aBookKind.onchange(); }
+      note.textContent=aBookAr?"اتحمّل الكتاب ✅ وظهر عند كل المعلمين":"Book uploaded ✅ and now shows for every teacher";
+      loadAdminBooks();
+    }catch(err){ errBox.textContent=err.message||err; } };
+  loadAdminBooks();
   /* v85: «نسخ بيانات» beside every teacher/student — formatted text
      ready to send, including the saved password itself (Abu Aisha:
      «انسخ الرقم السري برده ويظهر»). Accounts created before v85 may
@@ -2346,7 +2444,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=88").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=89").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
