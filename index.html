@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=76">
+<link rel="stylesheet" href="assets/styles.css?v=78">
 <style>
 /* v65: login buttons centered in the public view (RTL/LTR, mobile/desktop) */
 .topbar .login-bar{flex:1 1 100%;display:flex;justify-content:center}
@@ -31,6 +31,24 @@
 .hero .hero-card{grid-column:1/-1;justify-self:center;width:min(320px,82vw);text-align:center}
 .hero .hero-text{grid-column:1/-1;text-align:center}
 .hero .hero-text .lead{margin-inline:auto}
+/* v77: designed data table in the send-to-teacher card */
+.teacher-data-wrap{overflow-x:auto;border:2px solid var(--gold);border-radius:14px;margin:12px 0;background:var(--cream)}
+.teacher-data-table{width:100%;border-collapse:collapse;font-size:15px;min-width:280px}
+.teacher-data-table th,.teacher-data-table td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.teacher-data-table tr:last-child th,.teacher-data-table tr:last-child td{border-bottom:0}
+.teacher-data-table th{width:38%;background:linear-gradient(180deg,var(--emerald),var(--deep));color:#fffdf7;font-weight:800}
+.teacher-data-table td{background:#fffdf7;color:var(--ink);font-weight:600}
+.teacher-data-table tr:nth-child(even) td{background:#f3edda}
+@media (max-width:520px){.teacher-data-table{font-size:14px}.teacher-data-table th,.teacher-data-table td{padding:8px 9px}.teacher-data-table th{width:42%}}
+/* v78: rotating adhkar pill, same fixed spot as the old share button */
+#adhkarBox{position:fixed;bottom:18px;inset-inline-end:18px;z-index:999;pointer-events:none;text-align:center;padding:12px 22px 10px;border-radius:999px;border:2px solid #C9A227;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;box-shadow:0 8px 20px rgba(20,83,45,.35);transition:opacity .45s ease;max-width:min(78vw,340px)}
+#adhkarBox .adhkar-main{font-size:20px;font-weight:800;line-height:1.35}
+#adhkarBox .adhkar-sub{font-size:12.5px;opacity:.88;line-height:1.3}
+#adhkarBox .adhkar-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
+#adhkarBox .adhkar-dot{width:6px;height:6px;border-radius:50%;background:rgba(248,243,231,.35)}
+#adhkarBox .adhkar-dot.on{background:#C9A227}
+@media (max-width:520px){#adhkarBox{bottom:14px;inset-inline-end:14px;padding:10px 18px 8px}#adhkarBox .adhkar-main{font-size:18px}}
+@media (prefers-reduced-motion: reduce){#adhkarBox{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -366,6 +384,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=76"></script>
+<script src="assets/app.js?v=78"></script>
 </body>
 </html>
