@@ -1191,15 +1191,16 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
       <div class="wide assign-result"></div>
     </form></div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
-  </div><div class="hidden" data-admin-sec="notsub"><h3 style="margin-top:26px">طلاب تم إحالتهم ولم يشتركوا (${students.filter(x=>x.status==="trial_done").length})</h3>
-  <p class="muted">الطالب بيتنقل هنا تلقائيًا بعد ما يحضر الحصة التجريبية مع المعلم وتنتهي، وبيتشال من «طلاب تجريبي» عند المعلم. لو اشترك فعّله من الزر فيبقى طالبًا أساسيًا ويتشال من هنا.</p>
+  </div><div class="hidden" data-admin-sec="notsub"><h3 id="notsubCount" style="margin-top:26px">${lang==="ar"?"طلاب تم إحالتهم ولم يشتركوا":"Referred students who did not subscribe"} (${students.filter(x=>x.status==="trial_done").length})</h3>
+  <p class="muted">${lang==="ar"?"الطالب بيتنقل هنا تلقائيًا بعد ما يحضر الحصة التجريبية مع المعلم وتنتهي، وبيتشال من «طلاب تجريبي» عند المعلم. لو اشترك فعّله من الزر فيبقى طالبًا أساسيًا ويتشال من هنا.":"A student moves here automatically after attending the trial class with the teacher; he is removed from the teacher's trial students. If he subscribes, activate him with the button to become a regular student and leave this list."}</p>
+  <p class="muted" id="notsubNote"></p>
   ${students.filter(x=>x.status==="trial_done").length?`<div class="grid3">${students.filter(x=>x.status==="trial_done").map(x=>{const tr=trials.find(r=>r.name===x.full_name);const rec=(an.records||[]).find(r=>r.full_name===x.full_name);const phone=x.contact_phone||tr?.whatsapp||rec?.phone||"";const email=x.contact_email||tr?.email||"";return `<div class="card"><strong>${esc(x.full_name)}</strong>
-    <p class="muted">${esc(x.course||"")} · ${esc(x.country||"")} · المعلم: ${esc(nameOf(x.teacher_id))}${x.trial_attended_at?" · حضر التجريبية: "+esc(String(x.trial_attended_at).slice(0,10)):""}</p>
-    ${phone?`<p dir="ltr">📱 ${esc(phone)}</p>`:`<p class="muted">📱 لا رقم مسجل</p>`}
-    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ لا إيميل مسجل</p>`}
-    <p><strong>ليه ما اشتركش؟</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):'<span class="muted">لسه ما كتبش سبب</span>'}</p>
-    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">واتساب</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">إيميل</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">اشترك — تفعيل كطالب أساسي</button></div>
-  </div>`}).join("")}</div>`:`<p class="muted">لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.</p>`}
+    <p class="muted">${esc(x.course||"")} · ${esc(x.country||"")} · ${lang==="ar"?"المعلم":"Teacher"}: ${esc(nameOf(x.teacher_id))}${x.trial_attended_at?" · "+(lang==="ar"?"حضر التجريبية":"Trial attended")+": "+esc(String(x.trial_attended_at).slice(0,10)):""}</p>
+    ${phone?`<p dir="ltr">📱 ${esc(phone)}</p>`:`<p class="muted">📱 ${lang==="ar"?"لا رقم مسجل":"No phone recorded"}</p>`}
+    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ ${lang==="ar"?"لا إيميل مسجل":"No email recorded"}</p>`}
+    <p><strong>${lang==="ar"?"ليه ما اشتركش؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لسه ما كتبش سبب":"No reason written yet"}</span>`}</p>
+    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
+  </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
   </div><div class="hidden" data-admin-sec="apps"><h3 style="margin-top:26px">${t().teacherApps} (${teacherApps.length})</h3>
   ${teacherApps.length?teacherApps.map(a=>`<div class="card" style="margin-bottom:10px"><strong>${esc(a.name)}</strong> · ${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>
     <span class="muted" dir="ltr">${esc(a.email||"")} · ${esc(a.whatsapp||"")}</span><br>
@@ -1288,6 +1289,35 @@ function wireAdmin(){
     if(r.course) form.course.value=r.course;
     form.username.value=(r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,15)||"student";
     form.scrollIntoView({behavior:"smooth"}); alert(lang==="ar"?"اتملت بيانات الطالب في نموذج إنشاء الحساب ✅ راجعها واضغط إنشاء":"Student details filled in the create form ✅ Review and press Create"); }catch(_){} });
+  document.querySelectorAll("[data-delete-notsub]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+    const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const sid=b.dataset.deleteNotsub; const note=document.getElementById("notsubNote");
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d.students||[]).length;
+        d.students=(d.students||[]).filter(x=>x.id!==sid); demoSave(d);
+        if(d.students.length===before) throw new Error(ar?"لم يتم الحذف: الطالب غير موجود":"Not deleted: student not found"); }
+      else{
+        for(const tbl of ["lessons","homework","whiteboards","memorization_progress"]){
+          const {error}=await sb.from(tbl).delete().eq("student_id",sid);
+          if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw error; }
+        const {data:del,error}=await sb.from("students").delete().eq("id",sid).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found");
+        /* Confirm the admin session survived the delete; never sign out here. */
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
+      }
+      const card=b.closest(".card"); if(card) card.remove();
+      const cnt=document.getElementById("notsubCount");
+      if(cnt){ const n=parseInt((cnt.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        cnt.textContent=cnt.textContent.replace(/\(\d+\)/,"("+Math.max(0,n-1)+")"); }
+      if(note) note.textContent=(ar?"تم حذف الطالب نهائيًا ✅ ":"Student deleted permanently ✅ ")+b.dataset.studentName;
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر حذف الطالب: ":"Could not delete student: ")+err.message; else alert(err.message); }
+  });
   document.querySelectorAll("[data-activate-student]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===b.dataset.activateStudent); if(st) st.status="active"; demoSave(d); }
       else { const {error}=await sb.from("students").update({status:"active"}).eq("id",b.dataset.activateStudent); if(error) throw error; }
@@ -1619,7 +1649,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=60").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=61").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
