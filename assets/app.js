@@ -1447,9 +1447,17 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   }); },50);
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   const recs=an.records||[];
+  /* v85 (Abu Aisha, 2026-12-28): «عاوز لما انسخ البيانات انسخ الرقم
+     السري برده ويظهر». Passwords saved at account creation in
+     account_records (admin-only; fetchAll loads them only for admin)
+     are shown in the admin accounts table/records and included in the
+     «نسخ بيانات» text. Never rendered in teacher/student portals. */
+  const pwByUsername={}; recs.forEach(r=>{ const k=String(r.username||"").toLowerCase();
+    if(k&&r.password&&!(k in pwByUsername)) pwByUsername[k]=r.password; });
+  const savedPw=u=>pwByUsername[String(u.username||"").toLowerCase()]||"";
   const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3><span id="recordsCount">${t().recordsTitle} (${recs.length})</span></h3><p class="muted" id="recordsNote"></p>
     ${recs.length?recs.map(r=>`<p data-record-row><strong>${esc(r.full_name)}</strong> <span class="muted">(${esc(t().roles[r.role]||r.role)})</span><br>
-      ${t().username}: <b dir="ltr">${esc(r.username)}</b> · ${t().password}: <b dir="ltr">••••••••</b> · ${t().phone}: <b dir="ltr">${esc(r.phone||"—")}</b>
+      ${t().username}: <b dir="ltr">${esc(r.username)}</b> · ${t().password}: ${r.password?`<b dir="ltr">${esc(r.password)}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ — أنشئ الحساب من جديد أو غيّره":"Not saved — recreate the account or change it"}</span>`} · ${t().phone}: <b dir="ltr">${esc(r.phone||"—")}</b>
       <button type="button" class="btn small outline" data-copy-rec="${esc(r.full_name)}|${esc(r.username)}|${esc(r.password)}|${esc(r.phone||"")}">${t().copy}</button> <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-record="${esc(r.id||"")}" data-record-username="${esc(r.username)}" data-record-name="${esc(r.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></p>`).join(""):`<p class="muted">${t().noData}</p>`}
   </div>`;
   const siteUrl=location.origin+location.pathname;
@@ -1521,8 +1529,8 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
   <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
   <p class="muted" id="accountsNote"></p>
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:640px"><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
-  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td><span class="row" style="flex-wrap:nowrap">${u.role==="teacher"?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({name:u.full_name||"",username:u.username||"",email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ بيانات":"Copy data"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</span></td></tr>`).join("")}</table></div>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:760px"><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().password}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
+  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr">${esc(savedPw(u))}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td><span class="row" style="flex-wrap:nowrap">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ بيانات":"Copy data"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</span></td></tr>`).join("")}</table></div>
   </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px"><span id="trialsCount">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</span></h3>
   <p class="muted" id="trialsNote"></p>
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
@@ -1569,14 +1577,17 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <div class="row" style="margin-top:8px">${a.cv_path?`<button type="button" class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-teacher-app="${esc(a.id)}" data-app-name="${esc(a.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div></div>`}).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
 function wireAdmin(users=[]){
-  /* v82: «نسخ بيانات» beside every teacher — formatted text ready to
-     send. The password is never stored or retrieved later, so the
-     copied text says it is as the administration sent it. */
+  /* v85: «نسخ بيانات» beside every teacher/student — formatted text
+     ready to send, including the saved password itself (Abu Aisha:
+     «انسخ الرقم السري برده ويظهر»). Accounts created before v85 may
+     have no saved password; the text says so plainly. */
   document.querySelectorAll("[data-copy-teacher]").forEach(b=>b.onclick=async()=>{
     const ar=lang==="ar"; let d={}; try{d=JSON.parse(decodeURIComponent(b.dataset.copyTeacher||"{}"));}catch(_){}
+    const pw=d.password||(ar?"غير محفوظ — أنشئ الحساب من جديد أو غيّره":"Not saved — recreate the account or change it");
+    const nameLabel=d.role==="student"?(ar?"اسم الطالب":"Student name"):(ar?"اسم المعلم":"Teacher name");
     const text=ar
-      ?`أكاديمية ترجمان القرآن\nاسم المعلم: ${d.name||""}\nاسم المستخدم: ${d.username||""}\nالرقم السري: كما أرسلته لك الإدارة\nالإيميل: ${d.email||"غير مسجل"}\nالواتس: ${d.phone||"غير مسجل"}\nرابط الأكاديمية: https://turjuman-academy.pages.dev/`
-      :`Turjuman Al-Quran Academy\nTeacher name: ${d.name||""}\nUsername: ${d.username||""}\nPassword: as sent to you by the administration\nEmail: ${d.email||"Not registered"}\nWhatsApp: ${d.phone||"Not registered"}\nAcademy link: https://turjuman-academy.pages.dev/`;
+      ?`أكاديمية ترجمان القرآن\n${nameLabel}: ${d.name||""}\nاسم المستخدم: ${d.username||""}\nالرقم السري: ${pw}\nالإيميل: ${d.email||"غير مسجل"}\nالواتس: ${d.phone||"غير مسجل"}\nرابط الأكاديمية: https://turjuman-academy.pages.dev/`
+      :`Turjuman Al-Quran Academy\n${nameLabel}: ${d.name||""}\nUsername: ${d.username||""}\nPassword: ${pw}\nEmail: ${d.email||"Not registered"}\nWhatsApp: ${d.phone||"Not registered"}\nAcademy link: https://turjuman-academy.pages.dev/`;
     try{ await navigator.clipboard.writeText(text); }
     catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
     const old=b.textContent; b.textContent=ar?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{if(b.isConnected)b.textContent=old;},2000); });
@@ -1914,7 +1925,7 @@ function wireAdmin(users=[]){
     if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا عشان الطالب التجريبي يتحال له ويظهر عنده"; return; }
     try{ const createdAcc=await createAccount(payload);
       if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id,contact_method:payload.contact_method||null,contact_email:payload.contact_email||null,contact_phone:payload.contact_phone||null}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
-      if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,phone:payload.phone,role:payload.role}) /* v82: password is never stored in plaintext */; }catch(_){}
+      if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}) /* v85: password saved in the admin-only record so «نسخ بيانات» can copy and show it later (Abu Aisha's request) */; }catch(_){}
         /* v79: the teacher's email/WhatsApp must land on profiles (what
            resolveTeacherContact reads first) even when the edge function
            returns no profile_id — fall back to lookup by username. */
@@ -1925,10 +1936,10 @@ function wireAdmin(users=[]){
           if(profErr&&payload.role==="teacher") throw new Error((ar?"تم إنشاء حساب المعلم، لكن تعذّر حفظ الإيميل/الواتس في بياناته: ":"Teacher account created, but saving the email/WhatsApp to the teacher's record failed: ")+profErr.message); } }
       const card=$("#loginCard"); card.classList.remove("hidden");
       /* v82: the success card stays visible until Abu Aisha closes it
-         himself — no auto re-render that hides it before copying. The
-         password appears here only, in this moment, never stored. */
-      const cardText=`${t().brand}\n${ar?"اسم المعلم":"Teacher name"}: ${payload.full_name}\n${ar?"اسم المستخدم للدخول (أو إيميلك)":"Login username (or your email)"}: ${payload.username}\n${ar?"الرقم السري":"Password"}: ${payload.password}${payload.role==="teacher"?`\n${ar?"الإيميل":"Email"}: ${payload.email||""}\n${ar?"الواتس":"WhatsApp"}: ${payload.phone||""}`:""}\n${ar?"رابط الأكاديمية":"Academy link"}: https://turjuman-academy.pages.dev/`;
-      card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب، وزر «نسخ بيانات» جنب المعلم في «المعلمون والطلاب». الرقم السري مش بيتحفظ، انسخه دلوقتي.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher” and via the “Copy data” button beside the teacher. The password is not stored; copy it now."}</span>`:""}<br>
+         himself — no auto re-render that hides it before copying.
+         v85: the password is also saved in the admin-only record. */
+      const cardText=`${t().brand}\n${payload.role==="student"?(ar?"اسم الطالب":"Student name"):(ar?"اسم المعلم":"Teacher name")}: ${payload.full_name}\n${ar?"اسم المستخدم للدخول (أو إيميلك)":"Login username (or your email)"}: ${payload.username}\n${ar?"الرقم السري":"Password"}: ${payload.password}${payload.role==="teacher"?`\n${ar?"الإيميل":"Email"}: ${payload.email||""}\n${ar?"الواتس":"WhatsApp"}: ${payload.phone||""}`:""}\n${ar?"رابط الأكاديمية":"Academy link"}: https://turjuman-academy.pages.dev/`;
+      card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب، وزر «نسخ بيانات» جنب المعلم في «المعلمون والطلاب». الرقم السري اتحفظ في بيانات التسجيل عند الإدارة، وزر «نسخ بيانات» جنب المعلم هينسخه ويظهره في أي وقت.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher”, and the “Copy data” button beside the teacher copies and shows the password any time."}</span>`:""}<br>
       <span class="row"><button type="button" class="btn small gold" id="copyCard">📋 ${ar?"نسخ بيانات":"Copy data"}</button>${payload.role==="teacher"&&payload.email?`<a class="btn small outline" href="mailto:${esc(payload.email)}?subject=${encodeURIComponent(ar?"بيانات حسابك في أكاديمية ترجمان القرآن":"Your Turjuman Al-Quran Academy account")}&body=${encodeURIComponent(cardText)}">${ar?"إرسال البيانات للمعلم إيميل":"Send data to teacher by email"}</a>`:""}${payload.role==="teacher"&&payload.phone?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${String(payload.phone).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(cardText)}">${ar?"إرسال البيانات للمعلم واتس":"Send data to teacher on WhatsApp"}</a>`:""}<button type="button" class="btn small" id="closeLoginCard">${ar?"تم — إغلاق":"Done — close"}</button></span></div>`;
       card.scrollIntoView({behavior:"smooth",block:"center"});
       $("#copyCard").onclick=async()=>{ try{ await navigator.clipboard.writeText(cardText); }
@@ -2240,7 +2251,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=84").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=85").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
