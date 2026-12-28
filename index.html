@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=81">
+<link rel="stylesheet" href="assets/styles.css?v=82">
 <style>
 /* v65: login buttons centered in the public view (RTL/LTR, mobile/desktop) */
 .topbar .login-bar{flex:1 1 100%;display:flex;justify-content:center}
@@ -40,6 +40,19 @@
 .teacher-data-table td{background:#fffdf7;color:var(--ink);font-weight:600}
 .teacher-data-table tr:nth-child(even) td{background:#f3edda}
 @media (max-width:520px){.teacher-data-table{font-size:14px}.teacher-data-table th,.teacher-data-table td{padding:8px 9px}.teacher-data-table th{width:42%}}
+/* v82 fix: finance table has 4 columns, so it must not inherit the
+   2-column key/value th width (38% each squeezed the last header
+   letter-over-letter). Fixed column widths + horizontal scroll. */
+.finance-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.finance-table{width:100%;min-width:600px;table-layout:fixed}
+.finance-table th,.finance-table td{overflow-wrap:normal;word-break:normal}
+.finance-table thead th{width:auto;white-space:nowrap}
+.finance-table col.fin-col-name{width:27%}
+.finance-table col.fin-col-hours{width:25%}
+.finance-table col.fin-col-rate{width:23%}
+.finance-table col.fin-col-total{width:25%}
+.finance-table td strong{white-space:nowrap}
+@media (max-width:520px){.finance-table{min-width:560px}.finance-table thead th{width:auto}}
 /* v78: rotating adhkar pill, same fixed spot as the old share button */
 #adhkarBox{position:fixed;bottom:18px;inset-inline-end:18px;z-index:999;pointer-events:none;text-align:center;padding:12px 22px 10px;border-radius:999px;border:2px solid #C9A227;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;box-shadow:0 8px 20px rgba(20,83,45,.35);transition:opacity .45s ease;max-width:min(78vw,340px)}
 #adhkarBox .adhkar-main{font-size:20px;font-weight:800;line-height:1.35}
@@ -384,6 +397,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=81"></script>
+<script src="assets/app.js?v=82"></script>
 </body>
 </html>
