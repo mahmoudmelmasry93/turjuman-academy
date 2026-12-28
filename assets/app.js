@@ -1560,8 +1560,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
   <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
   <p class="muted" id="accountsNote"></p>
-  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:760px"><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().password}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
-  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr">${esc(savedPw(u))}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td><span class="row" style="flex-wrap:nowrap">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ بيانات":"Copy data"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</span></td></tr>`).join("")}</table></div>
+  <div class="accounts-list">${users.map(u=>`<div class="account-card"><div class="acc-head"><span class="acc-name">${esc(u.full_name)}</span><span class="muted">${esc(t().roles[u.role]||u.role)} · ${u.active?t().active:t().inactive}</span></div><div class="acc-meta"><span>${t().username}: <b dir="ltr">${esc(u.username)}</b></span><span>${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr" data-pw-display>${esc(savedPw(u))}</b>`:`<span class="muted" data-pw-display>${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</span></div><div class="acc-actions">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ":"Copy"}</button><button type="button" class="btn small outline" style="white-space:nowrap;min-height:40px" data-reset-pw-toggle="${esc(u.id)}">🔑 ${lang==="ar"?"تغيير الرقم السري":"Change password"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</div>${(u.role==="teacher"||u.role==="student")?`<div class="hidden" data-reset-pw-panel="${esc(u.id)}" style="margin-top:10px"><div class="row" style="flex-wrap:wrap;gap:8px"><input type="text" dir="ltr" autocomplete="off" minlength="8" data-reset-pw-input placeholder="${lang==="ar"?"الرقم السري الجديد (8 خانات على الأقل)":"New password (at least 8 characters)"}" style="flex:1;min-width:180px;min-height:40px"><button type="button" class="btn small outline" data-reset-pw-gen>${t().genPass}</button><button type="button" class="btn small gold" data-reset-pw-save="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-phone="${esc(u.phone||u.whatsapp||"")}">${lang==="ar"?"حفظ الرقم الجديد":"Save new password"}</button></div><p class="muted" data-reset-pw-note style="margin:6px 0 0"></p></div>`:""}</div>`).join("")}</div>
   </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px"><span id="trialsCount">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</span></h3>
   <p class="muted" id="trialsNote"></p>
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
@@ -1619,6 +1618,75 @@ function wireAdmin(users=[]){
     try{ await navigator.clipboard.writeText(text); }
     catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
     const old=b.textContent; b.textContent=ar?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{if(b.isConnected)b.textContent=old;},2000); });
+  /* v88 (Abu Aisha, 2026-12-28): accounts created before v85 show
+     «الرقم السري: غير محفوظ» («مش بيظهر برده»). «🔑 تغيير الرقم
+     السري» in each teacher/student card sets a NEW login password via
+     the admin-create-user edge function (action:"reset_password",
+     added in v88 — the function must be redeployed for this to work)
+     and only after the auth change is confirmed is the new password
+     saved to account_records so it shows and copies immediately.
+     No false success: an unconfirmed change saves nothing. */
+  document.querySelectorAll("[data-reset-pw-toggle]").forEach(b=>b.onclick=()=>{
+    const panel=document.querySelector(`[data-reset-pw-panel="${b.dataset.resetPwToggle}"]`);
+    if(!panel) return; panel.classList.toggle("hidden");
+    if(!panel.classList.contains("hidden")){ const inp=panel.querySelector("[data-reset-pw-input]"); if(inp) inp.focus(); } });
+  document.querySelectorAll("[data-reset-pw-gen]").forEach(b=>b.onclick=()=>{
+    const panel=b.closest("[data-reset-pw-panel]"); const inp=panel&&panel.querySelector("[data-reset-pw-input]"); if(!inp) return;
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    const buf=new Uint32Array(12); (window.crypto||{}).getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.floor(Math.random()*1e9));
+    inp.value=Array.from(buf,n=>chars[n%chars.length]).join(""); inp.focus(); });
+  document.querySelectorAll("[data-reset-pw-save]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar"; const panel=b.closest("[data-reset-pw-panel]");
+    const inp=panel&&panel.querySelector("[data-reset-pw-input]");
+    const note=panel&&panel.querySelector("[data-reset-pw-note]");
+    const say=m=>{ if(note) note.textContent=m; };
+    const password=inp?inp.value:"";
+    if(password.length<8){ say(ar?"الرقم السري لازم 8 خانات على الأقل":"Password must be at least 8 characters"); return; }
+    if(password!==password.trim()){ say(ar?"الرقم السري ما يبدأش ولا ينتهيش بمسافة":"Password must not start or end with a space"); return; }
+    const userId=b.dataset.resetPwSave, username=b.dataset.username||"";
+    b.disabled=true; const oldLabel=b.textContent; b.textContent=ar?"جارٍ الحفظ…":"Saving…"; say("");
+    try{
+      let recordSaved=false;
+      if(DEMO){ const d=demoDb(); const u=(d.users||[]).find(x=>String(x.id)===String(userId));
+        if(!u) throw new Error(ar?"الحساب غير موجود":"Account not found");
+        u.password=password;
+        d.records=d.records||[]; const rec=d.records.find(r=>String(r.username||"").toLowerCase()===username.toLowerCase());
+        if(rec) rec.password=password; else d.records.unshift({id:"r"+Date.now(),full_name:b.dataset.fullName||"",username,password,phone:b.dataset.phone||null,role:b.dataset.role||""});
+        demoSave(d); recordSaved=true; }
+      else{
+        const {data,error}=await sb.functions.invoke("admin-create-user",{body:{action:"reset_password",user_id:userId,username,password}});
+        if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){}
+          if(/invalid role|invalid username|full name/i.test(String(msg))) throw new Error(ar?"دالة تغيير الرقم السري لسه ما اتحدّثتش على السيرفر — الرقم ما اتغيّرش":"The password-reset function is not updated on the server yet — nothing was changed");
+          throw new Error(msg); }
+        if(data?.error) throw new Error(data.error);
+        if(!data?.ok||data?.reset!==true) throw new Error(ar?"ما اتأكدش تغيير الرقم السري — ما اتحفظش حاجة، جرّب تاني":"Password change was not confirmed — nothing was saved, try again");
+        recordSaved=data.record_saved===true;
+        if(!recordSaved){
+          /* Auth password already changed; persist it in the admin
+             record so it shows/copies. Update the newest record for
+             this username, or insert one if none exists (pre-v85). */
+          const {data:existing}=await sb.from("account_records").select("id").eq("username",username).order("created_at",{ascending:false}).limit(1).maybeSingle();
+          const row={full_name:b.dataset.fullName||"",username,password,phone:b.dataset.phone||null,role:b.dataset.role||""};
+          const res=existing&&existing.id
+            ? await sb.from("account_records").update(row).eq("id",existing.id).select("id")
+            : await sb.from("account_records").insert(row).select("id");
+          if(res.error||!res.data||!res.data.length)
+            throw new Error(ar?"الرقم السري اتغيّر فعلًا في حساب الدخول، لكن حفظه في بيانات التسجيل فشل — انسخه من الخانة دلوقتي قبل ما تقفل":"The login password was changed, but saving it to the records failed — copy it from the field now");
+          recordSaved=true;
+        }
+      }
+      /* Reflect immediately: shown password + copy-button payload. */
+      const card=b.closest(".account-card");
+      if(card){ const disp=card.querySelector("[data-pw-display]");
+        if(disp){ disp.textContent=password; disp.className=""; disp.setAttribute("dir","ltr"); disp.style.fontWeight="700"; }
+        const copyBtn=card.querySelector("[data-copy-teacher]");
+        if(copyBtn){ try{ const d=JSON.parse(decodeURIComponent(copyBtn.dataset.copyTeacher||"{}")); d.password=password;
+          copyBtn.dataset.copyTeacher=encodeURIComponent(JSON.stringify(d)); }catch(_){} } }
+      say(ar?`✅ اتغيّر الرقم السري لـ${b.dataset.fullName||username} واتحفظ — زر «نسخ» هينسخه دلوقتي`:`✅ Password changed and saved for ${b.dataset.fullName||username} — the Copy button copies it now`);
+      if(inp) inp.value=password;
+    }catch(err){ say((ar?"تعذّر تغيير الرقم السري: ":"Could not change password: ")+err.message); }
+    finally{ b.disabled=false; b.textContent=oldLabel; }
+  });
   /* v66: two-click delete in every admin list that lacked one —
      teacher applications, subscription requests, account records and
      finance rows (trial/new students, not-subscribed, accounts and
@@ -1915,7 +1983,7 @@ function wireAdmin(users=[]){
   document.querySelectorAll("[data-copy-tpl]").forEach(b=>b.onclick=async()=>{ await navigator.clipboard.writeText((window._templates||[])[Number(b.dataset.copyTpl)]?.[1]||""); b.textContent=t().copied; });
   const db=$("#dataBtn"); if(db) db.onclick=()=>{ const c=$("#recordsCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   document.querySelectorAll("[data-copy-rec]").forEach(b=>b.onclick=async()=>{ const [n,u,pw,ph]=b.dataset.copyRec.split("|");
-    await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().fullName}: ${n}\n${t().username}: ${u}\n${t().password}: ${pw}\n${t().phone}: ${ph}`); b.textContent=t().copied; });
+    await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().fullName}: ${n}\n${t().username}: ${u}\n${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr">${esc(savedPw(u))}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}\n${t().phone}: ${ph}`); b.textContent=t().copied; });
   $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target); const ar=lang==="ar";
     $("#createError").textContent="";
     const role=f.get("role");
@@ -2278,7 +2346,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=86").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=88").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
