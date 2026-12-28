@@ -391,17 +391,18 @@ async function loadSettings(){
   }catch{}
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[]}; }
-  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records]=await Promise.all([
+  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],subs:d.subs||[]}; }
+  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
     me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     me.role==="admin"?sb.from("teacher_applications").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     sb.from("lessons").select("*"),sb.from("homework").select("*"),sb.from("curriculum_items").select("*"),
     sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}),
-    me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
+    me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
   return {users:users.data||[],students:students.data||[],trials:trials.data||[],teacherApps:teacherApps.data||[],
-    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[]};
+    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[],subs:subs.data||[]};
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
@@ -494,7 +495,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
 let currentTab="overview", selectedStudent=null;
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records}=await fetchAll();
+  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs}=await fetchAll();
   ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
@@ -522,7 +523,7 @@ async function renderPortal(){
     </div><div id="teacherStandalone"></div>`;
   }
   html+=tabHtml;
-  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records});
+  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records,subs});
   const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
   if(me.role!=="student"){
     html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
@@ -1041,6 +1042,7 @@ const SITE_GUIDE=[
  ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل وزر «تحويل لطالب»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
  ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
  ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
+ ["أزرار الحذف في الإدارة","كل خانة في الإدارة فيها زر «🗑 حذف» جنب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تم إحالتهم ولم يشتركوا، طلبات المعلمين، المعلمون والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والتانية للحذف النهائي، وبيتشال السجل المقصود وحده وينقص العداد من غير ما تخرج من الإدارة. حساب الإدارة نفسه محمي بقفل ومفيش جنبه حذف."],
  ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
  ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
  ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
@@ -1101,10 +1103,10 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     document.getElementById("commResult").textContent="Teacher payout: $"+(amt*(100-pct)/100).toFixed(2)+" · Academy: $"+(amt*pct/100).toFixed(2); }; },50);
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   const recs=an.records||[];
-  const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3>${t().recordsTitle} (${recs.length})</h3>
-    ${recs.length?recs.map(r=>`<p><strong>${esc(r.full_name)}</strong> <span class="muted">(${esc(t().roles[r.role]||r.role)})</span><br>
+  const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3><span id="recordsCount">${t().recordsTitle} (${recs.length})</span></h3><p class="muted" id="recordsNote"></p>
+    ${recs.length?recs.map(r=>`<p data-record-row><strong>${esc(r.full_name)}</strong> <span class="muted">(${esc(t().roles[r.role]||r.role)})</span><br>
       ${t().username}: <b dir="ltr">${esc(r.username)}</b> · ${t().password}: <b dir="ltr">••••••••</b> · ${t().phone}: <b dir="ltr">${esc(r.phone||"—")}</b>
-      <button type="button" class="btn small outline" data-copy-rec="${esc(r.full_name)}|${esc(r.username)}|${esc(r.password)}|${esc(r.phone||"")}">${t().copy}</button></p>`).join(""):`<p class="muted">${t().noData}</p>`}
+      <button type="button" class="btn small outline" data-copy-rec="${esc(r.full_name)}|${esc(r.username)}|${esc(r.password)}|${esc(r.phone||"")}">${t().copy}</button> <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-record="${esc(r.id||"")}" data-record-username="${esc(r.username)}" data-record-name="${esc(r.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></p>`).join(""):`<p class="muted">${t().noData}</p>`}
   </div>`;
   const siteUrl=location.origin+location.pathname;
   const TEMPLATES=[
@@ -1138,7 +1140,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
   ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("📋 طلبات المعلمين","apps","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
-  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
+  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
   </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
@@ -1209,14 +1211,58 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <p><strong>${lang==="ar"?"ليه ما اشتركش؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لسه ما كتبش سبب":"No reason written yet"}</span>`}</p>
     <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
   </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
-  </div><div class="hidden" data-admin-sec="apps"><h3 style="margin-top:26px">${t().teacherApps} (${teacherApps.length})</h3>
+  </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"طلبات الاشتراك":"Subscription requests"} (${(an.subs||[]).length})</span></h3>
+  <p class="muted" id="subsNote"></p>
+  ${(an.subs||[]).length?`<div class="grid3">${(an.subs||[]).map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
+    <p class="muted">${esc(r.plan||"")} · ${esc(r.course||"")} · ${esc(r.country||"")} · ${esc(String(r.created_at||"").slice(0,10))}</p>
+    ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
+    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
+  </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
+  </div><div class="hidden" data-admin-sec="apps"><h3 style="margin-top:26px"><span id="appsCount">${t().teacherApps} (${teacherApps.length})</span></h3><p class="muted" id="appsNote"></p>
   ${teacherApps.length?teacherApps.map(a=>{const m=teacherAppMeta(a);return `<div class="card" style="margin-bottom:10px"><strong>${esc(a.name)}</strong><br>
     <span class="muted" dir="ltr">${esc(a.email||"")} · ${esc(a.whatsapp||"")}</span><br>
     ${m?`<strong>${t().tCertificates}:</strong> <span style="white-space:pre-wrap">${esc(m.certificates)}</span><br><strong>${t().tAge}:</strong> ${esc(m.age)}<br><strong>${t().tQualification}:</strong> <span style="white-space:pre-wrap">${esc(m.qualification)}</span>`
       :`${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>${esc(a.country||"")} · ${esc(a.languages||"")} · ${t().tIjazah} ${a.has_ijazah?"✓":"—"}<br><span class="muted">${esc(a.age_groups||"")} · ${esc(a.availability||"")}</span>${a.about?`<p>${esc(a.about)}</p>`:""}`}
-    ${a.cv_path?`<br><button class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}</div>`}).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
+    <div class="row" style="margin-top:8px">${a.cv_path?`<button type="button" class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-teacher-app="${esc(a.id)}" data-app-name="${esc(a.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div></div>`}).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
 function wireAdmin(){
+  /* v66: two-click delete in every admin list that lacked one —
+     teacher applications, subscription requests, account records and
+     finance rows (trial/new students, not-subscribed, accounts and
+     student cards already had theirs). Deletes only the intended row,
+     updates the counter/list at once, never signs the admin out. */
+  const wireDelete=(sel,opt)=>document.querySelectorAll(sel).forEach(b=>b.onclick=async e=>{
+    e.preventDefault(); e.stopPropagation(); const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const note=opt.note?document.getElementById(opt.note):null;
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d[opt.demo]||[]).length;
+        d[opt.demo]=(d[opt.demo]||[]).filter(x=>String(x.id)!==String(opt.id(b))&&x.username!==opt.id(b));
+        if(d[opt.demo].length===before) throw new Error(ar?"لم يتم الحذف: السجل غير موجود":"Not deleted: record not found");
+        demoSave(d); }
+      else{
+        let q=sb.from(opt.table).delete();
+        q=opt.byUsername&&!opt.id(b)?q.eq("username",b.dataset.recordUsername):q.eq("id",opt.id(b));
+        const {data:del,error}=await q.select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو السجل غير موجود":"Not deleted: no permission or record not found");
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم الحذف، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Deleted, but the session expired — please sign in again"); }
+      }
+      const row=b.closest(opt.row||".card")||b.parentElement; if(row) row.remove();
+      const cnt=opt.count?document.getElementById(opt.count):null;
+      if(cnt) cnt.textContent=cnt.textContent.replace(/\(\d+\)/,m=>"("+Math.max(0,parseInt(m.slice(1),10)-1)+")");
+      if(opt.after) opt.after();
+      if(note) note.textContent=(ar?opt.okAr:opt.okEn)+" "+opt.name(b);
+      else if(opt.alert) alert((ar?opt.okAr:opt.okEn)+" "+opt.name(b));
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر الحذف: ":"Could not delete: ")+err.message; else alert(err.message); }
+  });
+  wireDelete("[data-delete-teacher-app]",{table:"teacher_applications",demo:"teacherApps",id:b=>b.dataset.deleteTeacherApp,name:b=>b.dataset.appName,note:"appsNote",count:"appsCount",okAr:"تم حذف طلب المعلم نهائيًا ✅",okEn:"Teacher application deleted permanently ✅"});
+  wireDelete("[data-delete-sub]",{table:"subscription_requests",demo:"subs",id:b=>b.dataset.deleteSub,name:b=>b.dataset.subName,note:"subsNote",count:"subsCount",okAr:"تم حذف طلب الاشتراك نهائيًا ✅",okEn:"Subscription request deleted permanently ✅"});
+  wireDelete("[data-delete-record]",{table:"account_records",demo:"records",byUsername:true,id:b=>b.dataset.deleteRecord,name:b=>b.dataset.recordName,note:"recordsNote",count:"recordsCount",row:"[data-record-row]",okAr:"تم حذف سجل البيانات نهائيًا ✅ (الحساب نفسه لم يُحذف؛ حذفه من «المعلمون والطلاب»)",okEn:"Record deleted permanently ✅ (the account itself was not deleted; delete it from Teachers & students)"});
   document.querySelectorAll("[data-delete-trial]").forEach(b=>b.onclick=async()=>{
     const ar=lang==="ar";
     if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
@@ -1652,7 +1698,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=65").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=66").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
@@ -1714,7 +1760,19 @@ async function loadFinance(){
     box.innerHTML=`<p><strong>Money in:</strong> $${inn.toFixed(2)} · <strong>Paid out to teachers:</strong> $${out.toFixed(2)} · <strong>Balance:</strong> $${(inn-out).toFixed(2)}</p>
     <p><strong>Due within 7 days / overdue:</strong> ${soon.length}</p>
     <p><strong>Teacher pay systems:</strong> ${(settings||[]).map(x=>`${x.pay_type} = ${x.pay_value}`).join(" · ")||"none set yet"}</p>
-    ${(rows||[]).slice(0,10).map(r=>`<div>${r.record_type==="student_payment"?"⬇ In":"⬆ Out"} $${Number(r.amount).toFixed(2)} — ${esc(r.note||"")} ${r.due_date?"· due "+r.due_date:""}</div>`).join("")}`;
+    ${(rows||[]).slice(0,10).map(r=>`<div data-fin-row>${r.record_type==="student_payment"?"⬇ In":"⬆ Out"} $${Number(r.amount).toFixed(2)} — ${esc(r.note||"")} ${r.due_date?"· due "+r.due_date:""} <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-fin="${esc(r.id)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>`).join("")}`;
+    box.querySelectorAll("[data-delete-fin]").forEach(b=>b.onclick=async()=>{
+      const ar=lang==="ar";
+      if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+        setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+      delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+      try{
+        const {data:del,error}=await sb.from("finance_records").delete().eq("id",b.dataset.deleteFin).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو السجل غير موجود":"Not deleted: no permission or record not found");
+        loadFinance();
+      }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete"); alert((ar?"تعذّر حذف سجل المالية: ":"Could not delete finance record: ")+err.message); }
+    });
   }catch(e){ box.textContent="Finance tables are being set up."; }
 }
 document.addEventListener("click",async e=>{
