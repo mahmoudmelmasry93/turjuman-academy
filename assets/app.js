@@ -218,7 +218,8 @@ function applyLang(){
   const cards=(id,list,cls="")=>{ $(id).innerHTML=list.map(([h,p])=>`<div class="card ${cls}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""); };
   cards("#valuesGrid",t().valuesList); renderPlans(); cards("#whyGrid",t().why); cards("#courseGrid",t().courseList);
   $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
-  $("#trialCourse").innerHTML=t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("");
+  /* v94: trial topic options exclude Ijazah with Sanad (Abu Aisha request); courseList itself stays for courses/subscribe/account lists. */
+  $("#trialCourse").innerHTML=t().courseList.filter(([c])=>c!=="Ijazah with Sanad"&&c!=="الإجازة بالسند").map(([c])=>`<option>${esc(c)}</option>`).join("");
   $("#demoHint").textContent = DEMO ? t().demoHint : "";
   localStorage.setItem("turjuman-lang",lang); buildCountryCodes(); translateHardcoded(); syncContactNotes(); if(typeof syncAdhkar==="function") syncAdhkar();
 }
