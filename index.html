@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=66">
+<link rel="stylesheet" href="assets/styles.css?v=69">
 <style>
 /* v65: login buttons centered in the public view (RTL/LTR, mobile/desktop) */
 .topbar .login-bar{flex:1 1 100%;display:flex;justify-content:center}
@@ -21,6 +21,16 @@
 #login .login-center{display:flex;justify-content:center}
 #loginDialog .row{justify-content:center}
 .section{scroll-margin-top:170px}
+/* v67: verse centered at the top of the hero, buttons below it */
+.hero .verse{grid-column:1/-1;text-align:center;margin:0}
+.hero .hero-cta{justify-content:center}
+/* v68: booking button in a distinct color (deep navy, ivory text, gold frame) */
+.btn.book-btn{background:linear-gradient(180deg,#1E4A75,#0F2A47);border:2px solid var(--gold);color:#fffdf7;box-shadow:0 10px 24px #0f2a4755}
+.btn.book-btn:hover{filter:brightness(1.12)}
+/* v69: logo centered at the very top of the hero, verse and buttons below it */
+.hero .hero-card{grid-column:1/-1;justify-self:center;width:min(320px,82vw);text-align:center}
+.hero .hero-text{grid-column:1/-1;text-align:center}
+.hero .hero-text .lead{margin-inline:auto}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -49,20 +59,20 @@
 
 <main id="publicView">
   <section class="hero" id="home">
+    <div class="hero-card" style="text-align:center"><img src="assets/logo-square.png" alt="أكاديمية ترجمان القرآن — Turjuman Al-Quran Academy" style="width:100%;height:auto"><h2 style="margin:14px 0 4px">Turjuman Al-Quran Academy</h2><p class="muted" style="margin:0">أكاديمية ترجمان القرآن · Teaching the Qur'an to Non-Arabic Speakers</p></div>
+    <p class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
     <div class="hero-text">
       <p class="eyebrow" data-i18n="eyebrow">One-to-one online lessons · Children &amp; adults</p>
       <h1 data-i18n="heroTitle">Learn to read the Qur'an, step by step, from zero.</h1>
       <p class="lead" data-i18n="heroLead">Live online classes with a personal teacher, a clear curriculum, regular tests and revision — and a parent portal so families can follow every step of progress.</p>
       <div class="hero-cta">
-        <a class="btn gold big" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
+        <a class="btn book-btn big" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
         <a class="btn outline big" href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp</a>
       </div>
       <div class="hero-cta hero-login-cta">
         <button class="btn gold big" type="button" id="heroLoginBtn" data-i18n="login">Sign in</button>
       </div>
-      <p class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
     </div>
-    <div class="hero-card" style="text-align:center"><img src="assets/logo-square.png" alt="أكاديمية ترجمان القرآن — Turjuman Al-Quran Academy" style="width:100%;height:auto"><h2 style="margin:14px 0 4px">Turjuman Al-Quran Academy</h2><p class="muted" style="margin:0">أكاديمية ترجمان القرآن · Teaching the Qur'an to Non-Arabic Speakers</p></div>
   </section>
 
   <section class="benefits" id="benefits">
@@ -204,7 +214,7 @@
   <section class="section alt" hidden" id="testimonials">
     <h2 data-i18n="testimonialsTitle">Student reviews</h2>
     <p class="muted" data-i18n="testimonialsLead">Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.</p>
-    <a class="btn gold" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
+    <a class="btn book-btn" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
   </section>
 
   <section class="section alt" hidden" id="reader">
@@ -356,6 +366,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=66"></script>
+<script src="assets/app.js?v=69"></script>
 </body>
 </html>
