@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=56">
+<link rel="stylesheet" href="assets/styles.css?v=57">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="assets/logo-square.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123D32"></head>
@@ -130,7 +130,12 @@
         <option value="en" data-i18n="studyEn">English</option>
         <option value="ar" data-i18n="studyAr">Arabic</option>
       </select></label>
-      
+      <label><span data-i18n="fContactMethod">Class contact method</span><select name="contact_method" required>
+        <option value="" selected data-i18n="fContactChoose">Choose Google Meet or Zoom (required)</option>
+        <option value="meet">Google Meet</option>
+        <option value="zoom">Zoom</option>
+      </select></label>
+      <p class="muted wide hidden" data-contact-note role="status"></p>
       <label><span data-i18n="fParent">Parent / guardian name</span><input name="parent_name" autocomplete="name"></label>
       <label><span data-i18n="fLevel">Student level</span><select name="level">
         <option value="zero" data-i18n="lvlZero">Complete beginner (from zero)</option>
@@ -206,7 +211,12 @@
         <option value="male" data-i18n="prefMale">Male teacher</option>
         <option value="female" data-i18n="prefFemale">Female teacher</option>
       </select></label>
-      
+      <label><span data-i18n="fContactMethod">Class contact method</span><select name="contact_method" required>
+        <option value="" selected data-i18n="fContactChoose">Choose Google Meet or Zoom (required)</option>
+        <option value="meet">Google Meet</option>
+        <option value="zoom">Zoom</option>
+      </select></label>
+      <p class="muted wide hidden" data-contact-note role="status"></p>
       <label><span data-i18n="coupon">Discount coupon (optional)</span><input name="coupon" dir="ltr" placeholder="Coupon code"></label>
       <label><span data-i18n="referral">Referred by a friend? (name, optional)</span><input name="referral"></label>
       <div class="wide row"><button class="btn gold" type="submit" data-i18n="subscribeBtn">Subscribe &amp; pay</button>
@@ -264,11 +274,8 @@
   <section class="section" hidden" id="tools">
     <h2>Recitation room &amp; quick evaluation</h2>
     <div class="grid3">
-      <article class="card"><h3>Live room (Jitsi)</h3>
-        <p>Free audio &amp; video room in the browser — no app to install. Camera can stay off for privacy or slow internet.</p>
-        <label>Room name <input id="jitsiRoom" value=""></label>
-        <p class="muted small">A private room name is generated for each visit. Share it only with your student or teacher.</p>
-        <p><button class="btn gold" id="jitsiBtn" type="button">Open live room</button></p></article>
+      <article class="card"><h3>Live class contact</h3>
+        <p>Classes meet on <strong>Google Meet</strong> or <strong>Zoom</strong> only — whichever method the student chose in the trial / subscription form. The join button for that method appears in the student and teacher portals once the class link is added.</p></article>
       <article class="card"><h3>Record your recitation</h3>
         <p>Record a short recitation and send it to your teacher for correction between lessons.</p>
         <div class="row"><button class="btn gold small" id="recStart" type="button">● Start recording</button>
@@ -328,7 +335,7 @@
       <details class="card"><summary><strong>Do I need to know Arabic before the free trial?</strong></summary><p>No. We start from the basics if you are a beginner, or tailor your plan if you already read and want to improve pronunciation and Tajweed.</p></details>
       <details class="card"><summary><strong>How do I see class times in my local time zone?</strong></summary><p>Your dashboard and reminder messages automatically show times in your local time zone.</p></details>
       <details class="card"><summary><strong>What if I am late or need to reschedule?</strong></summary><p>Let us know in advance through your account or WhatsApp so we can help reschedule based on our class policy.</p></details>
-      <details class="card"><summary><strong>How do I join a class? Do I need software?</strong></summary><p>Log in 3 minutes early and click Join Class — no extra software is needed when joining via the browser (Zoom, Google Meet or Jitsi).</p></details>
+      <details class="card"><summary><strong>How do I join a class? Do I need software?</strong></summary><p>Log in 3 minutes early and click Join Class — your class meets on the method you chose in the form — Google Meet or Zoom only — and the class link is sent to your email.</p></details>
       <details class="card"><summary><strong>What if my internet drops during class?</strong></summary><p>Refresh the page or turn off your camera to save bandwidth, and contact us if the issue continues.</p></details>
       <details class="card"><summary><strong>How do I submit recitation homework?</strong></summary><p>Record a short audio in the Recitation room section and send it to your teacher, then check your post-session evaluation notes.</p></details>
       <details class="card"><summary><strong>How do I check my renewal date?</strong></summary><p>Your profile shows your next renewal date and plan status, and you receive reminders before it is due.</p></details>
@@ -391,6 +398,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=56"></script>
+<script src="assets/app.js?v=57"></script>
 </body>
 </html>
