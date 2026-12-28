@@ -447,8 +447,8 @@ async function loadSettings(){
   }catch{}
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],subs:d.subs||[]}; }
-  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs]=await Promise.all([
+  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],paySettings:d.paySettings||[],subs:d.subs||[]}; }
+  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
     me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
@@ -456,7 +456,8 @@ async function fetchAll(){
     sb.from("lessons").select("*"),sb.from("homework").select("*"),sb.from("curriculum_items").select("*"),
     sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}),
     me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
-    me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]})]);
+    me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    (me.role==="admin"||me.role==="teacher")?sb.from("teacher_pay_settings").select("*"):Promise.resolve({data:[]})]);
   /* v78: existing student records created before the contact_email fix
      may have it empty while the student's own profile holds the email/
      phone entered at creation. Fill the gaps in memory only (no data
@@ -475,7 +476,7 @@ async function fetchAll(){
       country:s.country||(tr&&tr.country)||null,
       notes:s.notes||s.note||(tr?trialMeta(tr).notes:"")||null}; });
   return {users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
-    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[],subs:subs.data||[]};
+    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[]};
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
@@ -571,7 +572,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
 let currentTab="overview", selectedStudent=null, teacherSection="trial";
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs}=await fetchAll();
+  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings}=await fetchAll();
   ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
@@ -595,10 +596,11 @@ async function renderPortal(){
       ${secBtn("current",`${t().currentStudents} (${mainSt.length})`)}
       ${secBtn("materials",t().addMaterial)}
       ${secBtn("board",t().board)}
+      ${secBtn("finance",lang==="ar"?"💰 الماليات":"💰 Finance")}
       ${secBtn("contact",t().contactAdmin)}
     </div></div><div id="teacherSection"></div>`;
   } else {
-    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records,subs});
+    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records,subs,paySettings});
     const listTitle = me.role==="parent"?t().myChildren:t().students;
     if(me.role!=="student"){
       html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
@@ -684,6 +686,11 @@ async function renderPortal(){
         await deleteOwnStudent(b.dataset.deleteOwnStudent);
         if(selectedStudent===b.dataset.deleteOwnStudent) selectedStudent=null;
         alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅"); renderPortal(); }));
+      return;
+    }
+    if(teacherSection==="finance"){
+      const row={id:me.id,name:me.full_name,minutes:teacherMinutes(me.id,allLessons||[],students),rate:hourlyRateOf(me.id,paySettings)};
+      sec.innerHTML=`<div class="card"><h3>${lang==="ar"?"الماليات":"Finance"}</h3>${financeTableHtml([row],false)}</div>`;
       return;
     }
     if(teacherSection==="contact"){
@@ -1323,7 +1330,7 @@ const SITE_GUIDE=[
  ["المعلمون وآراء الطلاب والأسئلة","أقسام تسويقية في الواجهة: تعريف بالمعلمين، آراء الطلاب، وأسئلة شائعة (فيها سياسة الحضور والتعويض)."],
  ["قدّم كمعلم","استمارة انضمام المعلمين بست خانات فقط: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل. الطلبات بتظهر لك في الإدارة في «طلبات المعلمين» بالبيانات الستة وتراجعها وتعتمدها."],
  ["تسجيل الدخول","واجهة دخول واحدة للجميع وزرها في المنتصف في الواجهة العامة: اسم المستخدم والرقم السري فقط، وكل شخص يدخل تلقائيًا إلى قسمه حسب دوره (صاحب الموقع / معلم / طالب / ولي أمر) دون اختيار بوابة، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
- ["لوحة الإدارة — الإحصائيات والمالية","أعلى الإدارة: عدد المعلمين والطلاب وعدّاد طلبات الحصص التجريبية المنتظرة معلمًا، وحاسبة عمولات، ونظام أجر كل معلم (نسبة مئوية أو مبلغ ثابت لكل حصة أو لكل طالب)، وتسجيل فلوس داخلة من طالب وخارجة لمعلم مع موعد التجديد (بيتحسب +30 يومًا لو سبته فاضي)، وملخص المحصّل والمصروف والرصيد والمستحقات القريبة."],
+ ["لوحة الإدارة — الإحصائيات والمالية","عدد المعلمين والطلاب وطلبات التجريبية، وجدول ماليات لكل معلم بأربعة أعمدة: اسم المعلم وعدد الساعات (يتحسب تلقائيًا من الحصص المنتهية) وقيمة الساعة (تدخلها الإدارة وتتحفظ) والإجمالي للمعلم. والمعلم يشوف جدوله هو بس في زر الماليات عنده للمتابعة دون تعديل."],
  ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
  ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
  ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
@@ -1348,44 +1355,70 @@ function teacherAppMeta(a){
   const certificates=grab("Certificates & courses"), age=grab("Age"), qualification=grab("Qualification");
   return (certificates||age||qualification)?{certificates,age,qualification}:null;
 }
+
+/* v81 finance: one designed table, 4 columns only (teacher, hours,
+   hourly rate, total). Hours auto-counted from ENDED lessons only,
+   using each lesson's duration_minutes (default 45, as in the lesson
+   form). Hourly rate is entered by admin, saved to the existing
+   teacher_pay_settings table (pay_type="hourly") with a localStorage
+   fallback on the same device; teacher sees his own row read-only. */
+const HOURLY_KEY="turjuman-hourly-rates";
+function hourlyRatesLocal(){ try{return JSON.parse(localStorage.getItem(HOURLY_KEY))||{}}catch{return{}} }
+function teacherMinutes(teacherId,lessons,students){
+  const own=new Set((students||[]).filter(x=>x.teacher_id===teacherId).map(x=>x.id));
+  return (lessons||[]).filter(l=>l.status==="ended"&&(l.teacher_id===teacherId||(!l.teacher_id&&own.has(l.student_id))))
+    .reduce((a,l)=>a+(Number(l.duration_minutes)>0?Number(l.duration_minutes):45),0);
+}
+function fmtHours(mins){
+  const h=mins/60, hh=Math.floor(h), mm=Math.round(mins-hh*60);
+  const dec=(Math.round(h*100)/100).toString();
+  return lang==="ar"?`${dec} ساعة (${hh} س ${mm} د)`:`${dec} h (${hh}h ${mm}m)`;
+}
+function hourlyRateOf(teacherId,paySettings){
+  const row=(paySettings||[]).find(x=>x.teacher_id===teacherId&&x.pay_type==="hourly");
+  if(row&&Number(row.pay_value)>=0&&row.pay_value!==null&&row.pay_value!=="") return Number(row.pay_value);
+  const local=hourlyRatesLocal()[teacherId];
+  return local===undefined||local===null||local===""?null:Number(local);
+}
+function financeTableHtml(rows,editable){
+  const ar=lang==="ar";
+  const head=ar?["اسم المعلم","عدد الساعات","قيمة الساعة ($)","الإجمالي للمعلم ($)"]:["Teacher name","Hours","Hourly rate ($)","Teacher total ($)"];
+  if(!rows.length) return `<p class="muted">${ar?"لا معلمين بعد":"No teachers yet"}</p>`;
+  return `<div class="teacher-data-wrap" style="overflow-x:auto"><table class="teacher-data-table" style="width:100%;min-width:520px">
+  <thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
+  ${rows.map(r=>{const total=r.rate===null?null:(r.minutes/60)*r.rate;return `<tr>
+    <td><strong>${esc(r.name)}</strong></td>
+    <td data-fin-hours="${esc(r.id)}">${fmtHours(r.minutes)}</td>
+    <td>${editable?`<input type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" style="max-width:110px" data-hourly-rate="${esc(r.id)}" data-minutes="${r.minutes}" value="${r.rate===null?"":r.rate}" placeholder="0.00" aria-label="${head[2]}"> <span class="muted" data-rate-saved="${esc(r.id)}"></span>`
+      :(r.rate===null?(ar?"لم تُحدد بعد":"Not set yet"):"$"+r.rate.toFixed(2))}</td>
+    <td><strong data-fin-total="${esc(r.id)}">${total===null?"—":"$"+total.toFixed(2)}</strong></td></tr>`;}).join("")}
+  </tbody></table></div>
+  <p class="muted">${ar?"عدد الساعات يتحسب تلقائيًا من الحصص المنتهية ومدة كل حصة.":"Hours are counted automatically from ended lessons and each lesson's duration."}</p>`;
+}
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
-  const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>Academy statistics & teacher commissions</h3>
-  <p>Teachers: <strong>${users.filter(u=>u.role==="teacher").length}</strong> · Students: <strong>${students.length}</strong> · Free trial requests waiting for a teacher: <span class="chip" style="font-size:16px">${trials.length}</span> · Teacher applications: <strong>${teacherApps.length}</strong> · Lessons scheduled: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · Lessons completed: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
-  <div class="row" style="flex-wrap:wrap;align-items:end">
-    <label>Student payment ($) <input id="commAmount" type="number" min="0" value="40" style="max-width:120px"></label>
-    <label>Academy commission % <input id="commPct" type="number" min="0" max="100" value="30" style="max-width:100px"></label>
-    <button class="btn gold small" id="commCalc" type="button">Calculate teacher payout</button>
-    <strong id="commResult"></strong></div>
-  <p class="muted">Independent teachers join after administration review and approval of their application.</p>
-  <h4>Teacher pay system (per teacher)</h4>
-  <div class="row" style="flex-wrap:wrap;align-items:end">
-    <label>Teacher <select id="payTeacher">${users.filter(u=>u.role==="teacher").map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("")}</select></label>
-    <label>System <select id="payType"><option value="percent">Percentage % of student payment</option><option value="fixed_lesson">Fixed amount per completed lesson</option><option value="fixed_student">Fixed amount per student / month</option></select></label>
-    <label>Value <input id="payValue" type="number" min="0" value="70" style="max-width:100px"></label>
-    <button class="btn gold small" id="paySave" type="button">Save pay system</button>
-  </div>
-  <h4>حساب مستحق المعلم تلقائيًا — Teacher monthly due (auto)</h4>
-  <div class="row" style="flex-wrap:wrap;align-items:end">
-    <label>عدد الحصص هذا الشهر <input id="dueLessons" type="number" min="0" value="12" style="max-width:100px"></label>
-    <label>مدة الحصة (دقيقة) <input id="dueMins" type="number" min="1" value="30" style="max-width:100px"></label>
-    <label>إجمالي مدفوعات الطلاب ($) <input id="duePaid" type="number" min="0" value="30" style="max-width:120px"></label>
-    <label>خصومات ($) <input id="dueDeduct" type="number" min="0" value="0" style="max-width:100px"></label>
-    <label>سبب الخصم <select id="dueReason"><option>بدون خصم</option><option>تأخير عن الحصة</option><option>عدم التزام بالموعد</option><option>غياب بدون إشعار</option><option>عدم كتابة تقرير الحصة</option><option>شكوى طالب</option><option>سبب آخر</option></select></label>
-    <button class="btn gold small" id="dueCalc" type="button">احسب المستحق</button>
-  </div><p id="dueResult" class="lead"></p>
-  <h4>Record money in / out</h4>
-  <div class="row" style="flex-wrap:wrap;align-items:end">
-    <label>Type <select id="finType"><option value="student_payment">Student payment (in)</option><option value="teacher_payout">Teacher payout (out)</option></select></label>
-    <label>Person <select id="finPerson">${users.map(u=>`<option value="${u.id}">${esc(u.full_name)} (${u.role})</option>`).join("")}</select></label>
-    <label>Amount ($) <input id="finAmount" type="number" min="0" style="max-width:110px"></label>
-    <label>Due / renewal date <input id="finDue" type="date"></label>
-    <label>Note <input id="finNote" placeholder="Package / month"></label>
-    <button class="btn gold small" id="finSave" type="button">Record</button>
-  </div>
-  <div id="finSummary" class="muted">Loading finance summary…</div></div>`;
-  setTimeout(()=>{ const b=document.getElementById("commCalc"); if(b) b.onclick=()=>{
-    const amt=Number(document.getElementById("commAmount").value||0), pct=Number(document.getElementById("commPct").value||0);
-    document.getElementById("commResult").textContent="Teacher payout: $"+(amt*(100-pct)/100).toFixed(2)+" · Academy: $"+(amt*pct/100).toFixed(2); }; },50);
+  const finTeachers=users.filter(u=>u.role==="teacher");
+  const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
+  const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات والمالية":"Statistics & finance"}</h3>
+  <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.length}</span> · ${lang==="ar"?"طلبات المعلمين":"Teacher applications"}: <strong>${teacherApps.length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
+  <h4>${lang==="ar"?"الماليات — لكل معلم":"Finance — per teacher"}</h4>
+  ${financeTableHtml(finRows,true)}
+  </div>`;
+  setTimeout(()=>{ document.querySelectorAll("[data-hourly-rate]").forEach(inp=>{
+    const update=()=>{ const mins=Number(inp.dataset.minutes||0), rate=inp.value===""?null:Number(inp.value);
+      const cell=document.querySelector(`[data-fin-total="${inp.dataset.hourlyRate}"]`);
+      if(cell) cell.textContent=rate===null||isNaN(rate)?"—":"$"+((mins/60)*rate).toFixed(2);
+      const local=hourlyRatesLocal(); if(rate===null||isNaN(rate)) delete local[inp.dataset.hourlyRate]; else local[inp.dataset.hourlyRate]=rate;
+      try{localStorage.setItem(HOURLY_KEY,JSON.stringify(local));}catch(_){} };
+    inp.oninput=update;
+    inp.onchange=async()=>{ update(); const note=document.querySelector(`[data-rate-saved="${inp.dataset.hourlyRate}"]`);
+      const rate=inp.value===""?null:Number(inp.value);
+      if(DEMO){ const d=demoDb(); d.paySettings=(d.paySettings||[]).filter(x=>!(x.teacher_id===inp.dataset.hourlyRate&&x.pay_type==="hourly"));
+        if(rate!==null&&!isNaN(rate)) d.paySettings.push({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate}); demoSave(d);
+        if(note) note.textContent=lang==="ar"?"اتحفظت ✓":"Saved ✓"; return; }
+      if(!sb||rate===null||isNaN(rate)) return;
+      const {error}=await sb.from("teacher_pay_settings").upsert({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate,updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
+      if(note) note.textContent=error?(lang==="ar"?"اتحفظت على الجهاز فقط":"Saved on this device only"):(lang==="ar"?"اتحفظت ✓":"Saved ✓"); };
+  }); },50);
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   const recs=an.records||[];
   const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3><span id="recordsCount">${t().recordsTitle} (${recs.length})</span></h3><p class="muted" id="recordsNote"></p>
