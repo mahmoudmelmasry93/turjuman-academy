@@ -245,6 +245,7 @@ function demoSeed(){
     trials:[],
     videos:[], materials:[], board:{student_id:"s1",strokes:[]},
     homework:[{id:"h1",student_id:"s1",title:"Practice letters page 12",details:"Read aloud 3 times",due_date:new Date(Date.now()+2*86400000).toISOString().slice(0,10),status:"pending",created_at:new Date().toISOString()}],
+    reports:[],
     lessons:[{id:"l1",student_id:"s1",teacher_id:"u-teacher",title:"Qur'an lesson",starts_at:new Date(Date.now()+86400000).toISOString(),duration_minutes:45,meet_url:null,status:"scheduled",created_at:new Date().toISOString()}]
   };
 }
@@ -508,13 +509,15 @@ async function fetchAll(){
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
-    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),reports:f("reports"),reportsError:null,board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
   const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
-  const [c,e,r,a,n,l,h,v,m,b]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle()]);
-  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],board:b.data||{strokes:[]}};
+  const [c,e,r,a,n,l,h,v,m,b,rp]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle(),sb.from("lesson_reports").select("*").eq("student_id",studentId).order("lesson_date",{ascending:false}).order("created_at",{ascending:false})]);
+  /* v95: lesson_reports needs reports-v95.sql run once; surface its
+     error in the reports section instead of hiding it as empty. */
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],reports:rp.data||[],reportsError:rp.error||null,board:b.data||{strokes:[]}};
 }
 async function addRow(table,row){
-  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework",lesson_videos:"videos",lesson_materials:"materials"};
+  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework",lesson_videos:"videos",lesson_materials:"materials",lesson_reports:"reports"};
     d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
   if(table==="lessons"){ const {data,error}=await sb.from(table).insert(row).select().single(); if(error) throw error; return data; }
   const {error}=await sb.from(table).insert(row); if(error) throw error;
@@ -698,7 +701,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
     $("#loginDialog").close(); showApp(); renderPortal(); }
   catch(err){ $("#loginError").textContent=err.message; } };
 
-let currentTab="overview", selectedStudent=null, teacherSection="trial";
+let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null;
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
   const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings}=await fetchAll();
@@ -803,12 +806,17 @@ async function renderPortal(){
         ${studentDetailsTableHtml(s,l)}
         <div class="row" style="flex-wrap:wrap;gap:6px">
           <button type="button" class="btn small gold" data-teacher-student="${esc(s.id)}">${m?`${t().createLink} — ${methodName(m)}`:t().createLink}</button>
+          <button type="button" class="btn small outline" data-teacher-reports="${esc(s.id)}">📋 ${lang==="ar"?"تقارير":"Reports"}</button>
           ${sendLinkBtnsHtml(s,l,"small")}
           ${delBtn("data-delete-own-student",s.id)}
         </div></div>`;}).join("")}</div>`
         :`<p class="muted">${teacherSection==="trial"?t().noTrialStudents:t().noCurrentStudents}</p>`;
       sec.querySelectorAll("[data-teacher-student]").forEach(b=>b.onclick=()=>{
         selectedStudent=b.dataset.teacherStudent; currentTab="lessons";
+        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+        setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
+      sec.querySelectorAll("[data-teacher-reports]").forEach(b=>b.onclick=()=>{
+        selectedStudent=b.dataset.teacherReports; currentTab="reports";
         renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
         setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
       sec.querySelectorAll("[data-delete-own-student]").forEach(b=>armDeleteBtn(b,async()=>{
@@ -1043,7 +1051,7 @@ async function renderStudentDetail(s,nameOf){
      lessons list with a delete button per lesson, or the interactive
      whiteboard when opened from its main button. Admin/student/parent
      keep their tabs. */
-  const tabs=me.role==="teacher"?[]:[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  const tabs=me.role==="teacher"?[]:[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes],["reports",lang==="ar"?"تقارير":"Reports"]];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -1148,6 +1156,40 @@ async function renderStudentDetail(s,nameOf){
       <button class="btn small outline" data-ready-curriculum="${i}">${t().addToCurriculum}</button>
       </div></div>`).join("");
   }
+  if(currentTab==="reports"){
+    /* v95 (Abu Aisha): «بعد نهايه الحصه تقرير عن الحصه من المعلم هو
+       درس ايه للطالب ويتجدول عنده في زر اسمه تقارير تحت اسم كل
+       طالب» + «تفضل موجود ماتتحذفش الا لما المعلم يحذفها بنفسه».
+       Teacher writes after the lesson; reports stay listed newest
+       first under the student; admin/student/parent read only; the
+       ONLY delete is the report's own teacher, two clicks (RLS in
+       reports-v95.sql enforces the same server-side). */
+    const ar=lang==="ar";
+    const rows=[...(d.reports||[])].sort((a,b)=>String(b.lesson_date||b.created_at||"").localeCompare(String(a.lesson_date||a.created_at||""))||String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+    const pend=ended.find(l=>l.id===pendingReportLessonId)||ended[0]||null;
+    const today=new Date().toISOString().slice(0,10);
+    body=`<h3>📋 ${ar?"تقارير الحصص":"Lesson reports"} — ${esc(s.full_name)} (${rows.length})</h3>`
+    +(d.reportsError?`<p class="error">${ar?"تعذّر تحميل التقارير (لازم تشغيل SQL التقارير مرة واحدة قبل النشر): ":"Could not load reports (the reports SQL must run once before publishing): "}${esc(d.reportsError.message||d.reportsError)}</p>`:"")
+    +(me.role==="teacher"?`<form id="reportForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"تقرير حصة جديد":"New lesson report"}</h3>
+      <label><span>${ar?"الحصة":"Lesson"}</span><select name="lesson_id" id="reportLessonSel">
+        <option value="">${ar?"بدون حصة محددة":"No specific lesson"}</option>
+        ${ended.map(l=>`<option value="${esc(l.id)}" data-date="${esc(String(l.starts_at||"").slice(0,10))}" ${pend&&l.id===pend.id?"selected":""}>${esc(fmtDT(l.starts_at))} · ${esc(l.title||t().lessonDefault)}</option>`).join("")}
+      </select></label>
+      <label><span>${ar?"تاريخ الحصة":"Lesson date"}</span><input name="lesson_date" id="reportDate" type="date" required value="${esc(pend?String(pend.starts_at||today).slice(0,10):today)}"></label>
+      <label class="wide"><span>${ar?"درّست إيه للطالب؟ (موضوع / سورة / آيات / مهارة)":"What did you teach? (topic / surah / verses / skill)"}</span><textarea name="taught" rows="3" required style="width:100%"></textarea></label>
+      <label class="wide"><span>${ar?"ملاحظات":"Notes"}</span><textarea name="notes" rows="2" style="width:100%"></textarea></label>
+      <label class="wide"><span>${ar?"الواجب / الخطوة الجاية":"Homework / next step"}</span><textarea name="homework_next" rows="2" style="width:100%"></textarea></label>
+      <div class="wide row"><button class="btn gold small">${ar?"حفظ التقرير":"Save report"}</button><span class="error" id="reportError"></span></div>
+      <p class="muted wide">${ar?"التقرير يفضل موجود ومش بيتحذف إلا لما تحذفه بنفسك.":"The report stays saved and is only deleted if you delete it yourself."}</p></form>`:"")
+    +(rows.length?rows.map(r=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(r.lesson_date||String(r.created_at||"").slice(0,10))} <span class="muted">· ${esc(r.teacher_name||nameOf(r.teacher_id))}</span></h3>
+      <p><strong>${ar?"درّس:":"Taught:"}</strong> <span style="white-space:pre-wrap">${esc(r.taught||"")}</span></p>
+      ${r.notes?`<p><strong>${ar?"ملاحظات:":"Notes:"}</strong> <span style="white-space:pre-wrap">${esc(r.notes)}</span></p>`:""}
+      ${r.homework_next?`<p><strong>${ar?"الواجب / الخطوة الجاية:":"Homework / next step:"}</strong> <span style="white-space:pre-wrap">${esc(r.homework_next)}</span></p>`:""}
+      ${me.role==="teacher"&&r.teacher_id===me.id?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-report="${esc(r.id)}">🗑 ${t().deleteBtn}</button>`:""}
+      </div>`).join(""):`<p class="muted">${ar?"لا تقارير بعد لهذا الطالب.":"No reports yet for this student."}</p>`);
+  }
   if(currentTab==="lessons"){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     body=(canEdit&&me.role!=="teacher"?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
@@ -1166,7 +1208,7 @@ async function renderStudentDetail(s,nameOf){
       ${me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
-  if(canEdit && !["overview","lessons","homework","level","library","board","materials","teacherLibrary","readyLessons"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
+  if(canEdit && !["overview","lessons","homework","level","library","board","materials","teacherLibrary","readyLessons","reports"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
     <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
     ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
     ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
@@ -1221,7 +1263,7 @@ async function renderStudentDetail(s,nameOf){
     </form>`:""}
     </div>`;
   box.innerHTML=me.role==="teacher"
-    ?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${currentTab==="board"?body:lessonCard+body}`
+    ?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${(currentTab==="board"||currentTab==="reports")?body:lessonCard+body}`
     :`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
     <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
   const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
@@ -1293,7 +1335,9 @@ async function renderStudentDetail(s,nameOf){
   box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.endLesson,{status:"ended",ended_at:new Date().toISOString()});
     if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
       else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } s.status="trial_done"; }catch(err){ alert("انتهت الحصة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
-    renderStudentDetail(s,nameOf); });
+    if(me.role==="teacher"){ pendingReportLessonId=b.dataset.endLesson; currentTab="reports"; }
+    renderStudentDetail(s,nameOf);
+    if(me.role==="teacher") setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
   box.querySelectorAll("[data-break-lesson]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ if(window.__lessonWindow&&!window.__lessonWindow.closed) window.__lessonWindow.close(); }catch(_){}
     try{ await updateLesson(b.dataset.breakLesson,{status:"break"}); renderStudentDetail(s,nameOf); }
@@ -1325,6 +1369,27 @@ async function renderStudentDetail(s,nameOf){
     try{ await addRow("lessons",{student_id:s.id,teacher_id:s.teacher_id||me.id,title:f.get("title")||t().lessonDefault,
       starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:Number(f.get("duration_minutes"))||45,meet_url:null,contact_method:methodOf(s.contact_method)||null,status:"scheduled"});
       renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+  const rpf=$("#reportForm");
+  if(rpf){ const lsel=$("#reportLessonSel"), rdate=$("#reportDate");
+    if(lsel&&rdate) lsel.onchange=()=>{ const o=lsel.selectedOptions[0]; if(o&&o.dataset.date) rdate.value=o.dataset.date; };
+    rpf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rpf);
+      try{ await addRow("lesson_reports",{student_id:s.id,teacher_id:me.id,teacher_name:me.full_name||null,
+        lesson_id:f.get("lesson_id")||null,lesson_date:f.get("lesson_date"),
+        taught:String(f.get("taught")||"").trim(),notes:String(f.get("notes")||"").trim()||null,
+        homework_next:String(f.get("homework_next")||"").trim()||null});
+        pendingReportLessonId=null; renderStudentDetail(s,nameOf);
+      }catch(err){ const el=$("#reportError"); if(el) el.textContent=err.message||err; } }; }
+  box.querySelectorAll("[data-delete-report]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+      setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent="🗑 "+t().deleteBtn; } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+    try{
+      if(DEMO){ const dd=demoDb(); dd.reports=(dd.reports||[]).filter(x=>!(x.id===b.dataset.deleteReport&&x.teacher_id===me.id)); demoSave(dd); }
+      else{ const {data:del,error}=await sb.from("lesson_reports").delete().eq("id",b.dataset.deleteReport).eq("teacher_id",me.id).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: التقرير مش بتاعك أو غير موجود":"Not deleted: not your report or not found"); }
+      renderStudentDetail(s,nameOf);
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
   const hf=$("#homeworkForm");
   if(hf) hf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(hf);
     try{ await addRow("homework",{student_id:s.id,title:f.get("title"),details:f.get("details")||null,due_date:f.get("due_date")||null,status:"pending"});
