@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=62">
+<link rel="stylesheet" href="assets/styles.css?v=63">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="assets/logo-square.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123D32"></head>
@@ -138,27 +138,14 @@
 
   <section class="section alt" hidden" id="apply-teacher">
     <h2 data-i18n="applyTeacherTitle">Apply as a teacher</h2>
-    <p class="muted" data-i18n="applyTeacherLead">Are you a Qur'an teacher? Fill in your details and upload your CV — our administration will contact you.</p>
+    <p class="muted" data-i18n="applyTeacherLead">Are you a Qur'an teacher? Fill in your details and our administration will contact you.</p>
     <form id="teacherForm" class="card form">
       <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
-      <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
       <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
       <label><span data-i18n="fWhatsapp">WhatsApp number</span><input name="whatsapp" required autocomplete="tel" dir="ltr" placeholder="+1…"></label>
-      <label><span data-i18n="tLanguages">Languages you teach in</span><input name="languages" required placeholder="Arabic, English…"></label>
-      <label><span data-i18n="tSpecialization">Specialization</span><select name="specialization">
-        <option>Noorani Qaida</option><option>Tajweed &amp; recitation</option><option>Memorization (Hifz)</option>
-        <option>Ijazah</option><option>Qur'anic Arabic</option><option>Kids Qur'an</option></select></label>
-      <label><span data-i18n="tExperience">Years of experience</span><input name="experience_years" type="number" min="0" max="60" required></label>
-      <label><span data-i18n="tIjazah">Do you hold an Ijazah?</span><select name="has_ijazah"><option value="yes">Yes</option><option value="no">No</option></select></label>
-      <label><span data-i18n="tAgeGroups">Age groups you teach</span><input name="age_groups" placeholder="4-6, 7-9, adults…"></label>
-      <label><span data-i18n="tAvailability">Availability (days &amp; times, your timezone)</span><input name="availability"></label>
-      <label class="wide"><span data-i18n="tAbout">About yourself &amp; qualifications</span><textarea name="about" rows="4"></textarea></label>
-      <label class="wide"><span data-i18n="tCv">Upload your CV (PDF, max 10MB)</span><input name="cv" type="file" accept="application/pdf" required></label>
-      <div class="wide card" style="border-top-color:#123D32">
-        <h3>إقرار وتعهد رسمي — آلية التواصل وحماية بيانات الطلاب</h3>
-        <p>أُقسم بالله العظيم وأتعهد التزامًا كاملًا بأن يكون تواصلي مع جميع الطلاب أو أولياء الأمور من خلال المنصة والقنوات الرسمية للأكاديمية فقط، وأن لا أطلب أو أستقبل أو أُعطي أي بيانات تواصل شخصية (رقم هاتف، واتساب، تليجرام، بريد شخصي، أو حسابات تواصل اجتماعي) خارج النظام المعتمد. وأقرّ بأن مخالفة هذا التعهد إخلال بضوابط العمل داخل الأكاديمية وتعرّض حسابي للمراجعة أو الإيقاف وفق لائحة المنصة.</p>
-        <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="oath" required style="width:auto"> أُقسم بالله العظيم وأوافق على هذا التعهد وألتزم به في جميع التعاملات.</label>
-      </div>
+      <label class="wide"><span data-i18n="tCertificates">Certificates &amp; courses</span><textarea name="certificates" rows="3" required></textarea></label>
+      <label><span data-i18n="tAge">Age</span><input name="age" type="number" min="16" max="99" required></label>
+      <label class="wide"><span data-i18n="tQualification">Qualification</span><textarea name="qualification" rows="2" required></textarea></label>
       <div class="wide row"><button class="btn gold" type="submit" data-i18n="tSubmit">Submit application</button>
       <span class="error" id="teacherError"></span></div>
       <p class="muted wide" id="teacherNote"></p>
@@ -360,6 +347,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=62"></script>
+<script src="assets/app.js?v=63"></script>
 </body>
 </html>
