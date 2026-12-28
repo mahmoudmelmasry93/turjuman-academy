@@ -518,6 +518,99 @@ async function fetchBoard(studentId){
   const {data}=await sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle();
   return data||{strokes:[]};
 }
+/* v90 (Abu Aisha 2026-12-28): «السبوره مش شغاله للمعلم». Root cause:
+   the teacher board required an assigned student, so a teacher with no
+   students yet (Sara: 0) got only «لا يوجد طلاب» and no board at all.
+   Teachers now always have their own board (teacher_whiteboards, see
+   whiteboard-v90.sql) plus each student's board. Drawing fixes: tap
+   dots, pointercancel, coalesced touch points, visible save status
+   (errors were swallowed), and a localStorage backup so strokes are
+   never lost if the save fails or the SQL has not run yet. */
+async function fetchTeacherBoard(){
+  if(DEMO){ const d=demoDb(); return {strokes:Array.isArray(d.teacherBoard)?d.teacherBoard:[]}; }
+  const {data,error}=await sb.from("teacher_whiteboards").select("*").eq("teacher_id",me.id).maybeSingle();
+  if(error) return {strokes:[],error};
+  return data||{strokes:[]};
+}
+async function saveTeacherBoard(strokes){
+  if(DEMO){ const d=demoDb(); d.teacherBoard=strokes; demoSave(d); return; }
+  const {error}=await sb.from("teacher_whiteboards").upsert({teacher_id:me.id,strokes,updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
+  if(error) throw error;
+}
+const boardLocalKey=k=>"turjuman-board-"+k;
+function boardLocalLoad(k){ try{ const v=JSON.parse(localStorage.getItem(boardLocalKey(k))||"null");
+  return v&&Array.isArray(v.strokes)?v:null; }catch(_){ return null; } }
+function boardLocalSave(k,strokes){ try{ localStorage.setItem(boardLocalKey(k),JSON.stringify({strokes,at:Date.now()})); }catch(_){} }
+function boardHtml(canEdit){
+  return `<div class="card" style="margin-bottom:14px"><h3>${t().board}</h3><p class="muted">${canEdit?t().boardHint:t().boardReadOnly}</p>
+    ${canEdit?`<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
+      ${[["pen",t().pen],["eraser",t().eraser],["line",t().line],["rect",t().rect],["circle",t().circle]].map(([k,label])=>`<button type="button" class="btn small ${k==="pen"?"gold":"outline"}" data-tool="${k}">${label}</button>`).join("")}
+      <label style="display:flex;align-items:center;gap:6px">${t().color} <input type="color" id="boardColor" value="#14532d" style="width:44px;height:34px;padding:2px"></label>
+      <label style="display:flex;align-items:center;gap:6px">${t().brush} <input type="range" id="boardSize" min="2" max="18" value="4"></label>
+      <button type="button" class="btn small outline" id="boardUndo">${t().undo}</button>
+      <button type="button" class="btn small outline" id="boardClear">${t().clearBoard}</button>
+      <span class="muted small" id="boardStatus" role="status"></span></div>`:""}
+    <canvas id="whiteboard" width="1200" height="800" style="display:block;width:100%;height:auto;background:#fff;border:2px solid var(--gold,#c9a227);border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></canvas></div>`;
+}
+function wireBoard(root,opts){
+  const canvas=root.querySelector("#whiteboard"); if(!canvas) return null;
+  const ctx=canvas.getContext("2d");
+  let strokes=Array.isArray(opts.strokes)?[...opts.strokes]:[];
+  const local=opts.localKey?boardLocalLoad(opts.localKey):null;
+  if(local&&local.strokes.length&&!strokes.length) strokes=[...local.strokes];
+  let tool="pen", drawing=null, saveTimer=null;
+  const statusEl=root.querySelector("#boardStatus");
+  const setStatus=msg=>{ if(statusEl) statusEl.textContent=msg; };
+  const drawStroke=st=>{ ctx.strokeStyle=st.color||"#14532d"; ctx.fillStyle=st.color||"#14532d";
+    ctx.lineWidth=st.width||4; ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.beginPath();
+    if(st.tool==="line"){ ctx.moveTo(st.x1*canvas.width,st.y1*canvas.height); ctx.lineTo(st.x2*canvas.width,st.y2*canvas.height); ctx.stroke(); }
+    else if(st.tool==="rect"){ ctx.strokeRect(st.x1*canvas.width,st.y1*canvas.height,(st.x2-st.x1)*canvas.width,(st.y2-st.y1)*canvas.height); }
+    else if(st.tool==="circle"){ ctx.ellipse((st.x1+st.x2)/2*canvas.width,(st.y1+st.y2)/2*canvas.height,Math.abs(st.x2-st.x1)*canvas.width/2,Math.abs(st.y2-st.y1)*canvas.height/2,0,0,Math.PI*2); ctx.stroke(); }
+    else if(Array.isArray(st.points)&&st.points.length===1){
+      ctx.arc(st.points[0][0]*canvas.width,st.points[0][1]*canvas.height,Math.max(2,(st.width||4)/2),0,Math.PI*2); ctx.fill(); }
+    else if(Array.isArray(st.points)){ st.points.forEach(([x,y],i)=>i?ctx.lineTo(x*canvas.width,y*canvas.height):ctx.moveTo(x*canvas.width,y*canvas.height)); ctx.stroke(); } };
+  const redraw=()=>{ ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height); strokes.forEach(drawStroke); if(drawing) drawStroke(drawing); };
+  redraw();
+  const queueSave=()=>{ if(opts.localKey) boardLocalSave(opts.localKey,strokes);
+    if(!opts.save) return;
+    setStatus(lang==="ar"?"جارٍ الحفظ…":"Saving…");
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(async()=>{ try{ await opts.save(strokes);
+        setStatus(lang==="ar"?"اتحفظت ✓":"Saved ✓"); }
+      catch(err){ setStatus(lang==="ar"
+        ?"اتحفظت على الجهاز ده بس — الحفظ على السيرفر فشل: "+(err.message||err)
+        :"Saved on this device only — server save failed: "+(err.message||err)); } },600); };
+  if(local&&local.strokes.length&&opts.save) queueSave();
+  if(opts.canEdit){
+    root.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{ tool=b.dataset.tool;
+      root.querySelectorAll("[data-tool]").forEach(x=>x.className="btn small "+(x===b?"gold":"outline")); });
+    const pos=e=>{ const r=canvas.getBoundingClientRect();
+      return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+    const finish=()=>{ if(!drawing) return; strokes.push(drawing); drawing=null; redraw(); queueSave(); };
+    canvas.addEventListener("pointerdown",e=>{ if(e.isPrimary===false||(e.pointerType==="mouse"&&e.button!==0)) return;
+      e.preventDefault();
+      try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+      const [x,y]=pos(e);
+      const color=tool==="eraser"?"#ffffff":(root.querySelector("#boardColor")?.value||"#14532d");
+      const width=Number(root.querySelector("#boardSize")?.value||4)*(tool==="eraser"?4:1);
+      drawing=["line","rect","circle"].includes(tool)?{tool,color,width,x1:x,y1:y,x2:x,y2:y}:{tool,color,width,points:[[x,y]]};
+      redraw(); });
+    canvas.addEventListener("pointermove",e=>{ if(!drawing) return; e.preventDefault();
+      const evs=(e.getCoalescedEvents?e.getCoalescedEvents():[e]);
+      for(const ev of evs){ const [x,y]=pos(ev);
+        if(drawing.points) drawing.points.push([x,y]); else { drawing.x2=x; drawing.y2=y; } }
+      redraw(); });
+    canvas.addEventListener("pointerup",e=>{ e.preventDefault(); finish(); });
+    canvas.addEventListener("pointercancel",finish);
+    canvas.addEventListener("lostpointercapture",finish);
+    canvas.addEventListener("contextmenu",e=>e.preventDefault());
+    const undo=root.querySelector("#boardUndo"), clear=root.querySelector("#boardClear");
+    if(undo) undo.onclick=()=>{ strokes.pop(); redraw(); queueSave(); };
+    if(clear) clear.onclick=()=>{ strokes=[]; redraw(); queueSave(); };
+  }
+  return {getStrokes:()=>strokes,setStrokes:next=>{ strokes=Array.isArray(next)?next:[]; redraw(); }};
+}
 async function updateHomework(id,patch){
   if(DEMO){ const d=demoDb(); const h=(d.homework||[]).find(x=>x.id===id); if(h) Object.assign(h,patch); demoSave(d); return; }
   const {error}=await sb.from("homework").update(patch).eq("id",id); if(error) throw error;
@@ -728,12 +821,29 @@ async function renderPortal(){
       return;
     }
     if(teacherSection==="board"){
-      if(!visible.length){ sec.innerHTML=`<p class="muted">${t().noStudentsYet}</p>`; return; }
-      if(!selectedStudent||!visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0].id;
+      /* v90: the board works even with no students assigned yet — the
+         teacher's own board is always available, student boards join
+         the selector as students are assigned. */
+      if(!selectedStudent||!visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
       sec.innerHTML=`<div class="card" style="margin-bottom:14px"><label><span>${t().boardStudent}</span>
-        <select id="boardStudentSel">${visible.map(s=>`<option value="${esc(s.id)}" ${s.id===selectedStudent?"selected":""}>${esc(s.full_name)}</option>`).join("")}</select></label></div>`;
+        <select id="boardStudentSel">
+          <option value="__own__" ${visible.length?"":"selected"}>${lang==="ar"?"سبورتي الخاصة":"My own board"}</option>
+          ${visible.map(s=>`<option value="${esc(s.id)}" ${s.id===selectedStudent?"selected":""}>${esc(s.full_name)}</option>`).join("")}
+        </select></label>
+        ${visible.length?"":`<p class="muted">${t().noStudentsYet} ${lang==="ar"?"ارسم على سبورتك الخاصة لحد ما يتسند لك طالب.":"Draw on your own board until a student is assigned to you."}</p>`}
+        </div><div id="teacherBoardBox"></div>`;
       const sel=$("#boardStudentSel");
-      const openBoard=()=>{ selectedStudent=sel.value; currentTab="board";
+      const openBoard=async()=>{
+        if(sel.value==="__own__"){
+          $("#studentDetail").innerHTML="";
+          const boxEl=$("#teacherBoardBox");
+          boxEl.innerHTML=boardHtml(true);
+          const own=await fetchTeacherBoard();
+          wireBoard(boxEl,{strokes:own.strokes,canEdit:true,localKey:"teacher-"+me.id,save:saveTeacherBoard});
+          return;
+        }
+        $("#teacherBoardBox").innerHTML="";
+        selectedStudent=sel.value; currentTab="board";
         renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); };
       sel.onchange=openBoard; openBoard();
       return;
@@ -946,15 +1056,8 @@ async function renderStudentDetail(s,nameOf){
   }
   if(currentTab==="board"){
     const allVideos=[...STARTER_VIDEOS.map(([title,url],i)=>({id:"starter"+i,title,url})),...(d.videos||[])];
-    body=`<div class="card" style="margin-bottom:14px"><h3>${t().board}</h3><p class="muted">${canEdit?t().boardHint:t().boardReadOnly}</p>
-    ${canEdit?`<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
-      ${[["pen",t().pen],["eraser",t().eraser],["line",t().line],["rect",t().rect],["circle",t().circle]].map(([k,label])=>`<button class="btn small ${k==="pen"?"gold":"outline"}" data-tool="${k}">${label}</button>`).join("")}
-      <label style="display:flex;align-items:center;gap:6px">${t().color} <input type="color" id="boardColor" value="#14532d" style="width:44px;height:34px;padding:2px"></label>
-      <label style="display:flex;align-items:center;gap:6px">${t().brush} <input type="range" id="boardSize" min="2" max="18" value="4"></label>
-      <button class="btn small outline" id="boardUndo">${t().undo}</button>
-      <button class="btn small outline" id="boardClear">${t().clearBoard}</button></div>`:""}
-    <canvas id="whiteboard" width="1200" height="700" style="width:100%;height:auto;background:#fff;border:2px solid var(--gold,#c9a227);border-radius:12px;touch-action:none"></canvas></div>
-    ${me.role==="teacher"?"":`<div class="card"><h3>${t().videoLibrary}</h3>
+    body=boardHtml(canEdit)
+    +(me.role==="teacher"?"":`<div class="card"><h3>${t().videoLibrary}</h3>
     <div id="videoPlayer" style="margin-bottom:12px"></div>
     ${allVideos.map(v=>`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span>${esc(v.title)}</span>
       <button class="btn small gold" data-play-video="${esc(v.url)}">${t().play}</button></div>`).join("")}
@@ -962,7 +1065,7 @@ async function renderStudentDetail(s,nameOf){
       <label><span>${t().videoTitle}</span><input name="title" required></label>
       <label><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" required></label>
       <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="videoError"></span></div></form>`:""}
-    </div>`}`;
+    </div>`);
   }
   if(currentTab==="materials"){
     const kindLabel={text:t().matText,pdf:t().matPdf,image:t().matImage,video:t().matVideo,link:t().matLink};
@@ -1200,36 +1303,13 @@ async function renderStudentDetail(s,nameOf){
       for(const lesson of unit[1]) await addRow("curriculum_items",{student_id:s.id,title:`${unit[0]}: ${lesson}`,status:"pending",sort:sort++});
       b.textContent=t().added; }catch(err){ alert(err.message); b.disabled=false; } });
   if(currentTab==="board"){
-    const canvas=$("#whiteboard"), ctx=canvas.getContext("2d");
-    let strokes=Array.isArray(d.board?.strokes)?[...d.board.strokes]:[];
-    let tool="pen", drawing=null, saveTimer=null;
-    const drawStroke=st=>{ ctx.strokeStyle=st.color; ctx.lineWidth=st.width; ctx.lineCap="round"; ctx.lineJoin="round";
-      ctx.beginPath();
-      if(st.tool==="line"){ ctx.moveTo(st.x1*canvas.width,st.y1*canvas.height); ctx.lineTo(st.x2*canvas.width,st.y2*canvas.height); ctx.stroke(); }
-      else if(st.tool==="rect"){ ctx.strokeRect(st.x1*canvas.width,st.y1*canvas.height,(st.x2-st.x1)*canvas.width,(st.y2-st.y1)*canvas.height); }
-      else if(st.tool==="circle"){ ctx.ellipse((st.x1+st.x2)/2*canvas.width,(st.y1+st.y2)/2*canvas.height,Math.abs(st.x2-st.x1)*canvas.width/2,Math.abs(st.y2-st.y1)*canvas.height/2,0,0,Math.PI*2); ctx.stroke(); }
-      else { st.points.forEach(([x,y],i)=>i?ctx.lineTo(x*canvas.width,y*canvas.height):ctx.moveTo(x*canvas.width,y*canvas.height)); ctx.stroke(); } };
-    const redraw=()=>{ ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height); strokes.forEach(drawStroke); if(drawing) drawStroke(drawing); };
-    redraw();
-    const queueSave=()=>{ clearTimeout(saveTimer); saveTimer=setTimeout(()=>saveBoard(s.id,strokes).catch(()=>{}),600); };
-    if(canEdit){
-      box.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{ tool=b.dataset.tool;
-        box.querySelectorAll("[data-tool]").forEach(x=>x.className="btn small "+(x===b?"gold":"outline")); });
-      const pos=e=>{ const r=canvas.getBoundingClientRect(); return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
-      canvas.onpointerdown=e=>{ canvas.setPointerCapture(e.pointerId); const [x,y]=pos(e);
-        const color=tool==="eraser"?"#ffffff":$("#boardColor").value;
-        const width=Number($("#boardSize").value)*(tool==="eraser"?4:1);
-        drawing=["line","rect","circle"].includes(tool)?{tool,color,width,x1:x,y1:y,x2:x,y2:y}:{tool,color,width,points:[[x,y]]}; redraw(); };
-      canvas.onpointermove=e=>{ if(!drawing) return; const [x,y]=pos(e);
-        if(drawing.points) drawing.points.push([x,y]); else { drawing.x2=x; drawing.y2=y; } redraw(); };
-      canvas.onpointerup=()=>{ if(!drawing) return; strokes.push(drawing); drawing=null; redraw(); queueSave(); };
-      $("#boardUndo").onclick=()=>{ strokes.pop(); redraw(); queueSave(); };
-      $("#boardClear").onclick=()=>{ strokes=[]; redraw(); queueSave(); };
-    } else {
+    const boardApi=wireBoard(box,{strokes:Array.isArray(d.board?.strokes)?d.board.strokes:[],
+      canEdit,localKey:"student-"+s.id,save:canEdit?(st=>saveBoard(s.id,st)):null});
+    if(!canEdit&&boardApi){
       clearInterval(window._boardPoll);
       window._boardPoll=setInterval(async()=>{ if(currentTab!=="board"||selectedStudent!==s.id){clearInterval(window._boardPoll);return;}
         const fresh=await fetchBoard(s.id); const next=Array.isArray(fresh.strokes)?fresh.strokes:[];
-        if(JSON.stringify(next)!==JSON.stringify(strokes)){ strokes=next; redraw(); } },4000);
+        if(JSON.stringify(next)!==JSON.stringify(boardApi.getStrokes())) boardApi.setStrokes(next); },4000);
     }
     box.querySelectorAll("[data-play-video]").forEach(b=>b.onclick=()=>{
       const id=ytId(b.dataset.playVideo); if(!id) return;
@@ -2444,7 +2524,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=89").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=90").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
