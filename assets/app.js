@@ -160,7 +160,7 @@ const CURRICULUM_LIBRARY={
 /* Defined before any use: typeof on a later const throws (TDZ) and
    previously crashed page init before session restore could run. */
 const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/memorization.webp","دوراتنا","Our courses","courses"],["assets/kids-letters.webp","الفئات العمرية","Age groups","ages"],["assets/teacher-student.webp","معلمونا","Our teachers","teachers"],["assets/logo-square.png","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/reader2.webp","قارئ القرآن","Qur'an reader","reader"],["assets/online-lesson.webp","أدوات التلاوة","Recitation tools","tools"],["assets/logo-icon.png","تسجيل الدخول","Sign in","login"],["assets/step-progress.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/teacher-student.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/step-progress.webp","تقييم الطلاب","Student reviews","testimonials"]];
-const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","المعلمون والطلاب":"Teachers & students","طلبات المعلمين":"Teacher applications","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية ترجمان القرآن":"Turjuman Al-Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
+const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","المعلمون والطلاب":"Teachers & students","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية ترجمان القرآن":"Turjuman Al-Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
   const map=lang==="en"?HARD_I18N:rev;
@@ -1353,13 +1353,14 @@ const SITE_GUIDE=[
  ["قارئ القرآن التفاعلي","كل السور الـ114 من مصدر موثوق: نص عربي وترجمة إنجليزية وترجمة صوتية لاتينية تظهر وتختفي، استماع لكل آية وتكرارها وسرعة بطيئة تعليمية وتظليل الآية أثناء التلاوة وزر «حفظت الآية» وتمرين حروف."],
  ["غرفة التلاوة والتقييم","التواصل في الحصة Google Meet أو Zoom فقط حسب اختيار الطالب، تسجيل تلاوة الطالب من المتصفح، عبارات توجيهية جاهزة للمعلم، ونموذج التقييم السريع بعد الحصة (نوع الحصة ونطاق التلاوة والواجب ونقاط التركيز) بيطلع رسالة جاهزة للنسخ. وشهادة إتمام باسم الطالب."],
  ["المعلمون وآراء الطلاب والأسئلة","أقسام تسويقية في الواجهة: تعريف بالمعلمين، آراء الطلاب، وأسئلة شائعة (فيها سياسة الحضور والتعويض)."],
- ["قدّم كمعلم","استمارة انضمام المعلمين بست خانات فقط: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل. الطلبات بتظهر لك في الإدارة في «طلبات المعلمين» بالبيانات الستة وتراجعها وتعتمدها."],
+ ["قدّم كمعلم","استمارة انضمام المعلمين بست خانات فقط: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل. الطلبات بتتسجل في قاعدة البيانات بالبيانات الستة (زر «طلبات المعلمين» اتشال من الإدارة وحل محله «طلاب المعلمين»، والبيانات نفسها ما اتحذفتش)."],
  ["تسجيل الدخول","واجهة دخول واحدة للجميع وزرها في المنتصف في الواجهة العامة: اسم المستخدم والرقم السري فقط، وكل شخص يدخل تلقائيًا إلى قسمه حسب دوره (صاحب الموقع / معلم / طالب / ولي أمر) دون اختيار بوابة، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
  ["لوحة الإدارة — الإحصائيات والمالية","عدد المعلمين والطلاب وطلبات التجريبية، وجدول ماليات لكل معلم بأربعة أعمدة: اسم المعلم وعدد الساعات (يتحسب تلقائيًا من الحصص المنتهية) وقيمة الساعة (تدخلها الإدارة وتتحفظ) والإجمالي للمعلم. والمعلم يشوف جدوله هو بس في زر الماليات عنده للمتابعة دون تعديل."],
+ ["لوحة الإدارة — طلاب المعلمين","زر «طلاب المعلمين» مكان «طلبات المعلمين» القديم: جدول تلقائي صف لكل معلم فيه اسم المعلم وعدد الطلاب المسندين إليه وأسماؤهم، وصف أخير للطلاب بلا معلم إن وجدوا. العدد والأسماء يتحدثان تلقائيًا مع كل إسناد أو حذف."],
  ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
  ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
  ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
- ["أزرار الحذف في الإدارة","كل خانة في الإدارة فيها زر «🗑 حذف» جنب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تم إحالتهم ولم يشتركوا، طلبات المعلمين، المعلمون والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والتانية للحذف النهائي، وبيتشال السجل المقصود وحده وينقص العداد من غير ما تخرج من الإدارة. حساب الإدارة نفسه محمي بقفل ومفيش جنبه حذف."],
+ ["أزرار الحذف في الإدارة","كل خانة في الإدارة فيها زر «🗑 حذف» جنب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تم إحالتهم ولم يشتركوا، المعلمون والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والتانية للحذف النهائي، وبيتشال السجل المقصود وحده وينقص العداد من غير ما تخرج من الإدارة. حساب الإدارة نفسه محمي بقفل ومفيش جنبه حذف."],
  ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
  ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
  ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
@@ -1421,11 +1422,41 @@ function financeTableHtml(rows,editable){
   </tbody></table></div>
   <p class="muted">${ar?"عدد الساعات يتحسب تلقائيًا من الحصص المنتهية ومدة كل حصة.":"Hours are counted automatically from ended lessons and each lesson's duration."}</p>`;
 }
+
+/* v86 (Abu Aisha, 2026-12-28): «حط لي زر طلاب المعلمين بدل زر
+   طلبات المعلمين، عشان اعرف كل معلم معاه كم طالب، يظهر في جدول
+   تلقائي امام كل معلم». Designed table, one row per teacher with the
+   automatic count and names of students currently assigned to him,
+   plus a final row for students with no teacher. Recomputed from the
+   live students list on every render, so assignment/deletion updates
+   it at once. Teacher-application data stays in the database; only
+   its admin button/section was replaced. */
+function teacherStudentsTableHtml(users,students){
+  const ar=lang==="ar";
+  const teachers=(users||[]).filter(u=>u.role==="teacher");
+  const namesOf=list=>list.map(x=>x.full_name||"").filter(Boolean)
+    .sort((a,b)=>a.localeCompare(b,ar?"ar":"en"));
+  const unassigned=namesOf((students||[]).filter(x=>!x.teacher_id||!teachers.some(u=>u.id===x.teacher_id)));
+  const unassignedNote=unassigned.length
+    ?`<p class="muted">${ar?"طلاب بلا معلم":"Students with no teacher"} (${unassigned.length}): ${unassigned.map(esc).join(ar?"، ":", ")}</p>`:"";
+  if(!teachers.length) return `<p class="muted">${ar?"لا معلمين بعد":"No teachers yet"}</p>`+unassignedNote;
+  const head=ar?["اسم المعلم","عدد الطلاب","أسماء الطلاب"]:["Teacher name","Number of students","Student names"];
+  const row=(name,names,strong)=>`<tr><td>${strong?`<strong>${esc(name)}</strong>`:esc(name)}</td>
+    <td><strong>${names.length}</strong></td>
+    <td>${names.length?names.map(esc).join(ar?"، ":", "):`<span class="muted">${ar?"لا طلاب بعد":"No students yet"}</span>`}</td></tr>`;
+  return `<div class="teacher-data-wrap finance-wrap"><table class="teacher-data-table finance-table ts-table">
+  <colgroup><col class="ts-col-name"><col class="ts-col-count"><col class="ts-col-names"></colgroup>
+  <thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
+  ${teachers.map(u=>row(u.full_name||"",namesOf((students||[]).filter(x=>x.teacher_id===u.id)),true)).join("")}
+  ${unassigned.length?row(ar?"طلاب بلا معلم":"Students with no teacher",unassigned,false):""}
+  </tbody></table></div>
+  <p class="muted">${ar?"عدد الطلاب وأسماؤهم يتحسبان تلقائيًا من إسناد الطلاب الحالي لكل معلم.":"Student counts and names are counted automatically from each teacher's current assigned students."}</p>`;
+}
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const finTeachers=users.filter(u=>u.role==="teacher");
   const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
   const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات والمالية":"Statistics & finance"}</h3>
-  <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.length}</span> · ${lang==="ar"?"طلبات المعلمين":"Teacher applications"}: <strong>${teacherApps.length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
+  <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
   <h4>${lang==="ar"?"الماليات — لكل معلم":"Finance — per teacher"}</h4>
   ${financeTableHtml(finRows,true)}
   </div>`;
@@ -1490,7 +1521,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   return `<div class="card" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3>
   ${ab("👤 إنشاء حسابات","create","admin-wide")}
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
-  ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("📋 طلبات المعلمين","apps","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
+  ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
   ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
   </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
@@ -1569,12 +1600,9 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
     <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
   </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
-  </div><div class="hidden" data-admin-sec="apps"><h3 style="margin-top:26px"><span id="appsCount">${t().teacherApps} (${teacherApps.length})</span></h3><p class="muted" id="appsNote"></p>
-  ${teacherApps.length?teacherApps.map(a=>{const m=teacherAppMeta(a);return `<div class="card" style="margin-bottom:10px"><strong>${esc(a.name)}</strong><br>
-    <span class="muted" dir="ltr">${esc(a.email||"")} · ${esc(a.whatsapp||"")}</span><br>
-    ${m?`<strong>${t().tCertificates}:</strong> <span style="white-space:pre-wrap">${esc(m.certificates)}</span><br><strong>${t().tAge}:</strong> ${esc(m.age)}<br><strong>${t().tQualification}:</strong> <span style="white-space:pre-wrap">${esc(m.qualification)}</span>`
-      :`${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>${esc(a.country||"")} · ${esc(a.languages||"")} · ${t().tIjazah} ${a.has_ijazah?"✓":"—"}<br><span class="muted">${esc(a.age_groups||"")} · ${esc(a.availability||"")}</span>${a.about?`<p>${esc(a.about)}</p>`:""}`}
-    <div class="row" style="margin-top:8px">${a.cv_path?`<button type="button" class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-teacher-app="${esc(a.id)}" data-app-name="${esc(a.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div></div>`}).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
+  </div><div class="hidden" data-admin-sec="teacherstudents"><h3 style="margin-top:26px">${lang==="ar"?"طلاب المعلمين":"Teachers' students"} (${finTeachers.length})</h3>
+  ${teacherStudentsTableHtml(users,students)}
+  </div>`;
 }
 function wireAdmin(users=[]){
   /* v85: «نسخ بيانات» beside every teacher/student — formatted text
@@ -1625,7 +1653,6 @@ function wireAdmin(users=[]){
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
       if(note) note.textContent=(ar?"تعذّر الحذف: ":"Could not delete: ")+err.message; else alert(err.message); }
   });
-  wireDelete("[data-delete-teacher-app]",{table:"teacher_applications",demo:"teacherApps",id:b=>b.dataset.deleteTeacherApp,name:b=>b.dataset.appName,note:"appsNote",count:"appsCount",okAr:"تم حذف طلب المعلم نهائيًا ✅",okEn:"Teacher application deleted permanently ✅"});
   wireDelete("[data-delete-sub]",{table:"subscription_requests",demo:"subs",id:b=>b.dataset.deleteSub,name:b=>b.dataset.subName,note:"subsNote",count:"subsCount",okAr:"تم حذف طلب الاشتراك نهائيًا ✅",okEn:"Subscription request deleted permanently ✅"});
   wireDelete("[data-delete-record]",{table:"account_records",demo:"records",byUsername:true,id:b=>b.dataset.deleteRecord,name:b=>b.dataset.recordName,note:"recordsNote",count:"recordsCount",row:"[data-record-row]",okAr:"تم حذف سجل البيانات نهائيًا ✅ (الحساب نفسه لم يُحذف؛ حذفه من «المعلمون والطلاب»)",okEn:"Record deleted permanently ✅ (the account itself was not deleted; delete it from Teachers & students)"});
   document.querySelectorAll("[data-delete-trial]").forEach(b=>b.onclick=async()=>{
@@ -2251,7 +2278,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=85").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=86").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
