@@ -41,7 +41,7 @@ add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Prese
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
 loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
 startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
-lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Get the class link — Google Meet",startZoom:"Get the class link — Zoom",joinLesson:"Join lesson",joinMeet:"Join Google Meet",joinZoom:"Join Zoom",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"Waiting for the class link by email — when your teacher adds it, the join button for your chosen method will appear here.",meetStep:"1) The meeting site opened — create the meeting and copy its link. 2) Paste it here and save it. 3) Send the link to the student by email.",pasteMeet:"Paste meeting link",sendToStudent:"Send the link to the student",saveLink:"Save the class link",pasteFirst:"Paste the class link first",noStudentEmail:"No email registered for this student",linkSaved:"Link saved ✓ Now send it to the student by email:",meetInvalid:"Please paste a valid link for the student's chosen method.",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",break:"On break",ended:"Ended",cancelled:"Cancelled",breakBtn:"☕ Break — pause audio & video",resumeBtn:"▶ Resume lesson",lessonBreak:"Lesson on break — teacher will resume in a few minutes",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Design your curriculum material",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF or image, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source",objective:"Objective",lessonSteps:"Lesson steps",examples:"Examples",assignHomework:"Assign as homework",addToCurriculum:"Add to curriculum"},
+lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Get the class link — Google Meet",startZoom:"Get the class link — Zoom",joinLesson:"Join lesson",joinMeet:"Join Google Meet",joinZoom:"Join Zoom",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"Waiting for the class link by email — when your teacher adds it, the join button for your chosen method will appear here.",meetStep:"1) Tap \u201cGet the class link\u201d, create the meeting and copy its link. 2) Paste it here and save it. 3) Send it to the student by email or WhatsApp — your choice.",pasteMeet:"Paste meeting link",sendToStudent:"Send the link to the student",sendToStudentEmail:"Send the link to the student — Email",sendToStudentWhatsapp:"Send the link to the student — WhatsApp",saveLink:"Save the class link",pasteFirst:"Paste the class link first",noStudentEmail:"No email registered for this student",noStudentWhatsapp:"No WhatsApp number registered for this student",linkSaved:"Link saved ✓ Now send it to the student by email or WhatsApp:",meetInvalid:"Please paste a valid link for the student's chosen method.",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",break:"On break",ended:"Ended",cancelled:"Cancelled",breakBtn:"☕ Break — pause audio & video",resumeBtn:"▶ Resume lesson",lessonBreak:"Lesson on break — teacher will resume in a few minutes",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Design your curriculum material",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF or image, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source",objective:"Objective",lessonSteps:"Lesson steps",examples:"Examples",assignHomework:"Assign as homework",addToCurriculum:"Add to curriculum"},
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"تسجيل الدخول",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
@@ -67,7 +67,7 @@ add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرج�
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
 startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
-lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"الحصول على رابط للحصة — Google Meet",startZoom:"الحصول على رابط للحصة — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على الإيميل — لما المعلم يضيف الرابط هيظهر هنا زر دخول الوسيلة اللي اخترتها.",meetStep:"١) اتفتح موقع الاجتماع — اعمل الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) ابعت الرابط للطالب على الإيميل.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد إيميل مسجل لهذا الطالب",linkSaved:"اتحفظ الرابط ✓ ابعته دلوقتي للطالب على الإيميل:",meetInvalid:"الصق رابط صحيح لوسيلة التواصل اللي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ بريك — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — المعلم هيرجع يكمل بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"صمّم مادة المنهج بتاعتك",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"الحصول على رابط للحصة — Google Meet",startZoom:"الحصول على رابط للحصة — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على الإيميل — لما المعلم يضيف الرابط هيظهر هنا زر دخول الوسيلة اللي اخترتها.",meetStep:"١) دوس «الحصول على رابط للحصة» واعمل الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) ابعته للطالب إيميل أو واتساب — اختيارك.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",sendToStudentEmail:"إرسال الرابط للطالب إيميل",sendToStudentWhatsapp:"إرسال الرابط للطالب واتساب",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد إيميل مسجل لهذا الطالب",noStudentWhatsapp:"لا يوجد رقم واتساب مسجل لهذا الطالب",linkSaved:"اتحفظ الرابط ✓ ابعته دلوقتي للطالب إيميل أو واتساب:",meetInvalid:"الصق رابط صحيح لوسيلة التواصل اللي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ بريك — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — المعلم هيرجع يكمل بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"صمّم مادة المنهج بتاعتك",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
 };
 T.fr={...T.en,brand:"Académie Turjuman du Coran",courses:"Cours",ages:"Âges",portals:"Se connecter",trial:"Cours d'essai gratuit",contact:"Contact",login:"Se connecter",logout:"Se déconnecter",bookTrial:"Réserver un cours d'essai gratuit",teachersTitle:"Nos enseignants",faqTitle:"Questions fréquentes",subscribeTitle:"S'abonner et payer",contactTitle:"Contactez-nous"};
 T.de={...T.en,brand:"Turjuman Koran Akademie",courses:"Kurse",ages:"Altersgruppen",portals:"Anmelden",trial:"Kostenlose Probestunde",contact:"Kontakt",login:"Anmelden",logout:"Abmelden",bookTrial:"Kostenlose Probestunde buchen",teachersTitle:"Unsere Lehrer",faqTitle:"Häufige Fragen",subscribeTitle:"Abonnieren und zahlen",contactTitle:"Kontakt"};
@@ -342,20 +342,38 @@ function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); con
       text:`السلام عليكم ورحمة الله وبركاته ${s.full_name||""}،\n\nرابط حصتك في أكاديمية ترجمان القرآن جاهز ✅\nوسيلة التواصل اللي اخترتها: ${methodName(m)}${when?`\nموعد الحصة: ${when}`:""}\nرابط الحصة: ${url}\n\nادخل من الرابط في موعد الحصة، وبارك الله فيك.\nأكاديمية ترجمان القرآن`}
     :{subject:`Your Turjuman Academy class link — ${methodName(m)}`,
       text:`Assalamu alaikum ${s.full_name||""},\n\nYour Turjuman Al-Quran Academy class link is ready ✅\nYour chosen contact method: ${methodName(m)}${when?`\nClass time: ${when}`:""}\nClass link: ${url}\n\nPlease join from this link at your class time. Barakallahu feek.\nTurjuman Al-Quran Academy`}; }
-/* "Send the link to the student" — by the student's registered EMAIL only
-   (Abu Aisha, 2026-12-28: «يتبعت للطالب ع الميل»), never WhatsApp and
-   never automatic: a ready mailto the teacher taps. Disabled until a
-   valid link for the student's chosen method is pasted and saved. */
-function sendLinkBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
+/* "Send the link to the student" — TWO buttons, teacher chooses
+   (Abu Aisha, 2026-12-28): email (mailto to the student's registered
+   contact_email only) or WhatsApp (wa.me to the student's registered
+   contact_phone only), never automatic and never the academy's/admin's
+   own data. Both stay disabled with a VISIBLE note until a valid link
+   for the student's chosen method is pasted and saved; a missing
+   email/number disables only its own button, with its own note. */
+function sendLinkBtnsHtml(s,l,cls){ const m=lessonMethod(s,l);
   const url=l&&validMethodUrl(l.meet_url,m)?normalizeMeetUrl(l.meet_url):"";
-  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudent}</button>`;
-  const email=String(s.contact_email||"").trim();
-  if(!email) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentEmail)}">${t().sendToStudent}</button>`;
+  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentEmail}</button><button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentWhatsapp}</button> <span class="muted">${t().pasteFirst}</span>`;
   const msg=studentLinkMsg(s,l,url);
-  return `<a class="btn outline ${cls||""}" href="mailto:${esc(email)}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.text)}">${t().sendToStudent}</a>`; }
+  const email=String(s.contact_email||"").trim();
+  const phone=String(s.contact_phone||"").replace(/[^0-9]/g,"");
+  const emailBtn=email
+    ?`<a class="btn outline ${cls||""}" href="mailto:${esc(email)}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.text)}">${t().sendToStudentEmail}</a>`
+    :`<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentEmail)}">${t().sendToStudentEmail}</button>`;
+  const waBtn=phone.length>=7
+    ?`<a class="btn outline ${cls||""}" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent(msg.text)}">${t().sendToStudentWhatsapp}</a>`
+    :`<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentWhatsapp)}">${t().sendToStudentWhatsapp}</button>`;
+  const notes=[email?"":t().noStudentEmail,phone.length>=7?"":t().noStudentWhatsapp].filter(Boolean);
+  return emailBtn+waBtn+(notes.length?` <span class="muted">${notes.map(esc).join(" · ")}</span>`:""); }
+/* Get-link button ONLY (no send button glued to it — the single send
+   pair lives in the paste form below, so rows never duplicate).
+   Attribute is data-get-class-link, NOT data-start-lesson: that name is
+   the student-card "start lesson" button (value = student id) wired
+   globally in wireStudentCards, and sharing it let that wiring
+   overwrite this button's handler with the lesson id as a student id
+   ("مش شغاله"). */
 function startBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
   if(!m) return `<span class="muted">${lang==="ar"?"وسيلة التواصل غير مختارة بعد — حدّدها من اختيار الطالب:":"Contact method not chosen yet — set it from the student's choice:"}</span><select data-method-select style="width:auto"><option value="meet">Google Meet</option><option value="zoom">Zoom</option></select><button type="button" class="btn small outline" data-save-method="${esc(s.id)}">${lang==="ar"?"حفظ الوسيلة":"Save method"}</button>`;
-  return `<button class="btn gold ${cls||""}" data-start-lesson="${l?esc(l.id):""}" data-platform="${m}">${m==="zoom"?t().startZoom:t().startMeet}</button>${sendLinkBtnHtml(s,l,cls)}`; }
+  const existing=l&&validMethodUrl(l.meet_url,m)?normalizeMeetUrl(l.meet_url):"";
+  return `<button type="button" class="btn gold ${cls||""}" data-get-class-link="${l?esc(l.id):""}" data-platform="${m}" data-existing-url="${esc(existing)}" data-starts-at="${l&&l.starts_at?esc(l.starts_at):""}">${m==="zoom"?t().startZoom:t().startMeet}</button>`; }
 function planList(){ const raw=SITE_SETTINGS.plans||"";
   const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
   return list.length?list:(lang==="ar"
@@ -555,7 +573,7 @@ async function renderPortal(){
   if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
   else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
 
-  function wireStudentCards(){ document.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+  function wireStudentCards(){ const listBox=document.getElementById("studentList")||document; listBox.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
     if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete"; setTimeout(()=>{delete b.dataset.armed;},5000); return; }
     delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
     const sid=b.dataset.deleteStudent;
@@ -583,12 +601,12 @@ async function renderPortal(){
       alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅");
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(lang==="ar"?"حذف":"Delete"); alert(err.message||err); }
   });
-    document.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
+    listBox.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
     renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); });
-    document.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.startLesson; currentTab="lessons";
+    listBox.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.startLesson; currentTab="lessons";
       renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
       setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
-    document.querySelectorAll("[data-link-teacher]").forEach(b=>b.onclick=()=>{
+    listBox.querySelectorAll("[data-link-teacher]").forEach(b=>b.onclick=()=>{
       const sid=b.dataset.linkTeacher, box3=document.getElementById("linkBox-"+sid); if(!box3) return;
       box3.innerHTML=`<p style="margin-top:10px"><strong>${t().chooseTeacherList}</strong></p>`+
         (ALL_TEACHERS.length?ALL_TEACHERS.map(tc=>`<button class="btn small outline" style="margin:3px" data-pick-teacher="${tc.id}" data-for-student="${sid}">${esc(tc.full_name)}</button>`).join("")
@@ -748,9 +766,9 @@ async function renderStudentDetail(s,nameOf){
       <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
       <div class="row">
       ${(l.status==="live"||l.status==="scheduled")?joinBtnHtml(s,l,"small"):""}
-      ${canEdit&&l.status==="scheduled"?`${startBtnHtml(s,l,"small")}<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
+      ${canEdit&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
       ${canEdit&&l.status==="live"?`<button class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
-      ${canEdit&&l.status==="break"?`${urlMethod(l.meet_url)?`<button class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button>`:startBtnHtml(s,l,"small")}<button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${canEdit&&l.status==="break"?`${urlMethod(l.meet_url)?`<button class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button>`:""}<button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
       ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
@@ -767,17 +785,35 @@ async function renderStudentDetail(s,nameOf){
   if(nextLesson && new Date(nextLesson.starts_at)-now<900000 && "Notification" in window && Notification.permission==="granted" && sessionStorage.getItem("notified-"+nextLesson.id)!=="1"){
     sessionStorage.setItem("notified-"+nextLesson.id,"1"); new Notification(t().reminderSoon,{body:`${nextLesson.title||t().lessonDefault} · ${fmtDT(nextLesson.starts_at)}`});
   }
+  /* ONE link-control block for the teacher (Abu Aisha 2026-12-28:
+     "وفي زراير مكرره"): get-link button for the student's chosen
+     method only + paste field + save + the email/WhatsApp send pair,
+     all in a single form. Previously startBtnHtml (get+send) rendered
+     in the next-lesson row AND again in an extra row AND a third send
+     button inside the hidden paste form, plus per-lesson rows in the
+     lessons tab. All of those duplicates are gone; the lessons tab
+     keeps join/cancel/break/end only. Students never get this form. */
+  const linkLesson=liveLesson||nextLesson||null;
+  const linkMethod=lessonMethod(s,linkLesson);
+  const linkExisting=linkLesson&&validMethodUrl(linkLesson.meet_url,linkMethod)?normalizeMeetUrl(linkLesson.meet_url):"";
+  const linkControls=!canEdit?"":linkMethod?`<form id="meetForm" class="form" style="margin-top:12px">
+      <p class="wide muted">${t().meetStep}</p>
+      <input type="hidden" name="lesson_id" value="${linkLesson?esc(linkLesson.id):""}"><input type="hidden" name="contact_method" value="${linkMethod}">
+      <label class="wide"><span id="meetFormLabel">${methodName(linkMethod)}</span><input name="meet_url" dir="ltr" value="${esc(linkExisting)}" placeholder="${linkMethod==="zoom"?"https://zoom.us/j/…":"https://meet.google.com/…"}" required></label>
+      <div class="wide row">${startBtnHtml(s,linkLesson,"")}<button class="btn gold">${t().saveLink}</button><span id="meetSendWrap">${sendLinkBtnsHtml(s,linkLesson,"")}</span><span class="error" id="meetError"></span></div>
+    </form>`
+    :`<div class="row" style="margin-top:10px">${startBtnHtml(s,linkLesson,"")}</div>`;
   const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#c9a227)">
     ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:"🔴 "+t().lessonLive}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
       <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
-      ${canEdit&&liveLesson.status==="live"?`<button class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?(urlMethod(liveLesson.meet_url)?`<button class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:startBtnHtml(s,liveLesson,"")):""}${canEdit?`<button class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
+      ${canEdit&&liveLesson.status==="live"?`<button class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"&&urlMethod(liveLesson.meet_url)?`<button class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit?`<button class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
     :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
       ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
-      <div class="row">${joinBtnHtml(s,nextLesson,"")}${canEdit?startBtnHtml(s,nextLesson,""):""}
+      <div class="row">${joinBtnHtml(s,nextLesson,"")}
       <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button>
       ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
     :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
-    ${canEdit&&!liveLesson?`<div class="row" style="margin-top:10px">${startBtnHtml(s,null,"")}</div>`:""}
+    ${linkControls}
     ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?`<form id="ratingForm" class="form" style="margin-top:12px">
       <h3 class="wide">${t().rateTeacher}</h3>
       <label><span>${t().teacherRating}</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${"★".repeat(n)} (${n})</option>`).join("")}</select></label>
@@ -789,12 +825,7 @@ async function renderStudentDetail(s,nameOf){
       <label class="wide"><span>Why haven't you subscribed yet? / ليه ما اشتركتش لسه؟</span><textarea name="reason" rows="3" required placeholder="e.g. price, timing, need to think…">${esc(s.non_subscription_reason||"")}</textarea></label>
       <div class="wide row"><button class="btn gold">Send / إرسال</button><span class="muted" id="noSubNote"></span></div>
     </form>`:""}
-    <form id="meetForm" class="form hidden" style="margin-top:12px">
-      <p class="wide muted">${t().meetStep}</p>
-      <input type="hidden" name="lesson_id"><input type="hidden" name="contact_method">
-      <label class="wide"><span id="meetFormLabel">Google Meet</span><input name="meet_url" dir="ltr" placeholder="https://meet.google.com/…" required></label>
-      <div class="wide row"><button class="btn gold">${t().saveLink}</button><span id="meetSendWrap"><button type="button" class="btn outline" disabled title="${esc(t().pasteFirst)}">${t().sendToStudent}</button> <span class="muted">${t().pasteFirst}</span></span><span class="error" id="meetError"></span></div>
-    </form></div>`;
+    </div>`;
   box.innerHTML=`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
     <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
   const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
@@ -808,18 +839,18 @@ async function renderStudentDetail(s,nameOf){
         await sb.from("lessons").update({contact_method:m}).eq("student_id",s.id).in("status",["scheduled","live","break"]); }
       s.contact_method=m; renderStudentDetail(s,nameOf);
     }catch(err){ alert(err.message); b.disabled=false; } });
-  box.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=async()=>{
+  box.querySelectorAll("[data-get-class-link]").forEach(b=>b.onclick=async()=>{
     const platform=methodOf(b.dataset.platform); if(!platform) return;
     window.open(platform==="zoom"?"https://zoom.us/start/videomeeting":"https://meet.google.com/new","_blank","noopener");
-    const f=$("#meetForm"); f.classList.remove("hidden"); f.lesson_id.value=b.dataset.startLesson||"";
-    f.contact_method.value=platform; f.meet_url.value=""; f.meet_url.focus();
+    const f=$("#meetForm"); if(!f) return; f.lesson_id.value=b.dataset.getClassLink||"";
+    f.contact_method.value=platform; f.meet_url.value=b.dataset.existingUrl||""; f.meet_url.focus();
     const lbl=$("#meetFormLabel"); if(lbl) lbl.textContent=methodName(platform);
     f.meet_url.placeholder=platform==="zoom"?"https://zoom.us/j/…":"https://meet.google.com/…";
-    const wrap=$("#meetSendWrap"); if(wrap) wrap.innerHTML=`<button type="button" class="btn outline" disabled title="${esc(t().pasteFirst)}">${t().sendToStudent}</button> <span class="muted">${t().pasteFirst}</span>`;
+    const wrap=$("#meetSendWrap"); if(wrap) wrap.innerHTML=sendLinkBtnsHtml(s,{id:b.dataset.getClassLink||"",meet_url:b.dataset.existingUrl||"",contact_method:platform,starts_at:b.dataset.startsAt||""},"");
     const err=$("#meetError"); if(err) err.textContent="";
     const step=f.querySelector("p"); if(step) step.textContent=platform==="zoom"
-      ?(lang==="ar"?"١) سجّل دخول Zoom واعمل اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) دوس «إرسال الرابط للطالب» فيتبعت على إيميله.":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Tap \u201cSend the link to the student\u201d to email it to them.")
-      :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) دوس «إرسال الرابط للطالب» فيتبعت على إيميله.":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Tap \u201cSend the link to the student\u201d to email it to them.");
+      ?(lang==="ar"?"١) سجّل دخول Zoom واعمل اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب».":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Send it with \u201cSend the link to the student — Email\u201d or \u201c— WhatsApp\u201d.")
+      :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب».":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend the link to the student — Email\u201d or \u201c— WhatsApp\u201d.");
   });
   const rf=$("#ratingForm");
   if(rf) rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
@@ -834,7 +865,7 @@ async function renderStudentDetail(s,nameOf){
       s.non_subscription_reason=reason; $("#noSubNote").textContent="Thank you, your message reached the administration. / وصلت رسالتك للإدارة، شكرًا لك.";
     }catch(err){ $("#noSubNote").textContent=err.message; } };
   const mf=$("#meetForm");
-  mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf);
+  if(mf) mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf);
     const url=normalizeMeetUrl(f.get("meet_url"));
     const platform=methodOf(f.get("contact_method"))||lessonMethod(s,null);
     if(!validMethodUrl(url,platform)){ const other=urlMethod(url);
@@ -850,11 +881,11 @@ async function renderStudentDetail(s,nameOf){
       if(lesson){ lesson.meet_url=url; lesson.contact_method=platform; lesson.status="live"; }
       await renderStudentDetail(s,nameOf);
       const f2=$("#meetForm");
-      if(f2){ f2.classList.remove("hidden"); f2.lesson_id.value=f.get("lesson_id")||(lesson&&lesson.id)||"";
+      if(f2){ f2.lesson_id.value=f.get("lesson_id")||(lesson&&lesson.id)||"";
         f2.contact_method.value=platform; f2.meet_url.value=url;
         const lbl2=$("#meetFormLabel"); if(lbl2) lbl2.textContent=methodName(platform);
         const wrap=$("#meetSendWrap");
-        if(wrap) wrap.innerHTML=`<span class="muted">${t().linkSaved}</span> ${sendLinkBtnHtml(s,lesson||{meet_url:url,contact_method:platform},"")}${String(s.contact_email||"").trim()?"":` <span class="muted">${t().noStudentEmail}</span>`}`; }
+        if(wrap) wrap.innerHTML=`<span class="muted">${t().linkSaved}</span> ${sendLinkBtnsHtml(s,lesson||{meet_url:url,contact_method:platform},"")}`; }
     }catch(err){ $("#meetError").textContent=err.message; } };
   box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.endLesson,{status:"ended",ended_at:new Date().toISOString()});
     if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
@@ -1048,7 +1079,7 @@ const SITE_GUIDE=[
  ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
  ["لوحة المعلم","أزرار خدماته أول ما يدخل: مكتبة المعلم (16 ملف PDF عربي وإنجليزي على الموقع نفسه ومصادر رسمية)، دروس جاهزة، منهج المعلم بالفئات العمرية، حصصي، السبورة المشتركة، إضافة مادة تدريس، الواجبات، وزر «بدء الدرس» جنب كل طالب يفتح Zoom أو Google Meet."],
  ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة للتقويم، الواجبات وتعليم الإنجاز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. ولي الأمر يشوف أولاده للعرض فقط."],
- ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، الطالب يختار Google Meet أو Zoom في فورم التجريبية/الاشتراك، وعند المعلم زر «الحصول على رابط للحصة» للوسيلة المختارة فقط فيعمل الرابط ويلصقه ويحفظه ثم «إرسال الرابط للطالب» على إيميله، وعند الطالب زر دخول الوسيلة المختارة فقط بعد وصول الرابط وقبلها بانتظار رابط الحصة على الإيميل، وإلغاء وإنهاء، وسجل حضور."],
+ ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، الطالب يختار Google Meet أو Zoom في فورم التجريبية/الاشتراك، وعند المعلم زر «الحصول على رابط للحصة» للوسيلة المختارة فقط فيعمل الرابط ويلصقه ويحفظه ثم «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب»، وعند الطالب زر دخول الوسيلة المختارة فقط بعد وصول الرابط وقبلها بانتظار رابط الحصة على الإيميل، وإلغاء وإنهاء، وسجل حضور."],
  ["الأدوار والصلاحيات","إدارة: كل شيء والمالية والإعدادات. مشرف ومنسق حجز: متابعة الحجوزات والمواعيد دون صرف مالي. معلم: طلابه وحصصه ومستحقاته فقط. طالب: حصصه واشتراكه فقط. ولي أمر: متابعة أولاده."],
  ["الدفع","رابط PayPal.Me محفوظ في إعدادات الموقع ويظهر للطالب بعد الاشتراك، مع بيانات تحويل بنكي لو أضفتها. رسوم سحب البطاقة في السعودية نحو 19 ريالًا فجمّع المبلغ قبل السحب."],
  ["اختصار الإدارة في Muse","«إدارة أكاديمية ترجمان» في الشريط الجانبي: إنشاء حسابات وبيانات ومتابعة وطلبات ورسائل جاهزة من هنا دون فتح الموقع. وتطبيق «صفحاتي ومشاريعي» فيه حساباتك ومشاريعك."],
@@ -1116,7 +1147,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
    ["متابعة بعد الحصة التجريبية",`Assalamu alaikum [Name], we hope you enjoyed your free trial class at Turjuman Al-Quran Academy.\nTo continue, choose your plan here: ${siteUrl} (Subscribe & pay section).\nPlans start from $10/month for 8 one-to-one classes. We would be honored to teach you.`],
    ["تأكيد اشتراك ودفع",`Assalamu alaikum [Name], your subscription at Turjuman Al-Quran Academy is confirmed. Barakallahu feek.\nYour classes start on [Day, Date] at [Time] with teacher [Teacher name].\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["اعتذار وتأجيل حصة",`Assalamu alaikum [Name], we apologize — your class scheduled for [Day, Date] at [Time] needs to be rescheduled.\nPlease tell us a time that suits you, and we will confirm the new appointment right away. Jazakumullahu khairan for your understanding.`],
-   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية ترجمان القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر «الحصول على رابط للحصة» ثم «إرسال الرابط للطالب» على إيميله، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
+   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية ترجمان القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر «الحصول على رابط للحصة» ثم «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب»، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
    ["تفعيل حساب طالب (English)",`السلام عليكم ورحمة الله وبركاته — Welcome, [Student Name]!\nYour account is now active at Turjuman Al-Quran Academy. Class times are shown in your local time zone. Log in 3 minutes before your session and click Join Class. Send short audio recordings of your homework to your teacher, and view your progress and next renewal date from your profile. May Allah bless your Quran journey!\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["تذكير تجديد اشتراك (English)",`Subscription Renewal Reminder, [Student Name]\nYour current plan renews on [Renewal Date] ([Days] day(s) remaining) so your classes continue without interruption.\nPlan: [Plan / classes] — Amount due: [Amount]\nRenew here: ${siteUrl} (Subscribe & pay) or reply to this message.`],
    ["تأكيد حصة تجريبية للطالب (English)",`السلام عليكم ورحمة الله وبركاته — Your Free Trial Class is Confirmed, [Student Name]!\nYour complimentary Quran session is scheduled with [Teacher Name].\nDate & Time: [Date] at [Time in your local time zone]\nDuration: 30 minutes\nClass link: [Join Class Link]\nPlease join 3 minutes early from a quiet place with a stable internet connection. We look forward to meeting you!`],
@@ -1402,7 +1433,7 @@ function wireAdmin(){
       const waBtn=(num,text,label)=>num?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(text)}">${label}</a>`:`<button type="button" class="btn small gold" disabled title="${ar?"لا يوجد رقم واتساب مسجل لهذا المعلم":"No WhatsApp number registered for this teacher"}">${label}</button>`;
       const mailBtn=(addr,subject,text,label,cls="")=>addr?`<a class="btn small outline ${cls}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}">${label}</a>`:`<button type="button" class="btn small outline" disabled title="${ar?"لا يوجد إيميل مسجل لهذا المعلم":"No email registered for this teacher"}">${label}</button>`;
       out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p>
-        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل اللي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويبعته على إيميل الطالب)</p>
+        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل اللي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويبعته للطالب إيميل أو واتساب)</p>
         <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للمعلم":"✉️ Confirmation to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
           <p dir="ltr">📱 ${tc.phone?esc(tc.phone):(ar?"لا يوجد رقم واتساب مسجل لهذا المعلم":"No WhatsApp number registered for this teacher")}</p>
           <p dir="ltr">✉️ ${tc.email?esc(tc.email):(ar?"لا يوجد إيميل مسجل لهذا المعلم":"No email registered for this teacher")}</p>
@@ -1486,8 +1517,8 @@ function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
   const loginBlock=ar?`\n\nبيانات دخولك لبوابة المعلم:\nرابط الأكاديمية: https://turjuman-academy.pages.dev/${cred.username?`\nاسم المستخدم: ${cred.username}`:""}${cred.password?`\nكلمة السر: ${cred.password}`:""}`
     :`\n\nYour teacher portal login:\nAcademy link: https://turjuman-academy.pages.dev/${cred.username?`\nUsername: ${cred.username}`:""}${cred.password?`\nPassword: ${cred.password}`:""}`;
   const msg={ subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية ترجمان القرآن":"New trial class assigned — Turjuman Al-Quran Academy",
-    text:ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\nالطالب: ${r.name||""}${r.course?`\nالدورة: ${r.course}`:""}${r.country?`\nالبلد: ${r.country}`:""}\nالموعد: ${when}\nالمدة: 30 دقيقة\nوسيلة التواصل اللي اختارها الطالب: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nرابط الحصة: ${room}`:`\nبانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب على الإيميل من زر «إرسال الرابط للطالب»`}\n\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
-    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\nStudent: ${r.name||""}${r.course?`\nCourse: ${r.course}`:""}${r.country?`\nCountry: ${r.country}`:""}\nDate & time: ${when}\nDuration: 30 minutes\nStudent's chosen contact method: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nClass link: ${room}`:`\nWaiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — add it from your \u201cGet the class link\u201d button, then email it to the student with \u201cSend the link to the student\u201d`}\n\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy` };
+    text:ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\nالطالب: ${r.name||""}${r.course?`\nالدورة: ${r.course}`:""}${r.country?`\nالبلد: ${r.country}`:""}\nالموعد: ${when}\nالمدة: 30 دقيقة\nوسيلة التواصل اللي اختارها الطالب: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nرابط الحصة: ${room}`:`\nبانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب»`}\n\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
+    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\nStudent: ${r.name||""}${r.course?`\nCourse: ${r.course}`:""}${r.country?`\nCountry: ${r.country}`:""}\nDate & time: ${when}\nDuration: 30 minutes\nStudent's chosen contact method: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nClass link: ${room}`:`\nWaiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — add it from your \u201cGet the class link\u201d button, then send it to the student with \u201cSend the link to the student — Email\u201d or \u201c— WhatsApp\u201d`}\n\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy` };
   /* Login details go in the email only — never in the WhatsApp text. */
   msg.emailText=msg.text+loginBlock;
   return msg;
@@ -1691,7 +1722,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=74").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=75").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
