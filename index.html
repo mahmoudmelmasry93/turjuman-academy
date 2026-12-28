@@ -12,7 +12,16 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=64">
+<link rel="stylesheet" href="assets/styles.css?v=65">
+<style>
+/* v65: login buttons centered in the public view (RTL/LTR, mobile/desktop) */
+.topbar .login-bar{flex:1 1 100%;display:flex;justify-content:center}
+.nav{justify-content:center}
+.hero-login-cta{justify-content:center}
+#login .login-center{display:flex;justify-content:center}
+#loginDialog .row{justify-content:center}
+.section{scroll-margin-top:170px}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="assets/logo-square.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123D32"></head>
@@ -31,6 +40,8 @@
   </nav>
   <div class="top-actions">
     <button id="langBtn" class="btn ghost" type="button">English</button>
+  </div>
+  <div class="login-bar">
     <button id="loginBtn" class="btn gold" type="button" data-i18n="login">Sign in</button>
     <button id="logoutBtn" class="btn ghost hidden" type="button" data-i18n="logout">Sign out</button>
   </div>
@@ -46,7 +57,7 @@
         <a class="btn gold big" href="#trial" data-i18n="bookTrial">Book a free trial class</a>
         <a class="btn outline big" href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div class="hero-cta">
+      <div class="hero-cta hero-login-cta">
         <button class="btn gold big" type="button" id="heroLoginBtn" data-i18n="login">Sign in</button>
       </div>
       <p class="verse">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
@@ -105,7 +116,7 @@
   <section class="section alt" hidden" id="login">
     <h2 data-i18n="loginTitle">Sign in</h2>
     <p class="muted" data-i18n="loginLead">One sign-in for everyone: enter your username and password and you will go straight to your section.</p>
-    <button class="btn gold big" type="button" data-login-open data-i18n="login">Sign in</button>
+    <div class="login-center"><button class="btn gold big" type="button" data-login-open data-i18n="login">Sign in</button></div>
   </section>
 
   <section class="section" hidden" id="trial">
@@ -345,6 +356,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=64"></script>
+<script src="assets/app.js?v=65"></script>
 </body>
 </html>
