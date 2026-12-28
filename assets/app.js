@@ -332,12 +332,21 @@ async function loadSettings(){
   if(DEMO) return;
   try{ const {data}=await sb.from("site_settings").select("*");
     (data||[]).forEach(r=>SITE_SETTINGS[r.key]=r.value);
+    const prevWa=CFG.WHATSAPP, prevEmail=String(CFG.EMAIL||"").toLowerCase();
     if(SITE_SETTINGS.whatsapp) CFG.WHATSAPP=SITE_SETTINGS.whatsapp.replace(/[^0-9]/g,"");
     if(SITE_SETTINGS.email) CFG.EMAIL=SITE_SETTINGS.email;
+    /* Only the academy's own public contact links follow site settings.
+       Teacher/student confirmation links must keep their own recipient. */
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
-      const u=new URL(a.href); a.href=`https://wa.me/${CFG.WHATSAPP}`+(u.search||"");
+      const u=new URL(a.href); const digits=u.pathname.replace(/[^0-9]/g,"");
+      if(digits!==prevWa && digits!=="966548797417") return;
+      a.href=`https://wa.me/${CFG.WHATSAPP}`+(u.search||"");
       if(/\+?[0-9][0-9 ]{7,}/.test(a.textContent)) a.innerHTML=a.innerHTML.replace(/\+?[0-9][0-9 ]{7,}/,"+"+CFG.WHATSAPP); });
-    document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{ a.href="mailto:"+CFG.EMAIL;
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+      const addr=decodeURIComponent(a.getAttribute("href").slice(7).split("?")[0]).toLowerCase();
+      if(addr!==prevEmail && addr!=="mahmoudm.elmasry93@gmail.com") return;
+      const q=a.getAttribute("href").includes("?")?"?"+a.getAttribute("href").split("?").slice(1).join("?"):"";
+      a.href="mailto:"+CFG.EMAIL+q;
       if(a.textContent.includes("@")) a.textContent=CFG.EMAIL; });
     if(SITE_SETTINGS.announcement){ const bar=document.createElement("div");
       bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
@@ -1074,6 +1083,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
     <label><span>${t().password}</span><span class="row"><input name="password" id="passInput" required minlength="8" style="flex:1"><button type="button" class="btn small outline" id="genPass">${t().genPass}</button></span></label>
     <label><span>${t().phone}</span><input name="phone" dir="ltr" placeholder="+9665…"></label>
+    <label><span>${lang==="ar"?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)"}</span><input name="email" type="email" dir="ltr" placeholder="name@example.com"></label>
     <label class="student-only hidden"><span>${t().age}</span><input name="age" type="number" min="3" max="99"></label>
     <label class="student-only hidden"><span>${t().country}</span><input name="country"></label>
     <label class="student-only hidden"><span>${t().course}</span><select name="course">${t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("")}</select></label>
@@ -1244,17 +1254,27 @@ function wireAdmin(){
         if(lessonErr) throw new Error("تمت إحالة الطالب للمعلم، لكن تعذّرت جدولة الحصة: "+lessonErr.message);
         if(r.id){ const {error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id); if(trialErr) console.warn(trialErr); }
       }
-      const emailNote=`<p class="muted">📧 ${lang==="ar"?"ابعت التأكيد بنفسك من زراري الواتساب/الإيميل تحت — النص جاهز بلغة موقع الطالب.":"Send the confirmation yourself with the WhatsApp/email buttons below — the text is ready in the student's site language."}</p>`;
       const when=new Date(f.get("starts_at")).toLocaleString();
       const teacherName2=form.querySelector('select[name="teacher_id"] option:checked')?.textContent?.trim()||"";
       const conf=assignmentConfirmMsg(r,when,username,password,window.__trialRoom||"",teacherName2);
       const msg=conf.text;
+      const tc=await resolveTeacherContact(teacherId,teacherName2);
+      const tconf=teacherAssignMsg(r,when,window.__trialRoom||"",tc.name||teacherName2);
+      const ar=lang==="ar";
+      const waBtn=(num,text,label)=>num?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(text)}">${label}</a>`:`<button type="button" class="btn small gold" disabled title="${ar?"لا يوجد رقم واتساب مسجل لهذا المعلم":"No WhatsApp number registered for this teacher"}">${label}</button>`;
+      const mailBtn=(addr,subject,text,label)=>addr?`<a class="btn small outline" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}">${label}</a>`:`<button type="button" class="btn small outline" disabled title="${ar?"لا يوجد إيميل مسجل لهذا المعلم":"No email registered for this teacher"}">${label}</button>`;
       out.innerHTML=`<p><strong>✅ تمت إحالة ${esc(r.name)} للمعلم، وسيظهر عنده في «طلاب تجريبي». ${t().confirmReady}</strong></p>
-        ${emailNote}
-        <p>موعد الحصة: <strong>${esc(when)}</strong>${window.__trialRoom?` · رابط الحصة: <a href="${esc(window.__trialRoom)}" target="_blank" rel="noopener" dir="ltr">${esc(window.__trialRoom)}</a>`:""}</p><div class="row">
-        ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(msg)}">${t().sendWa}</a>`:""}
-        ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(conf.subject)}&body=${encodeURIComponent(msg)}">${t().sendMail}</a>`:""}
-      </div>`;
+        <p>موعد الحصة: <strong>${esc(when)}</strong>${window.__trialRoom?` · رابط الحصة: <a href="${esc(window.__trialRoom)}" target="_blank" rel="noopener" dir="ltr">${esc(window.__trialRoom)}</a>`:""}</p>
+        <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للمعلم":"✉️ Confirmation to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
+          <p dir="ltr">📱 ${tc.phone?esc(tc.phone):(ar?"لا يوجد رقم واتساب مسجل لهذا المعلم":"No WhatsApp number registered for this teacher")}</p>
+          <p dir="ltr">✉️ ${tc.email?esc(tc.email):(ar?"لا يوجد إيميل مسجل لهذا المعلم":"No email registered for this teacher")}</p>
+          <div class="row">${waBtn(tc.phone,tconf.text,ar?"إرسال تأكيد واتساب للمعلم":"Send WhatsApp confirmation to teacher")}${mailBtn(tc.email,tconf.subject,tconf.text,ar?"إرسال تأكيد إيميل للمعلم":"Send email confirmation to teacher")}</div>
+        </div>
+        <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للطالب":"✉️ Confirmation to the student"}: ${esc(r.name)}</strong>
+          <p dir="ltr">📱 ${r.whatsapp?esc(r.whatsapp):(ar?"لا رقم مسجل":"No number registered")}</p>
+          <p dir="ltr">✉️ ${r.email?esc(r.email):(ar?"لا إيميل مسجل":"No email registered")}</p>
+          <div class="row">${r.whatsapp?waBtn(r.whatsapp,msg,ar?"إرسال تأكيد واتساب للطالب":"Send WhatsApp confirmation to student"):""}${r.email?mailBtn(r.email,conf.subject,msg,ar?"إرسال تأكيد إيميل للطالب":"Send email confirmation to student"):""}</div>
+        </div>`;
     }catch(err){ out.innerHTML=`<p class="error">${esc(err.message)}</p>`; } });
   const gb=$("#guideBtn"); if(gb) gb.onclick=()=>{ const c=$("#guideCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   const tb=$("#tplBtn"); if(tb) tb.onclick=()=>{ const c=$("#templatesCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
@@ -1266,11 +1286,13 @@ function wireAdmin(){
     const payload={role:f.get("role"),full_name:f.get("full_name"),username:f.get("username").trim().toLowerCase(),password:f.get("password"),
       age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
       teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null,status:f.get("status")||"active"};
-    payload.phone=f.get("phone")||null;
+    payload.phone=f.get("phone")||null; payload.email=f.get("email")||null;
     if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا عشان الطالب التجريبي يتحال له ويظهر عنده"; return; }
     try{ const createdAcc=await createAccount(payload);
       if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
-      if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}); }catch(_){} }
+      if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}); }catch(_){}
+        if(createdAcc?.profile_id){ if(payload.phone){ try{ await sb.from("profiles").update({phone:payload.phone}).eq("id",createdAcc.profile_id); }catch(_){} }
+          if(payload.email){ try{ await sb.from("profiles").update({email:payload.email}).eq("id",createdAcc.profile_id); }catch(_){} } } }
       const card=$("#loginCard"); card.classList.remove("hidden");
       card.innerHTML=`<div class="card"><strong>${t().loginCard}</strong><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${t().password}: <b dir="ltr">${esc(payload.password)}</b><br>
       <button type="button" class="btn small gold" id="copyCard">${t().copy}</button></div>`;
@@ -1289,6 +1311,27 @@ function trialMeta(r){ const m=String((r&&r.message)||"");
   return {siteLang:/^ar/i.test(site)?"ar":"en",
     studyLang:/^(ar|arabic|عربي)/i.test(study)?"ar":(/^(en|english|إنجليزي)/i.test(study)?"en":""),
     preferredTimes:grab("Preferred times"),timezone:grab("Timezone")}; }
+async function resolveTeacherContact(teacherId,fallbackName){
+  /* The teacher's own registered contact data only — never site settings/admin. */
+  let prof=null, rec=null, app=null;
+  if(!DEMO){
+    try{ const {data}=await sb.from("profiles").select("*").eq("id",teacherId).maybeSingle(); prof=data; }catch(_){}
+    if(prof?.username){ try{ const {data}=await sb.from("account_records").select("*").eq("username",prof.username).order("created_at",{ascending:false}).limit(1).maybeSingle(); rec=data; }catch(_){} }
+    try{ const {data}=await sb.from("teacher_applications").select("*").order("created_at",{ascending:false});
+      const norm=v=>String(v||"").trim().toLowerCase();
+      app=(data||[]).find(a=>norm(a.name)===norm(prof?.full_name||fallbackName))||(data||[]).find(a=>prof?.username&&norm(a.email)===norm(prof.username))||null; }catch(_){}
+  }
+  const username=prof?.username||"";
+  return { name:prof?.full_name||fallbackName||"",
+    phone:prof?.phone||prof?.whatsapp||rec?.phone||app?.whatsapp||"",
+    email:prof?.email||prof?.contact_email||app?.email||(username.includes("@")?username:"") };
+}
+function teacherAssignMsg(r,when,room,teacherName){
+  const ar=lang==="ar";
+  return { subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية ترجمان القرآن":"New trial class assigned — Turjuman Al-Quran Academy",
+    text:ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\nالطالب: ${r.name||""}${r.course?`\nالدورة: ${r.course}`:""}${r.country?`\nالبلد: ${r.country}`:""}\nالموعد: ${when}\nالمدة: 30 دقيقة${room?`\nرابط الحصة: ${room}`:""}\n\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
+    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\nStudent: ${r.name||""}${r.course?`\nCourse: ${r.course}`:""}${r.country?`\nCountry: ${r.country}`:""}\nDate & time: ${when}\nDuration: 30 minutes${room?`\nClass link: ${room}`:""}\n\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy` };
+}
 function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTimes;
   const study=mt.studyLang?(mt.siteLang==="ar"?(mt.studyLang==="ar"?"العربية":"الإنجليزية"):(mt.studyLang==="ar"?"Arabic":"English")):"";
   if(mt.siteLang==="ar") return {subject:"تم حجز حصتك التجريبية — أكاديمية ترجمان القرآن",text:
