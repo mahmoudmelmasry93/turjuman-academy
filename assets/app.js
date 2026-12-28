@@ -468,7 +468,7 @@ async function createAccount(payload){
     const d=demoDb();
     if(d.users.some(u=>u.username===payload.username)) throw new Error("Username already exists");
     const id="u-"+Date.now();
-    d.users.push({id,username:payload.username,password:payload.password,role:payload.role,full_name:payload.full_name,active:true});
+    d.users.push({id,username:payload.username,password:payload.password,role:payload.role,full_name:payload.full_name,active:true,email:payload.email||null,phone:payload.phone||null});
     if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:payload.status||"active",contact_method:payload.contact_method||null,contact_email:payload.contact_email||payload.email||null,contact_phone:payload.contact_phone||payload.phone||null});
     demoSave(d); return;
   }
@@ -1378,11 +1378,11 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
     <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option><option value="coordinator">Booking coordinator / منسق الحجز</option><option value="supervisor">Supervisor / مشرف</option></select></label>
-    <label><span>${t().fullName}</span><input name="full_name" required></label>
-    <label><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
+    <label><span id="createNameLabel">${t().fullName}</span><input name="full_name" required autocomplete="name"></label>
+    <label id="usernameLabel"><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
     <label><span>${t().password}</span><span class="row"><input name="password" id="passInput" required minlength="8" style="flex:1"><button type="button" class="btn small outline" id="genPass">${t().genPass}</button></span></label>
-    <label><span>${t().phone}</span><input name="phone" dir="ltr" placeholder="+9665…"></label>
-    <label><span>${lang==="ar"?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)"}</span><input name="email" type="email" dir="ltr" placeholder="name@example.com"></label>
+    <label><span id="createEmailLabel">${lang==="ar"?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)"}</span><input name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+    <label><span id="createPhoneLabel">${t().phone}</span><span class="phone-row" dir="ltr"><select class="country-code" name="phone_country" data-country-code aria-label="Country code"></select><input name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
     <label class="student-only hidden"><span>${t().age}</span><input name="age" type="number" min="3" max="99"></label>
     <label class="student-only hidden"><span>${t().country}</span><input name="country"></label>
     <label class="student-only hidden"><span>${t().course}</span><select name="course">${t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("")}</select></label>
@@ -1455,7 +1455,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       :`${esc(a.specialization||"")} · ${esc(a.experience_years??"")} ${t().tExperience}<br>${esc(a.country||"")} · ${esc(a.languages||"")} · ${t().tIjazah} ${a.has_ijazah?"✓":"—"}<br><span class="muted">${esc(a.age_groups||"")} · ${esc(a.availability||"")}</span>${a.about?`<p>${esc(a.about)}</p>`:""}`}
     <div class="row" style="margin-top:8px">${a.cv_path?`<button type="button" class="btn small gold" data-cv="${esc(a.cv_path)}">CV</button>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-teacher-app="${esc(a.id)}" data-app-name="${esc(a.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div></div>`}).join(""):`<p class="muted">${t().noData}</p>`}</div>`;
 }
-function wireAdmin(){
+function wireAdmin(users=[]){
   /* v66: two-click delete in every admin list that lacked one —
      teacher applications, subscription requests, account records and
      finance rows (trial/new students, not-subscribed, accounts and
@@ -1553,7 +1553,25 @@ function wireAdmin(){
     try{ await updateLesson(b.dataset.resumeLessonAdmin,{status:"live"}); renderPortal(); }
     catch(err){ alert("تعذّر استئناف الحصة: "+err.message); b.disabled=false; } });
   const roleSel=$("#roleSel");
-  const sync=()=>document.querySelectorAll(".student-only").forEach(el=>el.classList.toggle("hidden",roleSel.value!=="student"));
+  /* v79 (Abu Aisha, 2026-12-28): creating a teacher asks only for
+     الاسم، الرقم السري، الإيميل، الواتس — no separate username field
+     (derived automatically from the email) and no extra fields. The
+     email/WhatsApp entered here are saved on the teacher's record so
+     «إرسال البيانات للمعلم» works immediately without re-typing. */
+  const sync=()=>{ const isTeacher=roleSel.value==="teacher", ar=lang==="ar";
+    document.querySelectorAll(".student-only").forEach(el=>el.classList.toggle("hidden",roleSel.value!=="student"));
+    const form=$("#createForm"); if(!form) return;
+    const userLabel=$("#usernameLabel"), userInput=form.querySelector('[name="username"]');
+    if(userLabel) userLabel.classList.toggle("hidden",isTeacher);
+    if(userInput){ userInput.required=!isTeacher; if(isTeacher) userInput.value=""; }
+    const nameLabel=$("#createNameLabel"), emailLabel=$("#createEmailLabel"), phoneLabel=$("#createPhoneLabel");
+    if(nameLabel) nameLabel.textContent=isTeacher?(ar?"الاسم":"Name"):t().fullName;
+    if(emailLabel) emailLabel.textContent=isTeacher?(ar?"الإيميل":"Email"):(ar?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)");
+    if(phoneLabel) phoneLabel.textContent=isTeacher?(ar?"الواتس":"WhatsApp"):t().phone;
+    const emailInput=form.querySelector('[name="email"]'), phoneInput=form.querySelector('[name="phone"]');
+    if(emailInput) emailInput.required=isTeacher;
+    if(phoneInput) phoneInput.required=isTeacher;
+    buildCountryCodes(); };
   roleSel.onchange=sync; sync();
   $("#genPass").onclick=()=>{ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
     $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
@@ -1683,11 +1701,32 @@ function wireAdmin(){
   const db=$("#dataBtn"); if(db) db.onclick=()=>{ const c=$("#recordsCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   document.querySelectorAll("[data-copy-rec]").forEach(b=>b.onclick=async()=>{ const [n,u,pw,ph]=b.dataset.copyRec.split("|");
     await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().fullName}: ${n}\n${t().username}: ${u}\n${t().password}: ${pw}\n${t().phone}: ${ph}`); b.textContent=t().copied; });
-  $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
-    const payload={role:f.get("role"),full_name:f.get("full_name"),username:f.get("username").trim().toLowerCase(),password:f.get("password"),
+  $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target); const ar=lang==="ar";
+    $("#createError").textContent="";
+    const role=f.get("role");
+    const email=String(f.get("email")||"").trim().toLowerCase();
+    const phone=fullPhone(e.target,"phone")||null;
+    /* Teacher username is derived automatically (email prefix, else the
+       Latin part of the name, else "teacher") and made unique against
+       the accounts already loaded; it is shown after creation. */
+    const deriveUsername=()=>{ const taken=new Set((users||[]).map(u=>String(u.username||"").toLowerCase()));
+      let base=(email.split("@")[0]||"").replace(/[^a-z0-9._-]/g,"").replace(/^[._-]+|[._-]+$/g,"").slice(0,20);
+      if(base.length<3) base=String(f.get("full_name")||"").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,20);
+      if(base.length<3) base="teacher";
+      let candidate=base;
+      while(taken.has(candidate)) candidate=base+Math.floor(100+Math.random()*900);
+      return candidate; };
+    if(role==="teacher"){
+      if(!String(f.get("full_name")||"").trim()){ $("#createError").textContent=ar?"اكتب اسم المعلم أولًا":"Enter the teacher's name first"; return; }
+      if(String(f.get("password")||"").length<8){ $("#createError").textContent=ar?"الرقم السري لازم يكون 8 خانات على الأقل — أو دوس «توليد كلمة سر»":"The password must be at least 8 characters — or press “Generate password”"; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("#createError").textContent=ar?"اكتب إيميل المعلم صح، زي name@example.com — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher email, like name@example.com — it is saved automatically so you can send to it"; return; }
+      const digits=String(phone||"").replace(/[^0-9]/g,"");
+      if(!phone||digits.length<8||digits.length>15){ $("#createError").textContent=ar?"اكتب واتس المعلم صح واختار كود الدولة — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher WhatsApp number and choose the country code — it is saved automatically so you can send to it"; return; }
+    }
+    const payload={role,full_name:String(f.get("full_name")||"").trim(),username:role==="teacher"?deriveUsername():String(f.get("username")||"").trim().toLowerCase(),password:f.get("password"),
       age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
       teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null,status:f.get("status")||"active"};
-    payload.phone=f.get("phone")||null; payload.email=f.get("email")||null;
+    payload.phone=phone; payload.email=email||null;
     if(payload.role==="student"){ payload.contact_method=methodOf(f.get("contact_method"))||"meet";
       /* v78 fix: admin-create-user saves students.contact_email from
          payload.contact_email only (phone had a payload.phone fallback,
@@ -1698,12 +1737,18 @@ function wireAdmin(){
     try{ const createdAcc=await createAccount(payload);
       if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id,contact_method:payload.contact_method||null,contact_email:payload.contact_email||null,contact_phone:payload.contact_phone||null}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}); }catch(_){}
-        if(createdAcc?.profile_id){ if(payload.phone){ try{ await sb.from("profiles").update({phone:payload.phone}).eq("id",createdAcc.profile_id); }catch(_){} }
-          if(payload.email){ try{ await sb.from("profiles").update({email:payload.email}).eq("id",createdAcc.profile_id); }catch(_){} } } }
+        /* v79: the teacher's email/WhatsApp must land on profiles (what
+           resolveTeacherContact reads first) even when the edge function
+           returns no profile_id — fall back to lookup by username. */
+        let profileId=createdAcc?.profile_id||null;
+        if(!profileId&&(payload.email||payload.phone)){ try{ const {data:prof}=await sb.from("profiles").select("id").eq("username",payload.username).maybeSingle(); profileId=prof?.id||null; }catch(_){} }
+        if(profileId&&(payload.email||payload.phone)){ const patch={}; if(payload.phone) patch.phone=payload.phone; if(payload.email) patch.email=payload.email;
+          const {error:profErr}=await sb.from("profiles").update(patch).eq("id",profileId);
+          if(profErr&&payload.role==="teacher") throw new Error((ar?"تم إنشاء حساب المعلم، لكن تعذّر حفظ الإيميل/الواتس في بياناته: ":"Teacher account created, but saving the email/WhatsApp to the teacher's record failed: ")+profErr.message); } }
       const card=$("#loginCard"); card.classList.remove("hidden");
-      card.innerHTML=`<div class="card"><strong>${t().loginCard}</strong><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${t().password}: <b dir="ltr">${esc(payload.password)}</b><br>
+      card.innerHTML=`<div class="card"><strong>${t().loginCard}</strong><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${t().password}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب.":"Saved automatically to the teacher's record — they will be ready in “Send the data to the teacher” when you assign a student."}</span>`:""}<br>
       <button type="button" class="btn small gold" id="copyCard">${t().copy}</button></div>`;
-      $("#copyCard").onclick=async()=>{ await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().username}: ${payload.username}\n${t().password}: ${payload.password}`);
+      $("#copyCard").onclick=async()=>{ await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().username}: ${payload.username}\n${t().password}: ${payload.password}${payload.role==="teacher"?`\n${ar?"الإيميل":"Email"}: ${payload.email||""}\n${ar?"الواتس":"WhatsApp"}: ${payload.phone||""}`:""}`);
         $("#copyCard").textContent=t().copied; };
       setTimeout(renderPortal,4000);
     }catch(err){ $("#createError").textContent=err.message; } };
@@ -1723,6 +1768,7 @@ function trialMeta(r){ const m=String((r&&r.message)||"");
 async function resolveTeacherContact(teacherId,fallbackName){
   /* The teacher's own registered contact data only — never site settings/admin. */
   let prof=null, rec=null, app=null;
+  if(DEMO){ prof=(demoDb().users||[]).find(u=>u.id===teacherId)||null; }
   if(!DEMO){
     try{ const {data}=await sb.from("profiles").select("*").eq("id",teacherId).maybeSingle(); prof=data; }catch(_){}
     if(prof?.username){ try{ const {data}=await sb.from("account_records").select("*").eq("username",prof.username).order("created_at",{ascending:false}).limit(1).maybeSingle(); rec=data; }catch(_){} }
@@ -2010,7 +2056,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=78").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=79").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
