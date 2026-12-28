@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="assets/logo-square.png">
 <meta property="og:image" content="https://turjuman-academy.pages.dev/assets/logo-square.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=57">
+<link rel="stylesheet" href="assets/styles.css?v=60">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="assets/logo-square.png"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#123D32"></head>
@@ -116,47 +116,18 @@
     <form id="trialForm" class="card form">
       <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
       <label><span data-i18n="fAge">Student age</span><input name="age" type="number" min="3" max="99" required></label>
-      <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
       <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
       <label><span data-i18n="fStudentWhatsapp">Student WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="whatsapp_country" data-country-code aria-label="Country code"></select><input name="whatsapp" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
-      <label><span data-i18n="fParentWhatsapp">Parent / guardian WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="parent_whatsapp_country" data-country-code aria-label="Country code"></select><input name="parent_whatsapp" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
-      <label><span data-i18n="fCourse">Course</span><select name="course" id="trialCourse"></select></label>
-      <label><span data-i18n="fTeacherPref">I prefer to study with</span><select name="teacher_gender">
-        <option value="any" data-i18n="prefAny">No preference</option>
-        <option value="male" data-i18n="prefMale">Male teacher</option>
-        <option value="female" data-i18n="prefFemale">Female teacher</option>
-      </select></label>
-      <label><span data-i18n="fStudyLang">I prefer to study in</span><select name="study_language">
-        <option value="en" data-i18n="studyEn">English</option>
-        <option value="ar" data-i18n="studyAr">Arabic</option>
-      </select></label>
+      <label><span data-i18n="fTimes">Class appointment (day &amp; time)</span><input name="times" required placeholder="e.g. Monday 6pm your time"></label>
       <label><span data-i18n="fContactMethod">Class contact method</span><select name="contact_method" required>
         <option value="" selected data-i18n="fContactChoose">Choose Google Meet or Zoom (required)</option>
         <option value="meet">Google Meet</option>
         <option value="zoom">Zoom</option>
       </select></label>
       <p class="muted wide hidden" data-contact-note role="status"></p>
-      <label><span data-i18n="fParent">Parent / guardian name</span><input name="parent_name" autocomplete="name"></label>
-      <label><span data-i18n="fLevel">Student level</span><select name="level">
-        <option value="zero" data-i18n="lvlZero">Complete beginner (from zero)</option>
-        <option value="letters" data-i18n="lvlLetters">Knows some letters</option>
-        <option value="reading" data-i18n="lvlReading">Reads slowly</option>
-        <option value="fluent" data-i18n="lvlFluent">Reads well, needs Tajweed</option>
-        <option value="memorizing" data-i18n="lvlMem">Memorizing already</option>
-      </select></label>
-      <label><span data-i18n="fMemorized">Memorized so far</span><input name="memorized" placeholder="e.g. Juz Amma / 5 surahs / none"></label>
-      <label><span data-i18n="fFocus">Focus on</span><select name="focus">
-        <option value="reading" data-i18n="focReading">Reading from zero</option>
-        <option value="tajweed" data-i18n="focTajweed">Tajweed & pronunciation</option>
-        <option value="memorization" data-i18n="focMem">Memorization</option>
-        <option value="revision" data-i18n="focRev">Revision (keeps forgetting)</option>
-        <option value="motivation" data-i18n="focMot">Motivation & discipline (lazy / distracted)</option>
-        <option value="arabic" data-i18n="focArabic">Qur'anic Arabic</option>
-      </select></label>
-      <label><span data-i18n="fTimes">Preferred days & times</span><input name="times" placeholder="e.g. Mon/Wed/Fri 6pm"></label>
-      <label><span data-i18n="fTimezone">Timezone / city</span><input name="timezone" placeholder="e.g. London, GMT"></label>
-      <label class="wide"><span data-i18n="fParentNote">Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)</span><textarea name="parent_note" rows="3"></textarea></label>
-      <label class="wide"><span data-i18n="fMsg">Message (optional)</span><textarea name="message" rows="2"></textarea></label>
+      <label><span data-i18n="fParentWhatsapp">Parent / guardian number (WhatsApp)</span><span class="phone-row" dir="ltr"><select class="country-code" name="parent_whatsapp_country" data-country-code aria-label="Country code"></select><input name="parent_whatsapp" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+      <label><span data-i18n="fTrialTopic">What do you want the trial class in?</span><select name="course" id="trialCourse" required></select></label>
+      <label class="wide"><span data-i18n="fNotes">Notes (optional)</span><textarea name="notes" rows="3"></textarea></label>
       <div class="wide row">
         <button class="btn gold" type="submit" data-i18n="sendWhats">Send via WhatsApp</button>
         <button class="btn outline" type="button" id="trialEmail" data-i18n="sendEmail">Send via email</button>
@@ -398,6 +369,6 @@
   <a href="https://wa.me/966548797417" target="_blank" rel="noopener">WhatsApp +966548797417</a>
   <a href="mailto:Mahmoudm.Elmasry93@gmail.com">Mahmoudm.Elmasry93@gmail.com</a>
 </footer>
-<script src="assets/app.js?v=57"></script>
+<script src="assets/app.js?v=60"></script>
 </body>
 </html>
