@@ -25,7 +25,7 @@ agesLead:"Every student starts with a free level assessment and follows a curric
 loginLead:"One sign-in for everyone: enter your username and password and you will go straight to your section — administration, teacher, student or parent.",loginHint:"Enter your username or email and you will go straight to your section.",
 trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Class appointment (day & time)",fTrialTopic:"What do you want the trial class in?",fNotes:"Notes (optional)",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",fStudyLang:"I prefer to study in",studyAr:"Arabic",studyEn:"English",fContactMethod:"Class contact method (choose one)",fContactChoose:"Choose Google Meet or Zoom (required)",contactChooseRequired:"Please choose your class contact method: Google Meet or Zoom. This choice is required.",contactEmailNote:"You chose {method}. The class link will be sent to your email.",
 sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
-loginTitle:"Sign in",addMaterial:"Add teaching material",linkTeacher:"Link to teacher",startLessonBtn:"Start lesson",coupon:"Discount coupon (optional)",referral:"Referred by a friend? (name, optional)",teachersTitle:"Our teachers",teachersLead:"Qualified male and female Qur'an teachers for children and adults. Book your free trial and we assign the right teacher for you.",teacherMale:"Male teachers",teacherMaleText:"For boys and adult men: Noorani Qaida, Tajweed, memorization and Ijazah paths.",teacherFemale:"Female teachers",teacherFemaleText:"For girls and women: gentle one-to-one classes at times that suit your family.",teacherJoin:"Teach with us",teacherJoinText:"Are you a qualified Qur'an teacher?",testimonialsTitle:"Student reviews",testimonialsLead:"Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.",faqTitle:"Frequently asked questions",faq1q:"How does the free trial work?",faq1a:"Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.",faq2q:"Who will teach my trial class?",faq2a:"We assign a qualified male or female teacher who suits the student, and we tell you the teacher's name in the confirmation message.",faq3q:"What ages do you teach?",faq3a:"Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.",faq4q:"How do I pay?",faq4a:"Monthly plans by secure payment link (PayPal / card) or bank transfer. Send the receipt on WhatsApp and your classes are activated.",faq5q:"Can I reschedule a class?",faq5a:"Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.",faq6q:"Which timezones do you cover?",faq6a:"Europe, the Americas and worldwide. Tell us your preferred class appointment in the form.",joinEarly:"Teacher can join 5 minutes early; the class starts on time.",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
+loginTitle:"Sign in",addMaterial:"Add educational materials",trialClassStudents:"Trial class students",currentStudents:"Current students",createLink:"Create link",contactAdmin:"Contact the administration",deleteBtn:"Delete",chooseStudent:"Choose student",materialStudent:"Student",materialKind:"Material type",matBook:"Book (PDF)",matVideoFile:"Video (file or YouTube link)",uploadMaterial:"Upload material",materialFileHint:"Book PDF, image or video file — max 20MB",noTrialStudents:"No trial class students yet.",noCurrentStudents:"No current students yet.",myMaterials:"My educational materials",boardStudent:"Student for the whiteboard",contactAdminHint:"Contact the academy administration on WhatsApp or by email.",linkTeacher:"Link to teacher",startLessonBtn:"Start lesson",coupon:"Discount coupon (optional)",referral:"Referred by a friend? (name, optional)",teachersTitle:"Our teachers",teachersLead:"Qualified male and female Qur'an teachers for children and adults. Book your free trial and we assign the right teacher for you.",teacherMale:"Male teachers",teacherMaleText:"For boys and adult men: Noorani Qaida, Tajweed, memorization and Ijazah paths.",teacherFemale:"Female teachers",teacherFemaleText:"For girls and women: gentle one-to-one classes at times that suit your family.",teacherJoin:"Teach with us",teacherJoinText:"Are you a qualified Qur'an teacher?",testimonialsTitle:"Student reviews",testimonialsLead:"Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.",faqTitle:"Frequently asked questions",faq1q:"How does the free trial work?",faq1a:"Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.",faq2q:"Who will teach my trial class?",faq2a:"We assign a qualified male or female teacher who suits the student, and we tell you the teacher's name in the confirmation message.",faq3q:"What ages do you teach?",faq3a:"Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.",faq4q:"How do I pay?",faq4a:"Monthly plans by secure payment link (PayPal / card) or bank transfer. Send the receipt on WhatsApp and your classes are activated.",faq5q:"Can I reschedule a class?",faq5a:"Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.",faq6q:"Which timezones do you cover?",faq6a:"Europe, the Americas and worldwide. Tell us your preferred class appointment in the form.",joinEarly:"Teacher can join 5 minutes early; the class starts on time.",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
 readerTitle:"Read, listen & repeat — Qur'an reader",readerLead:"Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.",surahLabel:"Surah",toggleTrans:"Show / hide translation",toggleTranslit:"Show / hide transliteration",speedLabel:"Speed",slowSpeed:"Slow 0.6x",normalSpeed:"Normal",repeatLabel:"Repeat verse",readerCard1t:"1 · Letters & makharij",readerCard1d:"Arabic letters, their shapes and articulation points, with clear audio for every letter and vowel.",readerCard2t:"2 · Tajweed basics",readerCard2d:"Practical rules with visual examples: madd, ghunnah, izhar and idgham — taught step by step in English.",readerCard3t:"3 · Memorization & review",readerCard3d:"Repeat any verse many times, follow your progress, and review with your teacher in live Zoom or Google Meet lessons.",quickPractice:"Quick practice",whichLetter:"Which letter is this?",loadingVerses:"Loading verses…",loadVersesError:"Could not load verses. Check your connection and try again.",listenRepeat:"▶ Listen & repeat",memorizedLabel:"✓ Memorized",markMemorized:"Mark memorized",versesWord:"verses",surahWord:"Surah",pressPlay:"Press the play button in the audio player below the verses",footerText:"Online Qur'an classes for non-Arabic speakers · Free trial class",
 why:[["Personal teacher","One-to-one live lessons at times that suit your timezone."],["Clear curriculum","A step-by-step plan for your age group, with tests and revision built in."],["Parents can follow","Attendance, test results and progress are visible in the parent portal."]],
 courseList:[["Noorani Qaida","Arabic letters and sounds from zero — the foundation of reading."],["Recitation & Tajweed","Read the Qur'an correctly with the rules of Tajweed."],["Memorization & Revision","Memorize with a steady plan and structured revision."],["Ijazah with Sanad","Advanced recitation certification path for qualified students."],["Qur'anic Arabic","Understand the words of the Qur'an as you read."],["Qur'an for Children","Gentle, fun lessons designed for young learners."],["Islamic Basics","Prayer, duas, manners and seerah for new Muslims and children."],["Arabic Language","Speak, read and understand Arabic step by step."]],
@@ -35,13 +35,13 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",trialEmailSent:"A booking confirmation email was sent to your inbox. Your exact class time and class link will arrive by email once your teacher is assigned.",trialEmailFailed:"Your booking was saved, but the confirmation email could not be sent automatically — we will still contact you on WhatsApp/email.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet. Your library, ready lessons and curriculum are available below.",assignSend:"Assign to teacher & send confirmation",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
-overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Whiteboard & videos",materials:"Teacher materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher & send confirmation",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan, fill in your details, then complete the payment through the secure payment link or bank transfer shown after submitting. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
+overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Interactive whiteboard",materials:"Educational materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
 loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
 startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
-lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Get the class link — Google Meet",startZoom:"Get the class link — Zoom",joinLesson:"Join lesson",joinMeet:"Join Google Meet",joinZoom:"Join Zoom",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"Waiting for the class link by email — when your teacher adds it, the join button for your chosen method will appear here.",meetStep:"1) Tap \u201cGet the class link\u201d, create the meeting and copy its link. 2) Paste it here and save it. 3) Send it to the student by email or WhatsApp — your choice.",pasteMeet:"Paste meeting link",sendToStudent:"Send the link to the student",sendToStudentEmail:"Send the link to the student — Email",sendToStudentWhatsapp:"Send the link to the student — WhatsApp",saveLink:"Save the class link",pasteFirst:"Paste the class link first",noStudentEmail:"No email registered for this student",noStudentWhatsapp:"No WhatsApp number registered for this student",linkSaved:"Link saved ✓ Now send it to the student by email or WhatsApp:",meetInvalid:"Please paste a valid link for the student's chosen method.",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",break:"On break",ended:"Ended",cancelled:"Cancelled",breakBtn:"☕ Break — pause audio & video",resumeBtn:"▶ Resume lesson",lessonBreak:"Lesson on break — teacher will resume in a few minutes",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Design your curriculum material",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF or image, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source",objective:"Objective",lessonSteps:"Lesson steps",examples:"Examples",assignHomework:"Assign as homework",addToCurriculum:"Add to curriculum"},
+lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Create link — Google Meet",startZoom:"Create link — Zoom",joinLesson:"Join lesson",joinMeet:"Join Google Meet",joinZoom:"Join Zoom",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"Waiting for the class link by email — when your teacher adds it, the join button for your chosen method will appear here.",meetStep:"1) Tap \u201cCreate link\u201d, create the meeting and copy its link. 2) Paste it here and save it. 3) Send it to the student by email or WhatsApp — your choice.",pasteMeet:"Paste meeting link",sendToStudent:"Send the link to the student",sendToStudentEmail:"Send to the student by email",sendToStudentWhatsapp:"Send to the student on WhatsApp",saveLink:"Save the class link",pasteFirst:"Paste the class link first",noStudentEmail:"No email registered for this student",noStudentWhatsapp:"No WhatsApp number registered for this student",linkSaved:"Link saved ✓ Now send it to the student by email or WhatsApp:",meetInvalid:"Please paste a valid link for the student's chosen method.",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",break:"On break",ended:"Ended",cancelled:"Cancelled",breakBtn:"☕ Break — pause audio & video",resumeBtn:"▶ Resume lesson",lessonBreak:"Lesson on break — teacher will resume in a few minutes",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Add educational materials",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF, image or video, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source",objective:"Objective",lessonSteps:"Lesson steps",examples:"Examples",assignHomework:"Assign as homework",addToCurriculum:"Add to curriculum"},
 ar:{brand:"أكاديمية ترجمان القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"تسجيل الدخول",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
 eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
 heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
@@ -51,7 +51,7 @@ agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع �
 loginLead:"دخول واحد للجميع: اكتب اسم المستخدم والرقم السري وستدخل تلقائيًا إلى قسمك، سواء كنت صاحب الموقع أو معلمًا أو طالبًا أو ولي أمر.",loginHint:"اكتب اسم المستخدم أو الإيميل وستدخل تلقائيًا إلى قسمك.",
 trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"موعد الحصة (اليوم والساعة)",fTrialTopic:"عاوز الحصة التجريبية في إيه؟",fNotes:"ملاحظات (اختياري)",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",fStudyLang:"تفضّل الدراسة",studyAr:"عربي",studyEn:"إنجليزي",fContactMethod:"وسيلة التواصل في الحصة (اختر واحدة)",fContactChoose:"اختر Google Meet أو Zoom (إجباري)",contactChooseRequired:"من فضلك اختر وسيلة التواصل في الحصة: Google Meet أو Zoom. الاختيار إجباري ومينفعش تتخطاه.",contactEmailNote:"اخترت {method}. سيتم إرسال رابط الحصة على الإيميل.",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
-loginTitle:"تسجيل الدخول",addMaterial:"إضافة مادة تدريس",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. احجز حصتك التجريبية ونحن نسند لك المعلم المناسب.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ الفورم، نتواصل معك واتساب أو إيميل، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"مين هيدرّس لي الحصة التجريبية؟",faq2a:"نسند لك معلمًا أو معلمة مؤهلًا يناسب الطالب، ونبلغك باسم المعلم في رسالة التأكيد.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية برابط دفع آمن (PayPal / بطاقة) أو تحويل بنكي. ابعت الإيصال واتساب وتتفعل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب موعد الحصة المناسب لك في الفورم.",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"الرقم السري",cancel:"إلغاء",backHome:"عودة للموقع",
+loginTitle:"تسجيل الدخول",addMaterial:"إضافة مواد تعليمية",trialClassStudents:"طلاب الحصص التجريبية",currentStudents:"الطلاب الحاليين",createLink:"إنشاء رابط",contactAdmin:"تواصل مع الإدارة",deleteBtn:"حذف",chooseStudent:"اختر الطالب",materialStudent:"الطالب",materialKind:"نوع المادة",matBook:"كتاب (PDF)",matVideoFile:"فيديو (ملف أو رابط يوتيوب)",uploadMaterial:"رفع المادة",materialFileHint:"كتاب PDF أو صورة أو ملف فيديو — بحد أقصى 20MB",noTrialStudents:"لا طلاب حصص تجريبية بعد.",noCurrentStudents:"لا طلاب حاليين بعد.",myMaterials:"موادي التعليمية",boardStudent:"طالب السبورة",contactAdminHint:"تواصل مع إدارة الأكاديمية واتساب أو إيميل.",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. احجز حصتك التجريبية ونحن نسند لك المعلم المناسب.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ الفورم، نتواصل معك واتساب أو إيميل، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"مين هيدرّس لي الحصة التجريبية؟",faq2a:"نسند لك معلمًا أو معلمة مؤهلًا يناسب الطالب، ونبلغك باسم المعلم في رسالة التأكيد.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية برابط دفع آمن (PayPal / بطاقة) أو تحويل بنكي. ابعت الإيصال واتساب وتتفعل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب موعد الحصة المناسب لك في الفورم.",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"الرقم السري",cancel:"إلغاء",backHome:"عودة للموقع",
 readerTitle:"اقرأ واستمع وكرر — قارئ القرآن",readerLead:"نص قرآني واضح مع المعنى بالإنجليزية والنطق مكتوبًا للمبتدئين. استمع وكرر كل آية، وتعلّم قراءة الحروف العربية بنفسك خطوة بخطوة.",surahLabel:"السورة",toggleTrans:"إظهار / إخفاء الترجمة",toggleTranslit:"إظهار / إخفاء النطق",speedLabel:"السرعة",slowSpeed:"بطيئة 0.6x",normalSpeed:"عادية",repeatLabel:"تكرار الآية",readerCard1t:"١ · الحروف والمخارج",readerCard1d:"الحروف العربية وأشكالها ومخارجها، مع صوت واضح لكل حرف وحركة.",readerCard2t:"٢ · أساسيات التجويد",readerCard2d:"أحكام عملية بأمثلة مصورة: المد والغنة والإظهار والإدغام — خطوة بخطوة.",readerCard3t:"٣ · الحفظ والمراجعة",readerCard3d:"كرر أي آية مرات كثيرة، وتابع تقدمك، وراجع مع معلمك في حصص مباشرة على Zoom أو Google Meet.",quickPractice:"تدريب سريع",whichLetter:"ما هذا الحرف؟",loadingVerses:"جارٍ تحميل الآيات…",loadVersesError:"تعذّر تحميل الآيات. تحقق من الاتصال وحاول مرة أخرى.",listenRepeat:"▶ استمع وكرر",memorizedLabel:"✓ محفوظة",markMemorized:"علّمها محفوظة",versesWord:"آية",surahWord:"سورة",pressPlay:"اضغط زر التشغيل في مشغل الصوت أسفل الآيات",footerText:"دروس قرآن أون لاين للأعاجم · حصة تجريبية مجانية",
 why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
 courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."],["أساسيات الإسلام","الصلاة والأذكار والآداب والسيرة للمسلمين الجدد والأطفال."],["اللغة العربية","تحدث واقرأ وافهم العربية خطوة بخطوة."]],
@@ -61,13 +61,13 @@ welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في �
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسل إيميل تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالإيميل بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال إيميل التأكيد تلقائيًا — سنتواصل معك على الواتساب/الإيميل.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد. مكتبتك ودروسك الجاهزة والمنهج متاحة بالأسفل.",assignSend:"تحويل لمعلم وإرسال التأكيد",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
-overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة والفيديوهات",materials:"مواد المعلم",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم وإرسال التأكيد",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك واملأ بياناتك، ثم أكمل الدفع من رابط الدفع الآمن أو التحويل البنكي الذي يظهر بعد الإرسال، وأرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
+overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة التفاعلية",materials:"المواد التعليمية",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
 startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
-lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"الحصول على رابط للحصة — Google Meet",startZoom:"الحصول على رابط للحصة — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على الإيميل — لما المعلم يضيف الرابط هيظهر هنا زر دخول الوسيلة اللي اخترتها.",meetStep:"١) دوس «الحصول على رابط للحصة» واعمل الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) ابعته للطالب إيميل أو واتساب — اختيارك.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",sendToStudentEmail:"إرسال الرابط للطالب إيميل",sendToStudentWhatsapp:"إرسال الرابط للطالب واتساب",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد إيميل مسجل لهذا الطالب",noStudentWhatsapp:"لا يوجد رقم واتساب مسجل لهذا الطالب",linkSaved:"اتحفظ الرابط ✓ ابعته دلوقتي للطالب إيميل أو واتساب:",meetInvalid:"الصق رابط صحيح لوسيلة التواصل اللي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ بريك — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — المعلم هيرجع يكمل بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"صمّم مادة المنهج بتاعتك",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"إنشاء رابط — Google Meet",startZoom:"إنشاء رابط — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على الإيميل — لما المعلم يضيف الرابط هيظهر هنا زر دخول الوسيلة اللي اخترتها.",meetStep:"١) دوس «إنشاء رابط» واعمل الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) ابعته للطالب إيميل أو واتساب — اختيارك.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",sendToStudentEmail:"الإرسال للطالب على الميل",sendToStudentWhatsapp:"الإرسال للطالب على الواتس",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد إيميل مسجل لهذا الطالب",noStudentWhatsapp:"لا يوجد رقم واتساب مسجل لهذا الطالب",linkSaved:"اتحفظ الرابط ✓ ابعته دلوقتي للطالب إيميل أو واتساب:",meetInvalid:"الصق رابط صحيح لوسيلة التواصل اللي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ بريك — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — المعلم هيرجع يكمل بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"إضافة مواد تعليمية",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة أو فيديو، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
 };
 T.fr={...T.en,brand:"Académie Turjuman du Coran",courses:"Cours",ages:"Âges",portals:"Se connecter",trial:"Cours d'essai gratuit",contact:"Contact",login:"Se connecter",logout:"Se déconnecter",bookTrial:"Réserver un cours d'essai gratuit",teachersTitle:"Nos enseignants",faqTitle:"Questions fréquentes",subscribeTitle:"S'abonner et payer",contactTitle:"Contactez-nous"};
 T.de={...T.en,brand:"Turjuman Koran Akademie",courses:"Kurse",ages:"Altersgruppen",portals:"Anmelden",trial:"Kostenlose Probestunde",contact:"Kontakt",login:"Anmelden",logout:"Abmelden",bookTrial:"Kostenlose Probestunde buchen",teachersTitle:"Unsere Lehrer",faqTitle:"Häufige Fragen",subscribeTitle:"Abonnieren und zahlen",contactTitle:"Kontakt"};
@@ -510,7 +510,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
     $("#loginDialog").close(); showApp(); renderPortal(); }
   catch(err){ $("#loginError").textContent=err.message; } };
 
-let currentTab="overview", selectedStudent=null;
+let currentTab="overview", selectedStudent=null, teacherSection="trial";
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
   const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs}=await fetchAll();
@@ -519,59 +519,213 @@ async function renderPortal(){
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
   const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status==="active");
-  const tabHtml=me.role==="teacher"?`<div class="card" style="margin-bottom:16px"><h3>طلابي</h3><div class="row" style="gap:8px"><button type="button" class="btn gold" data-student-tab="trial">طلاب تجريبي (${trialSt.length})</button><button type="button" class="btn" data-student-tab="main">طلاب أساسيين (${mainSt.length})</button></div><div id="teacherTabList" style="margin-top:12px">${trialSt.length?trialSt.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):'<p class="muted">لا طلاب تجريبيين بعد</p>'}</div></div>`:"";
   if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
   if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
   if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
-
+  /* Teacher portal (Abu Aisha 2026-12-28): ONLY these main sections —
+     trial class students, current students, add educational materials,
+     interactive whiteboard, contact the administration. All uploaded
+     curricula for the teacher (teacher library PDFs, ready lessons,
+     age-group curriculum library) and every other teacher tab
+     (overview/homework/level/exams/revision/attendance/notes) are gone
+     from the teacher portal. Student/admin portals are unchanged. */
   let html="";
   if(me.role==="teacher"){
-    const myLessons=(allLessons||[]).filter(l=>l.teacher_id===me.id&&l.status==="scheduled").sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
-    html+=`<div class="card" style="margin-bottom:16px"><h3>${t().teacherServices}</h3>
-    <div class="row" style="flex-wrap:wrap">
-      <button class="btn gold" data-teacher-tab="teacherLibrary">${t().teacherLibrary}</button>
-      <button class="btn gold" data-teacher-tab="readyLessons">${t().readyLessons}</button>
-      <button class="btn gold" data-teacher-tab="library">${t().library}</button>
-      <button class="btn" data-teacher-tab="lessons">${t().myLessons} (${myLessons.length})</button>
-      <button class="btn" data-teacher-tab="board">${t().board}</button>
-      <button class="btn gold" data-teacher-tab="materials">${t().addMaterial}</button>
-      <button class="btn" data-teacher-tab="homework">${t().homework}</button>
-    </div>
-    ${myLessons.length?myLessons.slice(0,5).map(l=>`<p>${esc(nameOf(students.find(x=>x.id===l.student_id)?.profile_id)||students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(new Date(l.starts_at).toLocaleString())}</p>`).join(""):`<p class="muted">${lang==="ar"?"لا توجد حصص مجدولة بعد.":"No lessons scheduled yet."}</p>`}
-    </div><div id="teacherStandalone"></div>`;
-  }
-  html+=tabHtml;
-  if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records,subs});
-  const listTitle = me.role==="teacher"?t().myStudents:me.role==="parent"?t().myChildren:t().students;
-  if(me.role!=="student"){
-    html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
-      <div id="studentsPanel" class="hidden"><div class="row" style="margin-bottom:12px">
-      <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
-      <div id="studentList">${studentCards(visible,nameOf)}</div></div>`;
+    const secBtn=(k,label)=>`<button type="button" class="btn ${teacherSection===k?"gold":""}" data-teacher-section="${k}">${label}</button>`;
+    html+=`<div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
+      ${secBtn("trial",`${t().trialClassStudents} (${trialSt.length})`)}
+      ${secBtn("current",`${t().currentStudents} (${mainSt.length})`)}
+      ${secBtn("materials",t().addMaterial)}
+      ${secBtn("board",t().board)}
+      ${secBtn("contact",t().contactAdmin)}
+    </div></div><div id="teacherSection"></div>`;
+  } else {
+    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records,subs});
+    const listTitle = me.role==="parent"?t().myChildren:t().students;
+    if(me.role!=="student"){
+      html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
+        <div id="studentsPanel" class="hidden"><div class="row" style="margin-bottom:12px">
+        <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
+        <div id="studentList">${studentCards(visible,nameOf)}</div></div>`;
+    }
   }
   html+=`<div id="studentDetail"></div>`;
   box.innerHTML=html;
   if(me.role==="admin") wireAdmin(users);
   const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
-  wireStudentCards();
+  if(me.role!=="teacher") wireStudentCards();
   const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴"; };
-  document.querySelectorAll("[data-student-tab]").forEach(b=>b.onclick=()=>{
-    document.querySelectorAll("[data-student-tab]").forEach(x=>x.classList.toggle("gold",x===b));
-    const list=b.dataset.studentTab==="trial"?trialSt:mainSt;
-    const el=$("#teacherTabList"); if(el) el.innerHTML=list.length?list.map(x=>`<p><strong>${esc(x.full_name)}</strong> · ${esc(x.course||"")} · ${esc(x.country||"")}</p>`).join(""):`<p class="muted">${b.dataset.studentTab==="trial"?"لا طلاب تجريبيين بعد":"لا طلاب أساسيين بعد"}</p>`;
-  });
-  document.querySelectorAll("[data-teacher-tab]").forEach(b=>b.onclick=()=>{
-    currentTab=b.dataset.teacherTab;
-    if(selectedStudent){ renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); $("#studentDetail").scrollIntoView({behavior:"smooth"}); }
-    else { const box2=$("#teacherStandalone"); if(!box2) return;
-      if(currentTab==="teacherLibrary") box2.innerHTML=TEACHER_LIBRARY.map(([cat,items])=>`<div class="card" style="margin-bottom:14px"><h3>${esc(cat)}</h3>${items.map(([title,desc,url])=>`<div class="row" style="justify-content:space-between;margin-bottom:10px"><span><strong>${esc(title)}</strong><br><span class="muted">${esc(desc)}</span></span><a class="btn small gold" href="${esc(url)}" target="_blank" rel="noopener">${t().openMaterial}</a></div>`).join("")}</div>`).join("");
-      else if(currentTab==="readyLessons") box2.innerHTML=READY_LESSONS.map(([title,age,objective,steps,examples,url],i)=>`<div class="card" style="margin-bottom:14px"><h3>${i+1}. ${esc(title)}</h3><p><span class="chip">${esc(age)}</span></p><p><strong>${t().objective}:</strong> ${esc(objective)}</p><p><strong>${t().lessonSteps}:</strong> ${esc(steps)}</p><p><strong>${t().examples}:</strong> ${esc(examples)}</p><a class="btn small gold" href="${esc(url)}" target="_blank" rel="noopener">${t().openMaterial}</a></div>`).join("");
-      else if(currentTab==="library") box2.innerHTML=Object.entries(CURRICULUM_LIBRARY).map(([grp,units])=>`<div class="card" style="margin-bottom:14px"><h3>${t().ageGroup} ${esc(grp)}</h3>${units.map(([unit,lessons],ui)=>`<h4>${ui+1}. ${esc(unit)}</h4><ol>${lessons.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>`).join("")}</div>`).join("");
-      else box2.innerHTML=`<p class="muted">${t().noStudentsYet}</p>`;
-      box2.scrollIntoView({behavior:"smooth"});
-    } });
-  if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+  if(me.role==="teacher") wireTeacherPortal();
+  else if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
   else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
+
+  function teacherLinkLesson(s){
+    const ls=(allLessons||[]).filter(l=>l.student_id===s.id);
+    return ls.find(l=>l.status==="live"||l.status==="break")
+      ||ls.filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0]
+      ||null;
+  }
+  async function deleteOwnStudent(sid){
+    if(!visible.some(s=>s.id===sid)) throw new Error(lang==="ar"?"هذا الطالب ليس من طلابك":"This student is not assigned to you");
+    if(DEMO){ const d=demoDb(); const before=(d.students||[]).length;
+      d.students=(d.students||[]).filter(x=>x.id!==sid);
+      ["lessons","homework","videos","materials"].forEach(k=>{ d[k]=(d[k]||[]).filter(x=>x.student_id!==sid); });
+      demoSave(d);
+      if(d.students.length===before) throw new Error(lang==="ar"?"لم يتم الحذف: الطالب غير موجود":"Not deleted: student not found");
+      return; }
+    /* Remove the student's uploaded material files first (best effort),
+       then child rows the teacher may delete, then the student row
+       itself — scoped to teacher_id = me so another teacher's student
+       can never be deleted here (RLS policy students_teacher_delete
+       in migration.sql enforces the same server-side). Remaining child
+       tables cascade from students. Session is never signed out. */
+    try{ const {data:mats}=await sb.from("lesson_materials").select("file_path").eq("student_id",sid);
+      const paths=(mats||[]).map(m=>m.file_path).filter(Boolean);
+      if(paths.length) await sb.storage.from("materials").remove(paths); }catch(_){}
+    for(const tbl of ["lessons","homework","whiteboards","lesson_materials","lesson_videos","memorization_progress"]){
+      const {error}=await sb.from(tbl).delete().eq("student_id",sid);
+      if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw error; }
+    const {data:del,error}=await sb.from("students").delete().eq("id",sid).eq("teacher_id",me.id).select();
+    if(error) throw error;
+    if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found");
+    const {data:sess}=await sb.auth.getSession();
+    if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(lang==="ar"?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
+  }
+  function armDeleteBtn(b,fn){
+    b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+      if(!b.dataset.armed){ b.dataset.armed="1"; const old=b.textContent;
+        b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+        setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent=old; } },5000); return; }
+      delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+      try{ await fn(); }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } };
+  }
+  async function wireTeacherPortal(){
+    const sec=$("#teacherSection"); if(!sec) return;
+    document.querySelectorAll("[data-teacher-section]").forEach(b=>b.onclick=()=>{
+      teacherSection=b.dataset.teacherSection;
+      document.querySelectorAll("[data-teacher-section]").forEach(x=>x.classList.toggle("gold",x===b));
+      $("#studentDetail").innerHTML=""; wireTeacherPortal(); });
+    const delBtn=(attr,id)=>`<button type="button" class="btn small" style="background:#B3261E;color:#fff" ${attr}="${esc(id)}">🗑 ${t().deleteBtn}</button>`;
+    if(teacherSection==="trial"||teacherSection==="current"){
+      const list=teacherSection==="trial"?trialSt:mainSt;
+      sec.innerHTML=list.length?`<div class="grid3">${list.map(s=>{
+        const l=teacherLinkLesson(s), m=lessonMethod(s,l);
+        return `<div class="card"><h3>${esc(s.full_name)}</h3>
+        <p><span class="chip">${esc(s.age_group||"")}</span> <span class="chip">${esc(s.course||"")}</span></p>
+        ${l?`<p class="muted">${fmtDT(l.starts_at)} · ${esc(l.title||t().lessonDefault)}</p>`:`<p class="muted">${t().noUpcoming}</p>`}
+        <div class="row" style="flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn small gold" data-teacher-student="${esc(s.id)}">${m?`${t().createLink} — ${methodName(m)}`:t().createLink}</button>
+          ${sendLinkBtnsHtml(s,l,"small")}
+          ${delBtn("data-delete-own-student",s.id)}
+        </div></div>`;}).join("")}</div>`
+        :`<p class="muted">${teacherSection==="trial"?t().noTrialStudents:t().noCurrentStudents}</p>`;
+      sec.querySelectorAll("[data-teacher-student]").forEach(b=>b.onclick=()=>{
+        selectedStudent=b.dataset.teacherStudent; currentTab="lessons";
+        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+        setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
+      sec.querySelectorAll("[data-delete-own-student]").forEach(b=>armDeleteBtn(b,async()=>{
+        await deleteOwnStudent(b.dataset.deleteOwnStudent);
+        if(selectedStudent===b.dataset.deleteOwnStudent) selectedStudent=null;
+        alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅"); renderPortal(); }));
+      return;
+    }
+    if(teacherSection==="contact"){
+      const wa=String(CFG.WHATSAPP||"").replace(/[^0-9]/g,""), em=String(CFG.EMAIL||"").trim();
+      sec.innerHTML=`<div class="card"><h3>${t().contactAdmin}</h3><p class="muted">${t().contactAdminHint}</p>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+        ${wa?`<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${wa}">${t().contactAdmin} — WhatsApp</a>`:""}
+        ${em?`<a class="btn outline" href="mailto:${esc(em)}">${t().contactAdmin} — ${t().email}</a>`:""}
+        </div></div>`;
+      return;
+    }
+    if(teacherSection==="board"){
+      if(!visible.length){ sec.innerHTML=`<p class="muted">${t().noStudentsYet}</p>`; return; }
+      if(!selectedStudent||!visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0].id;
+      sec.innerHTML=`<div class="card" style="margin-bottom:14px"><label><span>${t().boardStudent}</span>
+        <select id="boardStudentSel">${visible.map(s=>`<option value="${esc(s.id)}" ${s.id===selectedStudent?"selected":""}>${esc(s.full_name)}</option>`).join("")}</select></label></div>`;
+      const sel=$("#boardStudentSel");
+      const openBoard=()=>{ selectedStudent=sel.value; currentTab="board";
+        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); };
+      sel.onchange=openBoard; openBoard();
+      return;
+    }
+    /* materials: teacher uploads books (PDF) / images / videos for one
+       of his own students; list shows his students' materials, each
+       with its own delete button. Existing lesson_materials + private
+       "materials" storage bucket (20MB limit) — no new service. */
+    const ids=visible.map(s=>s.id);
+    let mats=[];
+    if(DEMO) mats=(demoDb().materials||[]).filter(m=>ids.includes(m.student_id));
+    else if(ids.length){ const {data}=await sb.from("lesson_materials").select("*").in("student_id",ids).order("created_at",{ascending:false}); mats=data||[]; }
+    const kindLabel={text:t().matText,pdf:t().matBook,image:t().matImage,video:t().matVideoFile,link:t().matLink};
+    sec.innerHTML=(visible.length?`<form id="teacherMaterialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().addMaterial}</h3>
+      <label><span>${t().materialStudent}</span><select name="student_id" required>${visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("")}</select></label>
+      <label><span>${t().title}</span><input name="title" required></label>
+      <label><span>${t().materialKind}</span><select name="kind" id="tMatKind">
+        <option value="pdf">${t().matBook}</option><option value="image">${t().matImage}</option>
+        <option value="video">${t().matVideoFile}</option></select></label>
+      <label class="wide"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*">
+        <span class="muted">${t().materialFileHint}</span></label>
+      <label class="wide hidden" id="tMatUrlWrap"><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…"></label>
+      <div class="wide row"><button class="btn gold small">${t().uploadMaterial}</button><span class="error" id="tMatError"></span></div></form>`
+      :`<p class="muted">${t().noStudentsYet}</p>`)
+    +`<h3>${t().myMaterials}</h3>`
+    +(mats.length?mats.map(m=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
+      <p class="muted">${esc(visible.find(s=>s.id===m.student_id)?.full_name||"")}</p>
+      ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
+      ${m.kind==="video"&&m.url&&ytId(m.url)?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}?rel=0" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`:""}
+      ${m.kind==="link"&&m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
+      <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+      ${m.file_path?`<button type="button" class="btn small gold" data-open-own-material="${esc(m.id)}">${t().openMaterial}</button>`:""}
+      ${delBtn("data-delete-own-material",m.id)}
+      </div><div id="tMatView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
+      :`<p class="muted">${t().noData}</p>`);
+    const kindSel=$("#tMatKind");
+    if(kindSel){ const sync=()=>{ $("#tMatUrlWrap").classList.toggle("hidden",kindSel.value!=="video"); };
+      kindSel.onchange=sync; sync(); }
+    const form=$("#teacherMaterialForm");
+    if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form);
+      const sid=f.get("student_id"), kind=f.get("kind"), file=f.get("file"), url=String(f.get("url")||"").trim();
+      try{
+        if(!visible.some(s=>s.id===sid)) throw new Error(lang==="ar"?"اختر طالبًا من طلابك":"Choose one of your students");
+        let filePath=null;
+        if(file&&file.size){
+          if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
+          const okType=kind==="pdf"?file.type==="application/pdf":kind==="image"?file.type.startsWith("image/"):file.type.startsWith("video/");
+          if(!okType) throw new Error(lang==="ar"?"نوع الملف لا يناسب نوع المادة المختار":"File type does not match the chosen material type");
+          if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
+          filePath=`${sid}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+          const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
+          if(upErr) throw upErr;
+        }
+        if((kind==="pdf"||kind==="image")&&!filePath) throw new Error(lang==="ar"?"اختر الملف أولًا":"Choose the file first");
+        if(kind==="video"&&!filePath&&!ytId(url)) throw new Error(t().ytInvalid);
+        try{ await addRow("lesson_materials",{student_id:sid,title:f.get("title"),kind,
+          body:null,url:kind==="video"&&!filePath?url:null,file_path:filePath}); }
+        catch(err){ if(filePath&&!DEMO) await sb.storage.from("materials").remove([filePath]).catch(()=>{}); throw err; }
+        wireTeacherPortal();
+      }catch(err){ $("#tMatError").textContent=err.message||err; } };
+    sec.querySelectorAll("[data-open-own-material]").forEach(b=>b.onclick=async()=>{
+      const m=mats.find(x=>x.id===b.dataset.openOwnMaterial); if(!m||!m.file_path) return;
+      const {data,error}=await sb.storage.from("materials").createSignedUrl(m.file_path,3600);
+      if(error){ alert(error.message); return; }
+      $("#tMatView-"+m.id).innerHTML=m.kind==="image"
+        ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :m.kind==="video"
+        ?`<video controls src="${data.signedUrl}" style="width:100%;border-radius:12px"></video>`
+        :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
+          <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+    sec.querySelectorAll("[data-delete-own-material]").forEach(b=>armDeleteBtn(b,async()=>{
+      const m=mats.find(x=>x.id===b.dataset.deleteOwnMaterial); if(!m) return;
+      if(DEMO){ const d=demoDb(); d.materials=(d.materials||[]).filter(x=>x.id!==m.id); demoSave(d); }
+      else{
+        if(m.file_path){ const {error:rmErr}=await sb.storage.from("materials").remove([m.file_path]); if(rmErr) throw rmErr; }
+        const {data:del,error}=await sb.from("lesson_materials").delete().eq("id",m.id).eq("student_id",m.student_id).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو المادة غير موجودة":"Not deleted: no permission or material not found"); }
+      wireTeacherPortal(); }));
+  }
 
   function wireStudentCards(){ const listBox=document.getElementById("studentList")||document; listBox.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
     if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete"; setTimeout(()=>{delete b.dataset.armed;},5000); return; }
@@ -645,7 +799,12 @@ async function renderStudentDetail(s,nameOf){
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
   const canEdit = me.role==="admin"||me.role==="teacher";
-  const tabs=[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
+  /* Teacher sees NO detail tabs (v76): only the lesson card with
+     create-link / send-by-email / send-on-WhatsApp / delete, the
+     lessons list with a delete button per lesson, or the interactive
+     whiteboard when opened from its main button. Admin/student/parent
+     keep their tabs. */
+  const tabs=me.role==="teacher"?[]:[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes]];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -700,7 +859,7 @@ async function renderStudentDetail(s,nameOf){
       <button class="btn small outline" id="boardUndo">${t().undo}</button>
       <button class="btn small outline" id="boardClear">${t().clearBoard}</button></div>`:""}
     <canvas id="whiteboard" width="1200" height="700" style="width:100%;height:auto;background:#fff;border:2px solid var(--gold,#c9a227);border-radius:12px;touch-action:none"></canvas></div>
-    <div class="card"><h3>${t().videoLibrary}</h3>
+    ${me.role==="teacher"?"":`<div class="card"><h3>${t().videoLibrary}</h3>
     <div id="videoPlayer" style="margin-bottom:12px"></div>
     ${allVideos.map(v=>`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span>${esc(v.title)}</span>
       <button class="btn small gold" data-play-video="${esc(v.url)}">${t().play}</button></div>`).join("")}
@@ -708,7 +867,7 @@ async function renderStudentDetail(s,nameOf){
       <label><span>${t().videoTitle}</span><input name="title" required></label>
       <label><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" required></label>
       <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="videoError"></span></div></form>`:""}
-    </div>`;
+    </div>`}`;
   }
   if(currentTab==="materials"){
     const kindLabel={text:t().matText,pdf:t().matPdf,image:t().matImage,video:t().matVideo,link:t().matLink};
@@ -719,7 +878,7 @@ async function renderStudentDetail(s,nameOf){
         <option value="image">${t().matImage}</option><option value="video">${t().matVideo}</option>
         <option value="link">${t().matLink}</option></select></label>
       <label class="wide" data-mat="text"><span>${t().matBody}</span><textarea name="body" rows="6" style="width:100%"></textarea></label>
-      <label class="wide hidden" data-mat="file"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*"></label>
+      <label class="wide hidden" data-mat="file"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*"></label>
       <label class="wide hidden" data-mat="url"><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://…"></label>
       <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="matError"></span></div></form>`:"")
     +((d.materials||[]).length?[...d.materials].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(m=>`<div class="card" style="margin-bottom:10px">
@@ -727,7 +886,9 @@ async function renderStudentDetail(s,nameOf){
       ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
       ${m.kind==="video"&&ytId(m.url)?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}?rel=0" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`:""}
       ${m.kind==="link"&&m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
-      ${(m.kind==="pdf"||m.kind==="image")?`<button class="btn small gold" data-open-material="${m.id}">${t().openMaterial}</button><div id="matView-${m.id}" style="margin-top:10px"></div>`:""}
+      ${m.file_path?`<button class="btn small gold" data-open-material="${m.id}">${t().openMaterial}</button>`:""}
+      ${canEdit?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-material="${m.id}">🗑 ${t().deleteBtn}</button>`:""}
+      <div id="matView-${m.id}" style="margin-top:10px"></div>
       </div>`).join(""):`<p class="muted">${t().noData}</p>`);
   }
   if(currentTab==="teacherLibrary"&&canEdit){
@@ -757,7 +918,7 @@ async function renderStudentDetail(s,nameOf){
   }
   if(currentTab==="lessons"){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
-    body=(canEdit?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
+    body=(canEdit&&me.role!=="teacher"?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
       <label><span>${t().lessonTitle}</span><input name="title" value="${esc(t().lessonDefault)}"></label>
       <label><span>${t().lessonTime}</span><input name="starts_at" type="datetime-local" required></label>
       <label><span>${t().duration}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option ${m===45?"selected":""}>${m}</option>`).join("")}</select></label>
@@ -766,10 +927,11 @@ async function renderStudentDetail(s,nameOf){
       <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
       <div class="row">
       ${(l.status==="live"||l.status==="scheduled")?joinBtnHtml(s,l,"small"):""}
-      ${canEdit&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
+      ${canEdit&&me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
+      ${canEdit?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-lesson="${l.id}">🗑 ${t().deleteBtn}</button>`:""}
       ${canEdit&&l.status==="live"?`<button class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
       ${canEdit&&l.status==="break"?`${urlMethod(l.meet_url)?`<button class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button>`:""}<button class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
-      ${l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
+      ${me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
   }
   if(canEdit && !["overview","lessons","homework","level","library","board","materials","teacherLibrary","readyLessons"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
@@ -826,7 +988,9 @@ async function renderStudentDetail(s,nameOf){
       <div class="wide row"><button class="btn gold">Send / إرسال</button><span class="muted" id="noSubNote"></span></div>
     </form>`:""}
     </div>`;
-  box.innerHTML=`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
+  box.innerHTML=me.role==="teacher"
+    ?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${currentTab==="board"?body:lessonCard+body}`
+    :`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
     <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
   const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
   box.querySelectorAll("[data-save-method]").forEach(b=>b.onclick=async()=>{
@@ -849,8 +1013,8 @@ async function renderStudentDetail(s,nameOf){
     const wrap=$("#meetSendWrap"); if(wrap) wrap.innerHTML=sendLinkBtnsHtml(s,{id:b.dataset.getClassLink||"",meet_url:b.dataset.existingUrl||"",contact_method:platform,starts_at:b.dataset.startsAt||""},"");
     const err=$("#meetError"); if(err) err.textContent="";
     const step=f.querySelector("p"); if(step) step.textContent=platform==="zoom"
-      ?(lang==="ar"?"١) سجّل دخول Zoom واعمل اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب».":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Send it with \u201cSend the link to the student — Email\u201d or \u201c— WhatsApp\u201d.")
-      :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب».":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend the link to the student — Email\u201d or \u201c— WhatsApp\u201d.");
+      ?(lang==="ar"?"١) سجّل دخول Zoom واعمل اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.")
+      :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.");
   });
   const rf=$("#ratingForm");
   if(rf) rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
@@ -900,6 +1064,17 @@ async function renderStudentDetail(s,nameOf){
     try{ await updateLesson(b.dataset.resumeLesson,{status:"live"}); renderStudentDetail(s,nameOf); }
     catch(err){ alert("تعذّر استئناف الحصة: "+err.message); b.disabled=false; } });
   box.querySelectorAll("[data-cancel-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.cancelLesson,{status:"cancelled"}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-delete-lesson]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+      setTimeout(()=>{delete b.dataset.armed;},5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+    try{
+      if(DEMO){ const dd=demoDb(); dd.lessons=(dd.lessons||[]).filter(x=>x.id!==b.dataset.deleteLesson); demoSave(dd); }
+      else{ const {data:del,error}=await sb.from("lessons").delete().eq("id",b.dataset.deleteLesson).eq("student_id",s.id).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الحصة غير موجودة":"Not deleted: no permission or lesson not found"); }
+      if(me.role==="teacher") renderPortal(); else renderStudentDetail(s,nameOf);
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
   box.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>{
     const l=(d.lessons||[]).find(x=>x.id===b.dataset.ics); if(!l) return;
     const dt=iso=>new Date(iso).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
@@ -968,22 +1143,22 @@ async function renderStudentDetail(s,nameOf){
     const kindSel=$("#matKind");
     if(kindSel){ const sync=()=>{ const k=kindSel.value;
       document.querySelectorAll("[data-mat]").forEach(el=>el.classList.toggle("hidden",
-        !(el.dataset.mat===k||(el.dataset.mat==="file"&&(k==="pdf"||k==="image"))||(el.dataset.mat==="url"&&(k==="video"||k==="link"))))); };
+        !(el.dataset.mat===k||(el.dataset.mat==="file"&&["pdf","image","video"].includes(k))||(el.dataset.mat==="url"&&(k==="video"||k==="link"))))); };
       kindSel.onchange=sync; sync(); }
     const mf2=$("#materialForm");
     if(mf2) mf2.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf2); const kind=f.get("kind");
       try{
         let filePath=null; const file=f.get("file");
-        if((kind==="pdf"||kind==="image")&&file&&file.size){
+        if(["pdf","image","video"].includes(kind)&&file&&file.size){
           if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
           if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
           filePath=`${s.id}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
           const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
           if(upErr) throw upErr;
         }
-        if(kind==="video"&&!ytId(f.get("url"))) throw new Error(t().ytInvalid);
+        if(kind==="video"&&!filePath&&!ytId(f.get("url"))) throw new Error(t().ytInvalid);
         await addRow("lesson_materials",{student_id:s.id,title:f.get("title"),kind,
-          body:kind==="text"?f.get("body"):null,url:(kind==="video"||kind==="link")?String(f.get("url")||"").trim():null,file_path:filePath});
+          body:kind==="text"?f.get("body"):null,url:(kind==="link"||(kind==="video"&&!filePath))?String(f.get("url")||"").trim():null,file_path:filePath});
         renderStudentDetail(s,nameOf);
       }catch(err){ $("#matError").textContent=err.message; } };
     box.querySelectorAll("[data-open-material]").forEach(b=>b.onclick=async()=>{
@@ -992,8 +1167,23 @@ async function renderStudentDetail(s,nameOf){
       if(error){ alert(error.message); return; }
       $("#matView-"+m.id).innerHTML=m.kind==="image"
         ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :m.kind==="video"
+        ?`<video controls src="${data.signedUrl}" style="width:100%;border-radius:12px"></video>`
         :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
           <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+    box.querySelectorAll("[data-delete-material]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
+      if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+        setTimeout(()=>{delete b.dataset.armed;},5000); return; }
+      delete b.dataset.armed; b.disabled=true;
+      const m=(d.materials||[]).find(x=>x.id===b.dataset.deleteMaterial); if(!m) return;
+      try{
+        if(DEMO){ const dd=demoDb(); dd.materials=(dd.materials||[]).filter(x=>x.id!==m.id); demoSave(dd); }
+        else{ if(m.file_path){ const {error:rmErr}=await sb.storage.from("materials").remove([m.file_path]); if(rmErr) throw rmErr; }
+          const {data:del,error}=await sb.from("lesson_materials").delete().eq("id",m.id).eq("student_id",s.id).select();
+          if(error) throw error;
+          if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف":"Not deleted"); }
+        renderStudentDetail(s,nameOf);
+      }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
   }
   if(currentTab==="teacherLibrary"){
     const search=$("#libSearch");
@@ -1077,9 +1267,9 @@ const SITE_GUIDE=[
  ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
  ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
  ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
- ["لوحة المعلم","أزرار خدماته أول ما يدخل: مكتبة المعلم (16 ملف PDF عربي وإنجليزي على الموقع نفسه ومصادر رسمية)، دروس جاهزة، منهج المعلم بالفئات العمرية، حصصي، السبورة المشتركة، إضافة مادة تدريس، الواجبات، وزر «بدء الدرس» جنب كل طالب يفتح Zoom أو Google Meet."],
+ ["لوحة المعلم","أزراره فقط: طلاب الحصص التجريبية، الطلاب الحاليين، إضافة مواد تعليمية (يرفع كتب PDF وصور وفيديوهات لطالب من طلابه، وجنب كل مادة حذف)، السبورة التفاعلية، وتواصل مع الإدارة واتساب/إيميل. داخل بطاقة كل طالب/حصة: إنشاء رابط لوسيلة الطالب Google Meet أو Zoom فقط ولصقه وحفظه، والإرسال للطالب على الميل أو على الواتس، وزر حذف جنب الطالب والحصة والمادة بضغطتين. المناهج المرفوعة للمعلم (مكتبة المعلم والدروس الجاهزة ومنهج الفئات) اتشالت من بوابته نهائيًا."],
  ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة للتقويم، الواجبات وتعليم الإنجاز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. ولي الأمر يشوف أولاده للعرض فقط."],
- ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، الطالب يختار Google Meet أو Zoom في فورم التجريبية/الاشتراك، وعند المعلم زر «الحصول على رابط للحصة» للوسيلة المختارة فقط فيعمل الرابط ويلصقه ويحفظه ثم «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب»، وعند الطالب زر دخول الوسيلة المختارة فقط بعد وصول الرابط وقبلها بانتظار رابط الحصة على الإيميل، وإلغاء وإنهاء، وسجل حضور."],
+ ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، الطالب يختار Google Meet أو Zoom في فورم التجريبية/الاشتراك، وعند المعلم زر «الحصول على رابط للحصة» للوسيلة المختارة فقط فيعمل الرابط ويلصقه ويحفظه ثم «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»، وعند الطالب زر دخول الوسيلة المختارة فقط بعد وصول الرابط وقبلها بانتظار رابط الحصة على الإيميل، وإلغاء وإنهاء، وسجل حضور."],
  ["الأدوار والصلاحيات","إدارة: كل شيء والمالية والإعدادات. مشرف ومنسق حجز: متابعة الحجوزات والمواعيد دون صرف مالي. معلم: طلابه وحصصه ومستحقاته فقط. طالب: حصصه واشتراكه فقط. ولي أمر: متابعة أولاده."],
  ["الدفع","رابط PayPal.Me محفوظ في إعدادات الموقع ويظهر للطالب بعد الاشتراك، مع بيانات تحويل بنكي لو أضفتها. رسوم سحب البطاقة في السعودية نحو 19 ريالًا فجمّع المبلغ قبل السحب."],
  ["اختصار الإدارة في Muse","«إدارة أكاديمية ترجمان» في الشريط الجانبي: إنشاء حسابات وبيانات ومتابعة وطلبات ورسائل جاهزة من هنا دون فتح الموقع. وتطبيق «صفحاتي ومشاريعي» فيه حساباتك ومشاريعك."],
@@ -1147,7 +1337,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
    ["متابعة بعد الحصة التجريبية",`Assalamu alaikum [Name], we hope you enjoyed your free trial class at Turjuman Al-Quran Academy.\nTo continue, choose your plan here: ${siteUrl} (Subscribe & pay section).\nPlans start from $10/month for 8 one-to-one classes. We would be honored to teach you.`],
    ["تأكيد اشتراك ودفع",`Assalamu alaikum [Name], your subscription at Turjuman Al-Quran Academy is confirmed. Barakallahu feek.\nYour classes start on [Day, Date] at [Time] with teacher [Teacher name].\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["اعتذار وتأجيل حصة",`Assalamu alaikum [Name], we apologize — your class scheduled for [Day, Date] at [Time] needs to be rescheduled.\nPlease tell us a time that suits you, and we will confirm the new appointment right away. Jazakumullahu khairan for your understanding.`],
-   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية ترجمان القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر «الحصول على رابط للحصة» ثم «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب»، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
+   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية ترجمان القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر «الحصول على رابط للحصة» ثم «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
    ["تفعيل حساب طالب (English)",`السلام عليكم ورحمة الله وبركاته — Welcome, [Student Name]!\nYour account is now active at Turjuman Al-Quran Academy. Class times are shown in your local time zone. Log in 3 minutes before your session and click Join Class. Send short audio recordings of your homework to your teacher, and view your progress and next renewal date from your profile. May Allah bless your Quran journey!\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["تذكير تجديد اشتراك (English)",`Subscription Renewal Reminder, [Student Name]\nYour current plan renews on [Renewal Date] ([Days] day(s) remaining) so your classes continue without interruption.\nPlan: [Plan / classes] — Amount due: [Amount]\nRenew here: ${siteUrl} (Subscribe & pay) or reply to this message.`],
    ["تأكيد حصة تجريبية للطالب (English)",`السلام عليكم ورحمة الله وبركاته — Your Free Trial Class is Confirmed, [Student Name]!\nYour complimentary Quran session is scheduled with [Teacher Name].\nDate & Time: [Date] at [Time in your local time zone]\nDuration: 30 minutes\nClass link: [Join Class Link]\nPlease join 3 minutes early from a quiet place with a stable internet connection. We look forward to meeting you!`],
@@ -1517,8 +1707,8 @@ function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
   const loginBlock=ar?`\n\nبيانات دخولك لبوابة المعلم:\nرابط الأكاديمية: https://turjuman-academy.pages.dev/${cred.username?`\nاسم المستخدم: ${cred.username}`:""}${cred.password?`\nكلمة السر: ${cred.password}`:""}`
     :`\n\nYour teacher portal login:\nAcademy link: https://turjuman-academy.pages.dev/${cred.username?`\nUsername: ${cred.username}`:""}${cred.password?`\nPassword: ${cred.password}`:""}`;
   const msg={ subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية ترجمان القرآن":"New trial class assigned — Turjuman Al-Quran Academy",
-    text:ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\nالطالب: ${r.name||""}${r.course?`\nالدورة: ${r.course}`:""}${r.country?`\nالبلد: ${r.country}`:""}\nالموعد: ${when}\nالمدة: 30 دقيقة\nوسيلة التواصل اللي اختارها الطالب: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nرابط الحصة: ${room}`:`\nبانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «إرسال الرابط للطالب إيميل» أو «إرسال الرابط للطالب واتساب»`}\n\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
-    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\nStudent: ${r.name||""}${r.course?`\nCourse: ${r.course}`:""}${r.country?`\nCountry: ${r.country}`:""}\nDate & time: ${when}\nDuration: 30 minutes\nStudent's chosen contact method: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nClass link: ${room}`:`\nWaiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — add it from your \u201cGet the class link\u201d button, then send it to the student with \u201cSend the link to the student — Email\u201d or \u201c— WhatsApp\u201d`}\n\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy` };
+    text:ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية ترجمان القرآن ✅\nالطالب: ${r.name||""}${r.course?`\nالدورة: ${r.course}`:""}${r.country?`\nالبلد: ${r.country}`:""}\nالموعد: ${when}\nالمدة: 30 دقيقة\nوسيلة التواصل اللي اختارها الطالب: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nرابط الحصة: ${room}`:`\nبانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»`}\n\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية ترجمان القرآن`
+    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Turjuman Al-Quran Academy ✅\nStudent: ${r.name||""}${r.course?`\nCourse: ${r.course}`:""}${r.country?`\nCountry: ${r.country}`:""}\nDate & time: ${when}\nDuration: 30 minutes\nStudent's chosen contact method: ${methodName(methodOf(contactMethod))||"Google Meet"}${room?`\nClass link: ${room}`:`\nWaiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — add it from your \u201cGet the class link\u201d button, then send it to the student with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d`}\n\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nTurjuman Al-Quran Academy` };
   /* Login details go in the email only — never in the WhatsApp text. */
   msg.emailText=msg.text+loginBlock;
   return msg;
@@ -1722,7 +1912,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=75").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=76").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
@@ -1853,10 +2043,6 @@ document.addEventListener("DOMContentLoaded",()=>{
     document.querySelectorAll("[data-home-nav]").forEach(x=>x.classList.toggle("active",x===b)); HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
     const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
 });
-
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-teacher-tab]"); if(!b) return;
-  document.querySelectorAll("[data-teacher-tab]").forEach(x=>x.classList.toggle("gold",x===b));
-  const box=document.getElementById("teacherTabList"); if(box) box.innerHTML=b.dataset.teacherTab==="trial"?(window.__trialHtml||box.innerHTML):(window.__mainHtml||box.innerHTML); });
 
 document.addEventListener("DOMContentLoaded",()=>{
   if(document.getElementById("shareAcademyBtn")) return;
