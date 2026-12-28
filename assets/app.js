@@ -164,7 +164,7 @@ const HARD_I18N={"الإدارة — اختر القسم":"Administration — ch
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
   const map=lang==="en"?HARD_I18N:rev;
-  document.querySelectorAll("body *").forEach(el=>{ if(el.children.length) return; const tx=el.textContent.trim();
+  document.querySelectorAll("body *").forEach(el=>{ if(el.children.length||el.hasAttribute("data-keep-en")) return; const tx=el.textContent.trim();
     for(const [k,v] of Object.entries(map)){ if(tx===k||tx.endsWith(" "+k)){ el.textContent=tx.replace(k,v); break; } } });
   const g=document.getElementById("homeNavGrid");
   if(g) g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
@@ -1030,7 +1030,7 @@ function followUpHtml(users,students,an){
 
 const SITE_GUIDE=[
  ["رابط الموقع","https://turjuman-academy.pages.dev/ — ده الرابط النهائي الشامل، ابعته لأي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
- ["الواجهة الرئيسية","أول ما الزائر يشوفه: لوجو الأكاديمية في المنتصف في أول الصفحة وتحته اسمها بالإنجليزية Turjuman Al-Quran Academy وسطر Teaching the Qur'an to Non-Arabic Speakers دون الاسم العربي، وتحته الآية في المنتصف وباقي الأزرار تحتها مرتبة، ورؤية الأكاديمية والدورات والفئات العمرية. زر «احجز حصة تجريبية مجانية» بلون كحلي غامق مميز بإطار ذهبي عشان يبرز عن باقي الأزرار، وجنبه زر «تواصل مباشرة مع الإدارة واتساب». هدفها تقنع الزائر يحجز حصة تجريبية مجانية."],
+ ["الواجهة الرئيسية","أول ما الزائر يشوفه: لوجو الأكاديمية في المنتصف في أول الصفحة وتحته اسمها بالإنجليزية Turjuman Al-Quran Academy ثابتًا حتى في الوضع العربي وسطر Teaching the Qur'an to Non-Arabic Speakers دون الاسم العربي، وتحته الآية في المنتصف وباقي الأزرار تحتها مرتبة، ورؤية الأكاديمية والدورات والفئات العمرية. زر «احجز حصة تجريبية مجانية» بلون كحلي غامق مميز بإطار ذهبي عشان يبرز عن باقي الأزرار، وجنبه زر «تواصل مباشرة مع الإدارة واتساب». هدفها تقنع الزائر يحجز حصة تجريبية مجانية."],
  ["الحصة التجريبية المجانية","نموذج الطالب الجديد: الاسم والعمر والبلد والإيميل والواتساب واختيار معلم أو معلمة وملحوظة ولي الأمر عن مستوى الطالب وشخصيته. الطلب بيوصلك في الإدارة في «طلاب جدد»."],
  ["اشترك وادفع","الباقات: Starter ‏8 حصص بـ10$، Foundation ‏12 بـ15$ (الأكثر شيوعًا)، Tajweed & Fluency ‏12 بـ15$، Memorization & Revision ‏16 بـ20$، كل حصة 30 دقيقة فردية. الطالب يملأ النموذج (فيه كوبون خصم وإحالة صديق) ثم يدفع من رابط PayPal أو تحويل بنكي ويرسل الإيصال واتساب."],
  ["قارئ القرآن التفاعلي","كل السور الـ114 من مصدر موثوق: نص عربي وترجمة إنجليزية وترجمة صوتية لاتينية تظهر وتختفي، استماع لكل آية وتكرارها وسرعة بطيئة تعليمية وتظليل الآية أثناء التلاوة وزر «حفظت الآية» وتمرين حروف."],
@@ -1698,7 +1698,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=72").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=73").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
