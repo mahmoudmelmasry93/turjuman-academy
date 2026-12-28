@@ -349,20 +349,58 @@ function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); con
    own data. Both stay disabled with a VISIBLE note until a valid link
    for the student's chosen method is pasted and saved; a missing
    email/number disables only its own button, with its own note. */
+function studentWaDigits(s){ let d=String(s.contact_phone||"").replace(/[^0-9]/g,"");
+  if(d.startsWith("00")) d=d.slice(2);
+  if(d.startsWith("0")){ const c=String(s.country||"");
+    if(/saudi|السعودية/i.test(c)) d="966"+d.slice(1);
+    else if(/egypt|مصر/i.test(c)) d="20"+d.slice(1);
+    else return ""; }
+  return d.length>=8&&d.length<=15?d:""; }
+/* Student details as a designed table in the teacher's card
+   (Abu Aisha, 2026-12-28: «تفاصيل الطالب مش ظاهره للمعلم ليه في
+   جدول؟»). Same academy-identity table as the send-to-teacher card.
+   Values come automatically from the registered student/lesson data;
+   a missing value says «غير مسجل» explicitly. The student's password
+   is never shown. */
+function studentDetailsTableHtml(s,l){ const ar=lang==="ar";
+  const missing=ar?"غير مسجل":"Not registered";
+  const val=v=>{ v=String(v??"").trim(); return v?esc(v):`<span class="muted">${missing}</span>`; };
+  const ltr=v=>{ v=String(v??"").trim(); return v?`<span dir="ltr">${esc(v)}</span>`:`<span class="muted">${missing}</span>`; };
+  const m=lessonMethod(s,l);
+  const age=s.age??s.age_group;
+  const topic=s.course||s.plan||(l&&l.title&&l.title!==t().lessonDefault?l.title:"");
+  const notes=String(s.notes||s.note||"").trim();
+  const rows=[
+    [ar?"الاسم":"Name",val(s.full_name)],
+    [ar?"العمر":"Age",val(age!=null&&age!==""?String(age):"")],
+    [ar?"الإيميل":"Email",ltr(s.contact_email)],
+    [ar?"الواتس":"WhatsApp",ltr(s.contact_phone)],
+    [ar?"موضوع / باقة الحصة":"Class topic / plan",val(topic)],
+    [ar?"موعد الحصة":"Class time",l&&l.starts_at?esc(fmtDT(l.starts_at)):`<span class="muted">${missing}</span>`],
+    [ar?"وسيلة التواصل":"Contact method",val(methodName(m))],
+    ...(notes?[[ar?"ملاحظات":"Notes",esc(notes)]]:[]),
+  ];
+  return `<div class="teacher-data-wrap"><table class="teacher-data-table"><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>`; }
 function sendLinkBtnsHtml(s,l,cls){ const m=lessonMethod(s,l);
   const url=l&&validMethodUrl(l.meet_url,m)?normalizeMeetUrl(l.meet_url):"";
-  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentEmail}</button><button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentWhatsapp}</button> <span class="muted">${t().pasteFirst}</span>`;
-  const msg=studentLinkMsg(s,l,url);
   const email=String(s.contact_email||"").trim();
-  const phone=String(s.contact_phone||"").replace(/[^0-9]/g,"");
+  const rawPhone=String(s.contact_phone||"").trim();
+  const phone=studentWaDigits(s);
+  /* v80 (Abu Aisha): the student's registered email/WhatsApp show
+     automatically in the teacher's card — no manual entry — and the
+     send buttons enable themselves once the class link is saved. */
+  const contacts=`<span class="muted" style="display:block;margin-top:4px">${email?`📧 <span dir="ltr">${esc(email)}</span>`:(lang==="ar"?"📧 لا إيميل مسجل للطالب":"📧 No student email registered")} · ${rawPhone?`💬 <span dir="ltr">${esc(rawPhone)}</span>`:(lang==="ar"?"💬 لا واتساب مسجل للطالب":"💬 No student WhatsApp registered")}</span>`;
+  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentEmail}</button><button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentWhatsapp}</button> <span class="muted">${lang==="ar"?"الصق رابط الحصة واحفظه الأول، وهيتفعّل الإرسال تلقائيًا على بيانات الطالب":"Paste and save the class link first — sending then enables automatically to the student's data"}</span>${contacts}`;
+  const msg=studentLinkMsg(s,l,url);
   const emailBtn=email
     ?`<a class="btn outline ${cls||""}" href="mailto:${esc(email)}?subject=${encodeURIComponent(msg.subject)}&body=${encodeURIComponent(msg.text)}">${t().sendToStudentEmail}</a>`
     :`<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentEmail)}">${t().sendToStudentEmail}</button>`;
-  const waBtn=phone.length>=7
+  const waBtn=phone
     ?`<a class="btn outline ${cls||""}" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent(msg.text)}">${t().sendToStudentWhatsapp}</a>`
     :`<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentWhatsapp)}">${t().sendToStudentWhatsapp}</button>`;
-  const notes=[email?"":t().noStudentEmail,phone.length>=7?"":t().noStudentWhatsapp].filter(Boolean);
-  return emailBtn+waBtn+(notes.length?` <span class="muted">${notes.map(esc).join(" · ")}</span>`:""); }
+  const copyBtn=`<button type="button" class="btn outline ${cls||""}" data-copy-link-msg="${encodeURIComponent(msg.text)}">${lang==="ar"?"نسخ نص الرسالة":"Copy message text"}</button>`;
+  const notes=[email?"":t().noStudentEmail,phone?"":(rawPhone?(lang==="ar"?"رقم الواتساب المسجل ناقص كود الدولة":"Registered WhatsApp is missing its country code"):t().noStudentWhatsapp)].filter(Boolean);
+  return emailBtn+waBtn+copyBtn+(notes.length?` <span class="muted">${notes.map(esc).join(" · ")}</span>`:"")+contacts; }
 /* Get-link button ONLY (no send button glued to it — the single send
    pair lives in the paste form below, so rows never duplicate).
    Attribute is data-get-class-link, NOT data-start-lesson: that name is
@@ -426,9 +464,16 @@ async function fetchAll(){
      fetched above, and account_records (passwords, admin-only) is
      never used for this. */
   const profById={}; (users.data||[]).forEach(u=>profById[u.id]=u);
+  const trialByName={}; (trials.data||[]).forEach(r=>{ if(r.name) trialByName[String(r.name).trim().toLowerCase()]=r; });
   const enrichedStudents=(students.data||[]).map(s=>{ const pr=s.profile_id?profById[s.profile_id]:null;
-    if(!pr) return s;
-    return {...s,contact_email:s.contact_email||pr.email||null,contact_phone:s.contact_phone||pr.phone||null}; });
+    const tr=trialByName[String(s.full_name||"").trim().toLowerCase()]||null;
+    const prEmail=pr&&(pr.email||(String(pr.username||"").includes("@")?pr.username:null));
+    return {...s,contact_email:s.contact_email||prEmail||(tr&&tr.email)||null,
+      contact_phone:s.contact_phone||(pr&&pr.phone)||(tr&&tr.whatsapp)||null,
+      contact_method:s.contact_method||(tr&&tr.contact_method)||null,
+      age:s.age??(tr&&tr.age)??null,course:s.course||(tr&&tr.course)||null,
+      country:s.country||(tr&&tr.country)||null,
+      notes:s.notes||s.note||(tr?trialMeta(tr).notes:"")||null}; });
   return {users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
     allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[],subs:subs.data||[]};
 }
@@ -442,6 +487,7 @@ async function fetchStudentDetail(studentId){
 async function addRow(table,row){
   if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework",lesson_videos:"videos",lesson_materials:"materials"};
     d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
+  if(table==="lessons"){ const {data,error}=await sb.from(table).insert(row).select().single(); if(error) throw error; return data; }
   const {error}=await sb.from(table).insert(row); if(error) throw error;
 }
 async function saveBoard(studentId,strokes){
@@ -460,7 +506,9 @@ async function updateHomework(id,patch){
 }
 async function updateLesson(id,patch){
   if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(l) Object.assign(l,patch); demoSave(d); return; }
-  const {error}=await sb.from("lessons").update(patch).eq("id",id); if(error) throw error;
+  const {data,error}=await sb.from("lessons").update(patch).eq("id",id).select("id");
+  if(error) throw error;
+  if(!data||!data.length) throw new Error(lang==="ar"?"ما اتحفظش الرابط: مفيش صلاحية تعديل على الحصة دي — بلّغ الإدارة":"Link was not saved: no permission to update this lesson — tell the administration");
 }
 const fmtDT=iso=>new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso));
 async function createAccount(payload){
@@ -621,8 +669,7 @@ async function renderPortal(){
       sec.innerHTML=list.length?`<div class="grid3">${list.map(s=>{
         const l=teacherLinkLesson(s), m=lessonMethod(s,l);
         return `<div class="card"><h3>${esc(s.full_name)}</h3>
-        <p><span class="chip">${esc(s.age_group||"")}</span> <span class="chip">${esc(s.course||"")}</span></p>
-        ${l?`<p class="muted">${fmtDT(l.starts_at)} · ${esc(l.title||t().lessonDefault)}</p>`:`<p class="muted">${t().noUpcoming}</p>`}
+        ${studentDetailsTableHtml(s,l)}
         <div class="row" style="flex-wrap:wrap;gap:6px">
           <button type="button" class="btn small gold" data-teacher-student="${esc(s.id)}">${m?`${t().createLink} — ${methodName(m)}`:t().createLink}</button>
           ${sendLinkBtnsHtml(s,l,"small")}
@@ -1039,6 +1086,13 @@ async function renderStudentDetail(s,nameOf){
       s.non_subscription_reason=reason; $("#noSubNote").textContent="Thank you, your message reached the administration. / وصلت رسالتك للإدارة، شكرًا لك.";
     }catch(err){ $("#noSubNote").textContent=err.message; } };
   const mf=$("#meetForm");
+  if(mf&&mf.meet_url) mf.meet_url.addEventListener("input",()=>{
+    const wrap=$("#meetSendWrap"); if(!wrap) return;
+    const platform=methodOf(mf.contact_method.value)||lessonMethod(s,null);
+    const pasted=normalizeMeetUrl(mf.meet_url.value);
+    if(validMethodUrl(pasted,platform))
+      wrap.innerHTML=`<span class="muted">${lang==="ar"?"دوس «حفظ رابط الحصة» وبعدها ابعت:":"Tap \u201cSave the class link\u201d, then send:"}</span> ${sendLinkBtnsHtml(s,{meet_url:pasted,contact_method:platform,starts_at:linkLesson?linkLesson.starts_at:""},"")}`;
+  });
   if(mf) mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf);
     const url=normalizeMeetUrl(f.get("meet_url"));
     const platform=methodOf(f.get("contact_method"))||lessonMethod(s,null);
@@ -2134,6 +2188,11 @@ async function loadFinance(){
   }catch(e){ box.textContent="Finance tables are being set up."; }
 }
 document.addEventListener("click",async e=>{
+  const cp=e.target.closest&&e.target.closest("[data-copy-link-msg]");
+  if(cp){ const text=decodeURIComponent(cp.dataset.copyLinkMsg||"");
+    try{ await navigator.clipboard.writeText(text); }
+    catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
+    const old=cp.textContent; cp.textContent=lang==="ar"?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{cp.textContent=old;},2000); return; }
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
   if(nav){ const k=nav.dataset.adminNav;
     document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
