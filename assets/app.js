@@ -1496,8 +1496,8 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
   <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
   <p class="muted" id="accountsNote"></p>
-  <table><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
-  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td><span class="row">${u.role==="teacher"?`<button type="button" class="btn small gold" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({name:u.full_name||"",username:u.username||"",email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ بيانات":"Copy data"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</span></td></tr>`).join("")}</table>
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="min-width:640px"><tr><th>${t().fullName}</th><th>${t().username}</th><th>${t().role}</th><th>${t().status}</th><th></th></tr>
+  ${users.map(u=>`<tr><td>${esc(u.full_name)}</td><td dir="ltr">${esc(u.username)}</td><td>${esc(t().roles[u.role]||u.role)}</td><td>${u.active?t().active:t().inactive}</td><td><span class="row" style="flex-wrap:nowrap">${u.role==="teacher"?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({name:u.full_name||"",username:u.username||"",email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ بيانات":"Copy data"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</span></td></tr>`).join("")}</table></div>
   </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px"><span id="trialsCount">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</span></h3>
   <p class="muted" id="trialsNote"></p>
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
@@ -1616,29 +1616,82 @@ function wireAdmin(users=[]){
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
       if(note) note.textContent=(ar?"تعذّر حذف الطلب: ":"Could not delete request: ")+err.message; else alert(err.message); }
   });
-  document.querySelectorAll("[data-delete-account]").forEach(b=>b.onclick=async()=>{
-    const ar=lang==="ar";
-    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
-      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+  /* v83 (Abu Aisha, 2026-12-28): «زر الحذف مش شغال جنب لما احب احذف
+     معلم». The old handler was bound per-render, its only feedback was
+     a note above the table (easy to miss on a phone), and if the edge
+     function failed there was no fallback or verification. Now: one
+     delegated handler (survives re-renders), a confirm step naming the
+     teacher and any linked students/lessons that will be unlinked (not
+     deleted), edge-function delete with a direct-cleanup fallback,
+     verification that the profile is really gone before the row is
+     removed, and a visible success/error alert. Admin stays protected
+     (no button rendered, and the edge function refuses admins too). */
+  if(!window.__deleteAccountWired){ window.__deleteAccountWired=1;
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest&&e.target.closest("[data-delete-account]"); if(!b||b.disabled) return;
+    e.preventDefault(); e.stopPropagation();
+    const ar=lang==="ar", name=b.dataset.fullName||b.dataset.username||"";
+    const linkedS=Number(b.dataset.linkedStudents||0), linkedL=Number(b.dataset.linkedLessons||0);
+    if(!b.dataset.armed){ b.dataset.armed="1";
+      b.textContent=ar?`⚠ اضغط مرة أخرى لحذف ${name} نهائيًا`:`⚠ Click again to permanently delete ${name}`;
+      const note0=document.getElementById("accountsNote");
+      if(note0&&(linkedS||linkedL)) note0.textContent=ar
+        ?`تنبيه: ${name} مرتبط بـ ${linkedS} طالب و${linkedL} حصة — عند الحذف هيتفك ارتباطهم بالمعلم (مش هيتحذفوا) وتقدر تسندهم لمعلم تاني.`
+        :`Note: ${name} is linked to ${linkedS} student(s) and ${linkedL} lesson(s) — they will be unlinked (not deleted) and can be reassigned.`;
+      setTimeout(()=>{ if(b.isConnected&&b.dataset.armed){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },8000); return; }
     delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
     const note=document.getElementById("accountsNote");
+    const show=(msg)=>{ if(note){ note.textContent=msg; note.scrollIntoView({behavior:"smooth",block:"center"}); } alert(msg); };
     try{
-      if(DEMO){ const d=demoDb(); d.users=d.users.filter(u=>u.id!==b.dataset.deleteAccount);
-        d.students=(d.students||[]).filter(x=>x.profile_id!==b.dataset.deleteAccount); demoSave(d); }
+      let partial=false;
+      if(DEMO){ const d=demoDb(); const before=d.users.length;
+        d.users=d.users.filter(u=>u.id!==b.dataset.deleteAccount);
+        if(d.users.length===before) throw new Error(ar?"لم يتم الحذف: الحساب غير موجود":"Not deleted: account not found");
+        d.students=(d.students||[]).map(x=>x.teacher_id===b.dataset.deleteAccount?{...x,teacher_id:null}:x);
+        demoSave(d); }
       else{
-        const {data,error}=await sb.functions.invoke("admin-create-user",{body:{action:"delete_user",user_id:b.dataset.deleteAccount,username:b.dataset.username}});
-        if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(msg); }
-        if(data?.error) throw new Error(data.error);
-        if(!data?.ok||!data?.deleted) throw new Error(ar?"لم يتأكد حذف الحساب":"Account deletion was not confirmed");
+        let edgeOk=false, edgeErr=null;
+        try{
+          const invoke=sb.functions.invoke("admin-create-user",{body:{action:"delete_user",user_id:b.dataset.deleteAccount,username:b.dataset.username}});
+          const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error(ar?"انتهت مهلة دالة الحذف":"Delete function timed out")),25000));
+          const {data,error}=await Promise.race([invoke,timeout]);
+          if(error){ let msg=error.message; try{ const j=await error.context.clone().json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(msg); }
+          if(data?.error) throw new Error(data.error);
+          if(!data?.ok||!data?.deleted) throw new Error(ar?"لم يتأكد حذف الحساب":"Account deletion was not confirmed");
+          edgeOk=true;
+        }catch(err){ edgeErr=err; }
+        if(!edgeOk){
+          /* Fallback: unlink dependents, remove the teacher's own rows,
+             then the profile itself; verify it is gone. The auth login
+             is only removed by the edge function, so say so plainly. */
+          const uid=b.dataset.deleteAccount, un=b.dataset.username;
+          const step=async(label,q)=>{ const {error}=await q; if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw new Error(label+": "+error.message); };
+          await step("students",sb.from("students").update({teacher_id:null}).eq("teacher_id",uid));
+          await step("students",sb.from("students").update({parent_id:null}).eq("parent_id",uid));
+          await step("lessons",sb.from("lessons").update({teacher_id:null}).eq("teacher_id",uid));
+          if(un) await step("account_records",sb.from("account_records").delete().eq("username",un));
+          await step("teacher_pay_settings",sb.from("teacher_pay_settings").delete().eq("teacher_id",uid));
+          await step("teacher_ratings",sb.from("teacher_ratings").delete().eq("teacher_id",uid));
+          const {data:del,error:delErr}=await sb.from("profiles").delete().eq("id",uid).neq("role","admin").select();
+          if(delErr) throw new Error((ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+(edgeErr?edgeErr.message+" — ":"")+delErr.message);
+          if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الحساب غير موجود":"Not deleted: no permission or account not found");
+          partial=true;
+        }
+        const {data:gone}=await sb.from("profiles").select("id").eq("id",b.dataset.deleteAccount).maybeSingle();
+        if(gone) throw new Error(ar?"الحساب لسه موجود بعد محاولة الحذف — جرّب تاني أو ابعت لقطة":"Account still exists after the delete attempt — try again or send a screenshot");
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم حذف الحساب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Account deleted, but the session expired — please sign in again"); }
       }
       const row=b.closest("tr"); if(row) row.remove();
       const cnt=document.getElementById("accountsCount");
       if(cnt){ const n=parseInt((cnt.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
         cnt.textContent=`${t().users} (${Math.max(0,n-1)})`; }
-      if(note) note.textContent=(ar?"تم حذف الحساب نهائيًا ✅ ":"Account deleted permanently ✅ ")+b.dataset.username;
+      show(partial
+        ?(ar?`اتشال ${name} من القوائم ✅ لكن حذف حساب الدخول نفسه لم يتأكد — لو ظهر تاني ابعت لقطة`:`${name} was removed from the lists ✅ but the login account deletion was not confirmed`)
+        :(ar?`تم حذف الحساب نهائيًا ✅ ${name}`:`Account deleted permanently ✅ ${name}`));
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
-      if(note) note.textContent=(ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+err.message; else alert(err.message); }
-  });
+      show((ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+(err.message||err)); }
+  }); }
   document.querySelectorAll("[data-end-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ await updateLesson(b.dataset.endLessonAdmin,{status:"ended",ended_at:new Date().toISOString()});
       if(b.dataset.studentStatus==="trial"&&!DEMO){ const {error}=await sb.rpc("mark_trial_attended",{sid:b.dataset.studentId}); if(error) throw error; }
@@ -2161,7 +2214,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=79").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=83").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
