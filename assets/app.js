@@ -476,14 +476,17 @@ async function loadSettings(){
   }catch{}
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],paySettings:d.paySettings||[],subs:d.subs||[]}; }
+  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
   const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
     me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     me.role==="admin"?sb.from("teacher_applications").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     sb.from("lessons").select("*"),sb.from("homework").select("*"),sb.from("curriculum_items").select("*"),
-    sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}),
+    /* v96: student ratings go to the administration only — a teacher
+       never loads his students' ratings (RLS in ratings-v96.sql
+       enforces the same server-side). */
+    me.role==="admin"?sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[],error:null}),
     me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     (me.role==="admin"||me.role==="teacher")?sb.from("teacher_pay_settings").select("*"):Promise.resolve({data:[]})]);
@@ -505,16 +508,16 @@ async function fetchAll(){
       country:s.country||(tr&&tr.country)||null,
       notes:s.notes||s.note||(tr?trialMeta(tr).notes:"")||null}; });
   return {users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
-    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[]};
+    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],ratingsError:allRatings.error||null,records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[]};
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
-    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),reports:f("reports"),reportsError:null,board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),reports:f("reports"),reportsError:null,myRatings:me.role==="student"?f("ratings"):[],myRatingsError:null,board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
   const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
-  const [c,e,r,a,n,l,h,v,m,b,rp]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle(),sb.from("lesson_reports").select("*").eq("student_id",studentId).order("lesson_date",{ascending:false}).order("created_at",{ascending:false})]);
+  const [c,e,r,a,n,l,h,v,m,b,rp,rt]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle(),sb.from("lesson_reports").select("*").eq("student_id",studentId).order("lesson_date",{ascending:false}).order("created_at",{ascending:false}),me.role==="student"?sb.from("teacher_ratings").select("*").eq("student_id",studentId).order("created_at",{ascending:false}):Promise.resolve({data:[],error:null})]);
   /* v95: lesson_reports needs reports-v95.sql run once; surface its
      error in the reports section instead of hiding it as empty. */
-  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],reports:rp.data||[],reportsError:rp.error||null,board:b.data||{strokes:[]}};
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],reports:rp.data||[],reportsError:rp.error||null,myRatings:rt.data||[],myRatingsError:rt.error||null,board:b.data||{strokes:[]}};
 }
 async function addRow(table,row){
   if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework",lesson_videos:"videos",lesson_materials:"materials",lesson_reports:"reports"};
@@ -704,7 +707,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
 let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null;
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings}=await fetchAll();
+  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
   ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
@@ -732,7 +735,7 @@ async function renderPortal(){
       ${secBtn("contact",t().contactAdmin)}
     </div></div><div id="teacherSection"></div>`;
   } else {
-    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,records,subs,paySettings});
+    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings});
     const listTitle = me.role==="parent"?t().myChildren:t().students;
     if(me.role!=="student"){
       html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
@@ -1250,12 +1253,30 @@ async function renderStudentDetail(s,nameOf){
       ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
     :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
     ${linkControls}
-    ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?`<form id="ratingForm" class="form" style="margin-top:12px">
-      <h3 class="wide">${t().rateTeacher}</h3>
-      <label><span>${t().teacherRating}</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${"★".repeat(n)} (${n})</option>`).join("")}</select></label>
-      <label class="wide"><span>${t().ratingNote}</span><input name="note"></label>
+    ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?(()=>{const ar=lang==="ar";
+      /* v96 (Abu Aisha 2026-12-29): «وبالنسبه للطالب يكون في تقييم
+         للحصه ويترسل للاداره ويوصل في زر اسمه تقييمات الطلاب
+         للمعلمين بحيث يوصل اسم الطالب والمعلم والتقييم بالنجوم حط
+         5 نجوم يعلم مثلا 3 او 4 وهكذا مع ملاحظات الطالب يكتبها
+         بنفسه». 5 tappable stars (1-5) + the student's own notes,
+         tied to the ended lesson and its teacher, sent to the
+         administration only. A lesson already rated is not offered
+         again; ratings are never deleted from here. */
+      const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+      const ratedIds=new Set((d.myRatings||[]).map(r=>r.lesson_id).filter(Boolean));
+      const unrated=ended.filter(l=>!ratedIds.has(l.id));
+      if(d.myRatingsError) return `<p class="error" style="margin-top:12px">${ar?"تعذّر تحميل تقييماتك (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load your ratings (the ratings SQL must run once before publishing): "}${esc(d.myRatingsError.message||d.myRatingsError)}</p>`;
+      if(!unrated.length) return `<p class="muted" style="margin-top:12px">⭐ ${ar?"قيّمت حصصك المنتهية، شكرًا لك — تقييمك وصل للإدارة.":"You rated your finished classes, thank you — your rating reached the administration."}</p>`;
+      return `<form id="ratingForm" class="form" style="margin-top:12px">
+      <h3 class="wide">⭐ ${ar?"تقييم الحصة":"Rate your class"}</h3>
+      <p class="wide muted">${ar?"المعلم":"Teacher"}: <strong>${esc(nameOf(s.teacher_id))}</strong> · ${ar?"تقييمك يوصل للإدارة فقط":"Your rating goes to the administration only"}</p>
+      <label class="wide"><span>${ar?"الحصة":"Class"}</span><select name="lesson_id" required>${unrated.map(l=>`<option value="${esc(l.id)}">${esc(fmtDT(l.starts_at))}${l.title?" — "+esc(l.title):""}</option>`).join("")}</select></label>
+      <div class="wide"><span>${t().teacherRating}</span>
+        <div class="row" id="starRow" role="radiogroup" aria-label="${t().teacherRating}" style="gap:2px;margin-top:4px">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n}" style="background:none;border:none;cursor:pointer;font-size:40px;line-height:1;padding:4px 2px;color:#C9A227;min-width:44px;min-height:44px">☆</button>`).join("")}<strong id="starVal" style="align-self:center"></strong></div>
+        <input type="hidden" name="rating" value="0"></div>
+      <label class="wide"><span>${ar?"ملاحظاتك (اكتبها بنفسك)":"Your notes (write them yourself)"}</span><textarea name="note" rows="3" style="width:100%" placeholder="${ar?"إيه رأيك في الحصة؟":"How was your class?"}"></textarea></label>
       <div class="wide row"><button class="btn gold small">${t().sendRating}</button><span class="muted" id="ratingNote2"></span></div>
-    </form>`:""}
+    </form>`;})():""}
     ${s.status==="trial_done"&&(me.role==="student"||me.role==="parent")?`<form id="noSubForm" class="form" style="margin-top:12px">
       <p class="wide"><strong>We hope you enjoyed your free trial class 🌿</strong><br><span class="muted">If you are not ready to subscribe yet, tell us why — it helps us improve. / لو لسه مش جاهز تشترك، قولنا السبب.</span></p>
       <label class="wide"><span>Why haven't you subscribed yet? / ليه ما اشتركتش لسه؟</span><textarea name="reason" rows="3" required placeholder="e.g. price, timing, need to think…">${esc(s.non_subscription_reason||"")}</textarea></label>
@@ -1291,11 +1312,22 @@ async function renderStudentDetail(s,nameOf){
       :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.");
   });
   const rf=$("#ratingForm");
-  if(rf) rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
-    const last=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at))[0];
-    try{ if(!DEMO){ const {error}=await sb.from("teacher_ratings").insert({teacher_id:s.teacher_id,student_id:s.id,lesson_id:last?.id||null,rating:Number(f.get("rating")),note:f.get("note")||null}); if(error) throw error; }
-      $("#ratingNote2").textContent=t().ratingThanks; rf.querySelector("button").disabled=true;
-    }catch(err){ $("#ratingNote2").textContent=err.message; } };
+  if(rf){ const ar=lang==="ar";
+    rf.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{
+      const n=Number(b.dataset.star); rf.rating.value=n;
+      rf.querySelectorAll("[data-star]").forEach(x=>x.textContent=Number(x.dataset.star)<=n?"★":"☆");
+      const sv=$("#starVal"); if(sv) sv.textContent=n+" / 5"; });
+    rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
+      const rating=Number(f.get("rating")||0), lessonId=f.get("lesson_id")||null;
+      const lesson=(d.lessons||[]).find(l=>l.id===lessonId);
+      if(!(rating>=1&&rating<=5)){ $("#ratingNote2").textContent=ar?"اختار عدد النجوم الأول (من 1 لـ5).":"Choose the stars first (1 to 5)."; return; }
+      if(!lesson){ $("#ratingNote2").textContent=ar?"اختار الحصة الأول.":"Choose the class first."; return; }
+      const row={teacher_id:lesson.teacher_id||s.teacher_id,student_id:s.id,lesson_id:lesson.id,rating,note:String(f.get("note")||"").trim()||null};
+      try{ if(DEMO){ const dd=demoDb(); dd.ratings=dd.ratings||[]; dd.ratings.unshift({id:"x"+Date.now(),created_at:new Date().toISOString(),...row}); demoSave(dd); }
+        else{ const {error}=await sb.from("teacher_ratings").insert(row); if(error) throw error; }
+        $("#ratingNote2").textContent=t().ratingThanks;
+        rf.querySelectorAll("button,select,textarea").forEach(x=>x.disabled=true);
+      }catch(err){ $("#ratingNote2").textContent=err.message; } }; }
   const nsf=$("#noSubForm");
   if(nsf) nsf.onsubmit=async e=>{ e.preventDefault(); const reason=new FormData(nsf).get("reason");
     try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st) st.non_subscription_reason=reason; demoSave(d); }
@@ -1542,6 +1574,7 @@ const SITE_GUIDE=[
  ["تسجيل الدخول","واجهة دخول واحدة للجميع وزرها في المنتصف في الواجهة العامة: اسم المستخدم والرقم السري فقط، وكل شخص يدخل تلقائيًا إلى قسمه حسب دوره (صاحب الموقع / معلم / طالب / ولي أمر) دون اختيار بوابة، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
  ["لوحة الإدارة — الإحصائيات والمالية","عدد المعلمين والطلاب وطلبات التجريبية، وجدول ماليات لكل معلم بأربعة أعمدة: اسم المعلم وعدد الساعات (يتحسب تلقائيًا من الحصص المنتهية) وقيمة الساعة (تدخلها الإدارة وتتحفظ) والإجمالي للمعلم. والمعلم يشوف جدوله هو بس في زر الماليات عنده للمتابعة دون تعديل."],
  ["لوحة الإدارة — طلاب المعلمين","زر «طلاب المعلمين» مكان «طلبات المعلمين» القديم: جدول تلقائي صف لكل معلم فيه اسم المعلم وعدد الطلاب المسندين إليه وأسماؤهم، وصف أخير للطلاب بلا معلم إن وجدوا. العدد والأسماء يتحدثان تلقائيًا مع كل إسناد أو حذف."],
+ ["لوحة الإدارة — تقييمات الطلاب للمعلمين","بعد الحصة الطالب يقيّم حصته من بوابته: 5 نجوم يختار منها من 1 لـ5 ويكتب ملاحظاته بنفسه، والتقييم يوصل للإدارة فقط في زر «⭐ تقييمات الطلاب للمعلمين» فيه اسم الطالب والمعلم والنجوم والملاحظات والتاريخ الأحدث أولًا ومتوسط كل معلم. المعلم ما يشوفش تقييمات طلابه، والتقييمات تفضل موجودة وما تتحذفش."],
  ["لوحة الإدارة — المواد التعليمية","زر «📚 المواد التعليمية» في قسم المعلمين والإدارة يعرض المواد اللي انضافت فعلًا بعدّادها، ومنه الإدارة تضيف مادة PDF (حتى 20MB) أو رابطًا بعنوان، فتظهر تلقائيًا عند كل المعلمين في «المواد التعليمية». حذف مواد الإدارة من الإدارة بس، والمعلم يقدر يضيف مواده من زر «إضافة مواد تعليمية» ويحذف مواده هو فقط."],
  ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
  ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
@@ -1638,6 +1671,35 @@ function teacherStudentsTableHtml(users,students){
   </tbody></table></div>
   <p class="muted">${ar?"عدد الطلاب وأسماؤهم يتحسبان تلقائيًا من إسناد الطلاب الحالي لكل معلم.":"Student counts and names are counted automatically from each teacher's current assigned students."}</p>`;
 }
+/* v96: admin-only «تقييمات الطلاب للمعلمين» — every student rating
+   with student name, teacher name, stars, the student's own notes and
+   date, newest first, plus a per-teacher average. No delete button:
+   ratings stay unless Abu Aisha asks later (RLS also blocks delete). */
+function ratingsHtml(users,students,an){
+  const ar=lang==="ar";
+  const rows=[...(an.allRatings||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const studentName=id=>students.find(x=>x.id===id)?.full_name||"—";
+  const teacherName=id=>users.find(u=>u.id===id)?.full_name||"—";
+  const lessonOf=id=>(an.allLessons||[]).find(l=>l.id===id)||null;
+  const stars=n=>{const v=Math.max(0,Math.min(5,Number(n)||0));return "★".repeat(v)+"☆".repeat(5-v);};
+  const teachers=users.filter(u=>u.role==="teacher");
+  const avgRows=teachers.map(tc=>{const rs=rows.filter(r=>r.teacher_id===tc.id);
+    const avg=rs.length?(rs.reduce((a,r)=>a+Number(r.rating||0),0)/rs.length):null;
+    return {name:tc.full_name,count:rs.length,avg};}).sort((a,b)=>(b.avg||0)-(a.avg||0));
+  return `<h3 style="margin-top:26px">⭐ ${ar?"تقييمات الطلاب للمعلمين":"Student ratings for teachers"} (${rows.length})</h3>
+  ${an.ratingsError?`<p class="error">${ar?"تعذّر تحميل التقييمات (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load ratings (the ratings SQL must run once before publishing): "}${esc(an.ratingsError.message||an.ratingsError)}</p>`:""}
+  <h4>${ar?"متوسط كل معلم":"Average per teacher"}</h4>
+  ${avgRows.length?`<div class="teacher-data-wrap"><table class="teacher-data-table"><thead><tr><th>${ar?"المعلم":"Teacher"}</th><th>${ar?"المتوسط":"Average"}</th><th>${ar?"عدد التقييمات":"Ratings"}</th></tr></thead><tbody>
+    ${avgRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.avg===null?"—":`<span style="color:#C9A227;font-size:18px">${stars(Math.round(r.avg))}</span> ${r.avg.toFixed(1)} / 5`}</td><td>${r.count}</td></tr>`).join("")}
+  </tbody></table></div>`:`<p class="muted">${t().noData}</p>`}
+  <h4 style="margin-top:20px">${ar?"كل التقييمات — الأحدث أولًا":"All ratings — newest first"}</h4>
+  ${rows.length?rows.map(r=>{const l=lessonOf(r.lesson_id);return `<div class="card" style="margin-bottom:10px">
+    <p style="margin:0"><strong>${esc(studentName(r.student_id))}</strong> ← ${ar?"المعلم":"Teacher"}: <strong>${esc(teacherName(r.teacher_id))}</strong>
+    <span style="color:#C9A227;font-size:20px">${stars(r.rating)}</span> <strong>${Number(r.rating)||0} / 5</strong></p>
+    ${r.note?`<p style="margin:6px 0;white-space:pre-line">📝 ${esc(r.note)}</p>`:`<p class="muted" style="margin:6px 0">${ar?"بدون ملاحظات":"No notes"}</p>`}
+    <p class="muted" style="margin:0">${ar?"تاريخ التقييم":"Rated"}: ${esc(String(r.created_at||"").slice(0,10))}${l&&l.starts_at?` · ${ar?"الحصة":"Class"}: ${esc(fmtDT(l.starts_at))}`:""}</p>
+  </div>`;}).join(""):`<p class="muted">${ar?"لا تقييمات بعد من الطلاب.":"No student ratings yet."}</p>`}`;
+}
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const finTeachers=users.filter(u=>u.role==="teacher");
   const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
@@ -1709,7 +1771,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
   ${ab("👨‍🏫 المعلمون والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
-  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
+  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
   </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
@@ -1744,6 +1806,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
   </form></div>
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
+  <div class="hidden" data-admin-sec="ratings">${ratingsHtml(users,students,an)}</div>
   <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
   <p class="muted" id="accountsNote"></p>
   <div class="accounts-list">${users.map(u=>`<div class="account-card"><div class="acc-head"><span class="acc-name">${esc(u.full_name)}</span><span class="muted">${esc(t().roles[u.role]||u.role)} · ${u.active?t().active:t().inactive}</span></div><div class="acc-meta"><span>${t().username}: <b dir="ltr">${esc(u.username)}</b></span><span>${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr" data-pw-display>${esc(savedPw(u))}</b>`:`<span class="muted" data-pw-display>${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</span></div><div class="acc-actions">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ":"Copy"}</button><button type="button" class="btn small outline" style="white-space:nowrap;min-height:40px" data-reset-pw-toggle="${esc(u.id)}">🔑 ${lang==="ar"?"تغيير الرقم السري":"Change password"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</div>${(u.role==="teacher"||u.role==="student")?`<div class="hidden" data-reset-pw-panel="${esc(u.id)}" style="margin-top:10px"><div class="row" style="flex-wrap:wrap;gap:8px"><input type="text" dir="ltr" autocomplete="off" minlength="8" data-reset-pw-input placeholder="${lang==="ar"?"الرقم السري الجديد (8 خانات على الأقل)":"New password (at least 8 characters)"}" style="flex:1;min-width:180px;min-height:40px"><button type="button" class="btn small outline" data-reset-pw-gen>${t().genPass}</button><button type="button" class="btn small gold" data-reset-pw-save="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-phone="${esc(u.phone||u.whatsapp||"")}">${lang==="ar"?"حفظ الرقم الجديد":"Save new password"}</button></div><p class="muted" data-reset-pw-note style="margin:6px 0 0"></p></div>`:""}</div>`).join("")}</div>
@@ -2082,7 +2145,8 @@ function wireAdmin(users=[]){
           await step("lessons",sb.from("lessons").update({teacher_id:null}).eq("teacher_id",uid));
           if(un) await step("account_records",sb.from("account_records").delete().eq("username",un));
           await step("teacher_pay_settings",sb.from("teacher_pay_settings").delete().eq("teacher_id",uid));
-          await step("teacher_ratings",sb.from("teacher_ratings").delete().eq("teacher_id",uid));
+          /* v96: student ratings are never deleted here — they stay
+             for the administration even if a teacher account goes. */
           const {data:del,error:delErr}=await sb.from("profiles").delete().eq("id",uid).neq("role","admin").select();
           if(delErr) throw new Error((ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+(edgeErr?edgeErr.message+" — ":"")+delErr.message);
           if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الحساب غير موجود":"Not deleted: no permission or account not found");
