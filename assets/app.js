@@ -512,11 +512,15 @@ async function fetchAll(){
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
-    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),reports:f("reports"),reportsError:null,myRatings:me.role==="student"?f("ratings"):[],myRatingsError:null,board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),reports:me.role==="admin"?f("reports"):me.role==="teacher"?f("reports").filter(x=>x.teacher_id===me.id):[],reportsError:null,myRatings:me.role==="student"?f("ratings"):[],myRatingsError:null,board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
   const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
-  const [c,e,r,a,n,l,h,v,m,b,rp,rt]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle(),sb.from("lesson_reports").select("*").eq("student_id",studentId).order("lesson_date",{ascending:false}).order("created_at",{ascending:false}),me.role==="student"?sb.from("teacher_ratings").select("*").eq("student_id",studentId).order("created_at",{ascending:false}):Promise.resolve({data:[],error:null})]);
+  const [c,e,r,a,n,l,h,v,m,b,rp,rt]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle(),(me.role==="admin"||me.role==="teacher")?(()=>{let rq=sb.from("lesson_reports").select("*").eq("student_id",studentId); if(me.role==="teacher") rq=rq.eq("teacher_id",me.id); return rq.order("lesson_date",{ascending:false}).order("created_at",{ascending:false});})():Promise.resolve({data:[],error:null}),me.role==="student"?sb.from("teacher_ratings").select("*").eq("student_id",studentId).order("created_at",{ascending:false}):Promise.resolve({data:[],error:null})]);
   /* v95: lesson_reports needs reports-v95.sql run once; surface its
-     error in the reports section instead of hiding it as empty. */
+     error in the reports section instead of hiding it as empty.
+     v97 (Abu Aisha): «تقارير المعلم اللي يقدر يشوفها الاداره فقط
+     والمعلم» — admin + the report's own teacher ONLY. Student/parent
+     never query lesson_reports at all (RLS in reports-privacy-v97.sql
+     enforces the same server-side). */
   return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],reports:rp.data||[],reportsError:rp.error||null,myRatings:rt.data||[],myRatingsError:rt.error||null,board:b.data||{strokes:[]}};
 }
 async function addRow(table,row){
@@ -1045,6 +1049,9 @@ function studentCards(list,nameOf){
 }
 async function renderStudentDetail(s,nameOf){
   const box=$("#studentDetail"); if(!s){box.innerHTML="";return;}
+  /* v97: a stale reports tab from another role/session must never
+     render for student/parent. */
+  if(currentTab==="reports"&&me.role!=="admin"&&me.role!=="teacher") currentTab="overview";
   const d=await fetchStudentDetail(s.id);
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
@@ -1054,7 +1061,7 @@ async function renderStudentDetail(s,nameOf){
      lessons list with a delete button per lesson, or the interactive
      whiteboard when opened from its main button. Admin/student/parent
      keep their tabs. */
-  const tabs=me.role==="teacher"?[]:[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes],["reports",lang==="ar"?"تقارير":"Reports"]];
+  const tabs=me.role==="teacher"?[]:[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes],...(me.role==="admin"?[["reports",lang==="ar"?"تقارير":"Reports"]]:[])];
   let body="";
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
@@ -1159,14 +1166,18 @@ async function renderStudentDetail(s,nameOf){
       <button class="btn small outline" data-ready-curriculum="${i}">${t().addToCurriculum}</button>
       </div></div>`).join("");
   }
-  if(currentTab==="reports"){
+  if(currentTab==="reports"&&(me.role==="admin"||me.role==="teacher")){
     /* v95 (Abu Aisha): «بعد نهايه الحصه تقرير عن الحصه من المعلم هو
        درس ايه للطالب ويتجدول عنده في زر اسمه تقارير تحت اسم كل
        طالب» + «تفضل موجود ماتتحذفش الا لما المعلم يحذفها بنفسه».
        Teacher writes after the lesson; reports stay listed newest
-       first under the student; admin/student/parent read only; the
-       ONLY delete is the report's own teacher, two clicks (RLS in
-       reports-v95.sql enforces the same server-side). */
+       first under the student; the ONLY delete is the report's own
+       teacher, two clicks (RLS in reports-v95.sql enforces the same
+       server-side).
+       v97 (Abu Aisha): «تقارير المعلم اللي يقدر يشوفها الاداره فقط
+       والمعلم» — admin reads only, the owning teacher reads/writes/
+       deletes his own; student/parent get NO reports tab, NO fetch,
+       and RLS denies them server-side. */
     const ar=lang==="ar";
     const rows=[...(d.reports||[])].sort((a,b)=>String(b.lesson_date||b.created_at||"").localeCompare(String(a.lesson_date||a.created_at||""))||String(b.created_at||"").localeCompare(String(a.created_at||"")));
     const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
