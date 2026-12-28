@@ -248,9 +248,26 @@ async function login(username,password){
     me={id:u.id,username:u.username,role:u.role,full_name:u.full_name};
     sessionStorage.setItem("turjuman-demo-user",u.id); demoSave(d); return;
   }
-  const email=username.includes("@")?username.trim():`${username.trim().toLowerCase()}@${CFG.USERNAME_DOMAIN}`;
-  const {data,error}=await sb.auth.signInWithPassword({email,password});
-  if(error) throw new Error(t().badLogin);
+  /* v84: the login hint promises "username or email", but the auth
+     email is username@turjuman.local — a teacher typing his real
+     email was rejected even with the right password. Try, in order:
+     the address as typed, then the username derived from the email
+     prefix exactly as account creation derives it, then the typed
+     username on the internal domain. */
+  const raw=String(username||"").trim().toLowerCase().replace(/\s+/g,"");
+  const derived=(raw.split("@")[0]||"").replace(/[^a-z0-9._-]/g,"").replace(/^[._-]+|[._-]+$/g,"").slice(0,20);
+  const candidates=[...new Set([
+    raw.includes("@")?raw:null,
+    derived?`${derived}@${CFG.USERNAME_DOMAIN}`:null,
+    raw&&!raw.includes("@")?`${raw}@${CFG.USERNAME_DOMAIN}`:null,
+  ].filter(Boolean))];
+  let data=null,error=null;
+  for(const email of candidates){
+    const r=await sb.auth.signInWithPassword({email,password:String(password||"").trim()});
+    if(!r.error&&r.data?.user){ data=r.data; error=null; break; }
+    error=r.error;
+  }
+  if(!data) throw new Error(t().badLogin);
   const profile=await fetchProfile(data.user.id);
   if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
   me=profile; cacheProfile(profile);
@@ -522,8 +539,16 @@ async function createAccount(payload){
     demoSave(d); return;
   }
   const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
-  if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(msg); }
-  if(data?.error) throw new Error(data.error);
+  const arErr=m=>{ const x=String(m||"");
+    if(/already.*regist|already exists|duplicate/i.test(x)) return lang==="ar"?"الحساب ده موجود أصلًا بنفس اسم المستخدم — غيّر الإيميل أو احذف الحساب القديم الأول":"An account with this username already exists — change the email or delete the old account first";
+    if(/password/i.test(x)) return lang==="ar"?"الرقم السري مرفوض: لازم 8 خانات على الأقل":"Password rejected: at least 8 characters";
+    if(/invalid username/i.test(x)) return lang==="ar"?"اسم المستخدم المشتق غير صالح — جرّب إيميل بحروف إنجليزية":"Derived username is invalid — try an email with Latin letters";
+    return x; };
+  if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(arErr(msg)); }
+  if(data?.error) throw new Error(arErr(data.error));
+  /* v84: never show "account created" unless the function confirms
+     the auth login account and profile really exist. */
+  if(!data?.ok||!data?.profile_id) throw new Error(lang==="ar"?"ما اتأكدش إنشاء حساب الدخول — الحساب ما اتعملش، جرّب تاني":"Login account creation was not confirmed — the account was not created, try again");
   return data;
 }
 
@@ -1870,6 +1895,7 @@ function wireAdmin(users=[]){
       return candidate; };
     if(role==="teacher"){
       if(!String(f.get("full_name")||"").trim()){ $("#createError").textContent=ar?"اكتب اسم المعلم أولًا":"Enter the teacher's name first"; return; }
+      if(String(f.get("password")||"")!==String(f.get("password")||"").trim()){ $("#createError").textContent=ar?"الرقم السري فيه مسافة في الأول أو الآخر — شيلها عشان المعلم يقدر يدخل بيه":"The password has a leading/trailing space — remove it so the teacher can sign in with it"; return; }
       if(String(f.get("password")||"").length<8){ $("#createError").textContent=ar?"الرقم السري لازم يكون 8 خانات على الأقل — أو دوس «توليد كلمة سر»":"The password must be at least 8 characters — or press “Generate password”"; return; }
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("#createError").textContent=ar?"اكتب إيميل المعلم صح، زي name@example.com — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher email, like name@example.com — it is saved automatically so you can send to it"; return; }
       const digits=String(phone||"").replace(/[^0-9]/g,"");
@@ -1901,7 +1927,7 @@ function wireAdmin(users=[]){
       /* v82: the success card stays visible until Abu Aisha closes it
          himself — no auto re-render that hides it before copying. The
          password appears here only, in this moment, never stored. */
-      const cardText=`${t().brand}\n${ar?"اسم المعلم":"Teacher name"}: ${payload.full_name}\n${t().username}: ${payload.username}\n${ar?"الرقم السري":"Password"}: ${payload.password}${payload.role==="teacher"?`\n${ar?"الإيميل":"Email"}: ${payload.email||""}\n${ar?"الواتس":"WhatsApp"}: ${payload.phone||""}`:""}\n${ar?"رابط الأكاديمية":"Academy link"}: https://turjuman-academy.pages.dev/`;
+      const cardText=`${t().brand}\n${ar?"اسم المعلم":"Teacher name"}: ${payload.full_name}\n${ar?"اسم المستخدم للدخول (أو إيميلك)":"Login username (or your email)"}: ${payload.username}\n${ar?"الرقم السري":"Password"}: ${payload.password}${payload.role==="teacher"?`\n${ar?"الإيميل":"Email"}: ${payload.email||""}\n${ar?"الواتس":"WhatsApp"}: ${payload.phone||""}`:""}\n${ar?"رابط الأكاديمية":"Academy link"}: https://turjuman-academy.pages.dev/`;
       card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب، وزر «نسخ بيانات» جنب المعلم في «المعلمون والطلاب». الرقم السري مش بيتحفظ، انسخه دلوقتي.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher” and via the “Copy data” button beside the teacher. The password is not stored; copy it now."}</span>`:""}<br>
       <span class="row"><button type="button" class="btn small gold" id="copyCard">📋 ${ar?"نسخ بيانات":"Copy data"}</button>${payload.role==="teacher"&&payload.email?`<a class="btn small outline" href="mailto:${esc(payload.email)}?subject=${encodeURIComponent(ar?"بيانات حسابك في أكاديمية ترجمان القرآن":"Your Turjuman Al-Quran Academy account")}&body=${encodeURIComponent(cardText)}">${ar?"إرسال البيانات للمعلم إيميل":"Send data to teacher by email"}</a>`:""}${payload.role==="teacher"&&payload.phone?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${String(payload.phone).replace(/[^0-9]/g,"")}?text=${encodeURIComponent(cardText)}">${ar?"إرسال البيانات للمعلم واتس":"Send data to teacher on WhatsApp"}</a>`:""}<button type="button" class="btn small" id="closeLoginCard">${ar?"تم — إغلاق":"Done — close"}</button></span></div>`;
       card.scrollIntoView({behavior:"smooth",block:"center"});
@@ -2214,7 +2240,7 @@ window.playVerse=i=>{
   audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
 };
 document.addEventListener("DOMContentLoaded",()=>{
-  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=83").catch(()=>{});
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=84").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
   document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
