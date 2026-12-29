@@ -259,3 +259,16 @@ dialog.person-page[open]{display:flex;flex-direction:column}
 body.view-as .topbar,body.view-as footer,body.view-as #sideMenu{display:none!important}
 body.view-as #modeNote{display:none}
 .acc-group{grid-column:1/-1;margin:14px 0 2px;padding:10px 16px;border-radius:14px;background:#5E1A2C;color:#F8F3E8;font-size:18px}
+/* a line of light running inside the hero free-trial button's frame line */
+.light-wrap{position:relative;display:flex;flex-direction:column;align-items:stretch}
+.light-line{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none}
+.light-line rect{stroke-linecap:round}
+.light-line .ll-tail{stroke:#FFB300;stroke-width:4;stroke-dasharray:30 70;animation:ll-tail 4s linear infinite}
+.light-line .ll-mid{stroke:#FFC400;stroke-width:5;stroke-dasharray:20 80;animation:ll-mid 4s linear infinite}
+.light-line .ll-head{stroke:#FFD60A;stroke-width:6;stroke-dasharray:9 91;animation:ll-head 4s linear infinite}
+@keyframes ll-tail{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes ll-mid{from{stroke-dashoffset:-10}to{stroke-dashoffset:-110}}
+@keyframes ll-head{from{stroke-dashoffset:-21}to{stroke-dashoffset:-121}}
+.book-btn:active+.light-line{transform:translateY(5px)}
+@media (prefers-reduced-motion:reduce){.light-line{display:none}}
+.light-wrap .book-btn{font-weight:900;-webkit-text-stroke:.8px currentColor}
