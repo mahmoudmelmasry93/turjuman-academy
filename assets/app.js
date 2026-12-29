@@ -1619,7 +1619,7 @@ function followUpHtml(users,students,an){
 }
 
 const SITE_GUIDE=[
- ["رابط الموقع","https://turjuman-academy.pages.dev/ — ده الرابط النهائي الشامل، ابعته لأي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
+ ["رابط الموقع","https://rattilquranacademy.pages.dev/ — ده الرابط النهائي الشامل، ابعته لأي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
  ["الواجهة الرئيسية","أول ما الزائر يشوفه: لوجو الأكاديمية في المنتصف في أول الصفحة وتحته اسمها بالإنجليزية Rattil Quran Academy ثابتًا حتى في الوضع العربي وسطر Teaching the Qur'an to Non-Arabic Speakers دون الاسم العربي، وتحته الآية في المنتصف وباقي الأزرار تحتها مرتبة، ورؤية الأكاديمية والدورات والفئات العمرية. زر «احجز حصة تجريبية مجانية» بلون كحلي غامق مميز بإطار ذهبي عشان يبرز عن باقي الأزرار، وجنبه زر «تواصل مباشرة مع الإدارة واتساب». هدفها تقنع الزائر يحجز حصة تجريبية مجانية."],
  ["الحصة التجريبية المجانية","نموذج الطالب الجديد: الاسم والعمر والبلد والإيميل والواتساب واختيار معلم أو معلمة وملحوظة ولي الأمر عن مستوى الطالب وشخصيته. الطلب بيوصلك في الإدارة في «طلاب جدد»."],
  ["اشترك وادفع","الباقات: Starter ‏8 حصص بـ10$، Foundation ‏12 بـ15$ (الأكثر شيوعًا)، Tajweed & Fluency ‏12 بـ15$، Memorization & Revision ‏16 بـ20$، كل حصة 30 دقيقة فردية. الطالب يملأ النموذج (فيه كوبون خصم وإحالة صديق) ثم يدفع من رابط PayPal أو تحويل بنكي ويرسل الإيصال واتساب."],
@@ -2013,7 +2013,7 @@ function wireAdmin(users=[]){
       [nameLabel,d.name||""],[ar?"اسم المستخدم":"Username",d.username||""],[ar?"الرقم السري":"Password",pw],
       [ar?"الإيميل":"Email",d.email||(ar?"غير مسجل":"Not registered")],
       [ar?"الواتس":"WhatsApp",d.phone||(ar?"غير مسجل":"Not registered")],
-      [ar?"رابط الأكاديمية":"Academy link","https://turjuman-academy.pages.dev/"]]);
+      [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"]]);
     try{ await navigator.clipboard.writeText(text); }
     catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
     const old=b.textContent; b.textContent=ar?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{if(b.isConnected)b.textContent=old;},2000); });
@@ -2438,7 +2438,7 @@ function wireAdmin(users=[]){
         [ar?"اسم المستخدم للدخول (أو إيميلك)":"Login username (or your email)",payload.username],
         [ar?"الرقم السري":"Password",payload.password],
         ...(payload.role==="teacher"?[[ar?"الإيميل":"Email",payload.email||""],[ar?"الواتس":"WhatsApp",payload.phone||""]]:[]),
-        [ar?"رابط الأكاديمية":"Academy link","https://turjuman-academy.pages.dev/"]]);
+        [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"]]);
       card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب، وزر «نسخ بيانات» جنب المعلم في «المعلمون والطلاب». الرقم السري اتحفظ في بيانات التسجيل عند الإدارة، وزر «نسخ بيانات» جنب المعلم هينسخه ويظهره في أي وقت.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher”, and the “Copy data” button beside the teacher copies and shows the password any time."}</span>`:""}<br>
       <span class="row"><button type="button" class="btn small gold" id="copyCard">📋 ${ar?"نسخ بيانات":"Copy data"}</button>${payload.role==="teacher"&&payload.email?`<a class="btn small outline" href="mailto:${esc(payload.email)}?subject=${encodeURIComponent(ar?"بيانات حسابك في أكاديمية رتل القرآن":"Your Rattil Quran Academy account")}&body=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم إيميل":"Send data to teacher by email"}</a>`:""}${payload.role==="teacher"&&payload.phone?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${String(payload.phone).replace(/[^0-9]/g,"")}?text=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم واتس":"Send data to teacher on WhatsApp"}</a>`:""}<button type="button" class="btn small" id="closeLoginCard">${ar?"تم — إغلاق":"Done — close"}</button></span></div>`;
       card.scrollIntoView({behavior:"smooth",block:"center"});
@@ -2500,7 +2500,7 @@ function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
   ];
   const loginRows=[
     ...(cred.username?[[ar?"يوزر المعلم":"Teacher username",cred.username]]:[]),
-    [ar?"رابط الأكاديمية":"Academy link","https://turjuman-academy.pages.dev/"],
+    [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"],
   ];
   const rows=[...baseRows,...loginRows];
   /* v77 (Abu Aisha, 2026-12-28 17:41): the data that actually reaches
@@ -2564,7 +2564,7 @@ function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTi
 لو تغيّرت الأوقات المناسبة لك، رد على هذه الرسالة أو كلّمنا واتساب وسنعدّلها لك.
 
 أكاديمية رتل القرآن — تعليم القرآن لغير الناطقين بالعربية
-https://turjuman-academy.pages.dev/`};
+https://rattilquranacademy.pages.dev/`};
   return {subject:"Your free trial class is booked — Rattil Quran Academy",text:
 `Assalamu alaikum ${r.name||""},
 
@@ -2575,7 +2575,7 @@ This message confirms we received your booking; your exact class date and time a
 If your preferred times change, just reply to this message or contact us on WhatsApp and we will adjust them for you.
 
 Rattil Quran Academy — Qur'an classes for non-Arabic speakers
-https://turjuman-academy.pages.dev/`}; }
+https://rattilquranacademy.pages.dev/`}; }
 function assignmentConfirmMsg(r,when,username,password,room,teacherName,contactMethod){ const mt=trialMeta(r);
   if(mt.siteLang==="ar") return {subject:"تم تأكيد موعد حصتك التجريبية — أكاديمية رتل القرآن",text:
 `السلام عليكم ورحمة الله وبركاته ${r.name||""}،
