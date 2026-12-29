@@ -2906,3 +2906,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   renderAdhkar(false);
   adhkarTimer=setInterval(()=>{ adhkarIdx=(adhkarIdx+1)%ADHKAR.length; renderAdhkar(true); },4000);
 });
+
+/* v106: keep the press colour visible for a moment on quick taps */
+(function(){const off=b=>setTimeout(()=>b.classList.remove("pressed"),300);
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-home-nav]"); if(!b) return; b.classList.add("pressed");
+  const end=()=>{off(b);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end);};
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);});})();
