@@ -11,6 +11,7 @@ const authStorage={getItem:k=>{let v=localStorage.getItem(k)??sessionStorage.get
    return v;},
  setItem:(k,v)=>{localStorage.setItem(k,v);sessionStorage.removeItem(k);},
  removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
+const VIEW_AS = new URLSearchParams(location.search).get("viewAs");
 const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:authStorage,storageKey:"turjuman-auth-token"}});
 let lang = localStorage.getItem("turjuman-lang")||"en"; if(!["ar","en"].includes(lang)) lang="en";
 let me = null; // {id, username, role, full_name}
@@ -265,7 +266,7 @@ function demoSeed(){
   };
 }
 const demoDb=()=>{ try{return JSON.parse(localStorage.getItem(DEMO_KEY))||demoSeed()}catch{return demoSeed()} };
-const demoSave=d=>localStorage.setItem(DEMO_KEY,JSON.stringify(d));
+const demoSave=d=>VIEW_AS?null:localStorage.setItem(DEMO_KEY,JSON.stringify(d));
 
 /* ---------- data layer ---------- */
 async function login(username,password){
@@ -346,7 +347,7 @@ async function restoreSession(){
      out after every reload. Defer adoption to a fresh task, outside the lock. */
   sb.auth.onAuthStateChange((event,session)=>{
     if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); dropPhotoCache(); return; }
-    if(session&&!me) setTimeout(async()=>{
+    if(session&&!me&&!VIEW_AS) setTimeout(async()=>{
       if(!me&&await adoptSession(session)){ showApp(); renderPortal(); }
     },0);
   });
@@ -720,7 +721,7 @@ function showPublic(){ $("#publicView").classList.remove("hidden"); $("#appView"
 function showApp(){ $("#publicView").classList.add("hidden"); $("#appView").classList.remove("hidden");
   $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden");
   $("#roleLabel").textContent=t().roles[me.role]; $("#welcomeTitle").textContent=`${t().welcome}, ${me.full_name}`;
-  $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); showPhoto(); }
+  $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); if(!VIEW_AS) showPhoto(); }
 $("#logoutBtn").onclick=logout;
 /* One sign-in for everyone (Abu Aisha, 2026-12-28): a single form —
    username + password — and each person is routed automatically to
@@ -759,7 +760,7 @@ async function showPeople(){ const box=$("#menuPeople"); box.innerHTML=""; if(!m
   const id=me.id, ar=lang==="ar";
   const groups=me.role==="admin"?["teacher","student"]:me.role==="teacher"?["student"]:["teacher"];
   let people=[];
-  if(DEMO) people=demoDb().users; else { const {data}=await sb.from("profiles").select("id,full_name,role,active").in("role",groups).order("full_name"); people=data||[]; }
+  if(DEMO) people=demoDb().users; else { const {data}=await sb.from("profiles").select(me.role==="admin"?"id,full_name,username,role,active,phone,email,created_at":"id,full_name,role,active").in("role",groups).order("full_name"); people=data||[]; }
   people=people.filter(p=>groups.includes(p.role)&&p.id!==id&&p.active!==false);
   if(DEMO&&me.role!=="admin"){ const st=demoDb().students;
     people=people.filter(p=>st.some(s=>me.role==="teacher"?s.teacher_id===id&&s.profile_id===p.id:s.teacher_id===p.id&&(s.profile_id===id||s.parent_id===id))); }
@@ -769,7 +770,48 @@ async function showPeople(){ const box=$("#menuPeople"); box.innerHTML=""; if(!m
     (data||[]).forEach((d,i)=>{ if(d.signedUrl&&!d.error) urls[people[i].id]=d.signedUrl; }); }
   if(!me||me.id!==id) return;
   const title={teacher:me.role==="admin"?(ar?"المعلمون":"Teachers"):(ar?"المعلم":"Your teacher"),student:me.role==="admin"?(ar?"الطلاب":"Students"):(ar?"طلابك":"Your students")};
-  box.innerHTML=groups.map(g=>{ const l=people.filter(p=>p.role===g); return l.length?`<h4>${title[g]}</h4>`+l.map(p=>`<div class="person"><span class="person-pic">${urls[p.id]?`<img src="${esc(urls[p.id])}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span><span dir="auto">${esc(p.full_name)}</span></div>`).join(""):""; }).join(""); }
+  const tag=me.role==="admin"?"button":"div";
+  box.innerHTML=groups.map(g=>{ const l=people.filter(p=>p.role===g); return l.length?`<h4>${title[g]}</h4>`+l.map(p=>`<${tag} class="person"${tag==="button"?` type="button" data-person="${esc(p.id)}"`:""}><span class="person-pic">${urls[p.id]?`<img src="${esc(urls[p.id])}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span><span dir="auto">${esc(p.full_name)}</span>${tag==="button"?`<span class="person-go" aria-hidden="true">${ar?"‹":"›"}</span>`:""}</${tag}>`).join(""):""; }).join("");
+  box.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>openPerson(people.find(p=>String(p.id)===b.dataset.person),urls[b.dataset.person])); }
+/* a person's page, admin only: WhatsApp and email on top, then that person's own portal as they see it,
+   loaded read-only (see enterViewAs). Teachers and students never get this page. */
+async function openPerson(p,pic){ if(!me||me.role!=="admin"||!p) return;
+  const ar=lang==="ar"; let st=null, rec=null;
+  if(DEMO){ st=demoDb().students.find(x=>x.profile_id===p.id)||null; }
+  else{ const q=async r=>{ try{ return (await r).data; }catch(_){ return null; } };
+    st=(await q(sb.from("students").select("contact_phone,contact_email,country").eq("profile_id",p.id).limit(1)))?.[0]||null;
+    if(p.username) rec=(await q(sb.from("account_records").select("phone").eq("username",p.username).order("created_at",{ascending:false}).limit(1)))?.[0]||null; }
+  const phone=String(p.phone||rec?.phone||st?.contact_phone||"").trim(), email=String(p.email||st?.contact_email||"").trim();
+  const wa=studentWaDigits({contact_phone:phone,country:st?.country});
+  const waIcon=document.querySelector('a.ce[aria-label="WhatsApp"] svg')?.outerHTML.replace(/wag/g,"wag-pp")||"";
+  const mailIcon=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1A73E8"/><rect x="10" y="14" width="28" height="20" rx="3" fill="#fff"/><path d="M11 16l13 10 13-10" fill="none" stroke="#1A73E8" stroke-width="2.6"/></svg>`;
+  const btn=(href,icon,label)=>href?`<a class="pp-btn" href="${esc(href)}"${href.startsWith("https")?' target="_blank" rel="noopener"':""}>${icon}<span>${label}</span></a>`:`<span class="pp-btn pp-off">${icon}<span>${label}</span></span>`;
+  let d=$("#personPage"); if(!d){ d=document.createElement("dialog"); d.id="personPage"; d.className="person-page"; document.body.appendChild(d); }
+  d.dir=ar?"rtl":"ltr";
+  d.innerHTML=`<div class="pp-head"><div class="pp-top"><button type="button" class="pp-back">${ar?"→ رجوع":"← Back"}</button><strong dir="auto">${esc(p.full_name)}</strong><span class="pp-pic">${pic?`<img src="${esc(pic)}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span></div>
+  <div class="pp-actions">${btn(wa?"https://wa.me/"+wa:"",waIcon,ar?"واتساب":"WhatsApp")}${btn(email?"mailto:"+email:"",mailIcon,ar?"إيميل":"Email")}</div></div>
+  <p class="pp-note">${ar?(p.role==="teacher"?"صفحة المعلم كما يراها · للعرض فقط":"صفحة الطالب كما يراها · للعرض فقط"):"Their own page as they see it. View only."}</p>
+  <iframe class="pp-view" title="${esc(p.full_name)}" src="${esc(location.pathname+"?viewAs="+encodeURIComponent(p.id))}"></iframe>`;
+  d.querySelector(".pp-back").onclick=()=>{ d.close(); d.innerHTML=""; };
+  if(!d.open) d.showModal(); }
+/* Inside that frame: the person's portal, read with the admin's session, with every write switched off. */
+function makeReadOnly(){
+  const msg=()=>lang==="ar"?"للعرض فقط":"View only";
+  const dead=()=>{ const x=new Proxy(function(){},{get:(_,k)=>k==="then"?(ok,no)=>Promise.resolve({data:null,error:{message:msg()}}).then(ok,no):()=>x}); return x; };
+  if(!DEMO){
+    const from=sb.from.bind(sb); sb.from=tb=>{ const q=from(tb); q.insert=q.update=q.upsert=q.delete=dead; return q; };
+    sb.rpc=dead; Object.defineProperty(sb,"functions",{configurable:true,value:{invoke:dead}});
+    const store=sb.storage, bucket=store.from.bind(store);
+    Object.defineProperty(sb,"storage",{configurable:true,value:{from:n=>{ const x=bucket(n); x.upload=x.update=x.remove=x.move=x.copy=x.createSignedUploadUrl=x.uploadToSignedUrl=dead; return x; }}});
+    sb.auth.signOut=async()=>({error:null}); }
+  const stop=e=>{ e.preventDefault(); e.stopImmediatePropagation(); };
+  document.addEventListener("submit",stop,true);
+  document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="mailto:"],[data-delete-own-student],[data-delete-student],[data-delete-lesson],[data-delete-report]')) stop(e); },true); }
+async function enterViewAs(){
+  let p=null;
+  if(me&&me.role==="admin") p=DEMO?demoDb().users.find(u=>u.id===VIEW_AS):(await sb.from("profiles").select("*").eq("id",VIEW_AS).maybeSingle()).data;
+  if(!p||(p.role!=="teacher"&&p.role!=="student")){ me=null; document.body.textContent=lang==="ar"?"تعذّر فتح الصفحة":"Could not open this page"; return; }
+  makeReadOnly(); me=p; document.body.classList.add("view-as"); showApp(); renderPortal(); }
 function setPhoto(url){ const img=$("#menuPhoto"), ar=lang==="ar";
   img.hidden=!url; if(!url) img.removeAttribute("src"); else if(img.getAttribute("src")!==url) img.src=url;
   $("#menuPhotoBtn").hidden=!me;
@@ -2782,12 +2824,12 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
      must never stop session restore — that previously left a signed-in
      admin looking signed out after every reload. */
   try{ applyLang(); }catch(_){}
-  try{ showPhoto(); }catch(_){}
+  try{ if(!VIEW_AS) showPhoto(); }catch(_){}
   /* Restore the session before loading settings: a settings query first
      races Supabase auth initialization and can make getSession() miss
      the stored session, showing the public page as if signed out. */
   try{ await restoreSession(); }catch(_){}
-  try{ if(me){ showApp(); renderPortal(); } else showPublic(); }catch(_){}
+  try{ if(VIEW_AS) await enterViewAs(); else if(me){ showApp(); renderPortal(); } else showPublic(); }catch(_){ if(VIEW_AS) document.body.textContent=""; }
   try{ loadSettings(); }catch(_){}
 })();
 
