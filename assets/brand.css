@@ -213,3 +213,9 @@ dialog.side-menu[dir=rtl][open]{animation-name:side-in-rtl}
 .copy-btn{flex:none;min-width:52px;font:inherit;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #5E1A2C;background:none;color:#5E1A2C;cursor:pointer}
 .copy-btn.done{background:#5E1A2C;color:#F8F3E8}
 @media (max-width:420px){.plan-card.selected{padding-inline:14px}}
+dialog.side-menu[open]{overflow-y:auto}
+.side-people{width:100%;text-align:start}
+.side-people h4{margin:12px 0 6px;font-size:13px;color:#5E1A2C;border-top:1px solid #e6dccb;padding-top:12px}
+.side-people .person{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;line-height:1.3}
+.person-pic{flex:none;width:36px;height:36px;border-radius:50%;background:#5E1A2C;color:#F8F3E8;display:grid;place-items:center;overflow:hidden}
+.person-pic img{width:100%;height:100%;object-fit:cover}
