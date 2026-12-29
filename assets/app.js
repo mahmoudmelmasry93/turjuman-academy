@@ -169,7 +169,7 @@ const CURRICULUM_LIBRARY={
 
 /* Defined before any use: typeof on a later const throws (TDZ) and
    previously crashed page init before session restore could run. */
-const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/ages.webp","الفئات العمرية","Age groups","ages"],["assets/teachers.webp","معلمونا","Our teachers","teachers"],["assets/why2.webp","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/login.webp","تسجيل الدخول","Sign in","login"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/reviews2.webp","تقييم الطلاب","Student reviews","testimonials"]];
+const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/why2.webp","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/login.webp","تسجيل الدخول","Sign in","login"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/reviews2.webp","تقييم الطلاب","Student reviews","testimonials"]];
 const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","المعلمون والطلاب":"Teachers & students","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية ترجمان القرآن":"Turjuman Al-Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
@@ -2886,7 +2886,12 @@ document.addEventListener("DOMContentLoaded",()=>{
   /* v111: the header logo takes you back to the site's home, from any page */
   document.querySelector(".topbar .brand").addEventListener("click",e=>{ e.preventDefault(); showPublic();
     if(current||location.hash) goHome(); window.scrollTo(0,0); });
-  g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(b) open("#"+b.dataset.homeNav); });
+  /* v113: a touched button comes alive, then its page opens */
+  let waiting=false;
+  g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(!b||waiting) return;
+    if(!b.classList.contains("alive")) b.classList.add("alive");
+    waiting=true; const calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(()=>{ waiting=false; open("#"+b.dataset.homeNav); },calm?0:620); });
   document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return;
     const hash=a.getAttribute("href"); if(hash.length<2) return;
     if(panelOf(hash)){ e.preventDefault(); open(hash); return; }
@@ -2937,3 +2942,8 @@ document.addEventListener("DOMContentLoaded",()=>{
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-home-nav]"); if(!b) return; b.classList.add("pressed");
   const end=()=>{off(b);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end);};
   document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);});})();
+
+/* v113: tiles and contact icons move when touched */
+document.addEventListener("pointerdown",e=>{ const b=e.target.closest&&e.target.closest("[data-home-nav],.ce"); if(!b) return;
+  b.classList.remove("alive"); void b.offsetWidth; b.classList.add("alive");
+  clearTimeout(b._alive); b._alive=setTimeout(()=>b.classList.remove("alive"),900); });
