@@ -36,7 +36,7 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",trialEmailSent:"A booking confirmation email was sent to your inbox. Your exact class time and class link will arrive by email once your teacher is assigned.",trialEmailFailed:"Your booking was saved, but the confirmation email could not be sent automatically — we will still contact you on WhatsApp/email.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan to see the bank transfer details, and fill in your details. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payLater:"We will send you the payment details on WhatsApp.",planBtn:"Subscribe",planTrialBtn:"Book your free trial",planPayTitle:"Payment details",planWa:"Send on WhatsApp",planForm:"Fill in your details",bankTitle:"Bank transfer (IBAN)",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAttach:"Required attachments",tFileCerts:"Photos of certificates and ijazahs",tFileCv:"CV",tFileAudio:"Short recitation recording (1-2 minutes)",tFileHint:"Up to 10 MB per file.",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan to see the bank transfer details, and fill in your details. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",fReceipt:"Transfer receipt: photo or PDF (optional)",payNow:"Pay now",payBank:"Or pay by bank transfer:",payLater:"We will send you the payment details on WhatsApp.",planBtn:"Subscribe",planTrialBtn:"Book your free trial",planPayTitle:"Payment details",planWa:"Send on WhatsApp",planForm:"Fill in your details",bankTitle:"Bank transfer (IBAN)",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Interactive whiteboard",materials:"Educational materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
@@ -44,31 +44,31 @@ loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",ac
 startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
 lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Create link — Google Meet",startZoom:"Create link — Zoom",joinLesson:"Join lesson",joinMeet:"Join Google Meet",joinZoom:"Join Zoom",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"Waiting for the class link by email — when your teacher adds it, the join button for your chosen method will appear here.",meetStep:"1) Tap \u201cCreate link\u201d, create the meeting and copy its link. 2) Paste it here and save it. 3) Send it to the student by email or WhatsApp — your choice.",pasteMeet:"Paste meeting link",sendToStudent:"Send the link to the student",sendToStudentEmail:"Send to the student by email",sendToStudentWhatsapp:"Send to the student on WhatsApp",saveLink:"Save the class link",pasteFirst:"Paste the class link first",noStudentEmail:"No email registered for this student",noStudentWhatsapp:"No WhatsApp number registered for this student",linkSaved:"Link saved ✓ Now send it to the student by email or WhatsApp:",meetInvalid:"Please paste a valid link for the student's chosen method.",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",break:"On break",ended:"Ended",cancelled:"Cancelled",breakBtn:"☕ Break — pause audio & video",resumeBtn:"▶ Resume lesson",lessonBreak:"Lesson on break — teacher will resume in a few minutes",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Add educational materials",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF, image or video, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source",objective:"Objective",lessonSteps:"Lesson steps",examples:"Examples",assignHomework:"Assign as homework",addToCurriculum:"Add to curriculum"},
 ar:{brand:"أكاديمية رتل القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"تسجيل الدخول",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
-eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
-heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
-bookTrial:"احجز حصة تجريبية مجانية",waAdmin:"تواصل مباشرة مع الإدارة واتساب",benefitsTitle:"كل ما تحتاجه لتعلّم القرآن",benefitsSub:"حصص فردية مباشرة، وطريق واضح من أول حرف إلى التلاوة بثقة، ومتابعة للأسرة كلها.",ben1t:"دروس فردية مباشرة",ben1d:"معلم خاص في أوقات تناسب توقيتك — لا فيديوهات مسجلة، تفاعل حقيقي في كل حصة.",ben2t:"من الصفر، لكل الأعمار",ben2d:"قاعدة نورانية للأطفال والمبتدئين تمامًا، بدروس لطيفة مصممة لكل فئة عمرية.",ben3t:"حفظ يثبت ولا يُنسى",ben3d:"خطة حفظ ثابتة مع مراجعة منظمة واختبارات وتقارير تقدم تقدر تتابعها.",stepsTitle:"ابدأ في ثلاث خطوات بسيطة",stepsSub:"حصتك الأولى مجانية — شوف جودة التدريس بنفسك قبل الاشتراك.",step1t:"احجز حصتك التجريبية",step1d:"املأ الفورم القصير واختر موعد الحصة ووسيلة التواصل.",step2t:"قابل معلمك",step2d:"نسند لك المعلم المناسب لمستواك ونحدد حصتك المجانية ٣٠ دقيقة.",step3t:"تعلّم وتقدّم",step3d:"اختر باقتك وتابع الحضور والاختبارات والتقدم في بوابتك.",archText:"اقرأ · افهم · احفظ",whyTitle:"لماذا رتل؟",vision:"رؤية الأكاديمية",visionTitle:"رؤية أكاديمية رتل القرآن",visionText:"رؤيتنا أن يصل نور القرآن الكريم إلى كل بيت مسلم في العالم، وأن يقرأ كل طالب — صغيرًا كان أو كبيرًا، وأينما كان — كتاب الله قراءة صحيحة مجوّدة، ويفهم معانيه، ويحفظه بثبات، على يد معلمين متقنين وبمنهج واضح خطوة بخطوة.",missionTitle:"رسالتنا",missionText:"تعليم القرآن الكريم لغير الناطقين بالعربية أون لاين، بحصص فردية مباشرة، ومنهج متدرج من القاعدة النورانية إلى التلاوة والتجويد والحفظ والإجازة، مع متابعة مستمرة للطالب وإشراك ولي الأمر في كل خطوة من التقدم.",valuesTitle:"قيمنا",valuesList:[["الإتقان","قراءة صحيحة من أول حرف."],["الصبر والرفق","كل طالب يتعلم بسرعته دون ضغط."],["الصدق والأمانة","تقارير تقدم حقيقية وواضحة."],["الاستمرارية","مراجعة منظمة حتى يثبت الحفظ."]],
+eyebrow:"دروس فردية عبر الإنترنت · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
+heroLead:"حصص مباشرة عبر الإنترنت مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
+bookTrial:"احجز حصة تجريبية مجانية",waAdmin:"تواصل مباشرة مع الإدارة واتساب",benefitsTitle:"كل ما تحتاجه لتعلّم القرآن",benefitsSub:"حصص فردية مباشرة، وطريق واضح من أول حرف إلى التلاوة بثقة، ومتابعة للأسرة كلها.",ben1t:"دروس فردية مباشرة",ben1d:"معلم خاص في أوقات تناسب توقيتك — لا فيديوهات مسجلة، تفاعل حقيقي في كل حصة.",ben2t:"من الصفر، لكل الأعمار",ben2d:"قاعدة نورانية للأطفال والمبتدئين تمامًا، بدروس لطيفة مصممة لكل فئة عمرية.",ben3t:"حفظ يثبت ولا يُنسى",ben3d:"خطة حفظ ثابتة مع مراجعة منظمة واختبارات وتقارير تقدم تقدر تتابعها.",stepsTitle:"ابدأ في ثلاث خطوات بسيطة",stepsSub:"حصتك الأولى مجانية — اطّلع على جودة التدريس بنفسك قبل الاشتراك.",step1t:"احجز حصتك التجريبية",step1d:"املأ النموذج القصير واختر موعد الحصة ووسيلة التواصل.",step2t:"قابل معلمك",step2d:"نسند لك المعلم المناسب لمستواك ونحدد حصتك المجانية ٣٠ دقيقة.",step3t:"تعلّم وتقدّم",step3d:"اختر باقتك وتابع الحضور والاختبارات والتقدم في بوابتك.",archText:"اقرأ · افهم · احفظ",whyTitle:"لماذا رتل؟",vision:"رؤية الأكاديمية",visionTitle:"رؤية أكاديمية رتل القرآن",visionText:"رؤيتنا أن يصل نور القرآن الكريم إلى كل بيت مسلم في العالم، وأن يقرأ كل طالب — صغيرًا كان أو كبيرًا، وأينما كان — كتاب الله قراءة صحيحة مجوّدة، ويفهم معانيه، ويحفظه بثبات، على يد معلمين متقنين وبمنهج واضح خطوة بخطوة.",missionTitle:"رسالتنا",missionText:"تعليم القرآن الكريم لغير الناطقين بالعربية عبر الإنترنت، بحصص فردية مباشرة، ومنهج متدرج من القاعدة النورانية إلى التلاوة والتجويد والحفظ والإجازة، مع متابعة مستمرة للطالب وإشراك ولي الأمر في كل خطوة من التقدم.",valuesTitle:"قيمنا",valuesList:[["الإتقان","قراءة صحيحة من أول حرف."],["الصبر والرفق","كل طالب يتعلم بسرعته دون ضغط."],["الصدق والأمانة","تقارير تقدم حقيقية وواضحة."],["الاستمرارية","مراجعة منظمة حتى يثبت الحفظ."]],
 coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
 agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
-loginLead:"دخول واحد للجميع: اكتب اسم المستخدم والرقم السري وستدخل تلقائيًا إلى قسمك، سواء كنت صاحب الموقع أو معلمًا أو طالبًا أو ولي أمر.",loginHint:"اكتب اسم المستخدم أو الإيميل وستدخل تلقائيًا إلى قسمك.",
-trialTitle:"احجز حصتك التجريبية المجانية",fResidence:"بلد الإقامة",fOrigin:"بلد الأصل (اختياري)",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"موعد الحصة (اليوم والساعة)",fTrialTopic:"عاوز الحصة التجريبية في إيه؟",fNotes:"ملاحظات (اختياري)",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",fStudyLang:"تفضّل الدراسة",studyAr:"عربي",studyEn:"إنجليزي",fContactMethod:"وسيلة التواصل في الحصة (اختر واحدة)",fContactChoose:"اختر Google Meet أو Zoom (إجباري)",contactChooseRequired:"من فضلك اختر وسيلة التواصل في الحصة: Google Meet أو Zoom. الاختيار إجباري ومينفعش تتخطاه.",contactEmailNote:"اخترت {method}. سيتم إرسال رابط الحصة على الإيميل.",
+loginLead:"دخول واحد للجميع: اكتب اسم المستخدم والرقم السري وستدخل تلقائيًا إلى قسمك، سواء كنت صاحب الموقع أو معلمًا أو طالبًا أو ولي أمر.",loginHint:"اكتب اسم المستخدم أو البريد الإلكتروني وستدخل تلقائيًا إلى قسمك.",
+trialTitle:"احجز حصتك التجريبية المجانية",fResidence:"بلد الإقامة",fOrigin:"بلد الأصل (اختياري)",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"موعد الحصة (اليوم والساعة)",fTrialTopic:"ماذا تريد أن تتعلم في الحصة التجريبية؟",fNotes:"ملاحظات (اختياري)",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملاحظة ولي الأمر عن الطالب (مستواه وشخصيته وأي أمر نهتم به — مثلًا: كسول، خجول، كثير الحركة، ضعيف الذاكرة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",fStudyLang:"تفضّل الدراسة",studyAr:"عربي",studyEn:"إنجليزي",fContactMethod:"وسيلة التواصل في الحصة (اختر واحدة)",fContactChoose:"اختر Google Meet أو Zoom (إجباري)",contactChooseRequired:"من فضلك اختر وسيلة التواصل في الحصة: Google Meet أو Zoom. الاختيار إجباري ومينفعش تتخطاه.",contactEmailNote:"اخترت {method}. سيتم إرسال رابط الحصة على البريد الإلكتروني.",
 sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"للتواصل والدعم",email:"البريد",
-loginTitle:"تسجيل الدخول",addMaterial:"إضافة مواد تعليمية",trialClassStudents:"طلاب الحصص التجريبية",currentStudents:"الطلاب الحاليين",createLink:"إنشاء رابط",contactAdmin:"تواصل مع الإدارة",deleteBtn:"حذف",chooseStudent:"اختر الطالب",materialStudent:"الطالب",materialKind:"نوع المادة",matBook:"كتاب (PDF)",matVideoFile:"فيديو (ملف أو رابط يوتيوب)",uploadMaterial:"رفع المادة",materialFileHint:"كتاب PDF أو صورة أو ملف فيديو — بحد أقصى 20MB",noTrialStudents:"لا طلاب حصص تجريبية بعد.",noCurrentStudents:"لا طلاب حاليين بعد.",myMaterials:"المواد التعليمية",boardStudent:"طالب السبورة",contactAdminHint:"تواصل مع إدارة الأكاديمية واتساب أو إيميل.",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. احجز حصتك التجريبية ونحن نسند لك المعلم المناسب.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ الفورم، نتواصل معك واتساب أو إيميل، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"مين هيدرّس لي الحصة التجريبية؟",faq2a:"نسند لك معلمًا أو معلمة مؤهلًا يناسب الطالب، ونبلغك باسم المعلم في رسالة التأكيد.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية بتحويل بنكي. اختر باقة لترى بيانات الحساب، ثم ابعت الإيصال واتساب وتتفعل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب موعد الحصة المناسب لك في الفورم.",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"الرقم السري",cancel:"إلغاء",backHome:"عودة للموقع",
-readerTitle:"اقرأ واستمع وكرر — قارئ القرآن",readerLead:"نص قرآني واضح للمبتدئين. استمع وكرر كل آية، وتعلّم قراءة الحروف العربية بنفسك خطوة بخطوة.",surahLabel:"السورة",toggleTrans:"إظهار / إخفاء الترجمة",toggleTranslit:"إظهار / إخفاء النطق",speedLabel:"السرعة",slowSpeed:"بطيئة 0.6x",normalSpeed:"عادية",repeatLabel:"تكرار الآية",readerCard1t:"١ · الحروف والمخارج",readerCard1d:"الحروف العربية وأشكالها ومخارجها، مع صوت واضح لكل حرف وحركة.",readerCard2t:"٢ · أساسيات التجويد",readerCard2d:"أحكام عملية بأمثلة مصورة: المد والغنة والإظهار والإدغام — خطوة بخطوة.",readerCard3t:"٣ · الحفظ والمراجعة",readerCard3d:"كرر أي آية مرات كثيرة، وتابع تقدمك، وراجع مع معلمك في حصص مباشرة على Zoom أو Google Meet.",quickPractice:"تدريب سريع",whichLetter:"ما هذا الحرف؟",loadingVerses:"جارٍ تحميل الآيات…",loadVersesError:"تعذّر تحميل الآيات. تحقق من الاتصال وحاول مرة أخرى.",listenRepeat:"▶ استمع وكرر",memorizedLabel:"✓ محفوظة",markMemorized:"علّمها محفوظة",versesWord:"آية",surahWord:"سورة",pressPlay:"اضغط زر التشغيل في مشغل الصوت أسفل الآيات",footerText:"دروس قرآن أون لاين للأعاجم",
+loginTitle:"تسجيل الدخول",addMaterial:"إضافة مواد تعليمية",trialClassStudents:"طلاب الحصص التجريبية",currentStudents:"الطلاب الحاليين",createLink:"إنشاء رابط",contactAdmin:"تواصل مع الإدارة",deleteBtn:"حذف",chooseStudent:"اختر الطالب",materialStudent:"الطالب",materialKind:"نوع المادة",matBook:"كتاب (PDF)",matVideoFile:"فيديو (ملف أو رابط يوتيوب)",uploadMaterial:"رفع المادة",materialFileHint:"كتاب PDF أو صورة أو ملف فيديو — بحد أقصى 20MB",noTrialStudents:"لا طلاب حصص تجريبية بعد.",noCurrentStudents:"لا طلاب حاليين بعد.",myMaterials:"المواد التعليمية",boardStudent:"طالب السبورة",contactAdminHint:"تواصل مع إدارة الأكاديمية عبر واتساب أو البريد الإلكتروني.",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. احجز حصتك التجريبية ونحن نسند لك المعلم المناسب.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ النموذج، نتواصل معك عبر واتساب أو البريد الإلكتروني، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"من سيُدرّسني الحصة التجريبية؟",faq2a:"نسند لك معلمًا أو معلمة مؤهلًا يناسب الطالب، ونبلغك باسم المعلم في رسالة التأكيد.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية بتحويل بنكي. اختر باقة لترى بيانات الحساب، ثم أرسل الإيصال عبر واتساب لتُفعَّل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب موعد الحصة المناسب لك في النموذج.",joinEarly:"يمكن للمعلم الدخول قبل الطالب بخمس دقائق، وتبدأ الحصة في موعدها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"الرقم السري",cancel:"إلغاء",backHome:"عودة للموقع",
+readerTitle:"اقرأ واستمع وكرر — قارئ القرآن",readerLead:"نص قرآني واضح للمبتدئين. استمع وكرر كل آية، وتعلّم قراءة الحروف العربية بنفسك خطوة بخطوة.",surahLabel:"السورة",toggleTrans:"إظهار / إخفاء الترجمة",toggleTranslit:"إظهار / إخفاء النطق",speedLabel:"السرعة",slowSpeed:"بطيئة 0.6x",normalSpeed:"عادية",repeatLabel:"تكرار الآية",readerCard1t:"١ · الحروف والمخارج",readerCard1d:"الحروف العربية وأشكالها ومخارجها، مع صوت واضح لكل حرف وحركة.",readerCard2t:"٢ · أساسيات التجويد",readerCard2d:"أحكام عملية بأمثلة مصورة: المد والغنة والإظهار والإدغام — خطوة بخطوة.",readerCard3t:"٣ · الحفظ والمراجعة",readerCard3d:"كرر أي آية مرات كثيرة، وتابع تقدمك، وراجع مع معلمك في حصص مباشرة على Zoom أو Google Meet.",quickPractice:"تدريب سريع",whichLetter:"ما هذا الحرف؟",loadingVerses:"جارٍ تحميل الآيات…",loadVersesError:"تعذّر تحميل الآيات. تحقق من الاتصال وحاول مرة أخرى.",listenRepeat:"▶ استمع وكرر",memorizedLabel:"✓ محفوظة",markMemorized:"علّمها محفوظة",versesWord:"آية",surahWord:"سورة",pressPlay:"اضغط زر التشغيل في مشغل الصوت أسفل الآيات",footerText:"دروس قرآن عبر الإنترنت للأعاجم",
 why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
 courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."],["أساسيات الإسلام","الصلاة والأذكار والآداب والسيرة للمسلمين الجدد والأطفال."],["اللغة العربية","تحدث واقرأ وافهم العربية خطوة بخطوة."]],
 ageList:[["4–6","الصغار: حروف وأصوات وقصار السور."],["7–9","أساسيات القراءة وأول الحفظ."],["10–12","قراءة بطلاقة وأساسيات تجويد وحفظ."],["13–17","المراهقون: تلاوة وحفظ وفهم."],["18+","الكبار والمسلمون الجدد من الصفر للإتقان."]],
 roles:{admin:"بوابة الإدارة",teacher:"بوابة المعلم",student:"بوابة الطالب",parent:"بوابة ولي الأمر"},
 welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في هذا المتصفح فقط. ضع مفاتيح Supabase في config.js للإطلاق الفعلي.",
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
-badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسل إيميل تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالإيميل بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال إيميل التأكيد تلقائيًا — سنتواصل معك على الواتساب/الإيميل.",
+badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسلت رسالة تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالبريد الإلكتروني بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال رسالة التأكيد تلقائيًا — سنتواصل معك على واتساب أو البريد الإلكتروني.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك لترى بيانات التحويل البنكي، واملأ بياناتك. أرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payLater:"سنرسل لك تفاصيل الدفع على واتساب.",planBtn:"اشترك",planTrialBtn:"احجز حصتك المجانية",planPayTitle:"تفاصيل الدفع",planWa:"أرسل على واتساب",planForm:"املأ بياناتك",bankTitle:"تحويل بنكي (IBAN)",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAttach:"المرفقات المطلوبة",tFileCerts:"صور الشهادات والإجازات",tFileCv:"السيرة الذاتية",tFileAudio:"تسجيل صوتي قصير من تلاوتك (دقيقة إلى دقيقتين)",tFileHint:"حتى 10 ميجابايت للملف الواحد.",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال التأكيد بالبريد",contactWa:"واتساب",contactMail:"البريد الإلكتروني",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك لترى بيانات التحويل البنكي، واملأ بياناتك. أرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",fReceipt:"صورة إيصال التحويل أو ملف PDF (اختياري)",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payLater:"سنرسل لك تفاصيل الدفع على واتساب.",planBtn:"اشترك",planTrialBtn:"احجز حصتك المجانية",planPayTitle:"تفاصيل الدفع",planWa:"أرسل على واتساب",planForm:"املأ بياناتك",bankTitle:"تحويل بنكي (IBAN)",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة التفاعلية",materials:"المواد التعليمية",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
 loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
 startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
-lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"إنشاء رابط — Google Meet",startZoom:"إنشاء رابط — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على الإيميل — لما المعلم يضيف الرابط هيظهر هنا زر دخول الوسيلة اللي اخترتها.",meetStep:"١) دوس «إنشاء رابط» واعمل الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) ابعته للطالب إيميل أو واتساب — اختيارك.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",sendToStudentEmail:"الإرسال للطالب على الميل",sendToStudentWhatsapp:"الإرسال للطالب على الواتس",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد إيميل مسجل لهذا الطالب",noStudentWhatsapp:"لا يوجد رقم واتساب مسجل لهذا الطالب",linkSaved:"اتحفظ الرابط ✓ ابعته دلوقتي للطالب إيميل أو واتساب:",meetInvalid:"الصق رابط صحيح لوسيلة التواصل اللي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ بريك — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — المعلم هيرجع يكمل بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"إضافة مواد تعليمية",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة أو فيديو، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"إنشاء رابط — Google Meet",startZoom:"إنشاء رابط — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على البريد الإلكتروني — عندما يضيف المعلم الرابط سيظهر هنا زر الدخول عبر الوسيلة التي اخترتها.",meetStep:"١) اضغط «إنشاء رابط» وأنشئ الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) أرسله إلى الطالب بالبريد الإلكتروني أو واتساب، حسب اختيارك.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",sendToStudentEmail:"الإرسال للطالب بالبريد الإلكتروني",sendToStudentWhatsapp:"الإرسال للطالب عبر واتساب",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد بريد إلكتروني مسجل لهذا الطالب",noStudentWhatsapp:"لا يوجد رقم واتساب مسجل لهذا الطالب",linkSaved:"تم حفظ الرابط ✓ أرسله الآن إلى الطالب بالبريد الإلكتروني أو واتساب:",meetInvalid:"الصق رابطًا صحيحًا لوسيلة التواصل التي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: ستبدأ حصتك قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ استراحة — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — سيعود المعلم لإكمالها بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"تمت الإضافة ✓",currentAgeGroup:"الفئة العمرية لهذا الطالب",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — تتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"إضافة مواد تعليمية",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة أو فيديو، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
 };
 T.fr={...T.en,brand:"Académie Rattil du Coran",courses:"Cours",ages:"Âges",portals:"Se connecter",trial:"Cours d'essai gratuit",contact:"Contact",login:"Se connecter",logout:"Se déconnecter",bookTrial:"Réserver un cours d'essai gratuit",teachersTitle:"Nos enseignants",faqTitle:"Questions fréquentes",subscribeTitle:"S'abonner et payer",contactTitle:"Contactez-nous"};
 T.de={...T.en,brand:"Rattil Koran Akademie",courses:"Kurse",ages:"Altersgruppen",portals:"Anmelden",trial:"Kostenlose Probestunde",contact:"Kontakt",login:"Anmelden",logout:"Abmelden",bookTrial:"Kostenlose Probestunde buchen",teachersTitle:"Unsere Lehrer",faqTitle:"Häufige Fragen",subscribeTitle:"Abonnieren und zahlen",contactTitle:"Kontakt"};
@@ -173,7 +173,7 @@ const CURRICULUM_LIBRARY={
 /* soft gold light line around each home card label */
 function cardLight(){ return '<svg class="light-line card-light" aria-hidden="true">'+["tail","mid","head"].map(n=>`<rect class="ll-${n}" width="100%" height="100%" rx="17" pathLength="100"/>`).join("")+'</svg>'; }
 const HOME_NAV=[["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/card-courses-3.webp","دوراتنا","Our courses","courses"],["assets/card-subscribe-3.webp","اشترك الآن","Subscribe now","subscribe"],["assets/card-vision-2.webp","رؤيتنا","Our vision","vision"],["assets/card-why-2.webp","لماذا رتل؟","Why Rattil?","why"]];
-const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","قاعدة بيانات المعلمين والطلاب":"Teachers & students database","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية رتل القرآن":"Rattil Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
+const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","قاعدة بيانات المعلمين والطلاب":"Teachers & students database","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","حساب المعلمين":"Teacher pay","الإحصائيات":"Statistics","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية رتل القرآن":"Rattil Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
   const map=lang==="en"?HARD_I18N:rev;
@@ -225,7 +225,7 @@ function fullPhone(form,name){
 }
 
 /* v115: every fixed string follows the chosen language (the public page only) */
-function arText(){ return {"Rattil Quran Academy": "أكاديمية رتل القرآن", "Teaching the Qur'an to Non-Arabic Speakers": "تعليم القرآن لغير الناطقين بالعربية", "Rattil Quran Academy logo": "شعار أكاديمية رتل القرآن", "Rattil Quran Academy — Online Qur'an Classes for Non-Arabic Speakers": "أكاديمية رتل القرآن — حصص قرآن أونلاين لغير الناطقين بالعربية", "Country code": "كود الدولة", "e.g. Monday 6pm your time": "مثال: الاثنين ٦ مساءً بتوقيتك", "Coupon code": "كود الخصم", "Placement test": "اختبار تحديد المستوى", "Can you read Arabic letters?": "هل تستطيع قراءة الحروف العربية؟", "No, I am a complete beginner": "لا، أنا مبتدئ تمامًا", "Yes, slowly with spelling": "نعم، ببطء وبالتهجي", "Yes, I read the Qur'an and want Tajweed / memorization": "نعم، أقرأ القرآن وأريد التجويد أو الحفظ", "Show my level": "اعرف مستواك", "Do I need to know Arabic before the free trial?": "هل يلزم أن أعرف العربية قبل الحصة التجريبية؟", "No. We start from the basics if you are a beginner, or tailor your plan if you already read and want to improve pronunciation and Tajweed.": "لا. نبدأ من الأساسيات إن كنت مبتدئًا، أو نضع لك خطة مناسبة إن كنت تقرأ وتريد تحسين النطق والتجويد.", "How do I see class times in my local time zone?": "كيف أعرف مواعيد الحصص بتوقيت بلدي؟", "Your dashboard and reminder messages automatically show times in your local time zone.": "لوحة حسابك ورسائل التذكير تعرض المواعيد بتوقيت بلدك تلقائيًا.", "What if I am late or need to reschedule?": "ماذا لو تأخرت أو احتجت لتغيير الموعد؟", "Let us know in advance through your account or WhatsApp so we can help reschedule based on our class policy.": "أبلغنا مسبقًا من حسابك أو عبر WhatsApp لنساعدك في تغيير الموعد حسب سياسة الحصص.", "How do I join a class? Do I need software?": "كيف أدخل الحصة؟ وهل أحتاج إلى برنامج؟", "Log in 3 minutes early and click Join Class — your class meets on the method you chose in the form — Google Meet or Zoom only — and the class link is sent to your email.": "سجّل الدخول قبل الموعد بثلاث دقائق واضغط على دخول الحصة. تُعقد الحصة على الوسيلة التي اخترتها في النموذج (Google Meet أو Zoom فقط)، ويصلك رابطها على الإيميل.", "What if my internet drops during class?": "ماذا لو انقطع الإنترنت أثناء الحصة؟", "Refresh the page or turn off your camera to save bandwidth, and contact us if the issue continues.": "حدّث الصفحة أو أغلق الكاميرا لتوفير الإنترنت، وتواصل معنا إن استمرت المشكلة.", "How do I submit recitation homework?": "كيف أرسل واجب التلاوة؟", "Record a short audio in the Recitation room section and send it to your teacher, then check your post-session evaluation notes.": "سجّل مقطعًا قصيرًا في غرفة التسميع وأرسله إلى معلمك، ثم راجع ملاحظات التقييم بعد الحصة.", "How do I check my renewal date?": "كيف أعرف موعد تجديد اشتراكي؟", "Your profile shows your next renewal date and plan status, and you receive reminders before it is due.": "يظهر في حسابك موعد التجديد القادم وحالة الباقة، وتصلك رسائل تذكير قبل موعده.", "Class attendance & make-up policy": "سياسة الحضور والحصص التعويضية", "The teacher waits 10 minutes after the scheduled start. If you join within 10 minutes, the class runs for the remaining time. If you are more than 10 minutes late or absent without at least 4 hours' advance notice, the session counts as used. With at least 4 hours' notice, a make-up session is scheduled. If the teacher is more than 10 minutes late or unavailable, you receive a full make-up class free. Technical issues on the platform or teacher side are made up.": "ينتظر المعلم ١٠ دقائق بعد موعد البدء. إذا دخلت خلالها تستمر الحصة في الوقت المتبقي. وإذا تأخرت أكثر من ١٠ دقائق أو غبت دون إبلاغ قبل ٤ ساعات على الأقل، تُحتسب الحصة. ومع الإبلاغ قبل ٤ ساعات على الأقل نحدد حصة تعويضية. وإذا تأخر المعلم أكثر من ١٠ دقائق أو تعذر حضوره، تحصل على حصة تعويضية كاملة مجانًا. ونعوّض أيضًا الأعطال الفنية من جهة المنصة أو المعلم.", "Baa (b)": "باء", "Taa (t)": "تاء", "Thaa (th)": "ثاء", "Correct! Baa — one dot below. Well done.": "صحيح! الباء تحتها نقطة واحدة. أحسنت.", "Try again — look at the dots under the letter.": "حاول مرة أخرى، انظر إلى النقط تحت الحرف.", "Recitation room & quick evaluation": "غرفة التسميع والتقييم السريع", "Live class contact": "التواصل في الحصة المباشرة", "Classes meet on": "تُعقد الحصص على", "or": "أو", "only — whichever method the student chose in the trial / subscription form. The join button for that method appears in the student and teacher portals once the class link is added.": "فقط، حسب ما اختاره الطالب في نموذج التجربة أو الاشتراك. يظهر زر الدخول في حسابي الطالب والمعلم بعد إضافة رابط الحصة.", "Record your recitation": "سجّل تلاوتك", "Record a short recitation and send it to your teacher for correction between lessons.": "سجّل تلاوة قصيرة وأرسلها إلى معلمك ليصححها بين الحصص.", "● Start recording": "● ابدأ التسجيل", "■ Stop": "■ إيقاف", "Download recording": "تنزيل التسجيل", "Send the file to your teacher on WhatsApp, or upload it in your student portal.": "أرسل الملف إلى معلمك على WhatsApp، أو ارفعه من حساب الطالب.", "Quick phrases for teachers": "عبارات سريعة للمعلمين", "Tap to copy:": "اضغط للنسخ:", "Repeat the verse slowly.": "أعد الآية ببطء.", "Watch the kasrah (short i sound).": "انتبه للكسرة.", "Excellent, may Allah bless you.": "ممتاز، بارك الله فيك.", "Listen to the reciter and repeat.": "استمع إلى القارئ وكرر.", "Slow down a little and read clearly.": "تمهّل قليلًا واقرأ بوضوح.", "Copied: ": "تم النسخ: ", "Quick post-session evaluation (under 2 minutes)": "تقييم سريع بعد الحصة (أقل من دقيقتين)", "Student name": "اسم الطالب", "Session date": "تاريخ الحصة", "Session type": "نوع الحصة", "Foundation & Reading": "التأسيس والقراءة", "New Memorization": "حفظ جديد", "Revision": "مراجعة", "Recitation & Tajweed": "التلاوة والتجويد", "Overall": "التقييم العام", "Excellent — Strong mastery": "ممتاز — إتقان قوي", "Very Good — Minor focus needed": "جيد جدًا — يحتاج تركيزًا بسيطًا", "Fair — Needs more repetition": "مقبول — يحتاج تكرارًا أكثر", "Needs Extra Practice": "يحتاج تدريبًا إضافيًا", "Recited today (surah & verses)": "ما تُلي اليوم (السورة والآيات)", "New memorization homework": "واجب الحفظ الجديد", "Revision homework": "واجب المراجعة", "Focus points": "نقاط التركيز", "Letter Articulation (Makharij)": "مخارج الحروف", "Short & Long Vowels (Harakat & Madd)": "الحركات والمدود", "Tajweed Rules (Ghunnah / Madd / Izhar / Ikhfa / Idgham / Qalqalah)": "أحكام التجويد (الغنة / المد / الإظهار / الإخفاء / الإدغام / القلقلة)", "Stopping & Starting (Waqf & Ibtida)": "الوقف والابتداء", "Reading Pace — slower & clearer": "سرعة القراءة — أبطأ وأوضح", "Extra teacher note": "ملاحظة إضافية من المعلم", "Create evaluation message": "إنشاء رسالة التقييم", "Copy message": "نسخ الرسالة", "Copied ✓": "تم النسخ ✓", "Al-Mulk 1-5": "الملك ١-٥", "Al-Mulk 6-10": "الملك ٦-١٠", "Juz Amma / Al-Mulk": "جزء عم / الملك", "Juz Amma / Surah Al-Mulk / Level 1": "جزء عم / سورة الملك / المستوى الأول", "Certificate of completion": "شهادة إتمام", "Completed": "ما أتمه الطالب", "Create certificate": "إنشاء الشهادة", "Student": "الطالب", "Quran level": "مستوى في القرآن", "RATTIL QURAN ACADEMY": "أكاديمية رتل القرآن", "Certificate of Completion": "شهادة إتمام", "This is to certify that": "نشهد بأن", "has successfully completed": "قد أتم بنجاح", "May Allah bless your Quran journey": "بارك الله في رحلتك مع القرآن", "Print / save as PDF": "طباعة / حفظ PDF", "Policies": "السياسات", "Privacy Policy": "سياسة الخصوصية", "Terms & Conditions": "الشروط والأحكام", "Refund Policy": "سياسة الاسترداد", "We collect only the contact and learning information needed to run classes. Children's data is handled through parents/guardians. We do not sell personal data. Contact us on WhatsApp to access or delete your data.": "نجمع فقط بيانات التواصل والتعلّم اللازمة لإدارة الحصص. نتعامل مع بيانات الأطفال من خلال أولياء الأمور. لا نبيع البيانات الشخصية. تواصل معنا على WhatsApp للاطلاع على بياناتك أو حذفها.", "Classes are one-to-one online, 30 minutes unless stated otherwise. Attendance and make-up rules follow the policy in the FAQ. Communication with teachers stays through official academy channels.": "الحصص فردية عبر الإنترنت، مدتها ٣٠ دقيقة ما لم يُذكر غير ذلك. قواعد الحضور والتعويض حسب السياسة المذكورة في الأسئلة الشائعة. التواصل مع المعلمين يكون عبر قنوات الأكاديمية الرسمية.", "Unused paid classes may be refunded or credited by contacting the academy on WhatsApp; completed classes are non-refundable. Quarterly, half-yearly and yearly plans are available on request with the same monthly class structure.": "يمكن استرداد قيمة الحصص المدفوعة غير المستخدمة أو ترحيلها بالتواصل مع الأكاديمية على WhatsApp، أما الحصص المنتهية فلا تُسترد. وتتوفر عند الطلب باقات ربع سنوية ونصف سنوية وسنوية بنفس نظام الحصص الشهري.", "Recording is not supported in this browser. Please open this page in Chrome or Edge, or send a voice note to your teacher on WhatsApp.": "التسجيل غير مدعوم في هذا المتصفح. افتح الصفحة في Chrome أو Edge، أو أرسل رسالة صوتية إلى معلمك على WhatsApp.", "Allow microphone access when your browser asks…": "اسمح باستخدام الميكروفون عندما يطلب المتصفح…", "Recording ready — listen above, or download it and send it to your teacher.": "التسجيل جاهز. استمع إليه بالأعلى، أو نزّله وأرسله إلى معلمك.", "Recording… tap Stop when you finish.": "جارٍ التسجيل… اضغط إيقاف عند الانتهاء.", "Microphone permission was not given, so recording did not start. Allow the microphone in your browser settings and try again, or send a voice note to your teacher on WhatsApp.": "لم يُسمح باستخدام الميكروفون فلم يبدأ التسجيل. اسمح به من إعدادات المتصفح وحاول مرة أخرى، أو أرسل رسالة صوتية إلى معلمك على WhatsApp."}; }
+function arText(){ return {"Rattil Quran Academy": "أكاديمية رتل القرآن", "Teaching the Qur'an to Non-Arabic Speakers": "تعليم القرآن لغير الناطقين بالعربية", "Rattil Quran Academy logo": "شعار أكاديمية رتل القرآن", "Rattil Quran Academy — Online Qur'an Classes for Non-Arabic Speakers": "أكاديمية رتل القرآن — حصص قرآن أونلاين لغير الناطقين بالعربية", "Country code": "كود الدولة", "e.g. Monday 6pm your time": "مثال: الاثنين ٦ مساءً بتوقيتك", "Coupon code": "كود الخصم", "Placement test": "اختبار تحديد المستوى", "Can you read Arabic letters?": "هل تستطيع قراءة الحروف العربية؟", "No, I am a complete beginner": "لا، أنا مبتدئ تمامًا", "Yes, slowly with spelling": "نعم، ببطء وبالتهجي", "Yes, I read the Qur'an and want Tajweed / memorization": "نعم، أقرأ القرآن وأريد التجويد أو الحفظ", "Show my level": "اعرف مستواك", "Do I need to know Arabic before the free trial?": "هل يلزم أن أعرف العربية قبل الحصة التجريبية؟", "No. We start from the basics if you are a beginner, or tailor your plan if you already read and want to improve pronunciation and Tajweed.": "لا. نبدأ من الأساسيات إن كنت مبتدئًا، أو نضع لك خطة مناسبة إن كنت تقرأ وتريد تحسين النطق والتجويد.", "How do I see class times in my local time zone?": "كيف أعرف مواعيد الحصص بتوقيت بلدي؟", "Your dashboard and reminder messages automatically show times in your local time zone.": "لوحة حسابك ورسائل التذكير تعرض المواعيد بتوقيت بلدك تلقائيًا.", "What if I am late or need to reschedule?": "ماذا لو تأخرت أو احتجت لتغيير الموعد؟", "Let us know in advance through your account or WhatsApp so we can help reschedule based on our class policy.": "أبلغنا مسبقًا من حسابك أو عبر WhatsApp لنساعدك في تغيير الموعد حسب سياسة الحصص.", "How do I join a class? Do I need software?": "كيف أدخل الحصة؟ وهل أحتاج إلى برنامج؟", "Log in 3 minutes early and click Join Class — your class meets on the method you chose in the form — Google Meet or Zoom only — and the class link is sent to your email.": "سجّل الدخول قبل الموعد بثلاث دقائق واضغط على دخول الحصة. تُعقد الحصة على الوسيلة التي اخترتها في النموذج (Google Meet أو Zoom فقط)، ويصلك رابطها على البريد الإلكتروني.", "What if my internet drops during class?": "ماذا لو انقطع الإنترنت أثناء الحصة؟", "Refresh the page or turn off your camera to save bandwidth, and contact us if the issue continues.": "حدّث الصفحة أو أغلق الكاميرا لتوفير الإنترنت، وتواصل معنا إن استمرت المشكلة.", "How do I submit recitation homework?": "كيف أرسل واجب التلاوة؟", "Record a short audio in the Recitation room section and send it to your teacher, then check your post-session evaluation notes.": "سجّل مقطعًا قصيرًا في غرفة التسميع وأرسله إلى معلمك، ثم راجع ملاحظات التقييم بعد الحصة.", "How do I check my renewal date?": "كيف أعرف موعد تجديد اشتراكي؟", "Your profile shows your next renewal date and plan status, and you receive reminders before it is due.": "يظهر في حسابك موعد التجديد القادم وحالة الباقة، وتصلك رسائل تذكير قبل موعده.", "Class attendance & make-up policy": "سياسة الحضور والحصص التعويضية", "The teacher waits 10 minutes after the scheduled start. If you join within 10 minutes, the class runs for the remaining time. If you are more than 10 minutes late or absent without at least 4 hours' advance notice, the session counts as used. With at least 4 hours' notice, a make-up session is scheduled. If the teacher is more than 10 minutes late or unavailable, you receive a full make-up class free. Technical issues on the platform or teacher side are made up.": "ينتظر المعلم ١٠ دقائق بعد موعد البدء. إذا دخلت خلالها تستمر الحصة في الوقت المتبقي. وإذا تأخرت أكثر من ١٠ دقائق أو غبت دون إبلاغ قبل ٤ ساعات على الأقل، تُحتسب الحصة. ومع الإبلاغ قبل ٤ ساعات على الأقل نحدد حصة تعويضية. وإذا تأخر المعلم أكثر من ١٠ دقائق أو تعذر حضوره، تحصل على حصة تعويضية كاملة مجانًا. ونعوّض أيضًا الأعطال الفنية من جهة المنصة أو المعلم.", "Baa (b)": "باء", "Taa (t)": "تاء", "Thaa (th)": "ثاء", "Correct! Baa — one dot below. Well done.": "صحيح! الباء تحتها نقطة واحدة. أحسنت.", "Try again — look at the dots under the letter.": "حاول مرة أخرى، انظر إلى النقط تحت الحرف.", "Recitation room & quick evaluation": "غرفة التسميع والتقييم السريع", "Live class contact": "التواصل في الحصة المباشرة", "Classes meet on": "تُعقد الحصص على", "or": "أو", "only — whichever method the student chose in the trial / subscription form. The join button for that method appears in the student and teacher portals once the class link is added.": "فقط، حسب ما اختاره الطالب في نموذج التجربة أو الاشتراك. يظهر زر الدخول في حسابي الطالب والمعلم بعد إضافة رابط الحصة.", "Record your recitation": "سجّل تلاوتك", "Record a short recitation and send it to your teacher for correction between lessons.": "سجّل تلاوة قصيرة وأرسلها إلى معلمك ليصححها بين الحصص.", "● Start recording": "● ابدأ التسجيل", "■ Stop": "■ إيقاف", "Download recording": "تنزيل التسجيل", "Send the file to your teacher on WhatsApp, or upload it in your student portal.": "أرسل الملف إلى معلمك على WhatsApp، أو ارفعه من حساب الطالب.", "Quick phrases for teachers": "عبارات سريعة للمعلمين", "Tap to copy:": "اضغط للنسخ:", "Repeat the verse slowly.": "أعد الآية ببطء.", "Watch the kasrah (short i sound).": "انتبه للكسرة.", "Excellent, may Allah bless you.": "ممتاز، بارك الله فيك.", "Listen to the reciter and repeat.": "استمع إلى القارئ وكرر.", "Slow down a little and read clearly.": "تمهّل قليلًا واقرأ بوضوح.", "Copied: ": "تم النسخ: ", "Quick post-session evaluation (under 2 minutes)": "تقييم سريع بعد الحصة (أقل من دقيقتين)", "Student name": "اسم الطالب", "Session date": "تاريخ الحصة", "Session type": "نوع الحصة", "Foundation & Reading": "التأسيس والقراءة", "New Memorization": "حفظ جديد", "Revision": "مراجعة", "Recitation & Tajweed": "التلاوة والتجويد", "Overall": "التقييم العام", "Excellent — Strong mastery": "ممتاز — إتقان قوي", "Very Good — Minor focus needed": "جيد جدًا — يحتاج تركيزًا بسيطًا", "Fair — Needs more repetition": "مقبول — يحتاج تكرارًا أكثر", "Needs Extra Practice": "يحتاج تدريبًا إضافيًا", "Recited today (surah & verses)": "ما تُلي اليوم (السورة والآيات)", "New memorization homework": "واجب الحفظ الجديد", "Revision homework": "واجب المراجعة", "Focus points": "نقاط التركيز", "Letter Articulation (Makharij)": "مخارج الحروف", "Short & Long Vowels (Harakat & Madd)": "الحركات والمدود", "Tajweed Rules (Ghunnah / Madd / Izhar / Ikhfa / Idgham / Qalqalah)": "أحكام التجويد (الغنة / المد / الإظهار / الإخفاء / الإدغام / القلقلة)", "Stopping & Starting (Waqf & Ibtida)": "الوقف والابتداء", "Reading Pace — slower & clearer": "سرعة القراءة — أبطأ وأوضح", "Extra teacher note": "ملاحظة إضافية من المعلم", "Create evaluation message": "إنشاء رسالة التقييم", "Copy message": "نسخ الرسالة", "Copied ✓": "تم النسخ ✓", "Al-Mulk 1-5": "الملك ١-٥", "Al-Mulk 6-10": "الملك ٦-١٠", "Juz Amma / Al-Mulk": "جزء عم / الملك", "Juz Amma / Surah Al-Mulk / Level 1": "جزء عم / سورة الملك / المستوى الأول", "Certificate of completion": "شهادة إتمام", "Completed": "ما أتمه الطالب", "Create certificate": "إنشاء الشهادة", "Student": "الطالب", "Quran level": "مستوى في القرآن", "RATTIL QURAN ACADEMY": "أكاديمية رتل القرآن", "Certificate of Completion": "شهادة إتمام", "This is to certify that": "نشهد بأن", "has successfully completed": "قد أتم بنجاح", "May Allah bless your Quran journey": "بارك الله في رحلتك مع القرآن", "Print / save as PDF": "طباعة / حفظ PDF", "Policies": "السياسات", "Privacy Policy": "سياسة الخصوصية", "Terms & Conditions": "الشروط والأحكام", "Refund Policy": "سياسة الاسترداد", "We collect only the contact and learning information needed to run classes. Children's data is handled through parents/guardians. We do not sell personal data. Contact us on WhatsApp to access or delete your data.": "نجمع فقط بيانات التواصل والتعلّم اللازمة لإدارة الحصص. نتعامل مع بيانات الأطفال من خلال أولياء الأمور. لا نبيع البيانات الشخصية. تواصل معنا على WhatsApp للاطلاع على بياناتك أو حذفها.", "Classes are one-to-one online, 30 minutes unless stated otherwise. Attendance and make-up rules follow the policy in the FAQ. Communication with teachers stays through official academy channels.": "الحصص فردية عبر الإنترنت، مدتها ٣٠ دقيقة ما لم يُذكر غير ذلك. قواعد الحضور والتعويض حسب السياسة المذكورة في الأسئلة الشائعة. التواصل مع المعلمين يكون عبر قنوات الأكاديمية الرسمية.", "Unused paid classes may be refunded or credited by contacting the academy on WhatsApp; completed classes are non-refundable. Quarterly, half-yearly and yearly plans are available on request with the same monthly class structure.": "يمكن استرداد قيمة الحصص المدفوعة غير المستخدمة أو ترحيلها بالتواصل مع الأكاديمية على WhatsApp، أما الحصص المنتهية فلا تُسترد. وتتوفر عند الطلب باقات ربع سنوية ونصف سنوية وسنوية بنفس نظام الحصص الشهري.", "Recording is not supported in this browser. Please open this page in Chrome or Edge, or send a voice note to your teacher on WhatsApp.": "التسجيل غير مدعوم في هذا المتصفح. افتح الصفحة في Chrome أو Edge، أو أرسل رسالة صوتية إلى معلمك على WhatsApp.", "Allow microphone access when your browser asks…": "اسمح باستخدام الميكروفون عندما يطلب المتصفح…", "Recording ready — listen above, or download it and send it to your teacher.": "التسجيل جاهز. استمع إليه بالأعلى، أو نزّله وأرسله إلى معلمك.", "Recording… tap Stop when you finish.": "جارٍ التسجيل… اضغط إيقاف عند الانتهاء.", "Microphone permission was not given, so recording did not start. Allow the microphone in your browser settings and try again, or send a voice note to your teacher on WhatsApp.": "لم يُسمح باستخدام الميكروفون فلم يبدأ التسجيل. اسمح به من إعدادات المتصفح وحاول مرة أخرى، أو أرسل رسالة صوتية إلى معلمك على WhatsApp."}; }
 function say(x){ return lang==="ar" ? (arText()[x]||x) : x; }
 function localizeStatic(){
   const map=arText(), ar=lang==="ar", norm=s=>s.replace(/\s+/g," ").trim();
@@ -385,7 +385,7 @@ function methodName(m){ return m==="zoom"?"Zoom":m==="meet"?"Google Meet":""; }
 function lessonMethod(s,l){ return methodOf(l&&l.contact_method)||methodOf(s&&s.contact_method)||urlMethod(l&&l.meet_url); }
 function joinLabel(url){ const m=urlMethod(url); return m==="zoom"?t().joinZoom:m==="meet"?t().joinMeet:t().joinLesson; }
 function waitingLinkHtml(s,l){ const m=lessonMethod(s,l);
-  return `<span class="muted">${m?(lang==="ar"?`بانتظار رابط الحصة على الإيميل (${methodName(m)})`:`Waiting for the class link by email (${methodName(m)})`):(lang==="ar"?"لم يختر الطالب وسيلة التواصل بعد":"Student has not chosen a contact method yet")}</span>`; }
+  return `<span class="muted">${m?(lang==="ar"?`بانتظار رابط الحصة على البريد الإلكتروني (${methodName(m)})`:`Waiting for the class link by email (${methodName(m)})`):(lang==="ar"?"لم يختر الطالب وسيلة التواصل بعد":"Student has not chosen a contact method yet")}</span>`; }
 function joinBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
   if(l&&l.meet_url&&urlMethod(l.meet_url)&&(!m||urlMethod(l.meet_url)===m))
     return `<a class="btn gold ${cls||""}" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${joinLabel(l.meet_url)}</a>`;
@@ -399,7 +399,7 @@ function validMethodUrl(url,m){ url=normalizeMeetUrl(url);
 function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); const when=l&&l.starts_at?fmtDT(l.starts_at):"";
   return lang==="ar"
     ?{subject:`رابط حصتك في أكاديمية رتل القرآن — ${methodName(m)}`,
-      text:`السلام عليكم ورحمة الله وبركاته ${s.full_name||""}،\n\nرابط حصتك في أكاديمية رتل القرآن جاهز ✅\n\n${msgBlock("بيانات الحصة",[["وسيلة التواصل اللي اخترتها",methodName(m)],...(when?[["موعد الحصة",when]]:[]),["رابط الحصة",url]])}\n\nادخل من الرابط في موعد الحصة، وبارك الله فيك.\nأكاديمية رتل القرآن`}
+      text:`السلام عليكم ورحمة الله وبركاته ${s.full_name||""}،\n\nرابط حصتك في أكاديمية رتل القرآن جاهز ✅\n\n${msgBlock("بيانات الحصة",[["وسيلة التواصل التي اخترتها",methodName(m)],...(when?[["موعد الحصة",when]]:[]),["رابط الحصة",url]])}\n\nادخل من الرابط في موعد الحصة، وبارك الله فيك.\nأكاديمية رتل القرآن`}
     :{subject:`Your Rattil Quran Academy class link — ${methodName(m)}`,
       text:`Assalamu alaikum ${s.full_name||""},\n\nYour Rattil Quran Academy class link is ready ✅\n\n${msgBlock("Class details",[["Your chosen contact method",methodName(m)],...(when?[["Class time",when]]:[]),["Class link",url]])}\n\nPlease join from this link at your class time. Barakallahu feek.\nRattil Quran Academy`}; }
 /* "Send the link to the student" — TWO buttons, teacher chooses
@@ -433,8 +433,8 @@ function studentDetailsTableHtml(s,l){ const ar=lang==="ar";
   const rows=[
     [ar?"الاسم":"Name",val(s.full_name)],
     [ar?"العمر":"Age",val(age!=null&&age!==""?String(age):"")],
-    [ar?"الإيميل":"Email",ltr(s.contact_email)],
-    [ar?"الواتس":"WhatsApp",ltr(s.contact_phone)],
+    [ar?"البريد الإلكتروني":"Email",ltr(s.contact_email)],
+    [ar?"واتساب":"WhatsApp",ltr(s.contact_phone)],
     [ar?"موضوع / باقة الحصة":"Class topic / plan",val(topic)],
     [ar?"موعد الحصة":"Class time",l&&l.starts_at?esc(fmtDT(l.starts_at)):`<span class="muted">${missing}</span>`],
     [ar?"وسيلة التواصل":"Contact method",val(methodName(m))],
@@ -449,8 +449,8 @@ function sendLinkBtnsHtml(s,l,cls){ const m=lessonMethod(s,l);
   /* v80 (Abu Aisha): the student's registered email/WhatsApp show
      automatically in the teacher's card — no manual entry — and the
      send buttons enable themselves once the class link is saved. */
-  const contacts=`<span class="muted" style="display:block;margin-top:4px">${email?`📧 <span dir="ltr">${esc(email)}</span>`:(lang==="ar"?"📧 لا إيميل مسجل للطالب":"📧 No student email registered")} · ${rawPhone?`💬 <span dir="ltr">${esc(rawPhone)}</span>`:(lang==="ar"?"💬 لا واتساب مسجل للطالب":"💬 No student WhatsApp registered")}</span>`;
-  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentEmail}</button><button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentWhatsapp}</button> <span class="muted">${lang==="ar"?"الصق رابط الحصة واحفظه الأول، وهيتفعّل الإرسال تلقائيًا على بيانات الطالب":"Paste and save the class link first — sending then enables automatically to the student's data"}</span>${contacts}`;
+  const contacts=`<span class="muted" style="display:block;margin-top:4px">${email?`📧 <span dir="ltr">${esc(email)}</span>`:(lang==="ar"?"📧 لا يوجد بريد مسجل للطالب":"📧 No student email registered")} · ${rawPhone?`💬 <span dir="ltr">${esc(rawPhone)}</span>`:(lang==="ar"?"💬 لا واتساب مسجل للطالب":"💬 No student WhatsApp registered")}</span>`;
+  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentEmail}</button><button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentWhatsapp}</button> <span class="muted">${lang==="ar"?"الصق رابط الحصة واحفظه أولًا، وسيُفعَّل الإرسال تلقائيًا إلى بيانات الطالب":"Paste and save the class link first — sending then enables automatically to the student's data"}</span>${contacts}`;
   const msg=studentLinkMsg(s,l,url);
   const emailBtn=email
     ?`<a class="btn outline ${cls||""}" href="mailto:${esc(email)}?subject=${encodeURIComponent(msg.subject)}&body=${encMsg(msg.text)}">${t().sendToStudentEmail}</a>`
@@ -490,7 +490,7 @@ document.addEventListener("click",async e=>{ const b=e.target.closest("[data-cop
     clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent=lang==="ar"?"نسخ":"Copy"; b.classList.remove("done"); },1800); } });
 function openPlan(card,[name,price],i){
   if(!/\d/.test(price)){ location.hash="#trial"; return; }
-  const sel=$("#subPlan"); if(sel) sel.selectedIndex=i;
+  const sel=$("#subPlan"); if(sel) sel.selectedIndex=i; syncReceipt();
   document.querySelectorAll("#planGrid .plan-card").forEach(c=>{ const on=c===card; c.classList.toggle("selected",on); c.querySelector(".plan-btn").hidden=on; c.querySelector(".plan-pay").hidden=!on; });
   let link=SITE_SETTINGS.payment_link; const bank=bankText(); const amt=(price.match(/\$(\d+(?:\.\d+)?)/)||[])[1];
   if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link="";
@@ -502,12 +502,41 @@ function openPlan(card,[name,price],i){
     <span>${link||bank?t().payReceipt:t().payLater}</span>
     <a class="btn gold" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n"+name+" — "+price)}" target="_blank" rel="noopener">${t().planWa}</a>
     <button type="button" class="btn outline" data-plan-form>${t().planForm}</button>`;
-  box.querySelector("[data-plan-form]").onclick=()=>$("#subscribeForm").scrollIntoView({behavior:"smooth",block:"start"});
+  box.querySelector("[data-plan-form]").onclick=()=>{ $("#subscribeForm").classList.remove("hidden"); syncReceipt(); $("#subscribeForm").scrollIntoView({behavior:"smooth",block:"start"}); };
 }
+/* the receipt upload is for paid plans only, never for the free trial */
+function syncReceipt(){ const box=$("#subReceipt"), sel=$("#subPlan"); if(!box||!sel) return;
+  const paid=/\d/.test(String(sel.value).split(" — ").pop());
+  box.hidden=!paid; if(!paid) box.querySelector("input").value=""; sel.onchange=syncReceipt; }
+/* receipts go to the private "receipts" bucket (supabase/receipts.sql): anyone can add, only the admin can open */
+async function uploadReceipt(file){
+  if(file.size>5242880) throw new Error(lang==="ar"?"حجم الملف أكبر من 5 ميجا.":"The file is larger than 5 MB.");
+  const ext=((file.name.match(/\.([a-z0-9]{1,5})$/i)||[])[1]||"bin").toLowerCase(), path=`${crypto.randomUUID()}/receipt.${ext}`;
+  if(DEMO) return path;
+  const {error}=await sb.storage.from("receipts").upload(path,file,{contentType:file.type||undefined}); if(error) throw error;
+  return path;
+}
+async function openReceipt(path){
+  const w=window.open("","_blank");
+  const {data,error}=DEMO?{error:true}:await sb.storage.from("receipts").createSignedUrl(path,600);
+  if(error||!data){ if(w) w.close(); alert(lang==="ar"?"الملف غير موجود.":"File not found."); return; }
+  if(w) w.location=data.signedUrl; else location.href=data.signedUrl;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-receipt]"); if(b) openReceipt(b.dataset.receipt); });
+/* each package as a small table; a plan typed in another shape keeps its text in one row */
+function planTableHtml(n,pr){ const ar=lang==="ar";
+  const cut=n.indexOf(" — "), title=cut<0?n:n.slice(0,cut), detail=cut<0?"":n.slice(cut+3);
+  const m=detail.match(/^(\d+)\s*(?:حصص|حصة|classes\/month)[^()]*\(\s*(\d+|حصتان)[^×)]*×\s*(\d+)\s*(?:دقيقة|min)\)\s*(?:·\s*(.*))?$/);
+  const rows=m?[[ar?"الحصص في الشهر":"Classes per month",m[1]],[ar?"الحصص في الأسبوع":"Classes per week",m[2]==="حصتان"?"2":m[2]],[ar?"مدة الحصة":"Class length",m[3]+(ar?" دقيقة":" min")],...(m[4]?[[ar?"المحتوى":"Covers",m[4]]]:[])]
+    :detail?[[ar?"التفاصيل":"Details",detail]]:[];
+  if(pr) rows.push([ar?"السعر":"Price",pr]);
+  const star=title.includes("★"), name=title.split("★")[0].trim(), tag=star?title.split("★")[1].trim():"";
+  return `<table class="plan-table"><thead><tr><th colspan="2">${esc(name)}${tag?`<span>★ ${esc(tag)}</span>`:""}</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td><bdi>${esc(v)}</bdi></td></tr>`).join("")}</tbody></table>`; }
 function renderPlans(){ const plans=planList();
-  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>`<div class="card plan-card" data-plan="${i}"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p><span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="26"')}</span><div class="plan-pay" hidden></div></div>`).join("");
+  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>`<div class="card plan-card" data-plan="${i}">${planTableHtml(n,pr)}<span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="18"')}</span><div class="plan-pay" hidden></div></div>`).join("");
     g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=e=>{ if(e.target.closest(".plan-pay")) return; openPlan(c,plans[+c.dataset.plan],+c.dataset.plan); }); }
   const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
+  syncReceipt();
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
 async function loadSettings(){
   if(DEMO) return;
@@ -657,9 +686,9 @@ function wireBoard(root,opts){
     setStatus(lang==="ar"?"جارٍ الحفظ…":"Saving…");
     clearTimeout(saveTimer);
     saveTimer=setTimeout(async()=>{ try{ await opts.save(strokes);
-        setStatus(lang==="ar"?"اتحفظت ✓":"Saved ✓"); }
+        setStatus(lang==="ar"?"تم الحفظ ✓":"Saved ✓"); }
       catch(err){ setStatus(lang==="ar"
-        ?"اتحفظت على الجهاز ده بس — الحفظ على السيرفر فشل: "+(err.message||err)
+        ?"تم الحفظ على هذا الجهاز فقط — تعذّر الحفظ على الخادم: "+(err.message||err)
         :"Saved on this device only — server save failed: "+(err.message||err)); } },600); };
   if(local&&local.strokes.length&&opts.save) queueSave();
   if(opts.canEdit){
@@ -695,6 +724,39 @@ async function updateHomework(id,patch){
   if(DEMO){ const d=demoDb(); const h=(d.homework||[]).find(x=>x.id===id); if(h) Object.assign(h,patch); demoSave(d); return; }
   const {error}=await sb.from("homework").update(patch).eq("id",id); if(error) throw error;
 }
+/* lesson timer: the call runs on Meet/Zoom, so the teacher presses start and end here and the site keeps the exact minutes (breaks excluded).
+   Over 4 hours means "end" was forgotten: nothing is counted until the admin enters the minutes. */
+const isTimed=l=>!!l&&!!l.started_at&&(l.status==="live"||l.status==="break");
+const isLiveNow=l=>(l.status==="live"||l.status==="break")&&(!!l.started_at||Date.now()-new Date(l.starts_at).getTime()<4*3600000);
+const secondsSince=iso=>iso?Math.max(0,(Date.now()-new Date(iso).getTime())/1000):0;
+const elapsedSeconds=l=>Math.max(0,secondsSince(l.started_at)-Number(l.paused_seconds||0)-(l.status==="break"?secondsSince(l.paused_at):0));
+const fmtClock=sec=>{ const x=Math.floor(sec), h=Math.floor(x/3600), m=Math.floor(x%3600/60), p=n=>String(n).padStart(2,"0"); return (h?h+":":"")+p(m)+":"+p(x%60); };
+const startPatch=()=>({status:"live",started_at:new Date().toISOString(),paused_at:null,paused_seconds:0});
+const pausePatch=()=>({status:"break",paused_at:new Date().toISOString()});
+const resumePatch=l=>({status:"live",paused_at:null,paused_seconds:Math.round(Number(l.paused_seconds||0)+secondsSince(l.paused_at))});
+function endPatch(l){ return {status:"ended",ended_at:new Date().toISOString(),paused_at:null,
+  paused_seconds:Math.round(Number(l.paused_seconds||0)+(l.status==="break"?secondsSince(l.paused_at):0))}; }
+/* what the timer measured; the teacher reviews it and sends the duration to the administration, only sent minutes are paid */
+const timedMinutes=l=>l&&l.started_at&&l.ended_at?Math.max(1,Math.round(((new Date(l.ended_at)-new Date(l.started_at))/1000-Number(l.paused_seconds||0))/60)):null;
+const isUnsent=l=>l.status==="ended"&&!l.taught_minutes&&!!l.started_at&&!!l.ended_at;
+function reviewHtml(l,noSend){ const ar=lang==="ar", m=timedMinutes(l);
+  return `<div class="card lesson-review"><h3>⏹ ${ar?"انتهت الحصة، راجع المدة":"Lesson ended, check the duration"}</h3>
+  <p>${fmtDT(l.started_at)} · ${ar?"حسب العدّاد":"Timer"}: <bdi>${m} ${ar?"دقيقة":"min"}</bdi></p>
+  <label><span>${ar?"مدة الحصة بالدقائق (عدّلها إن لم تكن صحيحة)":"Lesson minutes (correct them if needed)"}</span><input type="number" min="1" max="240" step="1" inputmode="numeric" dir="ltr" data-review-minutes="${esc(l.id)}" value="${m<=240?m:""}"></label>
+  ${noSend?"":`<div class="row"><button type="button" class="btn gold" data-send-minutes="${esc(l.id)}">${ar?"إرسال مدة الحصة للإدارة":"Send duration to administration"}</button></div>`}</div>`; }
+let lessonTicker=null, cardTicker=null;
+function tickLessonTimer(l){ clearInterval(lessonTicker); if(!isTimed(l)) return;
+  const show=()=>{ const el=document.querySelector("[data-lesson-timer]"); if(el) el.textContent=fmtClock(elapsedSeconds(l)); else clearInterval(lessonTicker); };
+  show(); if(l.status==="live") lessonTicker=setInterval(show,1000); }
+/* contact the administration: the same two icons as the public footer, no text buttons */
+function adminContactHtml(){
+  const wa=String(CFG.WHATSAPP||"").replace(/[^0-9]/g,""), em=String(CFG.EMAIL||"").trim();
+  const icon=label=>document.querySelector(`a.ce[aria-label="${label}"] svg`)?.outerHTML.replace(/wag/g,"wag-adm")||"";
+  return `<div class="card admin-contact"><h3>${t().contactAdmin}</h3><div class="ac-row">
+    ${wa?`<a class="ce" target="_blank" rel="noopener" href="https://wa.me/${wa}" aria-label="WhatsApp" title="WhatsApp">${icon("WhatsApp")}</a>`:""}
+    ${em?`<a class="ce" href="mailto:${esc(em)}" aria-label="${t().email}" title="${t().email}">${icon("Gmail")}</a>`:""}
+  </div></div>`;
+}
 async function updateLesson(id,patch){
   if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(!l) throw new Error(lang==="ar"?"الحصة غير موجودة":"Lesson not found"); Object.assign(l,patch); demoSave(d); return l; }
   const {data,error}=await sb.from("lessons").update(patch).eq("id",id).select("id,status");
@@ -702,8 +764,8 @@ async function updateLesson(id,patch){
   /* v98: an RLS-blocked update returns zero rows with NO error, so
      verify the row really changed (and to the requested status)
      instead of letting pause/end look like dead buttons. */
-  if(!data||!data.length) throw new Error(lang==="ar"?"ما اتنفذش: مفيش صلاحية تعديل على الحصة دي — بلّغ الإدارة":"Not saved: no permission to update this lesson — tell the administration");
-  if(patch.status&&data[0].status!==patch.status) throw new Error(lang==="ar"?"ما اتغيّرتش حالة الحصة — جرّب تاني أو بلّغ الإدارة":"Lesson status did not change — try again or tell the administration");
+  if(!data||!data.length) throw new Error(lang==="ar"?"لم يتم التنفيذ: لا توجد صلاحية لتعديل هذه الحصة — أبلغ الإدارة":"Not saved: no permission to update this lesson — tell the administration");
+  if(patch.status&&data[0].status!==patch.status) throw new Error(lang==="ar"?"لم تتغير حالة الحصة — حاول مرة أخرى أو أبلغ الإدارة":"Lesson status did not change — try again or tell the administration");
   return data[0];
 }
 const fmtDT=iso=>new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso));
@@ -718,15 +780,15 @@ async function createAccount(payload){
   }
   const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
   const arErr=m=>{ const x=String(m||"");
-    if(/already.*regist|already exists|duplicate/i.test(x)) return lang==="ar"?"الحساب ده موجود أصلًا بنفس اسم المستخدم — غيّر الإيميل أو احذف الحساب القديم الأول":"An account with this username already exists — change the email or delete the old account first";
-    if(/password/i.test(x)) return lang==="ar"?"الرقم السري مرفوض: لازم 8 خانات على الأقل":"Password rejected: at least 8 characters";
-    if(/invalid username/i.test(x)) return lang==="ar"?"اسم المستخدم المشتق غير صالح — جرّب إيميل بحروف إنجليزية":"Derived username is invalid — try an email with Latin letters";
+    if(/already.*regist|already exists|duplicate/i.test(x)) return lang==="ar"?"هذا الحساب موجود مسبقًا بنفس اسم المستخدم — غيّر البريد الإلكتروني أو احذف الحساب القديم أولًا":"An account with this username already exists — change the email or delete the old account first";
+    if(/password/i.test(x)) return lang==="ar"?"الرقم السري مرفوض: يجب أن يتكون من 8 خانات على الأقل":"Password rejected: at least 8 characters";
+    if(/invalid username/i.test(x)) return lang==="ar"?"اسم المستخدم المشتق غير صالح — جرّب بريدًا بحروف إنجليزية":"Derived username is invalid — try an email with Latin letters";
     return x; };
   if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(arErr(msg)); }
   if(data?.error) throw new Error(arErr(data.error));
   /* v84: never show "account created" unless the function confirms
      the auth login account and profile really exist. */
-  if(!data?.ok||!data?.profile_id) throw new Error(lang==="ar"?"ما اتأكدش إنشاء حساب الدخول — الحساب ما اتعملش، جرّب تاني":"Login account creation was not confirmed — the account was not created, try again");
+  if(!data?.ok||!data?.profile_id) throw new Error(lang==="ar"?"لم يتأكد إنشاء حساب الدخول — لم يُنشأ الحساب، حاول مرة أخرى":"Login account creation was not confirmed — the account was not created, try again");
   return data;
 }
 
@@ -807,7 +869,7 @@ async function openPerson(p,pic){ if(!me||me.role!=="admin"||!p) return;
   let d=$("#personPage"); if(!d){ d=document.createElement("dialog"); d.id="personPage"; d.className="person-page"; document.body.appendChild(d); }
   d.dir=ar?"rtl":"ltr";
   d.innerHTML=`<div class="pp-head"><div class="pp-top"><button type="button" class="pp-back">${ar?"→ رجوع":"← Back"}</button><strong dir="auto">${esc(p.full_name)}</strong><span class="pp-pic">${pic?`<img src="${esc(pic)}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span></div>
-  <div class="pp-actions">${btn(wa?"https://wa.me/"+wa:"",waIcon,ar?"واتساب":"WhatsApp")}${btn(email?"mailto:"+email:"",mailIcon,ar?"إيميل":"Email")}</div></div>
+  <div class="pp-actions">${btn(wa?"https://wa.me/"+wa:"",waIcon,ar?"واتساب":"WhatsApp")}${btn(email?"mailto:"+email:"",mailIcon,ar?"البريد":"Email")}</div></div>
   <p class="pp-note">${ar?(p.role==="teacher"?"صفحة المعلم كما يراها · للعرض فقط":"صفحة الطالب كما يراها · للعرض فقط"):"Their own page as they see it. View only."}</p>
   <iframe class="pp-view" title="${esc(p.full_name)}" src="${esc(location.pathname+"?viewAs="+encodeURIComponent(p.id))}"></iframe>`;
   d.querySelector(".pp-back").onclick=()=>{ d.close(); d.innerHTML=""; };
@@ -910,12 +972,12 @@ async function renderPortal(){
     const running=list=>list.some(s=>(allLessons||[]).some(l=>l.student_id===s.id&&isRunning(l)));
     if(!openedLive){ openedLive=true; if(!running(trialSt)&&running(mainSt)) teacherSection="current"; }
     const secBtn=(k,label)=>`<button type="button" class="btn ${teacherSection===k?"gold":""}" data-teacher-section="${k}">${label}</button>`;
-    html+=`<div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
+    html+=`<div id="lessonClock"></div><div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
       ${secBtn("trial",`${t().trialClassStudents} (${trialSt.length})`)}
       ${secBtn("current",`${t().currentStudents} (${mainSt.length})`)}
       ${secBtn("materials",t().addMaterial)}
       ${secBtn("board",t().board)}
-      ${secBtn("finance",lang==="ar"?"💰 الماليات":"💰 Finance")}
+      ${secBtn("finance",lang==="ar"?"💰 حسابي":"💰 My pay")}
       ${secBtn("contact",t().contactAdmin)}
     </div></div><div id="teacherSection"></div>`;
   } else {
@@ -929,6 +991,7 @@ async function renderPortal(){
     }
   }
   html+=`<div id="studentDetail"></div>`;
+  if(me.role==="student") html+=adminContactHtml();
   box.innerHTML=html;
   if(me.role==="admin") wireAdmin(users);
   if(me.role==="admin"&&lang==="en") translateHardcoded();
@@ -941,7 +1004,7 @@ async function renderPortal(){
 
   function teacherLinkLesson(s){
     const ls=(allLessons||[]).filter(l=>l.student_id===s.id);
-    return ls.find(l=>l.status==="live"||l.status==="break")
+    return ls.find(isTimed)||ls.find(isLiveNow)
       ||ls.filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0]
       ||null;
   }
@@ -979,8 +1042,114 @@ async function renderPortal(){
       delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
       try{ await fn(); }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } };
   }
+  const openReports=async(id,lessonId)=>{ selectedStudent=id; currentTab="reports"; pendingReportLessonId=lessonId||null;
+    await renderStudentDetail(visible.find(s=>s.id===id),nameOf); $("#studentDetail")?.scrollIntoView({behavior:"smooth"}); };
+  /* the teacher's own lesson counter, at the top of the page */
+  function wireLessonClock(){
+    const box=$("#lessonClock"); if(!box) return;
+    const ar=lang==="ar", mine=(allLessons||[]).filter(l=>visible.some(s=>s.id===l.student_id));
+    const name=id=>visible.find(s=>s.id===id)?.full_name||"";
+    /* every timed lesson is saved with its date and time the moment the clock stops; this is the teacher's own record */
+    const logged=mine.filter(l=>l.status==="ended"&&(l.started_at||l.taught_minutes)).sort((a,b)=>new Date(b.started_at||b.starts_at)-new Date(a.started_at||a.starts_at));
+    const hhmm=iso=>new Date(iso).toLocaleTimeString(ar?"ar-EG":"en-GB",{hour:"numeric",minute:"2-digit"});
+    const log=`<details class="card lesson-log"><summary>📒 ${ar?"عداد الحصص":"Lesson counter"} (${logged.length})</summary>
+      ${logged.length?`<p class="lg-total">${ar?"المُرسل إلى الإدارة":"Sent to administration"}: <bdi>${logged.reduce((n,l)=>n+lessonMinutes(l),0)} ${ar?"دقيقة":"min"}</bdi></p>`+logged.map(l=>{ const at=l.started_at||l.starts_at, mins=l.taught_minutes||timedMinutes(l);
+        return `<div class="lg-row"><strong>${esc(name(l.student_id))}</strong><bdi>${mins?mins+(ar?" دقيقة":" min"):"—"}</bdi>
+          <small>${esc(new Date(at).toLocaleDateString(ar?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short"}))} · <bdi>${esc(hhmm(at))}${l.ended_at?" - "+esc(hhmm(l.ended_at)):""}</bdi></small>
+          <em class="${l.taught_minutes?"ok":""}">${l.taught_minutes?(ar?"تم الإرسال ✓":"Sent ✓"):(ar?"لم تُرسل بعد":"Not sent yet")}</em></div>`; }).join("")
+        :`<p class="muted">${ar?"لا توجد حصص مسجلة بعد":"No lessons recorded yet"}</p>`}</details>`;
+    box.innerHTML=log;
+  }
+  /* one card per student, in the order the teacher works: create the link, paste and save it, send it, enter the lesson. */
+  function teacherCardData(s){
+    const l=teacherLinkLesson(s), m=lessonMethod(s,l);
+    const saved=[l,...(allLessons||[]).filter(x=>x.student_id===s.id).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at))].find(x=>x&&validMethodUrl(x.meet_url,m));
+    return {l,m,url:saved?normalizeMeetUrl(saved.meet_url):""};
+  }
+  function teacherCardHtml(s){
+    const ar=lang==="ar", {l,m,url}=teacherCardData(s);
+    const msg=url?studentLinkMsg(s,l||{meet_url:url,contact_method:m},url):null, email=String(s.contact_email||"").trim(), phone=studentWaDigits(s);
+    const icon=label=>document.querySelector(`a.ce[aria-label="${label}"] svg`)?.outerHTML.replace(/wag/g,"wag-t")||"";
+    const send=(href,name,label)=>href?`<a class="ce" href="${esc(href)}" ${href.startsWith("https")?'target="_blank" rel="noopener"':""} aria-label="${label}" title="${label}">${icon(name)}</a>`:`<span class="ce tc-off" aria-hidden="true">${icon(name)}</span>`;
+    const sendRow=`<div class="tc-send"><span>${ar?"إرسال رابط الحصة للطالب":"Send the lesson link to the student"}</span>
+      ${send(msg&&phone?`https://wa.me/${phone}?text=${encMsg(msg.text)}`:"","WhatsApp","WhatsApp")}${send(msg&&email?`mailto:${email}?subject=${encodeURIComponent(msg.subject)}&body=${encMsg(msg.text)}`:"","Gmail",ar?"البريد":"Email")}</div>`;
+    const run=(allLessons||[]).find(x=>x.student_id===s.id&&isTimed(x));
+    /* one button, one cycle: start, end, send to the administration, then start again. A finished lesson must be sent first. */
+    const pending=run?null:(allLessons||[]).filter(x=>x.student_id===s.id&&isUnsent(x)).sort((a,b)=>new Date(a.started_at)-new Date(b.started_at))[0];
+    const reviews=(pending?[pending]:[]).map(x=>`<div class="clock-review">${reviewHtml(x,true)}
+      <div class="row"><button type="button" class="btn small outline" data-continue="${esc(x.id)}">${ar?"ضغطت بالخطأ؟ أكمل العدّ":"Stopped by mistake? Keep counting"}</button>${timedMinutes(x)<=1?`<button type="button" class="btn small outline" data-discard="${esc(x.id)}">${ar?"إلغاء هذه الحصة":"Discard"}</button>`:""}</div></div>`).join("");
+    const clock=pending?`<button type="button" class="lesson-clock send" data-send-minutes="${esc(pending.id)}"><strong>${ar?"إرسال للإدارة":"Send to administration"}</strong></button>`
+      :`<button type="button" class="lesson-clock${run?" on":""}" data-tc="clock" aria-pressed="${!!run}">
+        ${run?`<b class="lc-time" dir="ltr" data-timer-for="${esc(run.id)}">${fmtClock(elapsedSeconds(run))}</b>`:""}
+        <strong>${run?(ar?"إنهاء الحصة":"End lesson"):(ar?"ابدأ الحصة":"Start lesson")}</strong></button>
+      ${run&&url?`<a class="btn outline" href="${esc(url)}" target="_blank" rel="noopener">${joinLabel(url)}</a>`:""}`;
+    const work=!m?`<label><span>${ar?"ما وسيلة دخول الطالب؟":"How will the student join?"}</span><select data-tc-method><option value="">${ar?"اختر":"Choose"}</option><option value="meet">Google Meet</option><option value="zoom">Zoom</option></select></label>`
+      :`<button type="button" class="btn outline" data-tc="create">${m==="zoom"?t().startZoom:t().startMeet}</button>
+        <div class="tc-link"><input type="url" dir="ltr" data-tc-url value="${esc(url)}" aria-label="${methodName(m)}"><button type="button" class="btn" data-tc="save">${ar?"حفظ":"Save"}</button></div>
+        <p class="error" data-tc-error></p>
+        ${sendRow}`;
+    return `<div class="card tcard" data-tcard="${esc(s.id)}"><h3>${esc(s.full_name)}</h3>${clock}${reviews}${work}
+      <button type="button" class="btn small outline" data-teacher-reports="${esc(s.id)}">📋 ${ar?"تقارير":"Reports"}</button>
+      <details><summary>${ar?"بيانات الطالب":"Student details"}</summary>${studentDetailsTableHtml(s,l)}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-own-student="${esc(s.id)}">🗑 ${t().deleteBtn}</button></details></div>`;
+  }
+  function wireTeacherCards(sec){
+    const ar=lang==="ar";
+    const redraw=async()=>{ const y=scrollY; await renderPortal(); scrollTo(0,y); };
+    clearInterval(cardTicker);
+    cardTicker=setInterval(()=>{ const els=document.querySelectorAll("[data-timer-for]"); if(!els.length){ clearInterval(cardTicker); return; }
+      els.forEach(el=>{ const x=(allLessons||[]).find(y=>y.id===el.dataset.timerFor); if(x) el.textContent=fmtClock(elapsedSeconds(x)); }); },1000);
+    sec.querySelectorAll("[data-tcard]").forEach(card=>{
+      const s=visible.find(x=>x.id===card.dataset.tcard), {l,m,url}=teacherCardData(s);
+      const field=card.querySelector("[data-tc-url]"), errBox=card.querySelector("[data-tc-error]");
+      const fail=(b,err)=>{ if(b) b.disabled=false; alert((ar?"لم يتم التنفيذ: ":"Not done: ")+(err.message||err)); };
+      const newLesson=extra=>addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,contact_method:m,...extra});
+      /* a lesson row that has not started yet can take the link; an ended one never does */
+      const open=l&&l.status!=="ended"?l:null;
+      const act={
+        create:()=>{ window.open(m==="zoom"?"https://zoom.us/start/videomeeting":"https://meet.google.com/new","_blank","noopener"); field.focus(); },
+        save:async b=>{ const v=field.value.trim();
+          if(!validMethodUrl(v,m)){ errBox.textContent=ar?`الصق رابط ${methodName(m)} صحيح.`:`Paste a valid ${methodName(m)} link.`; return; }
+          b.disabled=true;
+          try{ const patch={meet_url:normalizeMeetUrl(v),contact_method:m,status:"live"};
+            if(open) await updateLesson(open.id,patch); else await newLesson(patch);
+            await redraw(); }catch(err){ fail(b,err); } },
+        clock:async b=>{ b.disabled=true;
+          const run=(allLessons||[]).find(x=>x.student_id===s.id&&isTimed(x));
+          if(!run&&url) window.open(url,"_blank","noopener"); /* must open inside the touch itself */
+          try{ if(run) await updateLesson(run.id,endPatch(run));
+            else { const patch={...startPatch(),...(url?{meet_url:url}:{}),contact_method:m||null};
+              if(open) await updateLesson(open.id,patch); else await newLesson(patch); }
+            await redraw(); }catch(err){ fail(b,err); } }
+      };
+      card.querySelectorAll("[data-tc]").forEach(b=>b.onclick=()=>act[b.dataset.tc](b));
+      card.querySelectorAll("[data-continue]").forEach(b=>b.onclick=async()=>{ const x=(allLessons||[]).find(y=>y.id===b.dataset.continue); if(!x) return; b.disabled=true;
+        try{ await updateLesson(x.id,{status:"live",ended_at:null,paused_at:null,paused_seconds:Math.round(Number(x.paused_seconds||0)+secondsSince(x.ended_at))}); await redraw(); }catch(err){ fail(b,err); } });
+      card.querySelectorAll("[data-discard]").forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await updateLesson(b.dataset.discard,{status:"cancelled"}); await redraw(); }catch(err){ fail(b,err); } });
+      card.querySelectorAll("[data-send-minutes]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.sendMinutes, inp=card.querySelector(`[data-review-minutes="${id}"]`), mins=Math.round(Number(inp.value));
+        if(!(mins>=1&&mins<=240)){ inp.focus(); alert(ar?"اكتب دقايق الحصة (من 1 إلى 240)":"Enter the lesson minutes (1 to 240)"); return; }
+        b.disabled=true;
+        try{ await updateLesson(id,{taught_minutes:mins});
+          if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
+            else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } }catch(err){ alert("تم إرسال المدة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
+          alert(ar?`تم الإرسال للإدارة: ${mins} دقيقة`:`Sent to administration: ${mins} minutes`);
+          await redraw(); openReports(s.id,id);
+        }catch(err){ fail(b,err); } });
+      if(field) field.oninput=()=>{ errBox.textContent=""; };
+      const method=card.querySelector("[data-tc-method]");
+      if(method) method.onchange=async()=>{ const v=methodOf(method.value); if(!v) return;
+        try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st) st.contact_method=v; demoSave(d); }
+          else { const {error}=await sb.from("students").update({contact_method:v}).eq("id",s.id); if(error) throw error; }
+          await redraw(); }catch(err){ fail(null,err); } };
+    });
+    sec.querySelectorAll("[data-teacher-reports]").forEach(b=>b.onclick=()=>openReports(b.dataset.teacherReports));
+    sec.querySelectorAll("[data-delete-own-student]").forEach(b=>armDeleteBtn(b,async()=>{
+      await deleteOwnStudent(b.dataset.deleteOwnStudent);
+      if(selectedStudent===b.dataset.deleteOwnStudent) selectedStudent=null;
+      alert(ar?"تم حذف الطالب ✅":"Student deleted ✅"); renderPortal(); }));
+  }
   async function wireTeacherPortal(){
     const sec=$("#teacherSection"); if(!sec) return;
+    wireLessonClock();
     document.querySelectorAll("[data-teacher-section]").forEach(b=>b.onclick=()=>{
       teacherSection=b.dataset.teacherSection;
       document.querySelectorAll("[data-teacher-section]").forEach(x=>x.classList.toggle("gold",x===b));
@@ -988,45 +1157,18 @@ async function renderPortal(){
     const delBtn=(attr,id)=>`<button type="button" class="btn small" style="background:#B3261E;color:#fff" ${attr}="${esc(id)}">🗑 ${t().deleteBtn}</button>`;
     if(teacherSection==="trial"||teacherSection==="current"){
       const list=teacherSection==="trial"?trialSt:mainSt;
-      sec.innerHTML=list.length?`<div class="grid3">${list.map(s=>{
-        const l=teacherLinkLesson(s), m=lessonMethod(s,l);
-        return `<div class="card"><h3>${esc(s.full_name)}</h3>
-        ${studentDetailsTableHtml(s,l)}
-        <div class="row" style="flex-wrap:wrap;gap:6px">
-          <button type="button" class="btn small gold" data-teacher-student="${esc(s.id)}">${m?`${t().createLink} — ${methodName(m)}`:t().createLink}</button>
-          <button type="button" class="btn small outline" data-teacher-reports="${esc(s.id)}">📋 ${lang==="ar"?"تقارير":"Reports"}</button>
-          ${sendLinkBtnsHtml(s,l,"small")}
-          ${delBtn("data-delete-own-student",s.id)}
-        </div></div>`;}).join("")}</div>`
+      sec.innerHTML=list.length?`<div class="grid3">${list.map(teacherCardHtml).join("")}</div>`
         :`<p class="muted">${teacherSection==="trial"?t().noTrialStudents:t().noCurrentStudents}</p>`;
-      const liveSt=list.find(s=>(allLessons||[]).some(l=>l.student_id===s.id&&isRunning(l)));
-      if(liveSt){ selectedStudent=liveSt.id; currentTab="lessons"; renderStudentDetail(liveSt,nameOf); }
-      sec.querySelectorAll("[data-teacher-student]").forEach(b=>b.onclick=()=>{
-        selectedStudent=b.dataset.teacherStudent; currentTab="lessons";
-        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
-        setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
-      sec.querySelectorAll("[data-teacher-reports]").forEach(b=>b.onclick=()=>{
-        selectedStudent=b.dataset.teacherReports; currentTab="reports";
-        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
-        setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
-      sec.querySelectorAll("[data-delete-own-student]").forEach(b=>armDeleteBtn(b,async()=>{
-        await deleteOwnStudent(b.dataset.deleteOwnStudent);
-        if(selectedStudent===b.dataset.deleteOwnStudent) selectedStudent=null;
-        alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅"); renderPortal(); }));
+      wireTeacherCards(sec);
       return;
     }
     if(teacherSection==="finance"){
       const row={id:me.id,name:me.full_name,minutes:teacherMinutes(me.id,allLessons||[],students),rate:hourlyRateOf(me.id,paySettings)};
-      sec.innerHTML=`<div class="card"><h3>${lang==="ar"?"الماليات":"Finance"}</h3>${financeTableHtml([row],false)}</div>`;
+      sec.innerHTML=`<h3>${lang==="ar"?"حسابي":"My pay"}</h3>${teacherPayHtml([row],false,allLessons,students)}`;
       return;
     }
     if(teacherSection==="contact"){
-      const wa=String(CFG.WHATSAPP||"").replace(/[^0-9]/g,""), em=String(CFG.EMAIL||"").trim();
-      sec.innerHTML=`<div class="card"><h3>${t().contactAdmin}</h3><p class="muted">${t().contactAdminHint}</p>
-        <div class="row" style="flex-wrap:wrap;gap:8px">
-        ${wa?`<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${wa}">${t().contactAdmin} — WhatsApp</a>`:""}
-        ${em?`<a class="btn outline" href="mailto:${esc(em)}">${t().contactAdmin} — ${t().email}</a>`:""}
-        </div></div>`;
+      sec.innerHTML=adminContactHtml();
       return;
     }
     if(teacherSection==="board"){
@@ -1039,7 +1181,7 @@ async function renderPortal(){
           <option value="__own__" ${visible.length?"":"selected"}>${lang==="ar"?"سبورتي الخاصة":"My own board"}</option>
           ${visible.map(s=>`<option value="${esc(s.id)}" ${s.id===selectedStudent?"selected":""}>${esc(s.full_name)}</option>`).join("")}
         </select></label>
-        ${visible.length?"":`<p class="muted">${t().noStudentsYet} ${lang==="ar"?"ارسم على سبورتك الخاصة لحد ما يتسند لك طالب.":"Draw on your own board until a student is assigned to you."}</p>`}
+        ${visible.length?"":`<p class="muted">${t().noStudentsYet} ${lang==="ar"?"ارسم على سبورتك الخاصة إلى أن يُسند إليك طالب.":"Draw on your own board until a student is assigned to you."}</p>`}
         </div><div id="teacherBoardBox"></div>`;
       const sel=$("#boardStudentSel");
       const openBoard=async()=>{
@@ -1096,7 +1238,7 @@ async function renderPortal(){
        materials list first (admin + own, with count), then the
        «إضافة مواد تعليمية» form. Admin materials have no delete
        button here; teacher deletes only his own (student_id set). */
-    sec.innerHTML=`<h3>📚 ${t().myMaterials} (${mats.length})</h3>`+(matsError?`<p class="error">${lang==="ar"?"تعذّر تحميل بعض المواد التعليمية: ":"Could not load some educational materials: "}${esc(matsError.message||matsError)}</p>`:"")+`<p class="muted">${lang==="ar"?"دي المواد اللي انضافت فعلًا — مواد الإدارة وموادك — وتقدر تضيف موادك من نموذج «إضافة مواد تعليمية» تحت.":"These are the materials actually added — administration materials and yours — and you can add yours from the “Add Educational Materials” form below."}</p>`+(mats.length?mats.map(m=>`<div class="card" style="margin-bottom:10px">
+    sec.innerHTML=`<h3>📚 ${t().myMaterials} (${mats.length})</h3>`+(matsError?`<p class="error">${lang==="ar"?"تعذّر تحميل بعض المواد التعليمية: ":"Could not load some educational materials: "}${esc(matsError.message||matsError)}</p>`:"")+`<p class="muted">${lang==="ar"?"هذه المواد المضافة فعلًا — مواد الإدارة وموادك — ويمكنك إضافة موادك من نموذج «إضافة مواد تعليمية» بالأسفل.":"These are the materials actually added — administration materials and yours — and you can add yours from the “Add Educational Materials” form below."}</p>`+(mats.length?mats.map(m=>`<div class="card" style="margin-bottom:10px">
       <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
       <p class="muted">${esc(visible.find(s=>s.id===m.student_id)?.full_name||"")}</p>
       ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
@@ -1107,7 +1249,7 @@ async function renderPortal(){
       ${m.student_id?delBtn("data-delete-own-material",m.id):""}
       </div><div id="tMatView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
       :`<p class="muted">${lang==="ar"?"لا مواد تعليمية مضافة بعد.":"No educational materials added yet."}</p>`)+(`<form id="teacherMaterialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().addMaterial}</h3>
-      ${visible.length?"":`<p class="muted wide">${lang==="ar"?"مواد الإدارة ظاهرة فوق وتقدر تفتحها دلوقتي. إضافة مادة جديدة من عندك تحتاج طالبًا مسندًا إليك تربط المادة به — أول ما يتسند لك طالب هيتفعّل النموذج.":"Administration materials are listed above and open now. Adding your own material needs a student assigned to you to attach it to — this form activates as soon as a student is assigned."}</p>`}
+      ${visible.length?"":`<p class="muted wide">${lang==="ar"?"مواد الإدارة ظاهرة بالأعلى ويمكنك فتحها الآن. إضافة مادة جديدة من عندك تحتاج إلى طالب مسند إليك تربط المادة به — عند إسناد طالب إليك سيُفعَّل النموذج.":"Administration materials are listed above and open now. Adding your own material needs a student assigned to you to attach it to — this form activates as soon as a student is assigned."}</p>`}
       <label><span>${t().materialStudent}</span><select name="student_id" required ${visible.length?"":"disabled"}>${visible.length?visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join(""):`<option value="">${lang==="ar"?"لا طلاب مسندون إليك بعد":"No students assigned yet"}</option>`}</select></label>
       <label><span>${t().title}</span><input name="title" required></label>
       <label><span>${t().materialKind}</span><select name="kind" id="tMatKind">
@@ -1367,18 +1509,18 @@ async function renderStudentDetail(s,nameOf){
     const pend=ended.find(l=>l.id===pendingReportLessonId)||ended[0]||null;
     const today=localDay();
     body=`<h3>📋 ${ar?"تقارير الحصص":"Lesson reports"} — ${esc(s.full_name)} (${rows.length})</h3>`
-    +(d.reportsError?`<p class="error">${ar?"تعذّر تحميل التقارير (لازم تشغيل SQL التقارير مرة واحدة قبل النشر): ":"Could not load reports (the reports SQL must run once before publishing): "}${esc(d.reportsError.message||d.reportsError)}</p>`:"")
+    +(d.reportsError?`<p class="error">${ar?"تعذّر تحميل التقارير (يلزم تشغيل SQL التقارير مرة واحدة قبل النشر): ":"Could not load reports (the reports SQL must run once before publishing): "}${esc(d.reportsError.message||d.reportsError)}</p>`:"")
     +(me.role==="teacher"?`<form id="reportForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"تقرير حصة جديد":"New lesson report"}</h3>
       <label><span>${ar?"الحصة":"Lesson"}</span><select name="lesson_id" id="reportLessonSel">
         <option value="">${ar?"بدون حصة محددة":"No specific lesson"}</option>
         ${ended.map(l=>`<option value="${esc(l.id)}" data-date="${esc(l.starts_at?localDay(l.starts_at):"")}" ${pend&&l.id===pend.id?"selected":""}>${esc(fmtDT(l.starts_at))} · ${esc(l.title||t().lessonDefault)}</option>`).join("")}
       </select></label>
       <label><span>${ar?"تاريخ الحصة":"Lesson date"}</span><input name="lesson_date" id="reportDate" type="date" required value="${esc(pend&&pend.starts_at?localDay(pend.starts_at):today)}"></label>
-      <label class="wide"><span>${ar?"درّست إيه للطالب؟ (موضوع / سورة / آيات / مهارة)":"What did you teach? (topic / surah / verses / skill)"}</span><textarea name="taught" rows="3" required style="width:100%"></textarea></label>
+      <label class="wide"><span>${ar?"ماذا درّست للطالب؟ (موضوع / سورة / آيات / مهارة)":"What did you teach? (topic / surah / verses / skill)"}</span><textarea name="taught" rows="3" required style="width:100%"></textarea></label>
       <label class="wide"><span>${ar?"ملاحظات":"Notes"}</span><textarea name="notes" rows="2" style="width:100%"></textarea></label>
       <label class="wide"><span>${ar?"الواجب / الخطوة الجاية":"Homework / next step"}</span><textarea name="homework_next" rows="2" style="width:100%"></textarea></label>
       <div class="wide row"><button class="btn gold small">${ar?"حفظ التقرير":"Save report"}</button><span class="error" id="reportError"></span></div>
-      <p class="muted wide">${ar?"التقرير يفضل موجود ومش بيتحذف إلا لما تحذفه بنفسك.":"The report stays saved and is only deleted if you delete it yourself."}</p></form>`:"")
+      <p class="muted wide">${ar?"يبقى التقرير محفوظًا ولا يُحذف إلا إذا حذفته بنفسك.":"The report stays saved and is only deleted if you delete it yourself."}</p></form>`:"")
     +(rows.length?rows.map(r=>`<div class="card" style="margin-bottom:10px">
       <h3>${esc(r.lesson_date||String(r.created_at||"").slice(0,10))} <span class="muted">· ${esc(r.teacher_name||nameOf(r.teacher_id))}</span></h3>
       <p><strong>${ar?"درّس:":"Taught:"}</strong> <span style="white-space:pre-wrap">${esc(r.taught||"")}</span></p>
@@ -1400,7 +1542,7 @@ async function renderStudentDetail(s,nameOf){
       ${(l.status==="live"||l.status==="scheduled")?joinBtnHtml(s,l,"small"):""}
       ${canEdit&&me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
       ${canEdit?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-lesson="${l.id}">🗑 ${t().deleteBtn}</button>`:""}
-      ${canEdit&&(l.status==="live"||l.status==="scheduled")?`<button type="button" class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${canEdit&&l.status==="live"&&l.started_at?`<button type="button" class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
       ${canEdit&&l.status==="break"?`<button type="button" class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
       ${me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
       </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
@@ -1412,7 +1554,7 @@ async function renderStudentDetail(s,nameOf){
     ${(currentTab==="curriculum"||currentTab==="revision")?`<label><span>${t().status}</span><select name="status"><option>pending</option><option>in_progress</option><option>completed</option></select></label>`:""}
     <div class="wide"><button class="btn gold small">${t().add}</button></div></form>`;
   const now=Date.now();
-  const liveLesson=(d.lessons||[]).find(l=>l.status==="live"||l.status==="break");
+  const liveLesson=(d.lessons||[]).find(isTimed)||(d.lessons||[]).find(isLiveNow);
   const nextLesson=(d.lessons||[]).filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>now-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
   const soon=nextLesson && new Date(nextLesson.starts_at)-now<86400000;
   if(nextLesson && new Date(nextLesson.starts_at)-now<900000 && "Notification" in window && Notification.permission==="granted" && sessionStorage.getItem("notified-"+nextLesson.id)!=="1"){
@@ -1445,17 +1587,19 @@ async function renderStudentDetail(s,nameOf){
      valid meet_url. Pause/end now show for scheduled too, resume
      always shows in break, and the end handler no longer swallows
      failures silently (see handlers below). */
-  const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#E39A2D)">
-    ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:"🔴 "+t().lessonLive}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
+  const reviews=me.role==="teacher"?(d.lessons||[]).filter(isUnsent).map(reviewHtml).join(""):"";
+  const lessonCard=reviews+`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#E39A2D)">
+    ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:liveLesson.started_at?"🔴 "+t().lessonLive:"🔗 "+(lang==="ar"?"رابط الحصة جاهز":"The class link is ready")}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
+      ${isTimed(liveLesson)?`<p class="lesson-timer" dir="ltr" data-lesson-timer>${fmtClock(elapsedSeconds(liveLesson))}</p>`:""}
       <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
-      ${canEdit&&liveLesson.status==="live"?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
+      ${!liveLesson.started_at&&liveLesson.status==="live"?`${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${liveLesson.id}">▶ ${t().startLesson}</button>`:""}`:""}${canEdit&&liveLesson.status==="live"&&liveLesson.started_at?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit&&isTimed(liveLesson)?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">⏹ ${t().endLesson}</button>`:""}</div>`
     :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
       ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
       <div class="row">${joinBtnHtml(s,nextLesson,"")}
-      ${canEdit?`<button type="button" class="btn" data-break-lesson="${nextLesson.id}">${t().breakBtn}</button><button type="button" class="btn outline" data-end-lesson="${nextLesson.id}">${t().endLesson}</button>`:""}
+      ${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${nextLesson.id}">▶ ${t().startLesson}</button>`:""}
       <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button>
       ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
-    :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
+    :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p><div class="row">${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${""}">▶ ${t().startLesson}</button>`:""}</div>`}
     ${linkControls}
     ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?(()=>{const ar=lang==="ar";
       /* v96 (Abu Aisha 2026-12-29): «وبالنسبه للطالب يكون في تقييم
@@ -1469,7 +1613,7 @@ async function renderStudentDetail(s,nameOf){
       const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
       const ratedIds=new Set((d.myRatings||[]).map(r=>r.lesson_id).filter(Boolean));
       const unrated=ended.filter(l=>!ratedIds.has(l.id));
-      if(d.myRatingsError) return `<p class="error" style="margin-top:12px">${ar?"تعذّر تحميل تقييماتك (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load your ratings (the ratings SQL must run once before publishing): "}${esc(d.myRatingsError.message||d.myRatingsError)}</p>`;
+      if(d.myRatingsError) return `<p class="error" style="margin-top:12px">${ar?"تعذّر تحميل تقييماتك (يلزم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load your ratings (the ratings SQL must run once before publishing): "}${esc(d.myRatingsError.message||d.myRatingsError)}</p>`;
       if(!unrated.length) return `<p class="muted" style="margin-top:12px">⭐ ${ar?"قيّمت حصصك المنتهية، شكرًا لك — تقييمك وصل للإدارة.":"You rated your finished classes, thank you — your rating reached the administration."}</p>`;
       return `<form id="ratingForm" class="form" style="margin-top:12px">
       <h3 class="wide">⭐ ${ar?"تقييم الحصة":"Rate your class"}</h3>
@@ -1478,12 +1622,12 @@ async function renderStudentDetail(s,nameOf){
       <div class="wide"><span>${t().teacherRating}</span>
         <div class="row" id="starRow" role="radiogroup" aria-label="${t().teacherRating}" style="gap:2px;margin-top:4px">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n}" style="background:none;border:none;cursor:pointer;font-size:40px;line-height:1;padding:4px 2px;color:#E39A2D;min-width:44px;min-height:44px">☆</button>`).join("")}<strong id="starVal" style="align-self:center"></strong></div>
         <input type="hidden" name="rating" value="0"></div>
-      <label class="wide"><span>${ar?"ملاحظاتك (اكتبها بنفسك)":"Your notes (write them yourself)"}</span><textarea name="note" rows="3" style="width:100%" placeholder="${ar?"إيه رأيك في الحصة؟":"How was your class?"}"></textarea></label>
+      <label class="wide"><span>${ar?"ملاحظاتك (اكتبها بنفسك)":"Your notes (write them yourself)"}</span><textarea name="note" rows="3" style="width:100%" placeholder="${ar?"ما رأيك في الحصة؟":"How was your class?"}"></textarea></label>
       <div class="wide row"><button class="btn gold small">${t().sendRating}</button><span class="muted" id="ratingNote2"></span></div>
     </form>`;})():""}
     ${s.status==="trial_done"&&(me.role==="student"||me.role==="parent")?`<form id="noSubForm" class="form" style="margin-top:12px">
-      <p class="wide"><strong>We hope you enjoyed your free trial class 🌿</strong><br><span class="muted">If you are not ready to subscribe yet, tell us why — it helps us improve. / لو لسه مش جاهز تشترك، قولنا السبب.</span></p>
-      <label class="wide"><span>Why haven't you subscribed yet? / ليه ما اشتركتش لسه؟</span><textarea name="reason" rows="3" required placeholder="e.g. price, timing, need to think…">${esc(s.non_subscription_reason||"")}</textarea></label>
+      <p class="wide"><strong>We hope you enjoyed your free trial class 🌿</strong><br><span class="muted">If you are not ready to subscribe yet, tell us why — it helps us improve. / إذا لم تكن مستعدًا للاشتراك بعد، أخبرنا بالسبب.</span></p>
+      <label class="wide"><span>Why haven't you subscribed yet? / لماذا لم تشترك بعد؟</span><textarea name="reason" rows="3" required placeholder="e.g. price, timing, need to think…">${esc(s.non_subscription_reason||"")}</textarea></label>
       <div class="wide row"><button class="btn gold">Send / إرسال</button><span class="muted" id="noSubNote"></span></div>
     </form>`:""}
     </div>`;
@@ -1512,8 +1656,8 @@ async function renderStudentDetail(s,nameOf){
     const wrap=$("#meetSendWrap"); if(wrap) wrap.innerHTML=sendLinkBtnsHtml(s,{id:b.dataset.getClassLink||"",meet_url:b.dataset.existingUrl||"",contact_method:platform,starts_at:b.dataset.startsAt||""},"");
     const err=$("#meetError"); if(err) err.textContent="";
     const step=f.querySelector("p"); if(step) step.textContent=platform==="zoom"
-      ?(lang==="ar"?"١) سجّل دخول Zoom واعمل اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.")
-      :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.");
+      ?(lang==="ar"?"١) سجّل الدخول إلى Zoom وأنشئ اجتماعًا فوريًا، ثم انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) أرسله إلى الطالب عبر البريد الإلكتروني أو واتساب.":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.")
+      :(lang==="ar"?"١) فُتح Google Meet — أنشئ الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) أرسله إلى الطالب عبر البريد الإلكتروني أو واتساب.":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.");
   });
   const rf=$("#ratingForm");
   if(rf){ const ar=lang==="ar";
@@ -1524,8 +1668,8 @@ async function renderStudentDetail(s,nameOf){
     rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
       const rating=Number(f.get("rating")||0), lessonId=f.get("lesson_id")||null;
       const lesson=(d.lessons||[]).find(l=>l.id===lessonId);
-      if(!(rating>=1&&rating<=5)){ $("#ratingNote2").textContent=ar?"اختار عدد النجوم الأول (من 1 لـ5).":"Choose the stars first (1 to 5)."; return; }
-      if(!lesson){ $("#ratingNote2").textContent=ar?"اختار الحصة الأول.":"Choose the class first."; return; }
+      if(!(rating>=1&&rating<=5)){ $("#ratingNote2").textContent=ar?"اختر عدد النجوم أولًا (من 1 إلى 5).":"Choose the stars first (1 to 5)."; return; }
+      if(!lesson){ $("#ratingNote2").textContent=ar?"اختر الحصة أولًا.":"Choose the class first."; return; }
       const row={teacher_id:lesson.teacher_id||s.teacher_id,student_id:s.id,lesson_id:lesson.id,rating,note:String(f.get("note")||"").trim()||null};
       try{ if(DEMO){ const dd=demoDb(); dd.ratings=dd.ratings||[]; dd.ratings.unshift({id:"x"+Date.now(),created_at:new Date().toISOString(),...row}); demoSave(dd); }
         else{ const {error}=await sb.from("teacher_ratings").insert(row); if(error) throw error; }
@@ -1544,20 +1688,20 @@ async function renderStudentDetail(s,nameOf){
     const platform=methodOf(mf.contact_method.value)||lessonMethod(s,null);
     const pasted=normalizeMeetUrl(mf.meet_url.value);
     if(validMethodUrl(pasted,platform))
-      wrap.innerHTML=`<span class="muted">${lang==="ar"?"دوس «حفظ رابط الحصة» وبعدها ابعت:":"Tap \u201cSave the class link\u201d, then send:"}</span> ${sendLinkBtnsHtml(s,{meet_url:pasted,contact_method:platform,starts_at:linkLesson?linkLesson.starts_at:""},"")}`;
+      wrap.innerHTML=`<span class="muted">${lang==="ar"?"اضغط «حفظ رابط الحصة» ثم أرسل:":"Tap \u201cSave the class link\u201d, then send:"}</span> ${sendLinkBtnsHtml(s,{meet_url:pasted,contact_method:platform,starts_at:linkLesson?linkLesson.starts_at:""},"")}`;
   });
   if(mf) mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf);
     const url=normalizeMeetUrl(f.get("meet_url"));
     const platform=methodOf(f.get("contact_method"))||lessonMethod(s,null);
     if(!validMethodUrl(url,platform)){ const other=urlMethod(url);
       $("#meetError").textContent=other&&other!==platform
-        ?(lang==="ar"?`ده رابط ${methodName(other)}، والطالب اختار ${methodName(platform)} — الصق رابط ${methodName(platform)}.`:`That is a ${methodName(other)} link, but the student chose ${methodName(platform)} — paste a ${methodName(platform)} link.`)
-        :(lang==="ar"?`الصق رابط ${methodName(platform)} صحيح — دي الوسيلة اللي اختارها الطالب.`:`Paste a valid ${methodName(platform)} link — that is the method the student chose.`);
+        ?(lang==="ar"?`هذا رابط ${methodName(other)}، والطالب اختار ${methodName(platform)} — الصق رابط ${methodName(platform)}.`:`That is a ${methodName(other)} link, but the student chose ${methodName(platform)} — paste a ${methodName(platform)} link.`)
+        :(lang==="ar"?`الصق رابط ${methodName(platform)} صحيح — فهذه الوسيلة التي اختارها الطالب.`:`Paste a valid ${methodName(platform)} link — that is the method the student chose.`);
       return; }
     try{
       let lesson=(d.lessons||[]).find(l=>l.id===f.get("lesson_id"))||null;
-      if(f.get("lesson_id")) await updateLesson(f.get("lesson_id"),{meet_url:url,contact_method:platform,status:"live",started_at:new Date().toISOString()});
-      else { const row=await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,contact_method:platform,status:"live",started_at:new Date().toISOString()});
+      if(f.get("lesson_id")) await updateLesson(f.get("lesson_id"),{meet_url:url,contact_method:platform,...(lesson&&lesson.status==="break"?{}:{status:"live"})});
+      else { const row=await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,contact_method:platform,status:"live"});
         lesson=row&&row.id?row:{student_id:s.id,starts_at:new Date().toISOString(),meet_url:url,contact_method:platform}; }
       if(lesson){ lesson.meet_url=url; lesson.contact_method=platform; lesson.status="live"; }
       await renderStudentDetail(s,nameOf);
@@ -1576,12 +1720,25 @@ async function renderStudentDetail(s,nameOf){
      still opens the v95 report form for the teacher. */
   const lessonBtns=(attr,id)=>[...box.querySelectorAll(`[${attr}="${id}"]`)];
   const setLessonBtns=(attr,id,disabled,label)=>lessonBtns(attr,id).forEach(x=>{ x.disabled=disabled; if(label) x.textContent=label; });
+  const lessonById=id=>(d.lessons||[]).find(l=>l.id===id)||{};
+  tickLessonTimer((d.lessons||[]).find(isTimed));
+  box.querySelectorAll("[data-send-minutes]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.sendMinutes, inp=box.querySelector(`[data-review-minutes="${id}"]`), mins=Math.round(Number(inp.value));
+    if(!(mins>=1&&mins<=240)){ inp.focus(); alert(lang==="ar"?"اكتب دقايق الحصة (من 1 إلى 240)":"Enter the lesson minutes (1 to 240)"); return; }
+    b.disabled=true;
+    try{ await updateLesson(id,{taught_minutes:mins});
+      alert(lang==="ar"?`تم الإرسال للإدارة: ${mins} دقيقة`:`Sent to administration: ${mins} minutes`);
+      pendingReportLessonId=id; currentTab="reports"; renderStudentDetail(s,nameOf);
+    }catch(err){ b.disabled=false; alert((lang==="ar"?"لم يتم الإرسال: ":"Not sent: ")+(err.message||err)); } });
+  box.querySelectorAll("[data-begin-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.beginLesson; b.disabled=true;
+    try{ if(id) await updateLesson(id,startPatch());
+      else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,contact_method:methodOf(s.contact_method)||null,...startPatch()});
+      renderStudentDetail(s,nameOf); }
+    catch(err){ b.disabled=false; alert((lang==="ar"?"تعذّر بدء الحصة: ":"Could not start the lesson: ")+(err.message||err)); } });
   box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.endLesson, old=b.textContent;
     setLessonBtns("data-end-lesson",id,true,lang==="ar"?"جارٍ إنهاء الحصة…":"Ending lesson…");
-    try{ await updateLesson(id,{status:"ended",ended_at:new Date().toISOString()});
+    try{ await updateLesson(id,endPatch(lessonById(id)));
       if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
         else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } s.status="trial_done"; }catch(err){ alert("انتهت الحصة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
-      if(me.role==="teacher"){ pendingReportLessonId=id; currentTab="reports"; }
       renderStudentDetail(s,nameOf);
       if(me.role==="teacher") setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300);
     }catch(err){ setLessonBtns("data-end-lesson",id,false,old);
@@ -1589,13 +1746,13 @@ async function renderStudentDetail(s,nameOf){
   box.querySelectorAll("[data-break-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.breakLesson, old=b.textContent;
     setLessonBtns("data-break-lesson",id,true,lang==="ar"?"جارٍ الإيقاف…":"Pausing…");
     try{ if(window.__lessonWindow&&!window.__lessonWindow.closed) window.__lessonWindow.close(); }catch(_){}
-    try{ await updateLesson(id,{status:"break"}); renderStudentDetail(s,nameOf); }
+    try{ await updateLesson(id,pausePatch()); renderStudentDetail(s,nameOf); }
     catch(err){ setLessonBtns("data-break-lesson",id,false,old);
       alert((lang==="ar"?"تعذّر إيقاف الحصة مؤقتًا: ":"Could not pause the lesson: ")+(err.message||err)); } });
   box.querySelectorAll("[data-resume-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.resumeLesson, old=b.textContent;
     setLessonBtns("data-resume-lesson",id,true,lang==="ar"?"جارٍ الاستئناف…":"Resuming…");
     if(b.dataset.url) window.__lessonWindow=window.open(b.dataset.url,"_blank","noopener");
-    try{ await updateLesson(id,{status:"live"}); renderStudentDetail(s,nameOf); }
+    try{ await updateLesson(id,resumePatch(lessonById(id))); renderStudentDetail(s,nameOf); }
     catch(err){ setLessonBtns("data-resume-lesson",id,false,old);
       alert((lang==="ar"?"تعذّر استئناف الحصة: ":"Could not resume the lesson: ")+(err.message||err)); } });
   box.querySelectorAll("[data-cancel-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.cancelLesson,{status:"cancelled"}); renderStudentDetail(s,nameOf); });
@@ -1639,7 +1796,7 @@ async function renderStudentDetail(s,nameOf){
       if(DEMO){ const dd=demoDb(); dd.reports=(dd.reports||[]).filter(x=>!(x.id===b.dataset.deleteReport&&x.teacher_id===me.id)); demoSave(dd); }
       else{ const {data:del,error}=await sb.from("lesson_reports").delete().eq("id",b.dataset.deleteReport).eq("teacher_id",me.id).select();
         if(error) throw error;
-        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: التقرير مش بتاعك أو غير موجود":"Not deleted: not your report or not found"); }
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: التقرير ليس لك أو غير موجود":"Not deleted: not your report or not found"); }
       renderStudentDetail(s,nameOf);
     }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
   const hf=$("#homeworkForm");
@@ -1770,7 +1927,7 @@ function followUpHtml(users,students,an){
       <p><strong>${t().teacherRating}: ${avg} ${stars}</strong> <span class="muted">(${rs.length} ${t().ratingsCount})</span></p>
       <p>${t().studentsWith} (${mine.length}): ${mine.map(x=>esc(x.full_name)).join("، ")||"—"}</p>
       <p>${t().lessonsDone}: ${ended} · ${t().lessonsCancelled}: ${cancelled} · مجدولة: ${ls.filter(l=>l.status==="scheduled").length}</p>
-      ${ls.filter(l=>["scheduled","live","break"].includes(l.status)).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,5).map(l=>`<p>${l.status==="live"?"🔴 شغالة الآن":l.status==="break"?"☕ استراحة":"📅 مجدولة"} · ${esc(students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(fmtDT(l.starts_at))}${urlMethod(l.meet_url)?` · <a href="${esc(l.meet_url)}" target="_blank" rel="noopener">رابط ${methodName(urlMethod(l.meet_url))}</a>`:` · ${waitingLinkHtml(students.find(x=>x.id===l.student_id),l)}`}${l.status==="live"?` <button type="button" class="btn small" data-break-lesson-admin="${l.id}">☕ بريك</button>`:""}${l.status==="break"?` <button type="button" class="btn small gold" data-resume-lesson-admin="${l.id}">▶ استئناف</button>`:""}${(l.status==="live"||l.status==="break")?` <button type="button" class="btn small outline" data-end-lesson-admin="${l.id}" data-student-id="${l.student_id}" data-student-status="${esc(students.find(x=>x.id===l.student_id)?.status||"")}">إنهاء الحصة</button>`:""}</p>`).join("")}
+      ${ls.filter(l=>l.status==="scheduled"||isLiveNow(l)).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,5).map(l=>`<p>${l.status==="live"?"🔴 شغالة الآن":l.status==="break"?"☕ استراحة":"📅 مجدولة"} · ${esc(students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(fmtDT(l.starts_at))}${urlMethod(l.meet_url)?` · <a href="${esc(l.meet_url)}" target="_blank" rel="noopener">رابط ${methodName(urlMethod(l.meet_url))}</a>`:` · ${waitingLinkHtml(students.find(x=>x.id===l.student_id),l)}`}${l.status==="live"?` <button type="button" class="btn small" data-break-lesson-admin="${l.id}">☕ استراحة</button>`:""}${l.status==="break"?` <button type="button" class="btn small gold" data-resume-lesson-admin="${l.id}" data-paused-at="${esc(l.paused_at||"")}" data-paused="${Number(l.paused_seconds||0)}">▶ استئناف</button>`:""}</p>`).join("")}
       <p>${t().commitment}: ${commit}%</p>${bar(commit)}
       <p>${t().hwRate}: ${hwPct}%</p>${bar(hwPct)}
       <p>${t().avgProgress}: ${prog}%</p>${bar(prog)}
@@ -1783,33 +1940,33 @@ function followUpHtml(users,students,an){
 }
 
 const SITE_GUIDE=[
- ["رابط الموقع","https://rattilquranacademy.pages.dev/ — ده الرابط النهائي الشامل، ابعته لأي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
- ["الواجهة الرئيسية","أول ما الزائر يشوفه: لوجو الأكاديمية في المنتصف في أول الصفحة وتحته اسمها بالإنجليزية Rattil Quran Academy ثابتًا حتى في الوضع العربي وسطر Teaching the Qur'an to Non-Arabic Speakers دون الاسم العربي، وتحته الآية في المنتصف وباقي الأزرار تحتها مرتبة، ورؤية الأكاديمية والدورات والفئات العمرية. زر «احجز حصة تجريبية مجانية» بلون كحلي غامق مميز بإطار ذهبي عشان يبرز عن باقي الأزرار، وجنبه زر «تواصل مباشرة مع الإدارة واتساب». هدفها تقنع الزائر يحجز حصة تجريبية مجانية."],
- ["الحصة التجريبية المجانية","نموذج الطالب الجديد: الاسم والعمر والبلد والإيميل والواتساب واختيار معلم أو معلمة وملحوظة ولي الأمر عن مستوى الطالب وشخصيته. الطلب بيوصلك في الإدارة في «طلاب جدد»."],
- ["اشترك وادفع","الباقات: Starter ‏8 حصص بـ10$، Foundation ‏12 بـ15$ (الأكثر شيوعًا)، Tajweed & Fluency ‏12 بـ15$، Memorization & Revision ‏16 بـ20$، كل حصة 30 دقيقة فردية. الطالب يملأ النموذج (فيه كوبون خصم وإحالة صديق) ثم يدفع من رابط PayPal أو تحويل بنكي ويرسل الإيصال واتساب."],
+ ["رابط الموقع","https://rattilquranacademy.pages.dev/ — هذا هو الرابط النهائي، أرسله إلى أي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
+ ["الواجهة الرئيسية","أول ما يراه الزائر: شعار الأكاديمية في أعلى الصفحة وتحته اسمها بالإنجليزية Rattil Quran Academy ثابتًا حتى في الوضع العربي وسطر Teaching the Qur'an to Non-Arabic Speakers دون الاسم العربي، وتحته الآية في المنتصف ثم باقي الأزرار مرتبة، ورؤية الأكاديمية والدورات والفئات العمرية. زر «احجز حصة تجريبية مجانية» بلون كحلي غامق وإطار ذهبي ليبرز عن باقي الأزرار، وبجانبه زر «تواصل مباشرة مع الإدارة واتساب». هدفها إقناع الزائر بحجز حصة تجريبية مجانية."],
+ ["الحصة التجريبية المجانية","نموذج الطالب الجديد: الاسم والعمر والبلد والبريد الإلكتروني وواتساب واختيار معلم أو معلمة وملاحظة ولي الأمر عن مستوى الطالب وشخصيته. يصلك الطلب في الإدارة في «طلاب جدد»."],
+ ["اشترك وادفع","الباقات: Starter ‏8 حصص بـ10$، Foundation ‏12 بـ15$ (الأكثر شيوعًا)، Tajweed & Fluency ‏12 بـ15$، Memorization & Revision ‏16 بـ20$، كل حصة 30 دقيقة فردية. الطالب يملأ النموذج ثم يدفع من رابط PayPal أو تحويل بنكي ويرسل الإيصال واتساب."],
  ["قارئ القرآن التفاعلي","كل السور الـ114 من مصدر موثوق: نص عربي وترجمة إنجليزية وترجمة صوتية لاتينية تظهر وتختفي، استماع لكل آية وتكرارها وسرعة بطيئة تعليمية وتظليل الآية أثناء التلاوة وزر «حفظت الآية» وتمرين حروف."],
- ["غرفة التلاوة والتقييم","التواصل في الحصة Google Meet أو Zoom فقط حسب اختيار الطالب، تسجيل تلاوة الطالب من المتصفح، عبارات توجيهية جاهزة للمعلم، ونموذج التقييم السريع بعد الحصة (نوع الحصة ونطاق التلاوة والواجب ونقاط التركيز) بيطلع رسالة جاهزة للنسخ. وشهادة إتمام باسم الطالب."],
+ ["غرفة التلاوة والتقييم","التواصل في الحصة Google Meet أو Zoom فقط حسب اختيار الطالب، تسجيل تلاوة الطالب من المتصفح، عبارات توجيهية جاهزة للمعلم، ونموذج التقييم السريع بعد الحصة (نوع الحصة ونطاق التلاوة والواجب ونقاط التركيز) يُخرج رسالة جاهزة للنسخ. وشهادة إتمام باسم الطالب."],
  ["المعلمون وآراء الطلاب والأسئلة","أقسام تسويقية في الواجهة: تعريف بالمعلمين، آراء الطلاب، وأسئلة شائعة (فيها سياسة الحضور والتعويض)."],
- ["قدّم كمعلم","استمارة انضمام المعلمين بست خانات فقط: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل. الطلبات بتتسجل في قاعدة البيانات بالبيانات الستة (زر «طلبات المعلمين» اتشال من الإدارة وحل محله «طلاب المعلمين»، والبيانات نفسها ما اتحذفتش)."],
+ ["قدّم كمعلم","استمارة انضمام المعلمين بست خانات فقط: الاسم، البريد الإلكتروني، واتساب، الشهادات والدورات، العمر، المؤهل. تُسجَّل الطلبات في قاعدة البيانات بالبيانات الستة (أُزيل زر «طلبات المعلمين» من الإدارة وحل محله «طلاب المعلمين»، ولم تُحذف البيانات)."],
  ["تسجيل الدخول","واجهة دخول واحدة للجميع وزرها في المنتصف في الواجهة العامة: اسم المستخدم والرقم السري فقط، وكل شخص يدخل تلقائيًا إلى قسمه حسب دوره (صاحب الموقع / معلم / طالب / ولي أمر) دون اختيار بوابة، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
- ["لوحة الإدارة — الإحصائيات والمالية","عدد المعلمين والطلاب وطلبات التجريبية، وجدول ماليات لكل معلم بأربعة أعمدة: اسم المعلم وعدد الساعات (يتحسب تلقائيًا من الحصص المنتهية) وقيمة الساعة (تدخلها الإدارة وتتحفظ) والإجمالي للمعلم. والمعلم يشوف جدوله هو بس في زر الماليات عنده للمتابعة دون تعديل."],
+ ["لوحة الإدارة — حساب المعلمين","لكل معلم: سعر الساعة (تكتبه الإدارة ويُحفظ) × ساعات العمل (من مدة الحصة التي يرسلها المعلم بعد انتهاء العدّاد، وللإدارة تعديلها) = المستحق، مع قائمة الحصص المحسوبة. يرى المعلم حسابه من زر «حسابي» دون تعديل."],
  ["لوحة الإدارة — طلاب المعلمين","زر «طلاب المعلمين» مكان «طلبات المعلمين» القديم: جدول تلقائي صف لكل معلم فيه اسم المعلم وعدد الطلاب المسندين إليه وأسماؤهم، وصف أخير للطلاب بلا معلم إن وجدوا. العدد والأسماء يتحدثان تلقائيًا مع كل إسناد أو حذف."],
- ["لوحة الإدارة — تقييمات الطلاب للمعلمين","بعد الحصة الطالب يقيّم حصته من بوابته: 5 نجوم يختار منها من 1 لـ5 ويكتب ملاحظاته بنفسه، والتقييم يوصل للإدارة فقط في زر «⭐ تقييمات الطلاب للمعلمين» فيه اسم الطالب والمعلم والنجوم والملاحظات والتاريخ الأحدث أولًا ومتوسط كل معلم. المعلم ما يشوفش تقييمات طلابه، والتقييمات تفضل موجودة وما تتحذفش."],
- ["لوحة الإدارة — المواد التعليمية","زر «📚 المواد التعليمية» في قسم المعلمين والإدارة يعرض المواد اللي انضافت فعلًا بعدّادها، ومنه الإدارة تضيف مادة PDF (حتى 20MB) أو رابطًا بعنوان، فتظهر تلقائيًا عند كل المعلمين في «المواد التعليمية». حذف مواد الإدارة من الإدارة بس، والمعلم يقدر يضيف مواده من زر «إضافة مواد تعليمية» ويحذف مواده هو فقط."],
- ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
- ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
- ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
- ["أزرار الحذف في الإدارة","كل خانة في الإدارة فيها زر «🗑 حذف» جنب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تم إحالتهم ولم يشتركوا، قاعدة بيانات المعلمين والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والتانية للحذف النهائي، وبيتشال السجل المقصود وحده وينقص العداد من غير ما تخرج من الإدارة. حساب الإدارة نفسه محمي بقفل ومفيش جنبه حذف."],
+ ["لوحة الإدارة — تقييمات الطلاب للمعلمين","بعد الحصة يقيّم الطالب حصته من بوابته: يختار من نجمة إلى 5 نجوم ويكتب ملاحظاته بنفسه، ويصل التقييم إلى الإدارة فقط في زر «⭐ تقييمات الطلاب للمعلمين» وفيه اسم الطالب والمعلم والنجوم والملاحظات والتاريخ (الأحدث أولًا) ومتوسط كل معلم. لا يرى المعلم تقييمات طلابه، وتبقى التقييمات محفوظة ولا تُحذف."],
+ ["لوحة الإدارة — المواد التعليمية","زر «📚 المواد التعليمية» في قسم المعلمين والإدارة يعرض المواد المضافة فعلًا وعددها، ومنه تضيف الإدارة مادة PDF (حتى 20MB) أو رابطًا بعنوان، فتظهر تلقائيًا لجميع المعلمين في «المواد التعليمية». لا يحذف مواد الإدارة إلا الإدارة، ويمكن للمعلم إضافة مواده من زر «إضافة مواد تعليمية» وحذف مواده فقط."],
+ ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية في بطاقات فيها واتساب والبريد الإلكتروني و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيُنشأ حساب الطالب ويُسجَّل في «بيانات» وتُجدول حصة 30 دقيقة وتظهر أزرار إرسال التأكيد عبر واتساب والبريد بنص جاهز."],
+ ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، باسم مستخدم وكلمة سر مع توليد كلمة قوية. بجانب كل طالب زر «ربط بمعلم» يعرض جميع المعلمين، وعند اختيار أحدهم يظهر الطالب في صفحته بموعده وتفاصيله."],
+ ["زر بيانات","سجل بجميع الحسابات التي أنشأتها: الاسم واسم المستخدم وكلمة السر والهاتف، مع البحث والنسخ وروابط واتساب والاتصال. متزامن بين الموقع واختصار الإدارة في Muse."],
+ ["أزرار الحذف في الإدارة","في كل قسم من الإدارة زر «🗑 حذف» بجانب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تمت إحالتهم ولم يشتركوا، قاعدة بيانات المعلمين والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والثانية للحذف النهائي، ويُحذف السجل المقصود وحده وينقص العدد دون الخروج من الإدارة. حساب الإدارة نفسه محمي ولا يمكن حذفه."],
  ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
  ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
- ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
- ["لوحة المعلم","أزراره فقط: طلاب الحصص التجريبية، الطلاب الحاليين، إضافة مواد تعليمية (يرفع كتب PDF وصور وفيديوهات لطالب من طلابه، وجنب كل مادة حذف)، السبورة التفاعلية، وتواصل مع الإدارة واتساب/إيميل. داخل بطاقة كل طالب/حصة: إنشاء رابط لوسيلة الطالب Google Meet أو Zoom فقط ولصقه وحفظه، والإرسال للطالب على الميل أو على الواتس، وزر حذف جنب الطالب والحصة والمادة بضغطتين. المناهج المرفوعة للمعلم (مكتبة المعلم والدروس الجاهزة ومنهج الفئات) اتشالت من بوابته نهائيًا."],
- ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة للتقويم، الواجبات وتعليم الإنجاز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. ولي الأمر يشوف أولاده للعرض فقط."],
- ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، الطالب يختار Google Meet أو Zoom في فورم التجريبية/الاشتراك، وعند المعلم زر «الحصول على رابط للحصة» للوسيلة المختارة فقط فيعمل الرابط ويلصقه ويحفظه ثم «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»، وعند الطالب زر دخول الوسيلة المختارة فقط بعد وصول الرابط وقبلها بانتظار رابط الحصة على الإيميل، وإلغاء وإنهاء، وسجل حضور."],
+ ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: رقم واتساب والبريد الإلكتروني واسم الأكاديمية وشريط الإعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
+ ["لوحة المعلم","أزراره فقط: طلاب الحصص التجريبية، الطلاب الحاليين، إضافة مواد تعليمية (كتب PDF وصور وفيديوهات لأحد طلابه، وبجانب كل مادة زر حذف)، السبورة التفاعلية، حسابي، والتواصل مع الإدارة. في بطاقة كل طالب: زر «ابدأ الحصة» (عدّاد الوقت)، وإنشاء رابط Google Meet أو Zoom ولصقه وحفظه، وإرسال رابط الحصة للطالب عبر واتساب أو البريد الإلكتروني. وفي أعلى الصفحة «عداد الحصص»."],
+ ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة إلى التقويم، الواجبات وتعليم المنجز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. يرى ولي الأمر أولاده للاطلاع فقط."],
+ ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، ويختار الطالب Google Meet أو Zoom في نموذج التجريبية أو الاشتراك. يحفظ المعلم رابط الحصة ويرسله للطالب، ويظهر للطالب زر الدخول بعد وصول الرابط. يضغط المعلم «ابدأ الحصة» ثم «إنهاء الحصة»، ويراجع المدة ويرسلها إلى الإدارة."],
  ["الأدوار والصلاحيات","إدارة: كل شيء والمالية والإعدادات. مشرف ومنسق حجز: متابعة الحجوزات والمواعيد دون صرف مالي. معلم: طلابه وحصصه ومستحقاته فقط. طالب: حصصه واشتراكه فقط. ولي أمر: متابعة أولاده."],
- ["الدفع","رابط PayPal.Me محفوظ في إعدادات الموقع ويظهر للطالب بعد الاشتراك، مع بيانات تحويل بنكي لو أضفتها. رسوم سحب البطاقة في السعودية نحو 19 ريالًا فجمّع المبلغ قبل السحب."],
+ ["الدفع","رابط PayPal.Me محفوظ في إعدادات الموقع ويظهر للطالب بعد الاشتراك، مع بيانات التحويل البنكي إن أضفتها. رسوم سحب البطاقة في السعودية نحو 19 ريالًا، فاجمع المبلغ قبل السحب."],
  ["اختصار الإدارة في Muse","«إدارة أكاديمية رتل» في الشريط الجانبي: إنشاء حسابات وبيانات ومتابعة وطلبات ورسائل جاهزة من هنا دون فتح الموقع. وتطبيق «صفحاتي ومشاريعي» فيه حساباتك ومشاريعك."],
- ["ملحوظات مهمة","التسويق موقوف بقرارك حتى تطلب استئنافه. الإرسال التلقائي الكامل للواتساب والإيميل يحتاج خدمة مدفوعة، فالأزرار تفتح الرسالة جاهزة وأنت تضغط إرسال. الموقع مجاني بالكامل على GitHub وCloudflare وSupabase بحساباتك، وملكية الكود والبيانات لك."]
+ ["ملحوظات مهمة","التسويق متوقف بقرارك حتى تطلب استئنافه. الإرسال التلقائي الكامل عبر واتساب والبريد يحتاج إلى خدمة مدفوعة، لذلك تفتح الأزرار الرسالة جاهزة وتضغط أنت «إرسال». الموقع مجاني بالكامل على GitHub وCloudflare وSupabase بحساباتك، وملكية الشيفرة والبيانات لك."]
 ];
 
 function teacherAppMeta(a){
@@ -1829,10 +1986,13 @@ function teacherAppMeta(a){
    fallback on the same device; teacher sees his own row read-only. */
 const HOURLY_KEY="turjuman-hourly-rates";
 function hourlyRatesLocal(){ try{return JSON.parse(localStorage.getItem(HOURLY_KEY))||{}}catch{return{}} }
-function teacherMinutes(teacherId,lessons,students){
+const lessonMinutes=l=>l.status==="ended"&&Number(l.taught_minutes)>0?Number(l.taught_minutes):0; /* only timed (or admin-corrected) minutes */
+function teacherEndedLessons(teacherId,lessons,students){
   const own=new Set((students||[]).filter(x=>x.teacher_id===teacherId).map(x=>x.id));
-  return (lessons||[]).filter(l=>l.status==="ended"&&(l.teacher_id===teacherId||(!l.teacher_id&&own.has(l.student_id))))
-    .reduce((a,l)=>a+(Number(l.duration_minutes)>0?Number(l.duration_minutes):45),0);
+  return (lessons||[]).filter(l=>(l.status==="ended"||isTimed(l))&&(l.teacher_id===teacherId||(!l.teacher_id&&own.has(l.student_id))));
+}
+function teacherMinutes(teacherId,lessons,students){
+  return teacherEndedLessons(teacherId,lessons,students).reduce((a,l)=>a+lessonMinutes(l),0);
 }
 function fmtHours(mins){
   const h=mins/60, hh=Math.floor(h), mm=Math.round(mins-hh*60);
@@ -1845,21 +2005,28 @@ function hourlyRateOf(teacherId,paySettings){
   const local=hourlyRatesLocal()[teacherId];
   return local===undefined||local===null||local===""?null:Number(local);
 }
-function financeTableHtml(rows,editable){
+/* teacher pay: one card per teacher, rate × hours = amount due, with the counted lessons underneath */
+function teacherPayHtml(rows,editable,lessons,students){
   const ar=lang==="ar";
-  const head=ar?["اسم المعلم","عدد الساعات","قيمة الساعة ($)","الإجمالي للمعلم ($)"]:["Teacher name","Hours","Hourly rate ($)","Teacher total ($)"];
   if(!rows.length) return `<p class="muted">${ar?"لا معلمين بعد":"No teachers yet"}</p>`;
-  return `<div class="teacher-data-wrap finance-wrap"><table class="teacher-data-table finance-table">
-  <colgroup><col class="fin-col-name"><col class="fin-col-hours"><col class="fin-col-rate"><col class="fin-col-total"></colgroup>
-  <thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
-  ${rows.map(r=>{const total=r.rate===null?null:(r.minutes/60)*r.rate;return `<tr>
-    <td><strong>${esc(r.name)}</strong></td>
-    <td data-fin-hours="${esc(r.id)}">${fmtHours(r.minutes)}</td>
-    <td>${editable?`<input type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" style="max-width:110px" data-hourly-rate="${esc(r.id)}" data-minutes="${r.minutes}" value="${r.rate===null?"":r.rate}" placeholder="0.00" aria-label="${head[2]}"> <span class="muted" data-rate-saved="${esc(r.id)}"></span>`
-      :(r.rate===null?(ar?"لم تُحدد بعد":"Not set yet"):"$"+r.rate.toFixed(2))}</td>
-    <td><strong data-fin-total="${esc(r.id)}">${total===null?"—":"$"+total.toFixed(2)}</strong></td></tr>`;}).join("")}
-  </tbody></table></div>
-  <p class="muted">${ar?"عدد الساعات يتحسب تلقائيًا من الحصص المنتهية ومدة كل حصة.":"Hours are counted automatically from ended lessons and each lesson's duration."}</p>`;
+  const nameOf=id=>(students||[]).find(x=>x.id===id)?.full_name||"—";
+  return rows.map(r=>{ const total=r.rate===null?null:(r.minutes/60)*r.rate; const own=teacherEndedLessons(r.id,lessons,students).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+    return `<div class="card pay-card">${editable?`<h4>${esc(r.name)}</h4>`:""}
+    <div class="pay-eq">
+      <div class="pay-box"><span>${ar?"سعر الساعة ($)":"Hourly rate ($)"}</span>${editable
+        ?`<input type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" data-hourly-rate="${esc(r.id)}" data-minutes="${r.minutes}" value="${r.rate===null?"":r.rate}" placeholder="0.00" aria-label="${ar?"سعر الساعة":"Hourly rate"}">`
+        :`<strong>${r.rate===null?(ar?"لم يتحدد":"Not set"):"$"+r.rate.toFixed(2)}</strong>`}</div>
+      <b>×</b>
+      <div class="pay-box"><span>${ar?"ساعات العمل":"Hours worked"}</span><strong data-fin-hours="${esc(r.id)}">${fmtHours(r.minutes)}</strong></div>
+      <b>=</b>
+      <div class="pay-box pay-total"><span>${ar?"المستحق":"Amount due"}</span><strong data-fin-total="${esc(r.id)}">${total===null?"—":"$"+total.toFixed(2)}</strong></div>
+    </div>
+    ${editable?`<span class="muted" data-rate-saved="${esc(r.id)}"></span>`:""}
+    <details><summary>${ar?"الحصص المحسوبة":"Counted lessons"} (${own.length})</summary>${own.length?own.map(l=>`<p><bdi>${esc(fmtDT(l.started_at||l.starts_at))}</bdi> · <bdi>${esc(nameOf(l.student_id))}</bdi> · ${isTimed(l)?`<bdi>${ar?"ما زالت جارية":"still running"}</bdi>`:""} ${editable
+      ?`<input type="number" min="1" max="240" step="1" inputmode="numeric" dir="ltr" class="pay-mins" data-lesson-minutes="${esc(l.id)}" data-teacher="${esc(r.id)}" value="${l.taught_minutes||""}" placeholder="—" aria-label="${ar?"دقايق الحصة":"Lesson minutes"}"> <span>${ar?"دقيقة":"min"}</span> <span class="muted" data-mins-saved="${esc(l.id)}"></span>${timedMinutes(l)?` <span class="muted">${ar?"العدّاد":"timer"}: <bdi>${timedMinutes(l)}</bdi></span>`:""}${isUnsent(l)?` <span class="muted">· ${ar?"لم يرسلها المعلم بعد":"not sent by the teacher yet"}</span>`:""}`
+      :`<bdi>${lessonMinutes(l)?lessonMinutes(l)+(ar?" دقيقة":" min"):(isTimed(l)?"":isUnsent(l)?(ar?"لم تُرسل بعد":"not sent yet"):(ar?"الدقائق غير مسجلة":"minutes not recorded"))}</bdi>`}</p>`).join(""):`<p class="muted">${ar?"لا توجد حصص منتهية بعد":"No ended lessons yet"}</p>`}</details>
+    </div>`;}).join("")
+  +`<p class="muted">${ar?"تُحسب الساعات من مدة كل حصة يرسلها المعلم بعد انتهاء العدّاد (دون وقت الاستراحة).":"Hours come from the lesson durations the teacher sends after the timer (breaks excluded)."}</p>`;
 }
 
 /* v86 (Abu Aisha, 2026-12-28): «حط لي زر طلاب المعلمين بدل زر
@@ -1907,7 +2074,7 @@ function ratingsHtml(users,students,an){
     const avg=rs.length?(rs.reduce((a,r)=>a+Number(r.rating||0),0)/rs.length):null;
     return {name:tc.full_name,count:rs.length,avg};}).sort((a,b)=>(b.avg||0)-(a.avg||0));
   return `<h3 style="margin-top:26px">⭐ ${ar?"تقييمات الطلاب للمعلمين":"Student ratings for teachers"} (${rows.length})</h3>
-  ${an.ratingsError?`<p class="error">${ar?"تعذّر تحميل التقييمات (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load ratings (the ratings SQL must run once before publishing): "}${esc(an.ratingsError.message||an.ratingsError)}</p>`:""}
+  ${an.ratingsError?`<p class="error">${ar?"تعذّر تحميل التقييمات (يلزم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load ratings (the ratings SQL must run once before publishing): "}${esc(an.ratingsError.message||an.ratingsError)}</p>`:""}
   <h4>${ar?"متوسط كل معلم":"Average per teacher"}</h4>
   ${avgRows.length?`<div class="teacher-data-wrap"><table class="teacher-data-table"><thead><tr><th>${ar?"المعلم":"Teacher"}</th><th>${ar?"المتوسط":"Average"}</th><th>${ar?"عدد التقييمات":"Ratings"}</th></tr></thead><tbody>
     ${avgRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.avg===null?"—":`<span style="color:#E39A2D;font-size:18px">${stars(Math.round(r.avg))}</span> ${r.avg.toFixed(1)} / 5`}</td><td>${r.count}</td></tr>`).join("")}
@@ -1921,6 +2088,56 @@ function ratingsHtml(users,students,an){
   </div>`;}).join(""):`<p class="muted">${ar?"لا تقييمات بعد من الطلاب.":"No student ratings yet."}</p>`}`;
 }
 const ADMIN_ICONS={"create": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" /></svg>", "accounts": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "teacherstudents": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /><path d=\"M22 10v6\" /><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /></svg>", "books": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "stats": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" /></svg>", "settings": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "trials": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" /></svg>", "subs": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /><path d=\"M6 14h2\" /></svg>", "notsub": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /><line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" /></svg>", "follow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 7h6v6\" /><path d=\"m22 7-8.5 8.5-5-5L2 17\" /></svg>", "ratings": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" /></svg>", "data": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /></svg>", "tpl": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /></svg>", "guide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /><path d=\"M2 12h20\" /></svg>", "chev": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m15 18-6-6 6-6\" /></svg>"};
+ADMIN_ICONS.pay='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M6 6l9-3 1 3"/></svg>';
+/* admin: send the teacher application form to a teacher by email */
+ADMIN_ICONS.tform='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+const teacherFormUrl=email=>location.origin+location.pathname+"?teacher_email="+encodeURIComponent(email)+"#apply-teacher";
+const teacherFormMsg=email=>`السلام عليكم ورحمة الله وبركاته،\nيسعدنا طلب انضمامك إلى أكاديمية رتل القرآن.\n\nاملأ البيانات وارفع المرفقات من الرابط ثم اضغط «إرسال الطلب»:\n${teacherFormUrl(email)}\n\n◆ أولًا: البيانات المطلوبة\n1. الاسم الكامل\n2. البريد الإلكتروني\n3. رقم الواتساب\n4. الشهادات والدورات\n5. العمر\n6. المؤهل\n\n◆ ثانيًا: المرفقات المطلوبة\n☐ صور الشهادات والإجازات\n☐ السيرة الذاتية\n☐ تسجيل صوتي قصير من تلاوتك (دقيقة إلى دقيقتين)\n\nجزاك الله خيرًا،\nإدارة أكاديمية رتل القرآن`;
+/* attachments go to the private "teacher-files" bucket (supabase/teacher_files.sql): anyone can add, only the admin can open */
+async function uploadTeacherFiles(form,note){
+  const ar=lang==="ar", list=[];
+  form.querySelectorAll('input[type="file"]').forEach(i=>[...i.files].forEach((f,n)=>list.push([i.name,n,f])));
+  if(list.some(([,,f])=>f.size>10485760)) throw new Error(ar?"حجم الملف أكبر من 10 ميجابايت.":"A file is larger than 10 MB.");
+  if(DEMO) return list.map(([k,n])=>k+"-"+(n+1));
+  const dir=crypto.randomUUID(), paths=[];
+  note.textContent=ar?"جارٍ رفع المرفقات…":"Uploading files…";
+  for(const [k,n,f] of list){
+    const ext=((f.name.match(/\.([a-z0-9]{1,5})$/i)||[])[1]||"bin").toLowerCase(), path=`${dir}/${k}-${n+1}.${ext}`;
+    const {error}=await sb.storage.from("teacher-files").upload(path,f,{contentType:f.type||undefined});
+    if(error){ note.textContent=""; throw error; }
+    paths.push(path);
+  }
+  note.textContent=""; return paths;
+}
+async function openTeacherFile(path){
+  const w=window.open("","_blank");
+  const {data,error}=await sb.storage.from("teacher-files").createSignedUrl(path,600);
+  if(error||!data){ if(w) w.close(); alert(lang==="ar"?"الملف غير موجود.":"File not found."); return; }
+  if(w) w.location=data.signedUrl; else location.href=data.signedUrl;
+}
+const teacherAbout=a=>{ const ar=lang==="ar", names={certs:ar?"شهادة":"Certificate",cv:ar?"السيرة الذاتية":"CV",audio:ar?"التلاوة":"Recitation"};
+  const lines=String(a.about||"").split("\n"), files=lines.filter(l=>l.startsWith("File: ")).map(l=>l.slice(6));
+  return `<span class="muted" style="white-space:pre-line">${esc(lines.filter(l=>!l.startsWith("File: ")).map(l=>ar?l.replace(/^Certificates & courses:/,"الشهادات والدورات:").replace(/^Age:/,"العمر:").replace(/^Qualification:/,"المؤهل:"):l).join("\n"))}</span>${files.length?`<br>${files.map(p=>{const k=(p.split("/").pop().match(/^[a-z]+/)||[""])[0];return `<button type="button" class="btn small outline" style="margin:6px 0 0 6px" data-tfile="${esc(p)}">${names[k]||esc(k)}</button>`;}).join("")}`:""}`; };
+function teacherFormHtml(apps){
+  const ar=lang==="ar";
+  return `<div class="card hidden" data-admin-sec="tform" data-keep-en style="margin-bottom:16px"><h3>${ar?"استمارة المعلم":"Teacher form"}</h3>
+  <label><span>${ar?"بريد المعلم":"Teacher's email"}</span><input id="tformEmail" type="email" dir="ltr" placeholder="name@example.com"></label>
+  <div class="row" style="margin-top:12px"><button type="button" class="btn gold" data-tform="send">${ar?"إرسال بالبريد":"Send by email"}</button><button type="button" class="btn outline" data-tform="copy">${ar?"نسخ الرسالة":"Copy message"}</button></div>
+  <p class="muted" id="tformNote">${ar?"يفتح تطبيق البريد لديك والرسالة جاهزة، اضغط «إرسال».":"Opens your email app with the message ready. Press send."}</p>
+  <h4>${ar?"الاستمارات الواردة":"Received forms"} (${apps.length})</h4>
+  ${apps.length?apps.map(a=>`<p style="border-top:1px solid var(--line);padding-top:10px"><strong>${esc(a.name)}</strong><br><span dir="ltr">${esc(a.email)}</span> · <span dir="ltr">${esc(a.whatsapp)}</span><br>${teacherAbout(a)}</p>`).join(""):`<p class="muted">${ar?"لا توجد استمارات بعد.":"No forms yet."}</p>`}
+  </div>`;
+}
+async function teacherFormAction(kind){
+  const inp=document.getElementById("tformEmail"), note=document.getElementById("tformNote"), ar=lang==="ar";
+  const email=inp.value.trim();
+  if(!email||!inp.checkValidity()){ note.textContent=ar?"اكتب بريد المعلم بشكل صحيح.":"Enter a valid email."; inp.focus(); return; }
+  if(kind==="send"){ location.href=`mailto:${encodeURIComponent(email).replace(/%40/g,"@")}?subject=${encodeURIComponent("استمارة المعلم - أكاديمية رتل القرآن")}&body=${encodeURIComponent(teacherFormMsg(email))}`; return; }
+  try{ await navigator.clipboard.writeText(teacherFormMsg(email)); note.textContent=ar?"تم النسخ ✓":"Copied ✓"; }
+  catch(_){ note.textContent=teacherFormMsg(email); }
+}
+/* the link in that email opens the application with the teacher's email filled in */
+(()=>{ const e=new URLSearchParams(location.search).get("teacher_email"), i=document.querySelector('#teacherForm [name="email"]'); if(e&&i) i.value=e; })();
 /* accounts list: teachers first, then students, each under its own heading; the cards are unchanged */
 const ACC_GROUPS=[["teacher","المعلمين","Teachers"],["student","الطلاب","Students"],["parent","أولياء الأمور","Parents"],["admin","الإدارة","Administration"]];
 const accRank=u=>{ const i=ACC_GROUPS.findIndex(g=>g[0]===u.role); return i<0?ACC_GROUPS.length-1:i; };
@@ -1936,12 +2153,22 @@ function accountsHead(u,prev,list){ if(prev&&accRank(prev)===accRank(u)) return 
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const finTeachers=users.filter(u=>u.role==="teacher");
   const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
-  const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات والمالية":"Statistics & finance"}</h3>
+  const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات":"Statistics"}</h3>
   <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.filter(r=>!r.status||r.status==="new").length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
-  <h4>${lang==="ar"?"الماليات — لكل معلم":"Finance — per teacher"}</h4>
-  ${financeTableHtml(finRows,true)}
+  </div>`
+  +`<div class="card hidden" data-admin-sec="pay" style="margin-bottom:16px"><h3>${lang==="ar"?"حساب المعلمين":"Teacher pay"}</h3>
+  ${teacherPayHtml(finRows,true,an.allLessons||[],students)}
   </div>`;
-  setTimeout(()=>{ document.querySelectorAll("[data-hourly-rate]").forEach(inp=>{
+  setTimeout(()=>{ document.querySelectorAll("[data-lesson-minutes]").forEach(inp=>{ inp.onchange=async()=>{
+      const id=inp.dataset.lessonMinutes, l=(an.allLessons||[]).find(x=>x.id===id), mins=Math.round(Number(inp.value)), note=document.querySelector(`[data-mins-saved="${id}"]`), ar=lang==="ar";
+      if(!l||!(mins>=1&&mins<=240)){ inp.value=l&&l.taught_minutes||""; return; }
+      const patch={taught_minutes:mins,status:"ended",ended_at:l.ended_at||new Date().toISOString(),paused_at:null};
+      try{ await updateLesson(id,patch); Object.assign(l,patch); inp.value=mins; if(note) note.textContent=ar?"تم الحفظ ✓":"Saved ✓";
+        const total=teacherMinutes(inp.dataset.teacher,an.allLessons,students), rate=document.querySelector(`[data-hourly-rate="${inp.dataset.teacher}"]`);
+        document.querySelector(`[data-fin-hours="${inp.dataset.teacher}"]`).textContent=fmtHours(total);
+        if(rate){ rate.dataset.minutes=total; rate.dispatchEvent(new Event("input")); } }
+      catch(err){ if(note) note.textContent=ar?"لم يتم الحفظ":"Not saved"; } }; });
+    document.querySelectorAll("[data-hourly-rate]").forEach(inp=>{
     const update=()=>{ const mins=Number(inp.dataset.minutes||0), rate=inp.value===""?null:Number(inp.value);
       const cell=document.querySelector(`[data-fin-total="${inp.dataset.hourlyRate}"]`);
       if(cell) cell.textContent=rate===null||isNaN(rate)?"—":"$"+((mins/60)*rate).toFixed(2);
@@ -1952,10 +2179,11 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       const rate=inp.value===""?null:Number(inp.value);
       if(DEMO){ const d=demoDb(); d.paySettings=(d.paySettings||[]).filter(x=>!(x.teacher_id===inp.dataset.hourlyRate&&x.pay_type==="hourly"));
         if(rate!==null&&!isNaN(rate)) d.paySettings.push({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate}); demoSave(d);
-        if(note) note.textContent=lang==="ar"?"اتحفظت ✓":"Saved ✓"; return; }
-      if(!sb||rate===null||isNaN(rate)) return;
+        if(note) note.textContent=lang==="ar"?"تم الحفظ ✓":"Saved ✓"; return; }
+      if(!sb||isNaN(rate)) return;
+      if(rate===null){ const {error}=await sb.from("teacher_pay_settings").delete().eq("teacher_id",inp.dataset.hourlyRate).eq("pay_type","hourly"); if(note) note.textContent=error?(lang==="ar"?"لم يتم المسح":"Not removed"):(lang==="ar"?"تم المسح ✓":"Removed ✓"); return; }
       const {error}=await sb.from("teacher_pay_settings").upsert({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate,updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
-      if(note) note.textContent=error?(lang==="ar"?"اتحفظت على الجهاز فقط":"Saved on this device only"):(lang==="ar"?"اتحفظت ✓":"Saved ✓"); };
+      if(note) note.textContent=error?(lang==="ar"?"تم الحفظ على الجهاز فقط":"Saved on this device only"):(lang==="ar"?"تم الحفظ ✓":"Saved ✓"); };
   }); },50);
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   const recs=an.records||[];
@@ -1980,7 +2208,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
    ["متابعة بعد الحصة التجريبية",`Assalamu alaikum [Name], we hope you enjoyed your free trial class at Rattil Quran Academy.\nTo continue, choose your plan here: ${siteUrl} (Subscribe & pay section).\nPlans start from $10/month for 8 one-to-one classes. We would be honored to teach you.`],
    ["تأكيد اشتراك ودفع",`Assalamu alaikum [Name], your subscription at Rattil Quran Academy is confirmed. Barakallahu feek.\nYour classes start on [Day, Date] at [Time] with teacher [Teacher name].\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["اعتذار وتأجيل حصة",`Assalamu alaikum [Name], we apologize — your class scheduled for [Day, Date] at [Time] needs to be rescheduled.\nPlease tell us a time that suits you, and we will confirm the new appointment right away. Jazakumullahu khairan for your understanding.`],
-   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية رتل القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر «الحصول على رابط للحصة» ثم «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
+   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية رتل القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق، وأرسل رابطها إلى الطالب عبر البريد الإلكتروني أو واتساب، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف مع الإدارة. بارك الله في علمك وجهدك.`],
    ["تفعيل حساب طالب (English)",`السلام عليكم ورحمة الله وبركاته — Welcome, [Student Name]!\nYour account is now active at Rattil Quran Academy. Class times are shown in your local time zone. Log in 3 minutes before your session and click Join Class. Send short audio recordings of your homework to your teacher, and view your progress and next renewal date from your profile. May Allah bless your Quran journey!\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
    ["تذكير تجديد اشتراك (English)",`Subscription Renewal Reminder, [Student Name]\nYour current plan renews on [Renewal Date] ([Days] day(s) remaining) so your classes continue without interruption.\nPlan: [Plan / classes] — Amount due: [Amount]\nRenew here: ${siteUrl} (Subscribe & pay) or reply to this message.`],
    ["تأكيد حصة تجريبية للطالب (English)",`السلام عليكم ورحمة الله وبركاته — Your Free Trial Class is Confirmed, [Student Name]!\nYour complimentary Quran session is scheduled with [Teacher Name].\nDate & Time: [Date] at [Time in your local time zone]\nDuration: 30 minutes\nClass link: [Join Class Link]\nPlease join 3 minutes early from a quiet place with a stable internet connection. We look forward to meeting you!`],
@@ -2002,10 +2230,10 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   return `<div class="card adm" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3>
   ${ab("👤 إنشاء حسابات","create","admin-wide")}
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
-  ${ab("👨‍🏫 قاعدة بيانات المعلمين والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
+  ${ab("👨‍🏫 قاعدة بيانات المعلمين والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("💰 حساب المعلمين","pay","admin-green")}${ab("📊 الإحصائيات","stats","admin-green")}${ab(lang==="ar"?"📝 استمارة المعلم":"📝 Teacher form","tform","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
   ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
-  </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  </div></div></div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم ووظيفته</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
   <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
@@ -2048,13 +2276,13 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
     <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
-    ${(()=>{const mt=trialMeta(r);const nm=v=>v==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English");return `<p>🌐 ${lang==="ar"?"لغة الموقع":"Site language"}: ${nm(mt.siteLang)}<br>📹 ${lang==="ar"?"وسيلة التواصل اللي اختارها الطالب":"Student's chosen contact method"}: <strong>${mt.contactMethod?methodName(mt.contactMethod):(lang==="ar"?"غير مسجلة":"Not recorded")}</strong></p>`;})()}
+    ${(()=>{const mt=trialMeta(r);const nm=v=>v==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English");return `<p>🌐 ${lang==="ar"?"لغة الموقع":"Site language"}: ${nm(mt.siteLang)}<br>📹 ${lang==="ar"?"وسيلة التواصل التي اختارها الطالب":"Student's chosen contact method"}: <strong>${mt.contactMethod?methodName(mt.contactMethod):(lang==="ar"?"غير مسجلة":"Not recorded")}</strong></p>`;})()}
     ${(()=>{const nt=trialMeta(r).notes;return nt?`<p>📝 ${lang==="ar"?"ملاحظات":"Notes"}: ${esc(nt)}</p>`:"";})()}
     ${r.message?`<p>${esc(String(r.message).replace(/\nNotes:[\s\S]*$/,""))}</p>`:""}
     <div class="row">
       ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب: تأكيد الحجز":"WhatsApp: booking confirmation"}</a>`:""}
       ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}?text=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
-      ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(bookingConfirmMsg(r).subject)}&body=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"إيميل: تأكيد الحجز":"Email: booking confirmation"}</a>`:""}
+      ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(bookingConfirmMsg(r).subject)}&body=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"البريد: تأكيد الحجز":"Email: booking confirmation"}</a>`:""}
       <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-trial="${esc(r.id)}" data-trial-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>
     </div>
     <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||"",timezone:trialMeta(r).timezone,site_language:trialMeta(r).siteLang,study_language:trialMeta(r).studyLang,message:r.message||"",contact_method:trialMeta(r).contactMethod||""}))}' style="margin-top:10px">
@@ -2065,26 +2293,26 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       <div class="wide assign-result"></div>
     </form></div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
   </div><div class="hidden" data-admin-sec="notsub"><h3 id="notsubCount" style="margin-top:26px">${lang==="ar"?"طلاب تم إحالتهم ولم يشتركوا":"Referred students who did not subscribe"} (${students.filter(x=>x.status==="trial_done").length})</h3>
-  <p class="muted">${lang==="ar"?"الطالب بيتنقل هنا تلقائيًا بعد ما يحضر الحصة التجريبية مع المعلم وتنتهي، وبيتشال من «طلاب تجريبي» عند المعلم. لو اشترك فعّله من الزر فيبقى طالبًا أساسيًا ويتشال من هنا.":"A student moves here automatically after attending the trial class with the teacher; he is removed from the teacher's trial students. If he subscribes, activate him with the button to become a regular student and leave this list."}</p>
+  <p class="muted">${lang==="ar"?"ينتقل الطالب إلى هنا تلقائيًا بعد حضوره الحصة التجريبية مع المعلم وانتهائها، ويُزال من «طلاب تجريبي» عند المعلم. إذا اشترك ففعّله من الزر ليصبح طالبًا أساسيًا ويُزال من هنا.":"A student moves here automatically after attending the trial class with the teacher; he is removed from the teacher's trial students. If he subscribes, activate him with the button to become a regular student and leave this list."}</p>
   <p class="muted" id="notsubNote"></p>
   ${students.filter(x=>x.status==="trial_done").length?`<div class="grid3">${students.filter(x=>x.status==="trial_done").map(x=>{const tr=trials.find(r=>r.name===x.full_name);const rec=(an.records||[]).find(r=>r.full_name===x.full_name);const phone=x.contact_phone||tr?.whatsapp||rec?.phone||"";const email=x.contact_email||tr?.email||"";return `<div class="card"><strong>${esc(x.full_name)}</strong>
     <p class="muted">${esc(x.course||"")} · ${esc(x.country||"")} · ${lang==="ar"?"المعلم":"Teacher"}: ${esc(nameOf(x.teacher_id))}${x.trial_attended_at?" · "+(lang==="ar"?"حضر التجريبية":"Trial attended")+": "+esc(String(x.trial_attended_at).slice(0,10)):""}</p>
     ${phone?`<p dir="ltr">📱 ${esc(phone)}</p>`:`<p class="muted">📱 ${lang==="ar"?"لا رقم مسجل":"No phone recorded"}</p>`}
-    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ ${lang==="ar"?"لا إيميل مسجل":"No email recorded"}</p>`}
-    <p><strong>${lang==="ar"?"ليه ما اشتركش؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لسه ما كتبش سبب":"No reason written yet"}</span>`}</p>
-    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
+    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ ${lang==="ar"?"لا يوجد بريد مسجل":"No email recorded"}</p>`}
+    <p><strong>${lang==="ar"?"لماذا لم يشترك؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لم يكتب السبب بعد":"No reason written yet"}</span>`}</p>
+    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
   </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
   </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"طلبات الاشتراك":"Subscription requests"} (${(an.subs||[]).length})</span></h3>
   <p class="muted" id="subsNote"></p>
   ${(an.subs||[]).length?`<div class="grid3">${(an.subs||[]).map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
-    <p class="muted">${esc(r.plan||"")} · ${esc(r.course||"")} · ${esc(r.country||"")} · ${esc(String(r.created_at||"").slice(0,10))}</p>
+    <p class="muted">${esc(String(r.plan||"").replace(/ \| receipt:[^ ]+/,""))} · ${esc(r.course||"")} · ${esc(r.country||"")} · ${esc(String(r.created_at||"").slice(0,10))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
-    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
+    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>${((p)=>p?`<button type="button" class="btn small outline" data-receipt="${esc(p)}">📎 ${lang==="ar"?"الإيصال":"Receipt"}</button>`:"")((String(r.plan||"").match(/\| receipt:([0-9a-f-]+\/receipt\.[a-z0-9]+)/)||[])[1])}</div>
   </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
   </div><div class="hidden" data-admin-sec="teacherstudents"><h3 style="margin-top:26px">${lang==="ar"?"طلاب المعلمين":"Teachers' students"} (${finTeachers.length})</h3>
   ${teacherStudentsTableHtml(users,students)}
   </div><div class="hidden" data-admin-sec="books"><h3 style="margin-top:26px">${lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials"}</h3>
-  <p class="muted">${lang==="ar"?"دي المواد اللي انضافت فعلًا، وكل مادة تضيفها هنا تظهر تلقائيًا عند كل المعلمين في «المواد التعليمية» من غير أي خطوة منهم.":"These are the materials actually added; anything you add here appears automatically for every teacher under “Educational Materials”."}</p>
+  <p class="muted">${lang==="ar"?"هذه المواد المضافة فعلًا، وكل مادة تضيفها هنا تظهر تلقائيًا لجميع المعلمين في «المواد التعليمية» دون أي خطوة منهم.":"These are the materials actually added; anything you add here appears automatically for every teacher under “Educational Materials”."}</p>
   <h3 style="margin-top:20px">${lang==="ar"?"المواد التعليمية المضافة":"Added educational materials"} (<span id="aBooksCount">…</span>)</h3>
   <div id="adminBooksList"><p class="muted">…</p></div>
   <div class="card" style="margin-top:26px"><h3>${lang==="ar"?"➕ إضافة مواد تعليمية":"➕ Add Educational Materials"}</h3>
@@ -2109,7 +2337,7 @@ function wireAdmin(users=[]){
       if(DEMO) books=(demoDb().materials||[]).filter(m=>!m.student_id);
       else { const {data,error}=await sb.from("lesson_materials").select("*").is("student_id",null).order("created_at",{ascending:false});
         if(error) throw error; books=data||[]; }
-    }catch(err){ list.innerHTML=`<p class="error">${aBookAr?"تعذّر تحميل قائمة المواد التعليمية — شغّل ملف admin-books-v89.sql في Supabase الأول: ":"Could not load educational materials — run admin-books-v89.sql in Supabase first: "}${esc(err.message||err)}</p>`; return; }
+    }catch(err){ list.innerHTML=`<p class="error">${aBookAr?"تعذّر تحميل قائمة المواد التعليمية — شغّل أولًا ملف admin-books-v89.sql في Supabase: ":"Could not load educational materials — run admin-books-v89.sql in Supabase first: "}${esc(err.message||err)}</p>`; return; }
     const cnt=document.getElementById("aBooksCount"); if(cnt) cnt.textContent=books.length;
     const kindLabel={pdf:t().matBook,link:t().matLink,image:t().matImage,video:t().matVideoFile,text:t().matText};
     list.innerHTML=books.length?books.map(m=>`<div class="card" style="margin-bottom:10px">
@@ -2172,9 +2400,9 @@ function wireAdmin(users=[]){
       try{ await addRow("lesson_materials",{student_id:null,title:f.get("title"),kind,
         body:null,url:kind==="link"?url:null,file_path:filePath}); }
       catch(err){ if(filePath&&!DEMO) await sb.storage.from("materials").remove([filePath]).catch(()=>{});
-        throw new Error((aBookAr?"ما اتحفظتش المادة — شغّل ملف admin-books-v89.sql في Supabase الأول. السبب: ":"Material was not saved — run admin-books-v89.sql in Supabase first. Reason: ")+(err.message||err)); }
+        throw new Error((aBookAr?"لم تُحفظ المادة — شغّل أولًا ملف admin-books-v89.sql في Supabase. السبب: ":"Material was not saved — run admin-books-v89.sql in Supabase first. Reason: ")+(err.message||err)); }
       aBookForm.reset(); if(aBookKind){ aBookKind.value="pdf"; aBookKind.onchange(); }
-      note.textContent=aBookAr?"اتضافت المادة ✅ وظهرت عند كل المعلمين":"Material added ✅ and now shows for every teacher";
+      note.textContent=aBookAr?"تمت إضافة المادة ✅ وظهرت لجميع المعلمين":"Material added ✅ and now shows for every teacher";
       loadAdminBooks();
     }catch(err){ errBox.textContent=err.message||err; } };
   loadAdminBooks();
@@ -2188,12 +2416,12 @@ function wireAdmin(users=[]){
     const nameLabel=d.role==="student"?(ar?"اسم الطالب":"Student name"):(ar?"اسم المعلم":"Teacher name");
     const text=(ar?"أكاديمية رتل القرآن":"Rattil Quran Academy")+"\n\n"+msgBlock(ar?"بيانات الحساب":"Account data",[
       [nameLabel,d.name||""],[ar?"اسم المستخدم":"Username",d.username||""],[ar?"الرقم السري":"Password",pw],
-      [ar?"الإيميل":"Email",d.email||(ar?"غير مسجل":"Not registered")],
-      [ar?"الواتس":"WhatsApp",d.phone||(ar?"غير مسجل":"Not registered")],
+      [ar?"البريد الإلكتروني":"Email",d.email||(ar?"غير مسجل":"Not registered")],
+      [ar?"واتساب":"WhatsApp",d.phone||(ar?"غير مسجل":"Not registered")],
       [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"]]);
     try{ await navigator.clipboard.writeText(text); }
     catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
-    const old=b.textContent; b.textContent=ar?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{if(b.isConnected)b.textContent=old;},2000); });
+    const old=b.textContent; b.textContent=ar?"تم النسخ ✓":"Copied ✓"; setTimeout(()=>{if(b.isConnected)b.textContent=old;},2000); });
   /* v88 (Abu Aisha, 2026-12-28): accounts created before v85 show
      «الرقم السري: غير محفوظ» («مش بيظهر برده»). «🔑 تغيير الرقم
      السري» in each teacher/student card sets a NEW login password via
@@ -2217,8 +2445,8 @@ function wireAdmin(users=[]){
     const note=panel&&panel.querySelector("[data-reset-pw-note]");
     const say=m=>{ if(note) note.textContent=m; };
     const password=inp?inp.value:"";
-    if(password.length<8){ say(ar?"الرقم السري لازم 8 خانات على الأقل":"Password must be at least 8 characters"); return; }
-    if(password!==password.trim()){ say(ar?"الرقم السري ما يبدأش ولا ينتهيش بمسافة":"Password must not start or end with a space"); return; }
+    if(password.length<8){ say(ar?"يجب أن يتكون الرقم السري من 8 خانات على الأقل":"Password must be at least 8 characters"); return; }
+    if(password!==password.trim()){ say(ar?"يجب ألا يبدأ الرقم السري أو ينتهي بمسافة":"Password must not start or end with a space"); return; }
     const userId=b.dataset.resetPwSave, username=b.dataset.username||"";
     b.disabled=true; const oldLabel=b.textContent; b.textContent=ar?"جارٍ الحفظ…":"Saving…"; say("");
     try{
@@ -2232,10 +2460,10 @@ function wireAdmin(users=[]){
       else{
         const {data,error}=await sb.functions.invoke("admin-create-user",{body:{action:"reset_password",user_id:userId,username,password}});
         if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){}
-          if(/invalid role|invalid username|full name/i.test(String(msg))) throw new Error(ar?"دالة تغيير الرقم السري لسه ما اتحدّثتش على السيرفر — الرقم ما اتغيّرش":"The password-reset function is not updated on the server yet — nothing was changed");
+          if(/invalid role|invalid username|full name/i.test(String(msg))) throw new Error(ar?"لم تُحدَّث دالة تغيير الرقم السري على الخادم بعد — لم يتغير الرقم":"The password-reset function is not updated on the server yet — nothing was changed");
           throw new Error(msg); }
         if(data?.error) throw new Error(data.error);
-        if(!data?.ok||data?.reset!==true) throw new Error(ar?"ما اتأكدش تغيير الرقم السري — ما اتحفظش حاجة، جرّب تاني":"Password change was not confirmed — nothing was saved, try again");
+        if(!data?.ok||data?.reset!==true) throw new Error(ar?"لم يتأكد تغيير الرقم السري — لم يُحفظ شيء، حاول مرة أخرى":"Password change was not confirmed — nothing was saved, try again");
         recordSaved=data.record_saved===true;
         if(!recordSaved){
           /* Auth password already changed; persist it in the admin
@@ -2247,7 +2475,7 @@ function wireAdmin(users=[]){
             ? await sb.from("account_records").update(row).eq("id",existing.id).select("id")
             : await sb.from("account_records").insert(row).select("id");
           if(res.error||!res.data||!res.data.length)
-            throw new Error(ar?"الرقم السري اتغيّر فعلًا في حساب الدخول، لكن حفظه في بيانات التسجيل فشل — انسخه من الخانة دلوقتي قبل ما تقفل":"The login password was changed, but saving it to the records failed — copy it from the field now");
+            throw new Error(ar?"تغيّر الرقم السري في حساب الدخول، لكن تعذّر حفظه في بيانات التسجيل — انسخه من الخانة الآن قبل إغلاق الصفحة":"The login password was changed, but saving it to the records failed — copy it from the field now");
           recordSaved=true;
         }
       }
@@ -2258,7 +2486,7 @@ function wireAdmin(users=[]){
         const copyBtn=card.querySelector("[data-copy-teacher]");
         if(copyBtn){ try{ const d=JSON.parse(decodeURIComponent(copyBtn.dataset.copyTeacher||"{}")); d.password=password;
           copyBtn.dataset.copyTeacher=encodeURIComponent(JSON.stringify(d)); }catch(_){} } }
-      say(ar?`✅ اتغيّر الرقم السري لـ${b.dataset.fullName||username} واتحفظ — زر «نسخ» هينسخه دلوقتي`:`✅ Password changed and saved for ${b.dataset.fullName||username} — the Copy button copies it now`);
+      say(ar?`✅ اتغيّر الرقم السري لـ${b.dataset.fullName||username} وتم حفظه — زر «نسخ» سينسخه الآن`:`✅ Password changed and saved for ${b.dataset.fullName||username} — the Copy button copies it now`);
       if(inp) inp.value=password;
     }catch(err){ say((ar?"تعذّر تغيير الرقم السري: ":"Could not change password: ")+err.message); }
     finally{ b.disabled=false; b.textContent=oldLabel; }
@@ -2343,7 +2571,7 @@ function wireAdmin(users=[]){
       b.textContent=ar?`⚠ اضغط مرة أخرى لحذف ${name} نهائيًا`:`⚠ Click again to permanently delete ${name}`;
       const note0=document.getElementById("accountsNote");
       if(note0&&(linkedS||linkedL)) note0.textContent=ar
-        ?`تنبيه: ${name} مرتبط بـ ${linkedS} طالب و${linkedL} حصة — عند الحذف هيتفك ارتباطهم بالمعلم (مش هيتحذفوا) وتقدر تسندهم لمعلم تاني.`
+        ?`تنبيه: ${name} مرتبط بـ ${linkedS} طالب و${linkedL} حصة — عند الحذف سيُفك ارتباطهم بالمعلم (ولن يُحذفوا) ويمكنك إسنادهم لمعلم آخر.`
         :`Note: ${name} is linked to ${linkedS} student(s) and ${linkedL} lesson(s) — they will be unlinked (not deleted) and can be reassigned.`;
       setTimeout(()=>{ if(b.isConnected&&b.dataset.armed){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },8000); return; }
     delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
@@ -2386,29 +2614,24 @@ function wireAdmin(users=[]){
           partial=true;
         }
         const {data:gone}=await sb.from("profiles").select("id").eq("id",b.dataset.deleteAccount).maybeSingle();
-        if(gone) throw new Error(ar?"الحساب لسه موجود بعد محاولة الحذف — جرّب تاني أو ابعت لقطة":"Account still exists after the delete attempt — try again or send a screenshot");
+        if(gone) throw new Error(ar?"الحساب ما زال موجودًا بعد محاولة الحذف — حاول مرة أخرى أو أرسل صورة للشاشة":"Account still exists after the delete attempt — try again or send a screenshot");
         const {data:sess}=await sb.auth.getSession();
         if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم حذف الحساب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Account deleted, but the session expired — please sign in again"); }
       }
       const row=b.closest(".account-card"); if(row) row.remove();
       recountAccounts();
       show(partial
-        ?(ar?`اتشال ${name} من القوائم ✅ لكن حذف حساب الدخول نفسه لم يتأكد — لو ظهر تاني ابعت لقطة`:`${name} was removed from the lists ✅ but the login account deletion was not confirmed`)
+        ?(ar?`تمت إزالة ${name} من القوائم ✅ لكن لم يتأكد حذف حساب الدخول نفسه — إذا ظهر مرة أخرى فأرسل صورة للشاشة`:`${name} was removed from the lists ✅ but the login account deletion was not confirmed`)
         :(ar?`تم حذف الحساب نهائيًا ✅ ${name}`:`Account deleted permanently ✅ ${name}`));
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
       show((ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+(err.message||err)); }
   }); }
-  document.querySelectorAll("[data-end-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
-    try{ await updateLesson(b.dataset.endLessonAdmin,{status:"ended",ended_at:new Date().toISOString()});
-      if(b.dataset.studentStatus==="trial"&&!DEMO){ const {error}=await sb.rpc("mark_trial_attended",{sid:b.dataset.studentId}); if(error) throw error; }
-      renderPortal();
-    }catch(err){ alert("تعذّر إنهاء الحصة: "+err.message); b.disabled=false; } });
   document.querySelectorAll("[data-break-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
     try{ if(window.__lessonWindow&&!window.__lessonWindow.closed) window.__lessonWindow.close(); }catch(_){}
-    try{ await updateLesson(b.dataset.breakLessonAdmin,{status:"break"}); renderPortal(); }
+    try{ await updateLesson(b.dataset.breakLessonAdmin,pausePatch()); renderPortal(); }
     catch(err){ alert("تعذّر بدء الاستراحة: "+err.message); b.disabled=false; } });
   document.querySelectorAll("[data-resume-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
-    try{ await updateLesson(b.dataset.resumeLessonAdmin,{status:"live"}); renderPortal(); }
+    try{ await updateLesson(b.dataset.resumeLessonAdmin,resumePatch({paused_at:b.dataset.pausedAt,paused_seconds:b.dataset.paused})); renderPortal(); }
     catch(err){ alert("تعذّر استئناف الحصة: "+err.message); b.disabled=false; } });
   const roleSel=$("#roleSel");
   /* v79 (Abu Aisha, 2026-12-28): creating a teacher asks only for
@@ -2424,8 +2647,8 @@ function wireAdmin(users=[]){
     if(userInput){ userInput.required=!isTeacher; if(isTeacher) userInput.value=""; }
     const nameLabel=$("#createNameLabel"), emailLabel=$("#createEmailLabel"), phoneLabel=$("#createPhoneLabel");
     if(nameLabel) nameLabel.textContent=isTeacher?(ar?"الاسم":"Name"):t().fullName;
-    if(emailLabel) emailLabel.textContent=isTeacher?(ar?"الإيميل":"Email"):(ar?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)");
-    if(phoneLabel) phoneLabel.textContent=isTeacher?(ar?"الواتس":"WhatsApp"):t().phone;
+    if(emailLabel) emailLabel.textContent=isTeacher?(ar?"البريد الإلكتروني":"Email"):(ar?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)");
+    if(phoneLabel) phoneLabel.textContent=isTeacher?(ar?"واتساب":"WhatsApp"):t().phone;
     const emailInput=form.querySelector('[name="email"]'), phoneInput=form.querySelector('[name="phone"]');
     if(emailInput) emailInput.required=isTeacher;
     if(phoneInput) phoneInput.required=isTeacher;
@@ -2527,24 +2750,24 @@ function wireAdmin(users=[]){
          teacher, Abu Aisha himself sends the data with one of two big
          buttons — email or WhatsApp. Nothing is sent automatically. */
       const waBtn=(num,text,label,big)=>num?`<a class="btn ${big?"":"small "}gold" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encMsg(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}gold" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم":"⚠️ No WhatsApp number registered for this teacher"}</span></span>`;
-      const mailBtn=(addr,subject,text,label,cls="",big)=>addr?`<a class="btn ${big?"":"small "}outline ${cls}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encMsg(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}outline" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد إيميل مسجل لهذا المعلم":"⚠️ No email registered for this teacher"}</span></span>`;
+      const mailBtn=(addr,subject,text,label,cls="",big)=>addr?`<a class="btn ${big?"":"small "}outline ${cls}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encMsg(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}outline" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد بريد إلكتروني مسجل لهذا المعلم":"⚠️ No email registered for this teacher"}</span></span>`;
       out.innerHTML=`<p><strong>✅ ${ar?`تم تحويل الطالب ${esc(r.name)} إلى حساب المعلم ${esc(tc.name||teacherName2)} على موقع الأكاديمية، وسيظهر عنده مباشرة في «طلاب الحصص التجريبية» بحصته وموعدها ووسيلتها.`:`Student ${esc(r.name)} has been assigned to teacher ${esc(tc.name||teacherName2)}'s account on the academy website and will appear directly under “Trial class students” with the class, its time and contact method.`} ${t().confirmReady}</strong></p>
-        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل اللي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويبعته للطالب إيميل أو واتساب)</p>
+        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل التي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويرسله للطالب بالبريد الإلكتروني أو واتساب)</p>
         <div class="card" style="margin-top:10px"><strong>${ar?"📤 إرسال البيانات للمعلم":"📤 Send the data to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
-          <p class="muted">${ar?"اختار إيميل أو واتس ودوس بنفسك عشان تبعت بيانات الطالب والحصة للمعلم.":"Choose email or WhatsApp and press it yourself to send the student and class data to the teacher."}</p>
+          <p class="muted">${ar?"اختر البريد الإلكتروني أو واتساب واضغط بنفسك لإرسال بيانات الطالب والحصة إلى المعلم.":"Choose email or WhatsApp and press it yourself to send the student and class data to the teacher."}</p>
           <div class="teacher-data-wrap"><table class="teacher-data-table"><tbody>${tconf.rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
-          <p style="margin-top:10px"><strong>${ar?"إيميل المعلم":"Teacher email"}:</strong> ${tc.email?`<span dir="ltr">${esc(tc.email)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد إيميل مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no email registered for this teacher; add it to the teacher's records first"}</span>`}<br>
-          <strong>${ar?"واتس المعلم":"Teacher WhatsApp"}:</strong> ${tc.phone?`<span dir="ltr">${esc(tc.phone)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no WhatsApp number registered for this teacher; add it to the teacher's records first"}</span>`}</p>
-          <p class="muted">${ar?"أكّد على المعلم بنفسك من الزرين اللي تحت:":"Confirm with the teacher yourself using the two buttons below:"}</p>
-          ${tc.email&&tc.password?`<p class="muted">${ar?"الإيميل هيتضمن رابط الأكاديمية ويوزر المعلم وباسورده (الباسورد مش ظاهر هنا).":"The email will include the academy link and the teacher's username and password (the password is not shown here)."}</p>`:""}
-          ${tc.email&&!tc.password?`<label>${ar?"باسورد المعلم (اختياري — للإيميل فقط)":"Teacher password (optional — for the email only)"}<input type="password" class="teacher-pass-input" autocomplete="off" placeholder="${ar?"اكتب باسورد المعلم هنا قبل إرسال الإيميل":"Type the teacher's password here before sending the email"}"></label>
-          <p class="muted">${ar?"⚠️ باسورد هذا المعلم غير محفوظ في بيانات الأكاديمية، فمش هيظهر في الإيميل إلا لو كتبته هنا. اللي تكتبه هيتضمّن في نص الإيميل فقط، ومش هيتحفظ في قاعدة البيانات، وهيتمسح من الخانة بعد ما تدوس إرسال.":"⚠️ This teacher's password is not saved in the academy records, so it will only appear in the email if you type it here. What you type is included in the email text only, is not saved to the database, and is cleared from this field after you press send."}</p>`:""}
-          <div class="row">${mailBtn(tc.email,tconf.subject,tconf.emailText,ar?"إرسال البيانات للمعلم إيميل":"Send the data to the teacher by email","teacher-mail-btn",true)}${waBtn(tc.phone,tconf.text,ar?"إرسال البيانات للمعلم واتس":"Send the data to the teacher on WhatsApp",true)}</div>
+          <p style="margin-top:10px"><strong>${ar?"بريد المعلم":"Teacher email"}:</strong> ${tc.email?`<span dir="ltr">${esc(tc.email)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد بريد إلكتروني مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no email registered for this teacher; add it to the teacher's records first"}</span>`}<br>
+          <strong>${ar?"واتساب المعلم":"Teacher WhatsApp"}:</strong> ${tc.phone?`<span dir="ltr">${esc(tc.phone)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no WhatsApp number registered for this teacher; add it to the teacher's records first"}</span>`}</p>
+          <p class="muted">${ar?"أكّد على المعلم بنفسك من الزرين بالأسفل:":"Confirm with the teacher yourself using the two buttons below:"}</p>
+          ${tc.email&&tc.password?`<p class="muted">${ar?"سيتضمن البريد رابط الأكاديمية واسم مستخدم المعلم وكلمة مروره (كلمة المرور غير ظاهرة هنا).":"The email will include the academy link and the teacher's username and password (the password is not shown here)."}</p>`:""}
+          ${tc.email&&!tc.password?`<label>${ar?"كلمة مرور المعلم (اختياري — للبريد الإلكتروني فقط)":"Teacher password (optional — for the email only)"}<input type="password" class="teacher-pass-input" autocomplete="off" placeholder="${ar?"اكتب كلمة مرور المعلم هنا قبل إرسال البريد":"Type the teacher's password here before sending the email"}"></label>
+          <p class="muted">${ar?"⚠️ كلمة مرور هذا المعلم غير محفوظة في بيانات الأكاديمية، فلن تظهر في البريد إلا إذا كتبتها هنا. ما تكتبه يُضمَّن في نص البريد فقط، ولا يُحفظ في قاعدة البيانات، ويُمسح من الخانة بعد ضغط إرسال.":"⚠️ This teacher's password is not saved in the academy records, so it will only appear in the email if you type it here. What you type is included in the email text only, is not saved to the database, and is cleared from this field after you press send."}</p>`:""}
+          <div class="row">${mailBtn(tc.email,tconf.subject,tconf.emailText,ar?"إرسال البيانات للمعلم بالبريد":"Send the data to the teacher by email","teacher-mail-btn",true)}${waBtn(tc.phone,tconf.text,ar?"إرسال البيانات للمعلم عبر واتساب":"Send the data to the teacher on WhatsApp",true)}</div>
         </div>
         <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للطالب":"✉️ Confirmation to the student"}: ${esc(r.name)}</strong>
           <p dir="ltr">📱 ${r.whatsapp?esc(r.whatsapp):(ar?"لا رقم مسجل":"No number registered")}</p>
-          <p dir="ltr">✉️ ${r.email?esc(r.email):(ar?"لا إيميل مسجل":"No email registered")}</p>
-          <div class="row">${r.whatsapp?waBtn(r.whatsapp,msg,ar?"إرسال تأكيد واتساب للطالب":"Send WhatsApp confirmation to student"):""}${r.email?mailBtn(r.email,conf.subject,msg,ar?"إرسال تأكيد إيميل للطالب":"Send email confirmation to student"):""}</div>
+          <p dir="ltr">✉️ ${r.email?esc(r.email):(ar?"لا يوجد بريد مسجل":"No email registered")}</p>
+          <div class="row">${r.whatsapp?waBtn(r.whatsapp,msg,ar?"إرسال تأكيد واتساب للطالب":"Send WhatsApp confirmation to student"):""}${r.email?mailBtn(r.email,conf.subject,msg,ar?"إرسال التأكيد للطالب بالبريد":"Send email confirmation to student"):""}</div>
         </div>`;
       const passInput=out.querySelector(".teacher-pass-input"), teacherMail=out.querySelector(".teacher-mail-btn");
       if(passInput&&teacherMail){ const syncTeacherMail=()=>{ const m=teacherAssignMsg(r,when,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:passInput.value});
@@ -2576,11 +2799,11 @@ function wireAdmin(users=[]){
       return candidate; };
     if(role==="teacher"){
       if(!String(f.get("full_name")||"").trim()){ $("#createError").textContent=ar?"اكتب اسم المعلم أولًا":"Enter the teacher's name first"; return; }
-      if(String(f.get("password")||"")!==String(f.get("password")||"").trim()){ $("#createError").textContent=ar?"الرقم السري فيه مسافة في الأول أو الآخر — شيلها عشان المعلم يقدر يدخل بيه":"The password has a leading/trailing space — remove it so the teacher can sign in with it"; return; }
-      if(String(f.get("password")||"").length<8){ $("#createError").textContent=ar?"الرقم السري لازم يكون 8 خانات على الأقل — أو دوس «توليد كلمة سر»":"The password must be at least 8 characters — or press “Generate password”"; return; }
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("#createError").textContent=ar?"اكتب إيميل المعلم صح، زي name@example.com — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher email, like name@example.com — it is saved automatically so you can send to it"; return; }
+      if(String(f.get("password")||"")!==String(f.get("password")||"").trim()){ $("#createError").textContent=ar?"في أول الرقم السري أو آخره مسافة — احذفها ليتمكن المعلم من الدخول":"The password has a leading/trailing space — remove it so the teacher can sign in with it"; return; }
+      if(String(f.get("password")||"").length<8){ $("#createError").textContent=ar?"يجب أن يتكون الرقم السري من 8 خانات على الأقل — أو اضغط «توليد كلمة سر»":"The password must be at least 8 characters — or press “Generate password”"; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("#createError").textContent=ar?"اكتب بريد المعلم بشكل صحيح، مثل name@example.com — سيُضاف تلقائيًا لترسل إليه":"Enter a valid teacher email, like name@example.com — it is saved automatically so you can send to it"; return; }
       const digits=String(phone||"").replace(/[^0-9]/g,"");
-      if(!phone||digits.length<8||digits.length>15){ $("#createError").textContent=ar?"اكتب واتس المعلم صح واختار كود الدولة — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher WhatsApp number and choose the country code — it is saved automatically so you can send to it"; return; }
+      if(!phone||digits.length<8||digits.length>15){ $("#createError").textContent=ar?"اكتب رقم واتساب المعلم بشكل صحيح واختر رمز الدولة — سيُضاف تلقائيًا لترسل إليه":"Enter a valid teacher WhatsApp number and choose the country code — it is saved automatically so you can send to it"; return; }
     }
     const payload={role,full_name:String(f.get("full_name")||"").trim(),username:role==="teacher"?deriveUsername():String(f.get("username")||"").trim().toLowerCase(),password:f.get("password"),
       age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
@@ -2592,7 +2815,7 @@ function wireAdmin(users=[]){
          email did not), so the form's email field never reached the
          student record and the teacher's email button stayed disabled. */
       payload.contact_email=payload.email||null; payload.contact_phone=payload.phone||null; }
-    if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا عشان الطالب التجريبي يتحال له ويظهر عنده"; return; }
+    if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا ليُحال إليه الطالب التجريبي ويظهر عنده"; return; }
     try{ const createdAcc=await createAccount(payload);
       if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id,contact_method:payload.contact_method||null,contact_email:payload.contact_email||null,contact_phone:payload.contact_phone||null}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
       if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}) /* v85: password saved in the admin-only record so «نسخ بيانات» can copy and show it later (Abu Aisha's request) */; }catch(_){}
@@ -2603,23 +2826,23 @@ function wireAdmin(users=[]){
         if(!profileId&&(payload.email||payload.phone)){ try{ const {data:prof}=await sb.from("profiles").select("id").eq("username",payload.username).maybeSingle(); profileId=prof?.id||null; }catch(_){} }
         if(profileId&&(payload.email||payload.phone)){ const patch={}; if(payload.phone) patch.phone=payload.phone; if(payload.email) patch.email=payload.email;
           const {error:profErr}=await sb.from("profiles").update(patch).eq("id",profileId);
-          if(profErr&&payload.role==="teacher") throw new Error((ar?"تم إنشاء حساب المعلم، لكن تعذّر حفظ الإيميل/الواتس في بياناته: ":"Teacher account created, but saving the email/WhatsApp to the teacher's record failed: ")+profErr.message); } }
+          if(profErr&&payload.role==="teacher") throw new Error((ar?"تم إنشاء حساب المعلم، لكن تعذّر حفظ البريد/الواتساب في بياناته: ":"Teacher account created, but saving the email/WhatsApp to the teacher's record failed: ")+profErr.message); } }
       const card=$("#loginCard"); card.classList.remove("hidden");
       /* v82: the success card stays visible until Abu Aisha closes it
          himself — no auto re-render that hides it before copying.
          v85: the password is also saved in the admin-only record. */
       const cardText=t().brand+"\n\n"+msgBlock(ar?"بيانات الحساب":"Account data",[
         [payload.role==="student"?(ar?"اسم الطالب":"Student name"):(ar?"اسم المعلم":"Teacher name"),payload.full_name],
-        [ar?"اسم المستخدم للدخول (أو إيميلك)":"Login username (or your email)",payload.username],
+        [ar?"اسم المستخدم للدخول (أو بريدك الإلكتروني)":"Login username (or your email)",payload.username],
         [ar?"الرقم السري":"Password",payload.password],
-        ...(payload.role==="teacher"?[[ar?"الإيميل":"Email",payload.email||""],[ar?"الواتس":"WhatsApp",payload.phone||""]]:[]),
+        ...(payload.role==="teacher"?[[ar?"البريد الإلكتروني":"Email",payload.email||""],[ar?"واتساب":"WhatsApp",payload.phone||""]]:[]),
         [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"]]);
-      card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب، وزر «نسخ بيانات» جنب المعلم في «قاعدة بيانات المعلمين والطلاب». الرقم السري اتحفظ في بيانات التسجيل عند الإدارة، وزر «نسخ بيانات» جنب المعلم هينسخه ويظهره في أي وقت.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher”, and the “Copy data” button beside the teacher copies and shows the password any time."}</span>`:""}<br>
-      <span class="row"><button type="button" class="btn small gold" id="copyCard">📋 ${ar?"نسخ بيانات":"Copy data"}</button>${payload.role==="teacher"&&payload.email?`<a class="btn small outline" href="mailto:${esc(payload.email)}?subject=${encodeURIComponent(ar?"بيانات حسابك في أكاديمية رتل القرآن":"Your Rattil Quran Academy account")}&body=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم إيميل":"Send data to teacher by email"}</a>`:""}${payload.role==="teacher"&&payload.phone?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${String(payload.phone).replace(/[^0-9]/g,"")}?text=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم واتس":"Send data to teacher on WhatsApp"}</a>`:""}<button type="button" class="btn small" id="closeLoginCard">${ar?"تم — إغلاق":"Done — close"}</button></span></div>`;
+      card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"البريد الإلكتروني":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"واتساب":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"أُضيفت تلقائيًا إلى بيانات المعلم — ستجدها جاهزة في «إرسال البيانات للمعلم» عند تحويل طالب إليه، وفي زر «نسخ بيانات» بجانب المعلم في «قاعدة بيانات المعلمين والطلاب». حُفظ الرقم السري في بيانات التسجيل لدى الإدارة، وزر «نسخ بيانات» بجانب المعلم ينسخه ويظهره في أي وقت.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher”, and the “Copy data” button beside the teacher copies and shows the password any time."}</span>`:""}<br>
+      <span class="row"><button type="button" class="btn small gold" id="copyCard">📋 ${ar?"نسخ بيانات":"Copy data"}</button>${payload.role==="teacher"&&payload.email?`<a class="btn small outline" href="mailto:${esc(payload.email)}?subject=${encodeURIComponent(ar?"بيانات حسابك في أكاديمية رتل القرآن":"Your Rattil Quran Academy account")}&body=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم بالبريد":"Send data to teacher by email"}</a>`:""}${payload.role==="teacher"&&payload.phone?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${String(payload.phone).replace(/[^0-9]/g,"")}?text=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم عبر واتساب":"Send data to teacher on WhatsApp"}</a>`:""}<button type="button" class="btn small" id="closeLoginCard">${ar?"تم — إغلاق":"Done — close"}</button></span></div>`;
       card.scrollIntoView({behavior:"smooth",block:"center"});
       $("#copyCard").onclick=async()=>{ try{ await navigator.clipboard.writeText(cardText); }
         catch(_){ const ta=document.createElement("textarea"); ta.value=cardText; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
-        $("#copyCard").textContent=ar?"اتنسخت ✓":"Copied ✓"; };
+        $("#copyCard").textContent=ar?"تم النسخ ✓":"Copied ✓"; };
       $("#closeLoginCard").onclick=()=>{ card.classList.add("hidden"); card.innerHTML=""; renderPortal(); };
     }catch(err){ $("#createError").textContent=err.message; } };
 }
@@ -2674,7 +2897,7 @@ function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
     [ar?"المعلم":"Teacher",teacherName||""],
   ];
   const loginRows=[
-    ...(cred.username?[[ar?"يوزر المعلم":"Teacher username",cred.username]]:[]),
+    ...(cred.username?[[ar?"اسم مستخدم المعلم":"Teacher username",cred.username]]:[]),
     [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"],
   ];
   const rows=[...baseRows,...loginRows];
@@ -2711,7 +2934,7 @@ function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
     const table=lines.join("\n");
     return mono?"```\n"+table+"\n```":table; };
   const tableTitle=ar?"📋 بيانات الطالب والحصة:\n":"📋 Student & class data:\n";
-  const waiting=room?"":(ar?`\nبانتظار رابط ${method} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»\n`
+  const waiting=room?"":(ar?`\nبانتظار رابط ${method} — أضف رابط الحصة من صفحتك ثم أرسله إلى الطالب عبر البريد الإلكتروني أو واتساب\n`
     :`\nWaiting for the ${method} link — add it from your “Get the class link” button, then send it to the student with “Send to the student by email” or “Send to the student on WhatsApp”\n`);
   const head=ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية رتل القرآن ✅\n`
     :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Rattil Quran Academy ✅\n`;
@@ -2733,7 +2956,7 @@ function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTi
 `السلام عليكم ورحمة الله وبركاته ${r.name||""}،
 
 بارك الله فيك! تم حجز حصتك التجريبية المجانية في أكاديمية رتل القرآن بنجاح ✅
-\n${msgBlock("بيانات الحجز",[...(times?[["موعد الحصة اللي اخترته",times]]:[]),...(mt.timezone?[["منطقتك الزمنية / مدينتك",mt.timezone]]:[]),...(study?[["لغة الدراسة المفضلة",study]]:[]),...(mt.contactMethod?[["وسيلة التواصل اللي اخترتها",methodName(mt.contactMethod)],["رابط الحصة","سيتم إرسال رابط الحصة على الإيميل"]]:[])])}\n
+\n${msgBlock("بيانات الحجز",[...(times?[["موعد الحصة الذي اخترته",times]]:[]),...(mt.timezone?[["منطقتك الزمنية / مدينتك",mt.timezone]]:[]),...(study?[["لغة الدراسة المفضلة",study]]:[]),...(mt.contactMethod?[["وسيلة التواصل التي اخترتها",methodName(mt.contactMethod)],["رابط الحصة","سيتم إرسال رابط الحصة على البريد الإلكتروني"]]:[])])}\n
 هذا تأكيد لاستلام حجزك، والموعد النهائي لم يُحدد بعد. بمجرد إسنادك إلى معلم وتحديد الموعد، سنرسل لك رسالة أخرى فيها الموعد المؤكد واسم المعلم ورابط الحصة وبيانات الدخول، إن شاء الله.
 
 لو تغيّرت الأوقات المناسبة لك، رد على هذه الرسالة أو كلّمنا واتساب وسنعدّلها لك.
@@ -2756,7 +2979,7 @@ function assignmentConfirmMsg(r,when,username,password,room,teacherName,contactM
 `السلام عليكم ورحمة الله وبركاته ${r.name||""}،
 
 تم تأكيد موعد حصتك التجريبية المجانية في أكاديمية رتل القرآن ✅
-\n${msgBlock("بيانات الحصة والدخول",[...(teacherName?[["المعلم",teacherName]]:[]),["الموعد",when],["المدة","30 دقيقة"],["وسيلة التواصل اللي اخترتها",methodName(methodOf(contactMethod))||"Google Meet"],["رابط الحصة",room||`بانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — سيتم إرسال رابط الحصة على الإيميل، وهيظهر عندك في بوابة الطالب قبل الحصة`],["الموقع",location.origin+location.pathname],["اسم المستخدم",username],["كلمة السر",password]])}
+\n${msgBlock("بيانات الحصة والدخول",[...(teacherName?[["المعلم",teacherName]]:[]),["الموعد",when],["المدة","30 دقيقة"],["وسيلة التواصل التي اخترتها",methodName(methodOf(contactMethod))||"Google Meet"],["رابط الحصة",room||`بانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — سيتم إرسال رابط الحصة على البريد الإلكتروني، وسيظهر لك في بوابة الطالب قبل الحصة`],["الموقع",location.origin+location.pathname],["اسم المستخدم",username],["كلمة السر",password]])}
 
 ادخل من زر «الطلاب» قبل الحصة بدقائق، ثم افتح رابط الحصة في الموعد. لو احتجت تغيير الموعد كلّمنا قبل الحصة وسنرتبه لك، إن شاء الله.
 
@@ -2801,7 +3024,7 @@ function trialText(){ const form=$("#trialForm"); const f=new FormData(form); co
     [ar?"العمر":"Age",f.get("age")],
     [ar?"بلد الإقامة":"Country of residence",f.get("residence_country")||"-"],
     ...(f.get("origin_country")?[[ar?"بلد الأصل":"Country of origin",f.get("origin_country")]]:[]),
-    [ar?"الإيميل":"Email",f.get("email")||"-"],
+    [ar?"البريد الإلكتروني":"Email",f.get("email")||"-"],
     [ar?"واتساب الطالب":"Student WhatsApp",fullPhone(form,"whatsapp")||"-"],
     [ar?"موضوع الحصة التجريبية":"Trial class in",f.get("course")],
     [ar?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(form,"parent_whatsapp")||"-"],
@@ -2834,10 +3057,13 @@ $("#trialEmail").onclick=async()=>{ const rc=$("#trialForm").querySelector('[nam
 $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
   const note=$("#subNote"), err=$("#subError"); err.textContent="";
   if(!requireContactMethod(e.target,err)) return;
+  const sendBtn=e.target.querySelector('button[type="submit"]'), receipt=$("#subReceipt").hidden?null:f.get("receipt");
+  sendBtn.disabled=true;
   try{
+    const receiptPath=receipt&&receipt.size?await uploadReceipt(receipt):"";
     if(!DEMO){ const {error}=await sb.from("subscription_requests").insert({
       name:f.get("name"),email:f.get("email"),whatsapp:fullPhone(e.target,"whatsapp"),country:f.get("country"),
-      course:f.get("course"),plan:f.get("plan")+(fullPhone(e.target,"parent_whatsapp")?` | parent_whatsapp:${fullPhone(e.target,"parent_whatsapp")}`:"")+(f.get("coupon")?` | coupon:${f.get("coupon")}`:"")+(f.get("referral")?` | referral:${f.get("referral")}`:""),teacher_gender:f.get("teacher_gender")||"any",contact_method:methodOf(f.get("contact_method"))}); if(error) throw error; }
+      course:f.get("course"),plan:f.get("plan")+(fullPhone(e.target,"parent_whatsapp")?` | parent_whatsapp:${fullPhone(e.target,"parent_whatsapp")}`:"")+(receiptPath?` | receipt:${receiptPath}`:""),teacher_gender:f.get("teacher_gender")||"any",contact_method:methodOf(f.get("contact_method"))}); if(error) throw error; }
     let link=SITE_SETTINGS.payment_link; if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link=""; const bank=bankText(); const amt=(String(f.get("plan")||"").match(/\$(\d+(?:\.\d+)?)/)||[])[1]; if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
     note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br><span>${esc(contactNoteText(methodOf(f.get("contact_method"))))}</span><br>
       ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}${amt?" $"+esc(amt):""}</a><br><br>`:""}
@@ -2845,8 +3071,10 @@ $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData
       ${!link&&!bank?`<span>${t().payLater}</span><br>`:""}
       <span>${t().payReceipt}</span><br>
       <a class="btn outline" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n\n"+msgBlock(lang==="ar"?"بيانات الاشتراك":"Subscription details",[[lang==="ar"?"الاسم":"Name",f.get("name")],[lang==="ar"?"الباقة":"Plan",f.get("plan")],[lang==="ar"?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))],[lang==="ar"?"واتساب الطالب":"Student WhatsApp",fullPhone(e.target,"whatsapp")],...(fullPhone(e.target,"parent_whatsapp")?[[lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(e.target,"parent_whatsapp")]]:[])]))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+    e.target.elements.receipt.value="";
     note.scrollIntoView({behavior:"smooth"});
-  }catch(ex){ err.textContent=ex.message; } };
+  }catch(ex){ err.textContent=ex.message; }
+  sendBtn.disabled=false; };
 $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
   const note=$("#teacherNote"), err=$("#teacherError"); err.textContent="";
   try{
@@ -2855,11 +3083,12 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
       certificates=String(f.get("certificates")||"").trim(),
       age=Number(f.get("age")), qualification=String(f.get("qualification")||"").trim();
     if(!name||!email||!whatsapp||!certificates||!qualification||!(age>=16&&age<=99))
-      throw new Error(lang==="ar"?"املأ الخانات الستة كلها: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل.":"Please fill in all six fields: name, email, WhatsApp, certificates & courses, age, and qualification.");
+      throw new Error(lang==="ar"?"املأ الخانات الستة كلها: الاسم، البريد الإلكتروني، واتساب، الشهادات والدورات، العمر، المؤهل.":"Please fill in all six fields: name, email, WhatsApp, certificates & courses, age, and qualification.");
+    const files=await uploadTeacherFiles(e.target,note);
     if(!DEMO){
       const {error}=await sb.from("teacher_applications").insert({
         name,email,whatsapp,
-        about:`Certificates & courses: ${certificates}\nAge: ${age}\nQualification: ${qualification}`});
+        about:`Certificates & courses: ${certificates}\nAge: ${age}\nQualification: ${qualification}${files.map(p=>"\nFile: "+p).join("")}`});
       if(error) throw error;
     }
     note.textContent=t().tDone; e.target.reset();
@@ -3013,7 +3242,11 @@ document.addEventListener("click",async e=>{
   if(cp){ const text=decodeURIComponent(cp.dataset.copyLinkMsg||"");
     try{ await navigator.clipboard.writeText(text); }
     catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
-    const old=cp.textContent; cp.textContent=lang==="ar"?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{cp.textContent=old;},2000); return; }
+    const old=cp.textContent; cp.textContent=lang==="ar"?"تم النسخ ✓":"Copied ✓"; setTimeout(()=>{cp.textContent=old;},2000); return; }
+  const tf=e.target.closest&&e.target.closest("[data-tform]");
+  if(tf){ teacherFormAction(tf.dataset.tform); return; }
+  const fl=e.target.closest&&e.target.closest("[data-tfile]");
+  if(fl){ openTeacherFile(fl.dataset.tfile); return; }
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
   if(nav){ const k=nav.dataset.adminNav;
     document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));

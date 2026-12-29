@@ -114,6 +114,18 @@ button.card[data-home-nav].active:not(.pressed):not(:active){background:#E39A2D!
 /* v110: tile panels and the closing contact block */
 [data-panel],.panel-back,#homeNav,#contact{scroll-margin-top:84px}
 @media(min-width:1100px){#homeNavGrid{grid-template-columns:repeat(5,minmax(0,1fr))}#homeNavGrid .card img{height:auto!important;aspect-ratio:19/10}}
+.pay-card{margin-bottom:12px}
+.pay-card h4{margin:0 0 10px;color:#5E1A2C}
+.pay-eq{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:8px}
+.pay-eq>b{align-self:center;font-size:24px;color:#C8902F}
+.pay-box{flex:1 1 130px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:center;background:#F8F3E8;border:1px solid #E8D9B8;border-radius:14px;padding:12px}
+.pay-box span{font-size:14px;color:#6b5a5f}
+.pay-box strong{font-size:20px;color:#5E1A2C}
+.pay-box input{width:100%;text-align:center;font-size:20px}
+.pay-total{background:#5E1A2C;border-color:#E39A2D}
+.pay-total span,.pay-total strong{color:#F8F3E8}
+@media(max-width:560px){.pay-eq{flex-direction:column}.pay-box{flex:none}.pay-eq>b{line-height:1}}
+.pay-card summary{cursor:pointer;color:#5E1A2C;margin-top:6px}
 .panel-back{display:flex;justify-content:flex-start;padding:18px 6vw 0}
 #publicView>.page-off{display:none!important}
 #publicView>[data-panel]:not(.hidden){min-height:40vh}
@@ -287,8 +299,82 @@ button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active stro
 /* crisp pure white card names */
 button.card[data-home-nav] strong{color:#FFF!important;text-shadow:0 2px 0 rgba(30,5,12,.65)}
 button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active strong{text-shadow:none}
+.lesson-timer{font-size:44px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:#5E1A2C;margin:8px 0}
+.pay-card input.pay-mins{width:64px;display:inline-block;margin:0;padding:4px 6px;min-height:0}
+.lesson-review{margin-top:18px;border:2px solid var(--gold,#E39A2D)}
+.admin-contact{text-align:center;margin-top:18px}
+.ac-row{display:flex;justify-content:center;gap:44px;margin-top:10px}
+/* lesson card: send/copy buttons stacked with space between them, the "link saved" line on its own row */
+#meetSendWrap{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%}
+#meetSendWrap>.muted{display:block;width:100%}
+#meetSendWrap>span:not(.muted),#meetSendWrap>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#meetSendWrap>.muted{text-wrap:balance}
 /* the home page light line running around each package button */
 .plan-lit{position:relative;display:block}
 .plan-lit .plan-btn{width:100%}
 .plan-lit .light-line.card-light{left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px)}
 .plan-lit .plan-btn[hidden],.plan-lit .plan-btn[hidden]+.light-line{display:none}
+/* teacher student card: one column, one action per line */
+.tcard{display:flex;flex-direction:column;gap:12px}
+.tcard h3{margin:0}
+.tcard .tc-link{display:flex;gap:8px;align-items:center}
+.tcard .tc-link input{flex:1;min-width:0;margin:0}
+.tcard .tc-send{display:flex;align-items:center;justify-content:center;gap:22px}
+.tcard .tc-off{opacity:.3}
+.tcard .tc-hint,.tcard p.error{margin:0;text-align:center}
+.tcard p.error:empty{display:none}
+.tcard .tc-run{display:flex;flex-direction:column;gap:10px;text-align:center}
+.tcard .lesson-review{margin:0}
+/* package tables, and their buttons shaped and coloured like the home page cards */
+.plan-card{padding:14px!important;gap:16px}
+.plan-table{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #5E1A2C;border-radius:14px;overflow:hidden;font-size:16px}
+.plan-table th,.plan-table td{padding:10px 12px;border-top:1px solid #e6dccb;text-align:start;vertical-align:top}
+.plan-table thead th{width:auto;background:#5E1A2C;color:#F8F3E8;font-weight:700;font-size:18px;text-align:center;border-top:0}
+.plan-table thead th span{display:block;font-size:14px;color:#F2C879;margin-top:2px}
+.plan-table tbody th{width:46%;font-weight:400;color:#6b5b55;background:#F8F3E8}
+.plan-table td{font-weight:700;color:#3B0F1C;background:#fff}
+.plan-table tr:last-child td{font-size:20px;color:#5E1A2C}
+.plan-lit{margin:auto 0 8px}
+.plan-lit .plan-btn{min-height:58px;border:2px solid #F2C879!important;border-radius:18px!important;background:linear-gradient(#94304B,#6B1E33 50%,#531526)!important;color:#FFF!important;font-size:19px;font-weight:900;text-shadow:0 2px 0 rgba(30,5,12,.65);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 7px 0 #2E0A14,0 11px 12px rgba(0,0,0,.35)}
+.plan-lit .plan-btn::after{content:"›";color:#E39A2D;font-size:24px;line-height:1;margin-inline-start:8px}
+[dir=rtl] .plan-lit .plan-btn::after{content:"‹"}
+.plan-lit .plan-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #2E0A14}
+/* "lesson time" clock at the top of the teacher page */
+#lessonClock{margin-bottom:16px}
+.lesson-clock{position:relative;display:grid;place-items:center;width:100%;min-height:92px;overflow:hidden;padding:10px 16px;border:2px solid #F2C879;border-radius:18px;background:#E39A2D;color:#3B0F1C;font:inherit;cursor:pointer;box-shadow:0 6px 0 #9C6515}
+.lesson-clock:active{transform:translateY(4px);box-shadow:0 2px 0 #9C6515}
+.lesson-clock>*{grid-area:1/1}
+.lesson-clock strong{position:relative;font-size:22px;font-weight:900}
+.lesson-clock .lc-time{font-size:64px;line-height:1;font-variant-numeric:tabular-nums;opacity:.38;letter-spacing:2px}
+.lesson-clock.on{background:linear-gradient(#94304B,#6B1E33 50%,#531526);color:#fff;box-shadow:0 6px 0 #2E0A14}
+.lesson-clock.on strong{text-shadow:0 2px 0 rgba(30,5,12,.9),0 0 10px rgba(30,5,12,.9)}
+.lesson-clock.on .lc-time{color:#F2C879;opacity:.55}
+.lc-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.lc-pick.hidden{display:none}
+.clock-review{margin-top:14px}
+.clock-review>p{margin:0 0 6px}
+.clock-review .lesson-review{margin:0}
+.lesson-log{margin-top:0;padding:12px 16px}
+.lesson-log summary{font-weight:700;color:#5E1A2C;cursor:pointer}
+.lg-total{font-weight:700}
+.lg-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid #e6dccb}
+.lg-row>bdi{font-weight:700;color:#5E1A2C;text-align:end}
+.lg-row small{opacity:.75}
+.lg-row em{font-style:normal;font-size:13px;color:#B3261E;text-align:end}
+.lg-row em.ok{color:#1f7a45}
+.tcard .clock-review{margin:0;display:flex;flex-direction:column;gap:8px}
+/* running: the time sits behind the words, raised so both stay readable */
+.lesson-clock.on{min-height:112px}
+.lesson-clock.on .lc-time{align-self:start;font-size:66px;opacity:.85}
+.lesson-clock.on strong{align-self:end;font-size:23px}
+.tcard a.btn{text-align:center;justify-content:center}
+.tcard .tc-send{flex-wrap:wrap}
+.tcard .tc-send>span:first-child{flex:0 0 100%;text-align:center}
+.lesson-clock.send{background:#1f7a45;color:#fff;border-color:#F2C879;box-shadow:0 6px 0 #0f4a28}
+html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .lesson-review h4{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:700}
+
+/* teacher application attachments */
+.tfiles{border:2px dashed #C8902F;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tfiles legend{font-weight:700;color:#5E1A2C;padding:0 8px}
+.tfiles input[type=file]{width:100%;min-width:0;font:inherit;font-size:14px}
+.tfiles p{margin:0;font-size:13px}
