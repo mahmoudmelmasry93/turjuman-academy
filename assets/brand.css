@@ -165,3 +165,7 @@ footer strong{font-size:24px;font-weight:700;line-height:1.5;color:#fff;-webkit-
 /* v122: full Rattil logo as the small header logo */
 .topbar .brand .brand-mark{width:auto;height:46px;object-fit:contain}
 @media (max-width:760px){.topbar .brand .brand-mark{height:36px}}
+
+/* v124: approved verse banner */
+.verse-strip.verse-banner{background:#F8F3E8!important;border:0;padding:12px 10px!important}
+.verse-banner img{display:block;width:min(760px,100%);height:auto;margin:0 auto}
