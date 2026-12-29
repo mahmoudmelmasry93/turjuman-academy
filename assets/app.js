@@ -169,7 +169,7 @@ const CURRICULUM_LIBRARY={
 
 /* Defined before any use: typeof on a later const throws (TDZ) and
    previously crashed page init before session restore could run. */
-const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/why2.webp","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/login.webp","تسجيل الدخول","Sign in","login"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/reviews2.webp","تقييم الطلاب","Student reviews","testimonials"]];
+const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/why2.webp","لماذا ترجمان؟","Why Turjuman?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/login.webp","تسجيل الدخول","Sign in","login"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"]];
 const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","المعلمون والطلاب":"Teachers & students","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية ترجمان القرآن":"Turjuman Al-Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
@@ -2918,7 +2918,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 
 /* v78: rotating adhkar where the fixed "Share the Academy" button was.
-   Four adhkar only (Abu Aisha, 2026-12-28), auto-rotating every 4s,
+   Four adhkar only (Abu Aisha, 2026-12-28),
    Arabic or English following the chosen site language, no sound.
    Display only: pointer-events none so it never blocks buttons. */
 const ADHKAR=[
@@ -2927,30 +2927,24 @@ const ADHKAR=[
   {ar:"الله أكبر",en:"Allahu Akbar",meaning:"Allah is the Greatest"},
   {ar:"أستغفر الله",en:"Astaghfirullah",meaning:"I seek Allah's forgiveness"}
 ];
-let adhkarIdx=0, adhkarTimer=null;
-function renderAdhkar(fade){
+/* v116: the four adhkar run as one strip at the end of the page, moving right to left. */
+function syncAdhkar(){
   const box=document.getElementById("adhkarBox"); if(!box) return;
-  const main=box.querySelector(".adhkar-main"), sub=box.querySelector(".adhkar-sub"), dots=box.querySelectorAll(".adhkar-dot");
-  const d=ADHKAR[adhkarIdx%ADHKAR.length];
-  const apply=()=>{
-    if(lang==="ar"){ main.textContent=d.ar; main.dir="rtl"; sub.textContent=""; sub.style.display="none"; }
-    else{ main.textContent=d.en; main.dir="ltr"; sub.textContent=d.meaning; sub.style.display=""; }
-    dots.forEach((el,i)=>el.classList.toggle("on",i===adhkarIdx%ADHKAR.length));
-    box.style.opacity="1";
-  };
-  if(fade && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    box.style.opacity="0"; setTimeout(apply,450);
-  } else apply();
+  const ar=lang==="ar";
+  box.setAttribute("aria-label",ar?"أذكار":"Adhkar");
+  const items=copy=>ADHKAR.map(d=>`<span class="adhkar-item"${copy?' aria-hidden="true"':""} dir="${ar?"rtl":"ltr"}">${ar?`<b>${d.ar}</b>`:`<b>${d.en}</b><small>${d.meaning}</small>`}</span><i aria-hidden="true">۞</i>`).join("");
+  /* two identical halves, each wider than any screen, so the loop has no gap */
+  const half=n=>items(n>0)+items(true)+items(true);
+  box.innerHTML=`<div class="adhkar-track"><div class="adhkar-half">${half(0)}</div><div class="adhkar-half" aria-hidden="true">${half(0)}</div></div>`;
+  const w=box.querySelector(".adhkar-half").offsetWidth;
+  if(w) box.firstElementChild.style.animationDuration=(w/55).toFixed(1)+"s";
 }
-function syncAdhkar(){ renderAdhkar(false); }
 document.addEventListener("DOMContentLoaded",()=>{
   if(document.getElementById("adhkarBox")) return;
-  const box=document.createElement("div"); box.id="adhkarBox";
-  box.setAttribute("aria-label",lang==="ar"?"أذكار":"Adhkar");
-  box.innerHTML='<div class="adhkar-main"></div><div class="adhkar-sub"></div><div class="adhkar-dots"><span class="adhkar-dot"></span><span class="adhkar-dot"></span><span class="adhkar-dot"></span><span class="adhkar-dot"></span></div>';
+  const box=document.createElement("div"); box.id="adhkarBox"; box.dir="ltr";
   document.body.appendChild(box);
-  renderAdhkar(false);
-  adhkarTimer=setInterval(()=>{ adhkarIdx=(adhkarIdx+1)%ADHKAR.length; renderAdhkar(true); },4000);
+  syncAdhkar();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncAdhkar);
 });
 
 /* v106: keep the press colour visible for a moment on quick taps */
