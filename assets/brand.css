@@ -157,3 +157,7 @@ button.card[data-home-nav].alive strong::after{animation:tile-arrow .4s ease-in-
 
 /* v115: the reader in Arabic shows Arabic only */
 html[lang="ar"] #toggleTrans,html[lang="ar"] #toggleTranslit{display:none}
+
+/* v117: academy name centred and bolder in the footer */
+footer{flex-direction:column;align-items:center;text-align:center;gap:10px}
+footer strong{font-size:24px;font-weight:700;line-height:1.5;color:#fff;-webkit-text-stroke:.4px currentColor}
