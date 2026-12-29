@@ -25,7 +25,7 @@ html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand strong{f
 .hero::before{display:none}
 .hero .hero-text{grid-column:1;grid-row:1;text-align:start;align-self:center;padding-bottom:48px}
 .hero .hero-card{grid-column:2;grid-row:1;width:min(460px,100%);justify-self:center;align-self:center;margin-bottom:48px}
-.hero .hero-card img{display:block;width:100%;height:auto;aspect-ratio:1200/760;object-fit:contain;background:#F7F4E8;border:0;border-radius:28px!important;box-shadow:none}
+.hero .hero-card img{display:block;width:100%;height:auto;aspect-ratio:1156/793;object-fit:contain;background:#F7F4E8;border:0;border-radius:28px!important;box-shadow:none}
 .hero .hero-card h2,.hero .hero-card p{display:none}
 .hero h1{color:var(--cream);font-size:clamp(34px,4.8vw,62px);line-height:1.1}
 .hero .lead{color:var(--blush);margin-inline:0;font-size:19px}
