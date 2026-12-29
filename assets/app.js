@@ -299,7 +299,7 @@ async function login(username,password){
   if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
   me=profile; cacheProfile(profile);
 }
-async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; showPublic(); }
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; dropPhotoCache(); showPublic(); }
 /* Profile fetch with retries: a single transient failure (network/RLS
    timing right after reload) must not look like a forced logout. */
 async function fetchProfile(userId){
@@ -345,7 +345,7 @@ async function restoreSession(){
      that lock and deadlocks session restore — the page then looks signed
      out after every reload. Defer adoption to a fresh task, outside the lock. */
   sb.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); return; }
+    if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); dropPhotoCache(); return; }
     if(session&&!me) setTimeout(async()=>{
       if(!me&&await adoptSession(session)){ showApp(); renderPortal(); }
     },0);
@@ -720,7 +720,7 @@ function showPublic(){ $("#publicView").classList.remove("hidden"); $("#appView"
 function showApp(){ $("#publicView").classList.add("hidden"); $("#appView").classList.remove("hidden");
   $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden");
   $("#roleLabel").textContent=t().roles[me.role]; $("#welcomeTitle").textContent=`${t().welcome}, ${me.full_name}`;
-  $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); }
+  $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); showPhoto(); }
 $("#logoutBtn").onclick=logout;
 /* One sign-in for everyone (Abu Aisha, 2026-12-28): a single form —
    username + password — and each person is routed automatically to
@@ -771,13 +771,27 @@ async function showPeople(){ const box=$("#menuPeople"); box.innerHTML=""; if(!m
   const title={teacher:me.role==="admin"?(ar?"المعلمون":"Teachers"):(ar?"المعلم":"Your teacher"),student:me.role==="admin"?(ar?"الطلاب":"Students"):(ar?"طلابك":"Your students")};
   box.innerHTML=groups.map(g=>{ const l=people.filter(p=>p.role===g); return l.length?`<h4>${title[g]}</h4>`+l.map(p=>`<div class="person"><span class="person-pic">${urls[p.id]?`<img src="${esc(urls[p.id])}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span><span dir="auto">${esc(p.full_name)}</span></div>`).join(""):""; }).join(""); }
 function setPhoto(url){ const img=$("#menuPhoto"), ar=lang==="ar";
-  img.hidden=!url; if(url) img.src=url; else img.removeAttribute("src");
+  img.hidden=!url; if(!url) img.removeAttribute("src"); else if(img.getAttribute("src")!==url) img.src=url;
   $("#menuPhotoBtn").hidden=!me;
   $("#menuPhotoText").textContent=url?(ar?"غيّر الصورة":"Change photo"):(ar?"أضف صورتك":"Add your photo"); }
-async function showPhoto(){ setPhoto(""); if(!me) return; const id=me.id; let url="";
-  if(DEMO) url=localStorage.getItem(photoKey(id))||"";
-  else { const {data}=await sb.storage.from("avatars").createSignedUrl(id+"/photo.jpg",3600); if(data) url=data.signedUrl+"&v="+Date.now(); }
-  if(me&&me.id===id) setPhoto(url); }
+/* A copy of the signed-in user's own photo stays on this device so it shows at once;
+   the stored photo is re-read in the background and the copy is updated. Cleared on sign-out. */
+const photoCacheKey=id=>"rattil-avatar-cache-"+id;
+function photoOwner(){ if(me) return me.id; if(DEMO) return null;
+  try{ if(!authStorage.getItem("turjuman-auth-token")) return null;
+    return JSON.parse(localStorage.getItem("turjuman-profile")||"null")?.id||null; }catch(_){ return null; } }
+function keepPhoto(id,url){ try{ if(url) localStorage.setItem(photoCacheKey(id),url); else localStorage.removeItem(photoCacheKey(id)); }catch(_){} }
+function dropPhotoCache(){ try{ Object.keys(localStorage).filter(k=>k.startsWith("rattil-avatar-cache-")).forEach(k=>localStorage.removeItem(k)); }catch(_){} setPhoto(""); }
+async function showPhoto(){ const id=photoOwner(); if(!id){ setPhoto(""); return; }
+  setPhoto(localStorage.getItem(DEMO?photoKey(id):photoCacheKey(id))||"");
+  if(DEMO||!me) return;
+  try{ const {data,error}=await sb.storage.from("avatars").createSignedUrl(id+"/photo.jpg",3600);
+    let url="";
+    if(data){ const res=await fetch(data.signedUrl+"&v="+Date.now(),{cache:"no-store"}); if(!res.ok) return;
+      const blob=await res.blob();
+      url=await new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(blob); }); }
+    else if(!/not.?found/i.test(error?.message||"")) return;
+    if(me&&me.id===id){ keepPhoto(id,url); setPhoto(url); } }catch(_){} }
 async function squarePhoto(file){ const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
   const side=Math.min(bmp.width,bmp.height), c=document.createElement("canvas"); c.width=c.height=256;
   c.getContext("2d").drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,256,256);
@@ -787,7 +801,7 @@ $("#menuPhotoFile").onchange=async e=>{ const file=e.target.files[0]; e.target.v
   try{ const c=await squarePhoto(file);
     if(DEMO) localStorage.setItem(photoKey(id),c.toDataURL("image/jpeg",.85));
     else { const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
-      const {error}=await sb.storage.from("avatars").upload(id+"/photo.jpg",blob,{upsert:true,contentType:"image/jpeg"}); if(error) throw error; }
+      const {error}=await sb.storage.from("avatars").upload(id+"/photo.jpg",blob,{upsert:true,contentType:"image/jpeg"}); if(error) throw error; keepPhoto(id,c.toDataURL("image/jpeg",.85)); }
     hint.textContent=""; showPhoto(); }
   catch(err){ console.warn(err); hint.textContent=ar?"تعذّر رفع الصورة، جرّب صورة أخرى.":"Could not upload the photo. Try another one."; } };
 $("#menuClose").onclick=()=>sideMenu.close();
@@ -2768,6 +2782,7 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
      must never stop session restore — that previously left a signed-in
      admin looking signed out after every reload. */
   try{ applyLang(); }catch(_){}
+  try{ showPhoto(); }catch(_){}
   /* Restore the session before loading settings: a settings query first
      races Supabase auth initialization and can make getSession() miss
      the stored session, showing the public page as if signed out. */
