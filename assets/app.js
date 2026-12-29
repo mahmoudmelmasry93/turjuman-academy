@@ -505,7 +505,7 @@ function openPlan(card,[name,price],i){
   box.querySelector("[data-plan-form]").onclick=()=>$("#subscribeForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function renderPlans(){ const plans=planList();
-  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>`<div class="card plan-card" data-plan="${i}"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button><div class="plan-pay" hidden></div></div>`).join("");
+  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>`<div class="card plan-card" data-plan="${i}"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p><span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="26"')}</span><div class="plan-pay" hidden></div></div>`).join("");
     g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=e=>{ if(e.target.closest(".plan-pay")) return; openPlan(c,plans[+c.dataset.plan],+c.dataset.plan); }); }
   const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
