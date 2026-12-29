@@ -272,3 +272,14 @@ body.view-as #modeNote{display:none}
 .book-btn:active+.light-line{transform:translateY(5px)}
 @media (prefers-reduced-motion:reduce){.light-line{display:none}}
 .light-wrap .book-btn{font-weight:900;-webkit-text-stroke:.8px currentColor}
+button.card[data-home-nav] strong{position:relative}
+.light-line.card-light .ll-tail{stroke-width:2.5;opacity:.7}
+.light-line.card-light .ll-mid{stroke-width:3;opacity:.85}
+.light-line.card-light .ll-head{stroke-width:3.5}
+/* raised lettering on the home card labels */
+button.card[data-home-nav] strong{font-size:19px;font-weight:900;text-shadow:0 1px 0 #E0A948,0 2px 0 #B37F27,0 3px 0 #7A5113,0 5px 5px rgba(0,0,0,.6)}
+button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active strong{text-shadow:0 1px 0 #D9B98A,0 2px 0 #B37F27,0 4px 5px rgba(59,15,28,.35)}
+/* the card label looks like a real push button */
+button.card[data-home-nav] strong{min-height:58px;margin:4px 0 8px;border:2px solid #F2C879;border-radius:18px;background:linear-gradient(#94304B,#6B1E33 50%,#531526);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.25),0 7px 0 #2E0A14,0 11px 12px rgba(0,0,0,.35)}
+button.card[data-home-nav] strong .card-light{left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}
+button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active strong{background:#F8F3E8;transform:translateY(5px);box-shadow:0 2px 0 #2E0A14}
