@@ -53,8 +53,8 @@ button.card:hover{border-color:var(--deep)!important}
 dialog{border:1px solid var(--line)}
 footer{background:var(--deep);color:var(--blush)}
 footer a{color:var(--gold)}
-/* dhikr: a strip at the end of the page, never over content */
-#adhkarBox{position:static;max-width:none;border:0;border-top:1px solid #7A2A3E;border-radius:0;box-shadow:none;background:var(--deep);padding:14px 0;overflow:hidden;direction:ltr}
+/* dhikr: a strip at the very top of the page, never over content */
+#adhkarBox{position:static;max-width:none;border:0;border-bottom:1px solid #7A2A3E;border-radius:0;box-shadow:none;background:var(--deep);padding:14px 0;overflow:hidden;direction:ltr}
 #adhkarBox .adhkar-track{display:flex;width:max-content;animation:adhkar-run 40s linear infinite}
 #adhkarBox .adhkar-half{display:flex;align-items:center;flex:none}
 #adhkarBox .adhkar-item{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
@@ -258,3 +258,4 @@ dialog.person-page[open]{display:flex;flex-direction:column}
 .pp-view{flex:1;width:100%;border:0;background:#F8F3E8}
 body.view-as .topbar,body.view-as footer,body.view-as #sideMenu{display:none!important}
 body.view-as #modeNote{display:none}
+.acc-group{grid-column:1/-1;margin:14px 0 2px;padding:10px 16px;border-radius:14px;background:#5E1A2C;color:#F8F3E8;font-size:18px}
