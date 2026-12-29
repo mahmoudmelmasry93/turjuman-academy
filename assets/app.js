@@ -566,12 +566,12 @@ function boardHtml(canEdit){
   return `<div class="card" style="margin-bottom:14px"><h3>${t().board}</h3><p class="muted">${canEdit?t().boardHint:t().boardReadOnly}</p>
     ${canEdit?`<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
       ${[["pen",t().pen],["eraser",t().eraser],["line",t().line],["rect",t().rect],["circle",t().circle]].map(([k,label])=>`<button type="button" class="btn small ${k==="pen"?"gold":"outline"}" data-tool="${k}">${label}</button>`).join("")}
-      <label style="display:flex;align-items:center;gap:6px">${t().color} <input type="color" id="boardColor" value="#14532d" style="width:44px;height:34px;padding:2px"></label>
+      <label style="display:flex;align-items:center;gap:6px">${t().color} <input type="color" id="boardColor" value="#5E1A2C" style="width:44px;height:34px;padding:2px"></label>
       <label style="display:flex;align-items:center;gap:6px">${t().brush} <input type="range" id="boardSize" min="2" max="18" value="4"></label>
       <button type="button" class="btn small outline" id="boardUndo">${t().undo}</button>
       <button type="button" class="btn small outline" id="boardClear">${t().clearBoard}</button>
       <span class="muted small" id="boardStatus" role="status"></span></div>`:""}
-    <canvas id="whiteboard" width="1200" height="800" style="display:block;width:100%;height:auto;background:#fff;border:2px solid var(--gold,#c9a227);border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></canvas></div>`;
+    <canvas id="whiteboard" width="1200" height="800" style="display:block;width:100%;height:auto;background:#fff;border:2px solid var(--gold,#E39A2D);border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></canvas></div>`;
 }
 function wireBoard(root,opts){
   const canvas=root.querySelector("#whiteboard"); if(!canvas) return null;
@@ -582,7 +582,7 @@ function wireBoard(root,opts){
   let tool="pen", drawing=null, saveTimer=null;
   const statusEl=root.querySelector("#boardStatus");
   const setStatus=msg=>{ if(statusEl) statusEl.textContent=msg; };
-  const drawStroke=st=>{ ctx.strokeStyle=st.color||"#14532d"; ctx.fillStyle=st.color||"#14532d";
+  const drawStroke=st=>{ ctx.strokeStyle=st.color||"#5E1A2C"; ctx.fillStyle=st.color||"#5E1A2C";
     ctx.lineWidth=st.width||4; ctx.lineCap="round"; ctx.lineJoin="round";
     ctx.beginPath();
     if(st.tool==="line"){ ctx.moveTo(st.x1*canvas.width,st.y1*canvas.height); ctx.lineTo(st.x2*canvas.width,st.y2*canvas.height); ctx.stroke(); }
@@ -613,7 +613,7 @@ function wireBoard(root,opts){
       e.preventDefault();
       try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
       const [x,y]=pos(e);
-      const color=tool==="eraser"?"#ffffff":(root.querySelector("#boardColor")?.value||"#14532d");
+      const color=tool==="eraser"?"#ffffff":(root.querySelector("#boardColor")?.value||"#5E1A2C");
       const width=Number(root.querySelector("#boardSize")?.value||4)*(tool==="eraser"?4:1);
       drawing=["line","rect","circle"].includes(tool)?{tool,color,width,x1:x,y1:y,x2:x,y2:y}:{tool,color,width,points:[[x,y]]};
       redraw(); });
@@ -747,7 +747,7 @@ async function renderPortal(){
     if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings});
     const listTitle = me.role==="parent"?t().myChildren:t().students;
     if(me.role!=="student"){
-      html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#14532D,#173A5E);color:#F8F3E7;border:2px solid #C9A227;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
+      html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#5E1A2C,#5E1A2C);color:#F8F3E8;border:2px solid #E39A2D;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
         <div id="studentsPanel" class="hidden"><div class="row" style="margin-bottom:12px">
         <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
         <div id="studentList">${studentCards(visible,nameOf)}</div></div>`;
@@ -1104,7 +1104,7 @@ async function renderStudentDetail(s,nameOf){
       <p class="muted">${t().ageGroup}: ${esc(s.age_group)} · ${t().course}: ${esc(s.course||"—")}</p></div>`;
   }
   if(currentTab==="library"){
-    body=Object.entries(CURRICULUM_LIBRARY).map(([grp,units])=>`<div class="card" style="margin-bottom:14px;${grp===s.age_group?"border:2px solid var(--gold,#c9a227)":""}">
+    body=Object.entries(CURRICULUM_LIBRARY).map(([grp,units])=>`<div class="card" style="margin-bottom:14px;${grp===s.age_group?"border:2px solid var(--gold,#E39A2D)":""}">
       <h3>${t().ageGroup} ${esc(grp)}${grp===s.age_group?` <span class="chip">${t().currentAgeGroup}</span>`:""}</h3>
       <p class="muted">${units.length} ${t().units} · ${units.reduce((n,u)=>n+u[1].length,0)} ${t().lessonsCount}</p>
       ${units.map(([unit,lessons],ui)=>`<h4>${ui+1}. ${esc(unit)}</h4><ol>${lessons.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>
@@ -1267,7 +1267,7 @@ async function renderStudentDetail(s,nameOf){
      valid meet_url. Pause/end now show for scheduled too, resume
      always shows in break, and the end handler no longer swallows
      failures silently (see handlers below). */
-  const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#c9a227)">
+  const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#E39A2D)">
     ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:"🔴 "+t().lessonLive}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
       <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
       ${canEdit&&liveLesson.status==="live"?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
@@ -1298,7 +1298,7 @@ async function renderStudentDetail(s,nameOf){
       <p class="wide muted">${ar?"المعلم":"Teacher"}: <strong>${esc(nameOf(s.teacher_id))}</strong> · ${ar?"تقييمك يوصل للإدارة فقط":"Your rating goes to the administration only"}</p>
       <label class="wide"><span>${ar?"الحصة":"Class"}</span><select name="lesson_id" required>${unrated.map(l=>`<option value="${esc(l.id)}">${esc(fmtDT(l.starts_at))}${l.title?" — "+esc(l.title):""}</option>`).join("")}</select></label>
       <div class="wide"><span>${t().teacherRating}</span>
-        <div class="row" id="starRow" role="radiogroup" aria-label="${t().teacherRating}" style="gap:2px;margin-top:4px">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n}" style="background:none;border:none;cursor:pointer;font-size:40px;line-height:1;padding:4px 2px;color:#C9A227;min-width:44px;min-height:44px">☆</button>`).join("")}<strong id="starVal" style="align-self:center"></strong></div>
+        <div class="row" id="starRow" role="radiogroup" aria-label="${t().teacherRating}" style="gap:2px;margin-top:4px">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n}" style="background:none;border:none;cursor:pointer;font-size:40px;line-height:1;padding:4px 2px;color:#E39A2D;min-width:44px;min-height:44px">☆</button>`).join("")}<strong id="starVal" style="align-self:center"></strong></div>
         <input type="hidden" name="rating" value="0"></div>
       <label class="wide"><span>${ar?"ملاحظاتك (اكتبها بنفسك)":"Your notes (write them yourself)"}</span><textarea name="note" rows="3" style="width:100%" placeholder="${ar?"إيه رأيك في الحصة؟":"How was your class?"}"></textarea></label>
       <div class="wide row"><button class="btn gold small">${t().sendRating}</button><span class="muted" id="ratingNote2"></span></div>
@@ -1732,12 +1732,12 @@ function ratingsHtml(users,students,an){
   ${an.ratingsError?`<p class="error">${ar?"تعذّر تحميل التقييمات (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load ratings (the ratings SQL must run once before publishing): "}${esc(an.ratingsError.message||an.ratingsError)}</p>`:""}
   <h4>${ar?"متوسط كل معلم":"Average per teacher"}</h4>
   ${avgRows.length?`<div class="teacher-data-wrap"><table class="teacher-data-table"><thead><tr><th>${ar?"المعلم":"Teacher"}</th><th>${ar?"المتوسط":"Average"}</th><th>${ar?"عدد التقييمات":"Ratings"}</th></tr></thead><tbody>
-    ${avgRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.avg===null?"—":`<span style="color:#C9A227;font-size:18px">${stars(Math.round(r.avg))}</span> ${r.avg.toFixed(1)} / 5`}</td><td>${r.count}</td></tr>`).join("")}
+    ${avgRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.avg===null?"—":`<span style="color:#E39A2D;font-size:18px">${stars(Math.round(r.avg))}</span> ${r.avg.toFixed(1)} / 5`}</td><td>${r.count}</td></tr>`).join("")}
   </tbody></table></div>`:`<p class="muted">${t().noData}</p>`}
   <h4 style="margin-top:20px">${ar?"كل التقييمات — الأحدث أولًا":"All ratings — newest first"}</h4>
   ${rows.length?rows.map(r=>{const l=lessonOf(r.lesson_id);return `<div class="card" style="margin-bottom:10px">
     <p style="margin:0"><strong>${esc(studentName(r.student_id))}</strong> ← ${ar?"المعلم":"Teacher"}: <strong>${esc(teacherName(r.teacher_id))}</strong>
-    <span style="color:#C9A227;font-size:20px">${stars(r.rating)}</span> <strong>${Number(r.rating)||0} / 5</strong></p>
+    <span style="color:#E39A2D;font-size:20px">${stars(r.rating)}</span> <strong>${Number(r.rating)||0} / 5</strong></p>
     ${r.note?`<p style="margin:6px 0;white-space:pre-line">📝 ${esc(r.note)}</p>`:`<p class="muted" style="margin:6px 0">${ar?"بدون ملاحظات":"No notes"}</p>`}
     <p class="muted" style="margin:0">${ar?"تاريخ التقييم":"Rated"}: ${esc(String(r.created_at||"").slice(0,10))}${l&&l.starts_at?` · ${ar?"الحصة":"Class"}: ${esc(fmtDT(l.starts_at))}`:""}</p>
   </div>`;}).join(""):`<p class="muted">${ar?"لا تقييمات بعد من الطلاب.":"No student ratings yet."}</p>`}`;
@@ -2727,7 +2727,7 @@ window.playVerse=i=>{
   const audio=document.getElementById("readerAudio");
   let left=Number(document.getElementById("repeatCount").value||1);
   document.querySelectorAll(".verse-card").forEach(c=>c.style.outline="");
-  const card=document.getElementById("verse-"+(i+1)); if(card){card.style.outline="3px solid #D4AF72";card.scrollIntoView({behavior:"smooth",block:"center"});}
+  const card=document.getElementById("verse-"+(i+1)); if(card){card.style.outline="3px solid #E39A2D";card.scrollIntoView({behavior:"smooth",block:"center"});}
   const sn=String(readerData[0].number).padStart(3,"0"), an=String(i+1).padStart(3,"0"); audio.src=`https://everyayah.com/data/Alafasy_128kbps/${sn}${an}.mp3`; audio.onerror=()=>{audio.src=readerData[3].ayahs[i].audio;audio.load();audio.play().catch(()=>{});};
   audio.playbackRate=Number(document.getElementById("readerSpeed").value||1);
   audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
@@ -2853,10 +2853,10 @@ document.addEventListener("click",e=>{
     const name=document.getElementById("certName").value||"Student";
     const what=document.getElementById("certWhat").value||"Quran level";
     document.getElementById("certOut").innerHTML=
-    `<div style="border:3px solid #D4AF72;border-radius:16px;padding:34px;text-align:center;background:#F7F4EC">
-      <div style="font-size:15px;letter-spacing:.15em;color:#123D32">TURJUMAN AL-QURAN ACADEMY</div>
-      <h2 style="color:#123D32;margin:10px 0">Certificate of Completion</h2>
-      <p>This is to certify that</p><h3 style="font-size:30px;color:#123D32">${name}</h3>
+    `<div style="border:3px solid #E39A2D;border-radius:16px;padding:34px;text-align:center;background:#F8F3E8">
+      <div style="font-size:15px;letter-spacing:.15em;color:#5E1A2C">TURJUMAN AL-QURAN ACADEMY</div>
+      <h2 style="color:#5E1A2C;margin:10px 0">Certificate of Completion</h2>
+      <p>This is to certify that</p><h3 style="font-size:30px;color:#5E1A2C">${name}</h3>
       <p>has successfully completed</p><p style="font-size:22px"><strong>${what}</strong></p>
       <p class="muted">${new Date().toLocaleDateString("en-GB")} · May Allah bless your Quran journey</p>
       <button class="btn gold small" onclick="window.print()" type="button">Print / save as PDF</button></div>`;
