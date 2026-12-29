@@ -3104,3 +3104,9 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.c
 document.addEventListener("pointerdown",e=>{ const b=e.target.closest&&e.target.closest("[data-home-nav],.ce"); if(!b) return;
   b.classList.remove("alive"); void b.offsetWidth; b.classList.add("alive");
   clearTimeout(b._alive); b._alive=setTimeout(()=>b.classList.remove("alive"),900); });
+
+/* keep the light line on the button's frame at any button size */
+(function(){ const w=document.querySelector(".light-wrap"); if(!w) return; const b=w.querySelector(".book-btn");
+  const fit=()=>{ const W=b.offsetWidth-2, H=b.offsetHeight-2; if(W<=0||H<=0) return;
+    w.querySelectorAll(".light-line rect").forEach(r=>{ r.setAttribute("width",W); r.setAttribute("height",H); r.setAttribute("rx",H/2); }); };
+  fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(b); else addEventListener("resize",fit); })();
