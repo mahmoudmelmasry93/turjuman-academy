@@ -113,6 +113,7 @@ button.card[data-home-nav].active:not(.pressed):not(:active){background:#E39A2D!
 
 /* v110: tile panels and the closing contact block */
 [data-panel],.panel-back,#homeNav,#contact{scroll-margin-top:84px}
+@media(min-width:1100px){#homeNavGrid{grid-template-columns:repeat(5,minmax(0,1fr))}#homeNavGrid .card img{height:auto!important;aspect-ratio:19/10}}
 .panel-back{display:flex;justify-content:flex-start;padding:18px 6vw 0}
 #publicView>.page-off{display:none!important}
 #publicView>[data-panel]:not(.hidden){min-height:40vh}
