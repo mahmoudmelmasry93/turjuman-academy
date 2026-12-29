@@ -469,7 +469,7 @@ async function loadSettings(){
       if(addr!==prevEmail && addr!=="mahmoudm.elmasry93@gmail.com") return;
       const q=a.getAttribute("href").includes("?")?"?"+a.getAttribute("href").split("?").slice(1).join("?"):"";
       a.href="mailto:"+CFG.EMAIL+q;
-      if(a.textContent.includes("@")) a.textContent=CFG.EMAIL; });
+      if(a.textContent.includes("@")) (a.querySelector("span")||a).textContent=CFG.EMAIL; });
     if(SITE_SETTINGS.announcement){ const bar=document.createElement("div");
       bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
       bar.textContent=SITE_SETTINGS.announcement; document.body.prepend(bar); }
@@ -2866,9 +2866,32 @@ document.addEventListener("click",e=>{
 document.addEventListener("DOMContentLoaded",()=>{
   const g=document.getElementById("homeNavGrid"); if(!g) return;
   g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
-  g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(!b) return;
-    document.querySelectorAll("[data-home-nav]").forEach(x=>x.classList.toggle("active",x===b)); HOME_NAV.forEach(([,,,id])=>{const el=document.getElementById(id); if(el) el.classList.toggle("hidden",id!==b.dataset.homeNav);});
-    const el=document.getElementById(b.dataset.homeNav); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+  /* v110: each button opens its own page showing only its content */
+  const back=document.createElement("div"); back.className="panel-back hidden";
+  back.innerHTML='<button type="button"><span class="b-en">\u2190 Back to menu</span><span class="b-ar">\u2192 رجوع للقائمة</span></button>';
+  const pub=document.getElementById("publicView"); pub.prepend(back);
+  const panelOf=hash=>{ const el=hash.length>1&&document.getElementById(hash.slice(1)); return el&&el.dataset.panel; };
+  let current=null;
+  const route=()=>{ const id=panelOf(location.hash)||null, was=current; current=id;
+    [...pub.children].forEach(el=>{ if(el===back) return;
+      if(el.dataset.panel) el.classList.toggle("hidden",el.dataset.panel!==id);
+      else el.classList.toggle("page-off",!!id); });
+    back.classList.toggle("hidden",!id);
+    document.querySelectorAll("[data-home-nav]").forEach(x=>x.classList.remove("active","pressed"));
+    if(id) window.scrollTo(0,0);
+    else if(was) document.getElementById("homeNav").scrollIntoView({block:"start"}); };
+  const open=hash=>{ if(panelOf(hash)===current) return window.scrollTo(0,0);
+    history.pushState({panel:((history.state&&history.state.panel)||0)+1},"",hash); route(); };
+  const goHome=()=>{ history.pushState(null,"",location.pathname+location.search); route(); };
+  back.addEventListener("click",()=>{ const n=history.state&&history.state.panel; if(n) history.go(-n); else goHome(); });
+  g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(b) open("#"+b.dataset.homeNav); });
+  document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const hash=a.getAttribute("href"); if(hash.length<2) return;
+    if(panelOf(hash)){ e.preventDefault(); open(hash); return; }
+    const el=document.getElementById(hash.slice(1));
+    if(current&&el&&pub.contains(el)){ e.preventDefault(); goHome(); el.scrollIntoView({block:"start"}); } });
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  window.addEventListener("popstate",route); window.addEventListener("hashchange",route); route();
 });
 
 /* v78: rotating adhkar where the fixed "Share the Academy" button was.
