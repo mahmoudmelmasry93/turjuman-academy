@@ -678,7 +678,6 @@ function showApp(){ $("#publicView").classList.add("hidden"); $("#appView").clas
   $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden");
   $("#roleLabel").textContent=t().roles[me.role]; $("#welcomeTitle").textContent=`${t().welcome}, ${me.full_name}`;
   $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); }
-$("#backHome").onclick=showPublic;
 $("#logoutBtn").onclick=logout;
 /* One sign-in for everyone (Abu Aisha, 2026-12-28): a single form —
    username + password — and each person is routed automatically to
@@ -2884,6 +2883,9 @@ document.addEventListener("DOMContentLoaded",()=>{
     history.pushState({panel:((history.state&&history.state.panel)||0)+1},"",hash); route(); };
   const goHome=()=>{ history.pushState(null,"",location.pathname+location.search); route(); };
   back.addEventListener("click",()=>{ const n=history.state&&history.state.panel; if(n) history.go(-n); else goHome(); });
+  /* v111: the header logo takes you back to the site's home, from any page */
+  document.querySelector(".topbar .brand").addEventListener("click",e=>{ e.preventDefault(); showPublic();
+    if(current||location.hash) goHome(); window.scrollTo(0,0); });
   g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(b) open("#"+b.dataset.homeNav); });
   document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return;
     const hash=a.getAttribute("href"); if(hash.length<2) return;
