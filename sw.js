@@ -1,5 +1,5 @@
-const C="turjuman-v109";
-self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["/","/assets/styles.css?v=109","/assets/app.js?v=109","/assets/logo-icon.png","/assets/brand.css?v=109"])));self.skipWaiting();});
+const C="turjuman-v110";
+self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["/","/assets/styles.css?v=110","/assets/app.js?v=110","/assets/logo-icon.png","/assets/brand.css?v=110"])));self.skipWaiting();});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET") return;
