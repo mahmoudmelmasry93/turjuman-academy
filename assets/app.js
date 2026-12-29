@@ -170,7 +170,9 @@ const CURRICULUM_LIBRARY={
 
 /* Defined before any use: typeof on a later const throws (TDZ) and
    previously crashed page init before session restore could run. */
-const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/why2.webp","لماذا رتل؟","Why Rattil?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"]];
+/* soft gold light line around each home card label */
+function cardLight(){ return '<svg class="light-line card-light" aria-hidden="true">'+["tail","mid","head"].map(n=>`<rect class="ll-${n}" width="100%" height="100%" rx="17" pathLength="100"/>`).join("")+'</svg>'; }
+const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/why2.webp","لماذا رتل؟","Why Rattil?","why"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"],["assets/vision2.webp","رؤيتنا","Our vision","vision"]];
 const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","قاعدة بيانات المعلمين والطلاب":"Teachers & students database","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية رتل القرآن":"Rattil Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
 function translateHardcoded(){
   const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
@@ -178,7 +180,7 @@ function translateHardcoded(){
   document.querySelectorAll("body *").forEach(el=>{ if(el.children.length||el.hasAttribute("data-keep-en")) return; const tx=el.textContent.trim();
     for(const [k,v] of Object.entries(map)){ if(tx===k||tx.endsWith(" "+k)){ el.textContent=tx.replace(k,v); break; } } });
   const g=document.getElementById("homeNavGrid");
-  if(g) g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+  if(g) g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}${cardLight()}</strong></button>`).join("");
 }
 
 /* ---------- country dial-code picker (flag + name + code) ---------- */
@@ -3027,7 +3029,7 @@ document.addEventListener("click",e=>{
 
 document.addEventListener("DOMContentLoaded",()=>{
   const g=document.getElementById("homeNavGrid"); if(!g) return;
-  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}${cardLight()}</strong></button>`).join("");
   /* v110: each button opens its own page showing only its content */
   const back=document.createElement("div"); back.className="panel-back hidden";
   back.innerHTML='<button type="button"><span class="b-en">\u2190 Back to menu</span><span class="b-ar">\u2192 رجوع للقائمة</span></button>';
