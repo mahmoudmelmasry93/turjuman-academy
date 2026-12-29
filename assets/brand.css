@@ -287,3 +287,8 @@ button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active stro
 /* crisp pure white card names */
 button.card[data-home-nav] strong{color:#FFF!important;text-shadow:0 2px 0 rgba(30,5,12,.65)}
 button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active strong{text-shadow:none}
+/* the home page light line running around each package button */
+.plan-lit{position:relative;display:block}
+.plan-lit .plan-btn{width:100%}
+.plan-lit .light-line.card-light{left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px)}
+.plan-lit .plan-btn[hidden],.plan-lit .plan-btn[hidden]+.light-line{display:none}
