@@ -174,3 +174,29 @@ footer strong{font-size:24px;font-weight:700;line-height:1.5;color:#fff;-webkit-
 .idot{background:linear-gradient(to bottom,#C8902F var(--dot,30%),currentColor var(--dot,30%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
 @media (max-width:370px){.topbar .brand .brand-mark{height:30px}}
+
+/* plan cards as buttons */
+.plan-card{cursor:pointer;display:flex;flex-direction:column}
+.plan-card.selected{border:2px solid #5E1A2C}
+.plan-card .plan-btn{margin-top:auto;width:100%}
+.plan-card .plan-btn[hidden],.plan-pay[hidden]{display:none}
+.plan-pay{display:flex;flex-direction:column;gap:10px;margin-top:10px;padding-top:14px;border-top:1px solid #e6dccb;cursor:auto;text-align:start}
+.plan-pay .btn{text-align:center;justify-content:center}
+.plan-pay pre{white-space:pre-wrap;margin:0;padding:12px;border:1px dashed #C8902F;border-radius:10px;font:inherit}
+.plan-pay pre,#subNote pre{direction:ltr;text-align:left;overflow-wrap:anywhere}
+/* three-line menu + side panel */
+.menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;padding:0 6px;margin-inline-start:4px;background:none;border:0;cursor:pointer;vertical-align:middle}
+.menu-btn span{display:block;height:2.5px;border-radius:2px;background:#5E1A2C}
+.topbar .top-actions{display:flex;align-items:center}
+dialog.side-menu{position:fixed;inset-block:0;inset-inline:auto 0;margin:0;width:50vw;max-width:420px;height:100%;height:100dvh;max-height:none;border:0;padding:20px 16px;background:#F8F3E8;color:#2b1a1f;box-shadow:0 0 30px rgba(0,0,0,.25)}
+dialog.side-menu[open]{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;animation:side-in .22s ease-out}
+dialog.side-menu::backdrop{background:rgba(30,8,14,.45)}
+.side-close{align-self:flex-end;background:none;border:0;font-size:20px;color:#5E1A2C;cursor:pointer;padding:4px 8px}
+.side-avatar{width:68px;height:68px;border-radius:50%;background:#5E1A2C;color:#F8F3E8;display:grid;place-items:center;flex:none}
+.side-menu .btn{width:100%}
+.side-menu p{margin:0;font-size:14px}
+@keyframes side-in{from{transform:translateX(100%)}to{transform:none}}
+dialog.side-menu[dir=rtl][open]{animation-name:side-in-rtl}
+@keyframes side-in-rtl{from{transform:translateX(-100%)}to{transform:none}}
+#menuName{white-space:pre-line}
+@media (max-width:420px){.topbar{padding-inline:10px;gap:6px}.topbar .brand{gap:6px}.topbar .brand .brand-mark{height:30px}.topbar .brand strong{font-size:12.5px;line-height:1.25}.topbar #loginBtn{padding:7px 9px;font-size:13px}.topbar #langBtn{font-size:13px}.menu-btn{width:30px;padding:0 4px;margin-inline-start:2px}}
