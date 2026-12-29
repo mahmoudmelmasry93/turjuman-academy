@@ -54,7 +54,15 @@ dialog{border:1px solid var(--line)}
 footer{background:var(--deep);color:var(--blush)}
 footer a{color:var(--gold)}
 /* dhikr: a strip at the end of the page, never over content */
-#adhkarBox{position:static;max-width:none;border:0;border-top:1px solid #7A2A3E;border-radius:0;box-shadow:none;background:var(--deep);padding:14px 20px}
+#adhkarBox{position:static;max-width:none;border:0;border-top:1px solid #7A2A3E;border-radius:0;box-shadow:none;background:var(--deep);padding:14px 0;overflow:hidden;direction:ltr}
+#adhkarBox .adhkar-track{display:flex;width:max-content;animation:adhkar-run 40s linear infinite}
+#adhkarBox .adhkar-half{display:flex;align-items:center;flex:none}
+#adhkarBox .adhkar-item{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+#adhkarBox .adhkar-item b{font-size:20px;font-weight:800;line-height:1.5}
+#adhkarBox .adhkar-item small{font-size:13px;opacity:.85}
+#adhkarBox i{font-style:normal;color:#E39A2D;font-size:18px;margin:0 22px}
+@keyframes adhkar-run{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#adhkarBox .adhkar-track{animation:none;width:auto;justify-content:center}#adhkarBox .adhkar-half{flex-wrap:wrap;justify-content:center;row-gap:6px}#adhkarBox .adhkar-half+.adhkar-half,#adhkarBox .adhkar-half [aria-hidden="true"].adhkar-item,#adhkarBox .adhkar-half [aria-hidden="true"].adhkar-item+i{display:none}}
 @media(max-width:760px){
 .topbar{min-height:64px;padding:8px 14px;gap:8px;flex-wrap:nowrap}
 .brand{flex:1;min-width:0;gap:8px}
