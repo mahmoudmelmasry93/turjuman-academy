@@ -313,7 +313,7 @@ async function login(username,password){
   if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
   me=profile; cacheProfile(profile);
 }
-async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; dropPhotoCache(); showPublic(); }
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; stayPublic=false; sessionStorage.removeItem("turjuman-view"); dropPhotoCache(); showPublic(); }
 /* Profile fetch with retries: a single transient failure (network/RLS
    timing right after reload) must not look like a forced logout. */
 async function fetchProfile(userId){
@@ -361,7 +361,7 @@ async function restoreSession(){
   sb.auth.onAuthStateChange((event,session)=>{
     if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); dropPhotoCache(); return; }
     if(session&&!me&&!VIEW_AS) setTimeout(async()=>{
-      if(!me&&await adoptSession(session)){ showApp(); renderPortal(); }
+      if(!me&&await adoptSession(session)) resumeView();
     },0);
   });
   try{ /* Bound the wait so restore cannot hang the page; a session that
@@ -729,9 +729,12 @@ async function createAccount(payload){
 }
 
 /* ---------- views ---------- */
-function showPublic(){ $("#publicView").classList.remove("hidden"); $("#appView").classList.add("hidden");
+/* A refresh keeps a signed-in user where they were: browsing the site stays on the site. */
+let stayPublic=sessionStorage.getItem("turjuman-view")==="public";
+function resumeView(){ if(stayPublic) showPublic(); else showApp(); renderPortal(); }
+function showPublic(){ if(me){ stayPublic=true; sessionStorage.setItem("turjuman-view","public"); } $("#publicView").classList.remove("hidden"); $("#appView").classList.add("hidden");
   $("#loginBtn").classList.toggle("hidden",!!me); $("#logoutBtn").classList.toggle("hidden",!me); }
-function showApp(){ $("#publicView").classList.add("hidden"); $("#appView").classList.remove("hidden");
+function showApp(){ stayPublic=false; sessionStorage.removeItem("turjuman-view"); $("#publicView").classList.add("hidden"); $("#appView").classList.remove("hidden");
   $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden");
   $("#roleLabel").textContent=t().roles[me.role]; $("#welcomeTitle").textContent=`${t().welcome}, ${me.full_name}`;
   $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); if(!VIEW_AS) showPhoto(); }
@@ -2857,7 +2860,7 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
      races Supabase auth initialization and can make getSession() miss
      the stored session, showing the public page as if signed out. */
   try{ await restoreSession(); }catch(_){}
-  try{ if(VIEW_AS) await enterViewAs(); else if(me){ showApp(); renderPortal(); } else showPublic(); }catch(_){ if(VIEW_AS) document.body.textContent=""; }
+  try{ if(VIEW_AS) await enterViewAs(); else if(me) resumeView(); else showPublic(); }catch(_){ if(VIEW_AS) document.body.textContent=""; }
   try{ loadSettings(); }catch(_){}
 })();
 
