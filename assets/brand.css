@@ -95,3 +95,4 @@ button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active stro
 button.card[data-home-nav].pressed strong::after,button.card[data-home-nav]:active strong::after{color:#5E1A2C}
 button.card[data-home-nav]{transition:transform .1s,box-shadow .1s,background-color .1s;-webkit-tap-highlight-color:transparent;user-select:none}
 button.card[data-home-nav].active:not(.pressed):not(:active){background:#E39A2D!important}
+[data-home-nav] img[src*="reviews2"]{object-position:center top}
