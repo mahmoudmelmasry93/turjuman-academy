@@ -1,0 +1,3106 @@
+"use strict";
+const CFG = window.TURJUMAN_CONFIG || {};
+const DEMO = !CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("YOUR_") || !CFG.SUPABASE_ANON_KEY || CFG.SUPABASE_ANON_KEY.includes("YOUR_");
+/* Session always persists in localStorage: iOS (especially installed PWA)
+   clears sessionStorage when the app closes, which looked like a forced
+   logout after actions such as deleting a student. */
+const authStorage={getItem:k=>{let v=localStorage.getItem(k)??sessionStorage.getItem(k);
+   if(v==null&&k==="turjuman-auth-token"){ /* migrate session saved under the old default sb-*-auth-token key */
+     for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);
+       if(key&&/^sb-.*-auth-token$/.test(key)){v=localStorage.getItem(key);if(v!=null)break;}} }
+   return v;},
+ setItem:(k,v)=>{localStorage.setItem(k,v);sessionStorage.removeItem(k);},
+ removeItem:k=>{localStorage.removeItem(k);sessionStorage.removeItem(k);}};
+const VIEW_AS = new URLSearchParams(location.search).get("viewAs");
+const sb = DEMO ? null : window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storage:authStorage,storageKey:"turjuman-auth-token"}});
+let lang = localStorage.getItem("turjuman-lang")||"en"; if(!["ar","en"].includes(lang)) lang="en";
+let me = null; // {id, username, role, full_name}
+
+const T = {
+en:{brand:"Rattil Quran Academy",brandSub:"Qur'an for non-Arabic speakers",courses:"Courses",ages:"Age groups",portals:"Sign in",trial:"Free trial",contact:"Contact",login:"Sign in",logout:"Sign out",
+eyebrow:"One-to-one online lessons · Children & adults",heroTitle:"Learn to read the Qur'an, step by step, from zero.",
+heroLead:"Live online classes with a personal teacher, a clear curriculum, regular tests and revision — and a parent portal so families can follow every step of progress.",
+bookTrial:"Book a free trial class",waAdmin:"Chat with us",benefitsTitle:"Everything you need to learn the Qur'an",benefitsSub:"One-to-one live classes, a clear path from the first letter to confident recitation, and follow-up for the whole family.",ben1t:"Live one-to-one lessons",ben1d:"A personal teacher at times that suit your timezone — no recorded videos, real interaction in every class.",ben2t:"From zero, for every age",ben2d:"Noorani Qaida for children and complete beginners, with gentle lessons designed for each age group.",ben3t:"Memorization that stays",ben3d:"A steady memorization plan with structured revision, tests and progress reports you can follow.",stepsTitle:"Start in three simple steps",stepsSub:"Your first class is free — see the teaching quality yourself before you subscribe.",step1t:"Book your free trial",step1d:"Fill in the short form and choose your class appointment and contact method.",step2t:"Meet your teacher",step2d:"We assign the right teacher for your level and schedule your free 30-minute class.",step3t:"Learn & progress",step3d:"Choose your plan and follow attendance, tests and progress in your portal.",archText:"Read · Understand · Memorize",whyTitle:"Why Rattil?",vision:"Our vision",visionTitle:"Our vision",visionText:"Our vision is to bring the light of the Qur'an to every Muslim home in the world: that every student, young or old and wherever they live, reads the Book of Allah correctly with Tajweed, understands its meanings, and memorizes it firmly — guided by qualified teachers through a clear, step-by-step curriculum.",missionTitle:"Our mission",missionText:"Teaching the Qur'an online to non-Arabic speakers through live one-to-one classes and a gradual curriculum — from Noorani Qaida to recitation, Tajweed, memorization and Ijazah — with continuous follow-up and parents involved in every step of progress.",valuesTitle:"Our values",valuesList:[["Mastery","Correct reading from the very first letter."],["Patience & gentleness","Every student learns at their own pace, without pressure."],["Honesty","Clear, truthful progress reports."],["Consistency","Organized revision until memorization is firm."]],
+coursesTitle:"Our courses",agesTitle:"Age groups & levels",
+agesLead:"Every student starts with a free level assessment and follows a curriculum designed for their age group — from complete beginners to advanced reciters.",
+loginLead:"One sign-in for everyone: enter your username and password and you will go straight to your section — administration, teacher, student or parent.",loginHint:"Enter your username or email and you will go straight to your section.",
+trialTitle:"Book your free trial class",fName:"Full name",fAge:"Student age",fCountry:"Country",fCourse:"Course",fMsg:"Message (optional)",fParent:"Parent / guardian name",fLevel:"Student level",lvlZero:"Complete beginner (from zero)",lvlLetters:"Knows some letters",lvlReading:"Reads slowly",lvlFluent:"Reads well, needs Tajweed",lvlMem:"Memorizing already",fMemorized:"Memorized so far",fFocus:"Focus on",focReading:"Reading from zero",focTajweed:"Tajweed & pronunciation",focMem:"Memorization",focRev:"Revision (keeps forgetting)",focMot:"Motivation & discipline (lazy / distracted)",focArabic:"Qur'anic Arabic",fTimes:"Class appointment (day & time)",fTrialTopic:"What do you want the trial class in?",fNotes:"Notes (optional)",fTimezone:"Timezone / city",fParentNote:"Parent note about the student (level, personality, anything to focus on — e.g. lazy, shy, hyperactive, weak memory)",fTeacherPref:"I prefer to study with",prefAny:"No preference",prefMale:"Male teacher",prefFemale:"Female teacher",fStudyLang:"I prefer to study in",studyAr:"Arabic",studyEn:"English",fContactMethod:"Class contact method (choose one)",fContactChoose:"Choose Google Meet or Zoom (required)",contactChooseRequired:"Please choose your class contact method: Google Meet or Zoom. This choice is required.",contactEmailNote:"You chose {method}. The class link will be sent to your email.",
+sendWhats:"Send via WhatsApp",sendEmail:"Send via email",contactTitle:"Contact us",email:"Email",
+loginTitle:"Sign in",addMaterial:"Add educational materials",trialClassStudents:"Trial class students",currentStudents:"Current students",createLink:"Create link",contactAdmin:"Contact the administration",deleteBtn:"Delete",chooseStudent:"Choose student",materialStudent:"Student",materialKind:"Material type",matBook:"Book (PDF)",matVideoFile:"Video (file or YouTube link)",uploadMaterial:"Upload material",materialFileHint:"Book PDF, image or video file — max 20MB",noTrialStudents:"No trial class students yet.",noCurrentStudents:"No current students yet.",myMaterials:"Educational Materials",boardStudent:"Student for the whiteboard",contactAdminHint:"Contact the academy administration on WhatsApp or by email.",linkTeacher:"Link to teacher",startLessonBtn:"Start lesson",coupon:"Discount coupon (optional)",referral:"Referred by a friend? (name, optional)",teachersTitle:"Our teachers",teachersLead:"Qualified male and female Qur'an teachers for children and adults. Book your free trial and we assign the right teacher for you.",teacherMale:"Male teachers",teacherMaleText:"For boys and adult men: Noorani Qaida, Tajweed, memorization and Ijazah paths.",teacherFemale:"Female teachers",teacherFemaleText:"For girls and women: gentle one-to-one classes at times that suit your family.",teacherJoin:"Teach with us",teacherJoinText:"Are you a qualified Qur'an teacher?",testimonialsTitle:"Student reviews",testimonialsLead:"Our students rate their teachers after classes inside the academy, and the administration follows every rating. Real reviews from our students will appear here as they are received — we never publish invented reviews.",faqTitle:"Frequently asked questions",faq1q:"How does the free trial work?",faq1a:"Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.",faq2q:"Who will teach my trial class?",faq2a:"We assign a qualified male or female teacher who suits the student, and we tell you the teacher's name in the confirmation message.",faq3q:"What ages do you teach?",faq3a:"Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.",faq4q:"How do I pay?",faq4a:"Monthly plans, paid by bank transfer. Choose a plan to see the bank details, then send the receipt on WhatsApp and your classes are activated.",faq5q:"Can I reschedule a class?",faq5a:"Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.",faq6q:"Which timezones do you cover?",faq6a:"Europe, the Americas and worldwide. Tell us your preferred class appointment in the form.",joinEarly:"Teacher can join 5 minutes early; the class starts on time.",chooseTeacherList:"Choose a teacher",linkedOk:"Linked to teacher",nextLessonAt:"Next lesson",rememberMe:"Remember me — stay signed in on this device",username:"Username",password:"Password",cancel:"Cancel",backHome:"Back to website",
+readerTitle:"Read, listen & repeat — Qur'an reader",readerLead:"Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.",surahLabel:"Surah",toggleTrans:"Show / hide translation",toggleTranslit:"Show / hide transliteration",speedLabel:"Speed",slowSpeed:"Slow 0.6x",normalSpeed:"Normal",repeatLabel:"Repeat verse",readerCard1t:"1 · Letters & makharij",readerCard1d:"Arabic letters, their shapes and articulation points, with clear audio for every letter and vowel.",readerCard2t:"2 · Tajweed basics",readerCard2d:"Practical rules with visual examples: madd, ghunnah, izhar and idgham — taught step by step in English.",readerCard3t:"3 · Memorization & review",readerCard3d:"Repeat any verse many times, follow your progress, and review with your teacher in live Zoom or Google Meet lessons.",quickPractice:"Quick practice",whichLetter:"Which letter is this?",loadingVerses:"Loading verses…",loadVersesError:"Could not load verses. Check your connection and try again.",listenRepeat:"▶ Listen & repeat",memorizedLabel:"✓ Memorized",markMemorized:"Mark memorized",versesWord:"verses",surahWord:"Surah",pressPlay:"Press the play button in the audio player below the verses",footerText:"Online Qur'an classes for non-Arabic speakers",
+why:[["Personal teacher","One-to-one live lessons at times that suit your timezone."],["Clear curriculum","A step-by-step plan for your age group, with tests and revision built in."],["Parents can follow","Attendance, test results and progress are visible in the parent portal."]],
+courseList:[["Noorani Qaida","Arabic letters and sounds from zero — the foundation of reading."],["Recitation & Tajweed","Read the Qur'an correctly with the rules of Tajweed."],["Memorization & Revision","Memorize with a steady plan and structured revision."],["Ijazah with Sanad","Advanced recitation certification path for qualified students."],["Qur'anic Arabic","Understand the words of the Qur'an as you read."],["Qur'an for Children","Gentle, fun lessons designed for young learners."],["Islamic Basics","Prayer, duas, manners and seerah for new Muslims and children."],["Arabic Language","Speak, read and understand Arabic step by step."]],
+ageList:[["4–6","Little learners: letters, sounds and short surahs."],["7–9","Reading foundations and first memorization."],["10–12","Fluent reading, Tajweed basics and memorization."],["13–17","Teens: recitation, memorization and understanding."],["18+","Adults and new Muslims, from zero to fluency."]],
+roles:{admin:"Administration portal",teacher:"Teacher portal",student:"Student portal",parent:"Parent portal"},
+welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Supabase keys in config.js to go live.",
+liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
+badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",trialEmailSent:"A booking confirmation email was sent to your inbox. Your exact class time and class link will arrive by email once your teacher is assigned.",trialEmailFailed:"Your booking was saved, but the confirmation email could not be sent automatically — we will still contact you on WhatsApp/email.",
+createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan to see the bank transfer details, and fill in your details. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",payNow:"Pay now",payBank:"Or pay by bank transfer:",payLater:"We will send you the payment details on WhatsApp.",planBtn:"Subscribe",planTrialBtn:"Book your free trial",planPayTitle:"Payment details",planWa:"Send on WhatsApp",planForm:"Fill in your details",bankTitle:"Bank transfer (IBAN)",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
+overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Interactive whiteboard",materials:"Educational materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
+add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
+progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
+loginCard:"Login details to give to the person:",copy:"Copy",copied:"Copied!",active:"Active",inactive:"Inactive",
+startDate:"Start date",ageGroup:"Age group",myStudents:"My students",myChildren:"My children",selectStudent:"Select a student to view their profile.",
+lessons:"Lessons & schedule",startLesson:"Start lesson",startMeet:"Create link — Google Meet",startZoom:"Create link — Zoom",joinLesson:"Join lesson",joinMeet:"Join Google Meet",joinZoom:"Join Zoom",endLesson:"End lesson",lessonLive:"Lesson is live now",nextLesson:"Next lesson",noUpcoming:"No upcoming lessons scheduled.",lessonWaiting:"Waiting for the class link by email — when your teacher adds it, the join button for your chosen method will appear here.",meetStep:"1) Tap \u201cCreate link\u201d, create the meeting and copy its link. 2) Paste it here and save it. 3) Send it to the student by email or WhatsApp — your choice.",pasteMeet:"Paste meeting link",sendToStudent:"Send the link to the student",sendToStudentEmail:"Send to the student by email",sendToStudentWhatsapp:"Send to the student on WhatsApp",saveLink:"Save the class link",pasteFirst:"Paste the class link first",noStudentEmail:"No email registered for this student",noStudentWhatsapp:"No WhatsApp number registered for this student",linkSaved:"Link saved ✓ Now send it to the student by email or WhatsApp:",meetInvalid:"Please paste a valid link for the student's chosen method.",scheduleLesson:"Schedule a lesson",lessonTitle:"Lesson title",lessonTime:"Date & time",duration:"Duration (minutes)",minutes:"min",cancelLesson:"Cancel",addCalendar:"Add to calendar",enableReminders:"Enable reminders",reminderSoon:"Reminder: your lesson starts soon",scheduled:"Scheduled",live:"Live",break:"On break",ended:"Ended",cancelled:"Cancelled",breakBtn:"☕ Break — pause audio & video",resumeBtn:"▶ Resume lesson",lessonBreak:"Lesson on break — teacher will resume in a few minutes",lessonDefault:"Qur'an lesson",homeworkTitle:"Homework",homeworkDetails:"Details",dueDate:"Due date",markDone:"Mark done",done:"Done",pendingHw:"Pending",levelTitle:"Student level",curriculumProgress:"Curriculum completion",examAvg:"Exam average",attendanceRate:"Attendance",nextMilestone:"Next milestone",addToStudent:"Add to student",units:"units",lessonsCount:"lessons",added:"Added ✓",currentAgeGroup:"This student's age group",videoLibrary:"Qur'an & Tajweed videos",addVideo:"Add YouTube video",videoTitle:"Video title",videoUrl:"YouTube link",play:"Play",pen:"Pen",eraser:"Eraser",line:"Line",rect:"Rectangle",circle:"Circle",clearBoard:"Clear board",undo:"Undo",boardHint:"Teacher draws here; the student sees it live.",boardReadOnly:"Your teacher's board — updates live.",color:"Color",brush:"Brush size",ytInvalid:"Please paste a valid YouTube link.",designCurriculum:"Add educational materials",matText:"Writing / notes",matPdf:"PDF file",matImage:"Image",matVideo:"Video (YouTube)",matLink:"Link",matBody:"Lesson text",matFile:"Choose file (PDF, image or video, max 20MB)",openMaterial:"Open",fileTooBig:"File is larger than 20MB.",searchLibrary:"Search the library…",officialSource:"Official source",objective:"Objective",lessonSteps:"Lesson steps",examples:"Examples",assignHomework:"Assign as homework",addToCurriculum:"Add to curriculum"},
+ar:{brand:"أكاديمية رتل القرآن",brandSub:"تعليم القرآن للأعاجم",courses:"الدورات",ages:"الفئات العمرية",portals:"تسجيل الدخول",trial:"حصة تجريبية",contact:"تواصل",login:"تسجيل الدخول",logout:"خروج",
+eyebrow:"دروس فردية أون لاين · أطفال وكبار",heroTitle:"تعلّم قراءة القرآن خطوة بخطوة من الصفر.",
+heroLead:"حصص مباشرة أون لاين مع معلم خاص، ومنهج واضح واختبارات ومراجعة منتظمة — وبوابة لولي الأمر لمتابعة التقدم أولًا بأول.",
+bookTrial:"احجز حصة تجريبية مجانية",waAdmin:"تواصل مباشرة مع الإدارة واتساب",benefitsTitle:"كل ما تحتاجه لتعلّم القرآن",benefitsSub:"حصص فردية مباشرة، وطريق واضح من أول حرف إلى التلاوة بثقة، ومتابعة للأسرة كلها.",ben1t:"دروس فردية مباشرة",ben1d:"معلم خاص في أوقات تناسب توقيتك — لا فيديوهات مسجلة، تفاعل حقيقي في كل حصة.",ben2t:"من الصفر، لكل الأعمار",ben2d:"قاعدة نورانية للأطفال والمبتدئين تمامًا، بدروس لطيفة مصممة لكل فئة عمرية.",ben3t:"حفظ يثبت ولا يُنسى",ben3d:"خطة حفظ ثابتة مع مراجعة منظمة واختبارات وتقارير تقدم تقدر تتابعها.",stepsTitle:"ابدأ في ثلاث خطوات بسيطة",stepsSub:"حصتك الأولى مجانية — شوف جودة التدريس بنفسك قبل الاشتراك.",step1t:"احجز حصتك التجريبية",step1d:"املأ الفورم القصير واختر موعد الحصة ووسيلة التواصل.",step2t:"قابل معلمك",step2d:"نسند لك المعلم المناسب لمستواك ونحدد حصتك المجانية ٣٠ دقيقة.",step3t:"تعلّم وتقدّم",step3d:"اختر باقتك وتابع الحضور والاختبارات والتقدم في بوابتك.",archText:"اقرأ · افهم · احفظ",whyTitle:"لماذا رتل؟",vision:"رؤية الأكاديمية",visionTitle:"رؤية أكاديمية رتل القرآن",visionText:"رؤيتنا أن يصل نور القرآن الكريم إلى كل بيت مسلم في العالم، وأن يقرأ كل طالب — صغيرًا كان أو كبيرًا، وأينما كان — كتاب الله قراءة صحيحة مجوّدة، ويفهم معانيه، ويحفظه بثبات، على يد معلمين متقنين وبمنهج واضح خطوة بخطوة.",missionTitle:"رسالتنا",missionText:"تعليم القرآن الكريم لغير الناطقين بالعربية أون لاين، بحصص فردية مباشرة، ومنهج متدرج من القاعدة النورانية إلى التلاوة والتجويد والحفظ والإجازة، مع متابعة مستمرة للطالب وإشراك ولي الأمر في كل خطوة من التقدم.",valuesTitle:"قيمنا",valuesList:[["الإتقان","قراءة صحيحة من أول حرف."],["الصبر والرفق","كل طالب يتعلم بسرعته دون ضغط."],["الصدق والأمانة","تقارير تقدم حقيقية وواضحة."],["الاستمرارية","مراجعة منظمة حتى يثبت الحفظ."]],
+coursesTitle:"دوراتنا",agesTitle:"الفئات العمرية والمستويات",
+agesLead:"كل طالب يبدأ بتقييم مستوى مجاني ويتبع منهجًا مصممًا لفئته العمرية — من الصفر حتى الإتقان.",
+loginLead:"دخول واحد للجميع: اكتب اسم المستخدم والرقم السري وستدخل تلقائيًا إلى قسمك، سواء كنت صاحب الموقع أو معلمًا أو طالبًا أو ولي أمر.",loginHint:"اكتب اسم المستخدم أو الإيميل وستدخل تلقائيًا إلى قسمك.",
+trialTitle:"احجز حصتك التجريبية المجانية",fName:"الاسم الكامل",fAge:"عمر الطالب",fCountry:"البلد",fCourse:"الدورة",fMsg:"رسالة (اختياري)",fParent:"اسم ولي الأمر",fLevel:"مستوى الطالب",lvlZero:"مبتدئ تمامًا (من الصفر)",lvlLetters:"يعرف بعض الحروف",lvlReading:"يقرأ ببطء",lvlFluent:"يقرأ جيدًا ويحتاج تجويد",lvlMem:"يحفظ بالفعل",fMemorized:"المحفوظ حتى الآن",fFocus:"التركيز على",focReading:"القراءة من الصفر",focTajweed:"التجويد والمخارج",focMem:"الحفظ",focRev:"المراجعة (ينسى بسرعة)",focMot:"التحفيز والانضباط (كسول / مشتت)",focArabic:"العربية القرآنية",fTimes:"موعد الحصة (اليوم والساعة)",fTrialTopic:"عاوز الحصة التجريبية في إيه؟",fNotes:"ملاحظات (اختياري)",fTimezone:"المنطقة الزمنية / المدينة",fParentNote:"ملحوظة ولي الأمر عن الطالب (مستواه وشخصيته وأي حاجة نركز عليها — مثلًا كسول، خجول، كثير الحركة، ذاكرة ضعيفة)",fTeacherPref:"أفضّل الدراسة مع",prefAny:"بدون تفضيل",prefMale:"معلم",prefFemale:"معلمة",fStudyLang:"تفضّل الدراسة",studyAr:"عربي",studyEn:"إنجليزي",fContactMethod:"وسيلة التواصل في الحصة (اختر واحدة)",fContactChoose:"اختر Google Meet أو Zoom (إجباري)",contactChooseRequired:"من فضلك اختر وسيلة التواصل في الحصة: Google Meet أو Zoom. الاختيار إجباري ومينفعش تتخطاه.",contactEmailNote:"اخترت {method}. سيتم إرسال رابط الحصة على الإيميل.",
+sendWhats:"إرسال عبر واتساب",sendEmail:"إرسال عبر البريد",contactTitle:"تواصل معنا",email:"البريد",
+loginTitle:"تسجيل الدخول",addMaterial:"إضافة مواد تعليمية",trialClassStudents:"طلاب الحصص التجريبية",currentStudents:"الطلاب الحاليين",createLink:"إنشاء رابط",contactAdmin:"تواصل مع الإدارة",deleteBtn:"حذف",chooseStudent:"اختر الطالب",materialStudent:"الطالب",materialKind:"نوع المادة",matBook:"كتاب (PDF)",matVideoFile:"فيديو (ملف أو رابط يوتيوب)",uploadMaterial:"رفع المادة",materialFileHint:"كتاب PDF أو صورة أو ملف فيديو — بحد أقصى 20MB",noTrialStudents:"لا طلاب حصص تجريبية بعد.",noCurrentStudents:"لا طلاب حاليين بعد.",myMaterials:"المواد التعليمية",boardStudent:"طالب السبورة",contactAdminHint:"تواصل مع إدارة الأكاديمية واتساب أو إيميل.",linkTeacher:"ربط بمعلم",startLessonBtn:"بدء الدرس",coupon:"كوبون خصم (اختياري)",referral:"جاي عن طريق صديق؟ (الاسم، اختياري)",teachersTitle:"معلمونا ومعلماتنا",teachersLead:"معلمون ومعلمات قرآن مؤهلون للأطفال والكبار. احجز حصتك التجريبية ونحن نسند لك المعلم المناسب.",teacherMale:"المعلمون",teacherMaleText:"للأولاد والرجال: قاعدة نورانية وتجويد وحفظ ومسار إجازة.",teacherFemale:"المعلمات",teacherFemaleText:"للبنات والنساء: حصص فردية لطيفة في أوقات تناسب أسرتك.",teacherJoin:"درّس معنا",teacherJoinText:"هل أنت معلم قرآن مؤهل؟",testimonialsTitle:"آراء الطلاب",testimonialsLead:"طلابنا يقيّمون معلميهم بعد الحصص داخل الأكاديمية، والإدارة تتابع كل تقييم. آراء طلابنا الحقيقية ستظهر هنا عند وصولها — لا ننشر آراء مخترعة أبدًا.",faqTitle:"الأسئلة الشائعة",faq1q:"كيف تعمل الحصة التجريبية المجانية؟",faq1a:"املأ الفورم، نتواصل معك واتساب أو إيميل، نسند لك معلمًا، ونحدد حصتك المجانية ٣٠ دقيقة على Zoom أو Google Meet.",faq2q:"مين هيدرّس لي الحصة التجريبية؟",faq2a:"نسند لك معلمًا أو معلمة مؤهلًا يناسب الطالب، ونبلغك باسم المعلم في رسالة التأكيد.",faq3q:"ما الأعمار التي تدرّسونها؟",faq3a:"أطفال من ٤ سنوات ومراهقون وكبار ومسلمون جدد، كلٌّ بمنهج يناسب عمره.",faq4q:"كيف أدفع؟",faq4a:"باقات شهرية بتحويل بنكي. اختر باقة لترى بيانات الحساب، ثم ابعت الإيصال واتساب وتتفعل حصصك.",faq5q:"هل أقدر أعيد جدولة حصة؟",faq5a:"نعم، تواصل واتساب قبل الحصة ونعيد الجدولة وفق سياسة الأكاديمية.",faq6q:"ما المناطق الزمنية التي تغطونها؟",faq6a:"أوروبا وأمريكا والعالم كله. اكتب موعد الحصة المناسب لك في الفورم.",joinEarly:"المعلم يقدر يدخل قبل الطالب بخمس دقايق، والحصة تبدأ في ميعادها.",chooseTeacherList:"اختر المعلم",linkedOk:"تم الربط بالمعلم",nextLessonAt:"الحصة الجاية",rememberMe:"تذكرني — ابقَ مسجلًا على هذا الجهاز",username:"اسم المستخدم",password:"الرقم السري",cancel:"إلغاء",backHome:"عودة للموقع",
+readerTitle:"اقرأ واستمع وكرر — قارئ القرآن",readerLead:"نص قرآني واضح للمبتدئين. استمع وكرر كل آية، وتعلّم قراءة الحروف العربية بنفسك خطوة بخطوة.",surahLabel:"السورة",toggleTrans:"إظهار / إخفاء الترجمة",toggleTranslit:"إظهار / إخفاء النطق",speedLabel:"السرعة",slowSpeed:"بطيئة 0.6x",normalSpeed:"عادية",repeatLabel:"تكرار الآية",readerCard1t:"١ · الحروف والمخارج",readerCard1d:"الحروف العربية وأشكالها ومخارجها، مع صوت واضح لكل حرف وحركة.",readerCard2t:"٢ · أساسيات التجويد",readerCard2d:"أحكام عملية بأمثلة مصورة: المد والغنة والإظهار والإدغام — خطوة بخطوة.",readerCard3t:"٣ · الحفظ والمراجعة",readerCard3d:"كرر أي آية مرات كثيرة، وتابع تقدمك، وراجع مع معلمك في حصص مباشرة على Zoom أو Google Meet.",quickPractice:"تدريب سريع",whichLetter:"ما هذا الحرف؟",loadingVerses:"جارٍ تحميل الآيات…",loadVersesError:"تعذّر تحميل الآيات. تحقق من الاتصال وحاول مرة أخرى.",listenRepeat:"▶ استمع وكرر",memorizedLabel:"✓ محفوظة",markMemorized:"علّمها محفوظة",versesWord:"آية",surahWord:"سورة",pressPlay:"اضغط زر التشغيل في مشغل الصوت أسفل الآيات",footerText:"دروس قرآن أون لاين للأعاجم",
+why:[["معلم خاص","دروس فردية مباشرة في أوقات تناسب توقيتك."],["منهج واضح","خطة خطوة بخطوة لفئتك العمرية مع اختبارات ومراجعة."],["متابعة ولي الأمر","الحضور ونتائج الاختبارات والتقدم ظاهرة في بوابة ولي الأمر."]],
+courseList:[["القاعدة النورانية","الحروف والأصوات العربية من الصفر — أساس القراءة."],["التلاوة والتجويد","اقرأ القرآن صحيحًا بأحكام التجويد."],["الحفظ والمراجعة","احفظ بخطة ثابتة ومراجعة منظمة."],["الإجازة بالسند","مسار إجازة متقدم للطلاب المؤهلين."],["العربية القرآنية","افهم كلمات القرآن وأنت تقرأ."],["قرآن الأطفال","دروس لطيفة وممتعة للصغار."],["أساسيات الإسلام","الصلاة والأذكار والآداب والسيرة للمسلمين الجدد والأطفال."],["اللغة العربية","تحدث واقرأ وافهم العربية خطوة بخطوة."]],
+ageList:[["4–6","الصغار: حروف وأصوات وقصار السور."],["7–9","أساسيات القراءة وأول الحفظ."],["10–12","قراءة بطلاقة وأساسيات تجويد وحفظ."],["13–17","المراهقون: تلاوة وحفظ وفهم."],["18+","الكبار والمسلمون الجدد من الصفر للإتقان."]],
+roles:{admin:"بوابة الإدارة",teacher:"بوابة المعلم",student:"بوابة الطالب",parent:"بوابة ولي الأمر"},
+welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في هذا المتصفح فقط. ضع مفاتيح Supabase في config.js للإطلاق الفعلي.",
+liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
+badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسل إيميل تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالإيميل بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال إيميل التأكيد تلقائيًا — سنتواصل معك على الواتساب/الإيميل.",
+createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال تأكيد إيميل",contactWa:"واتساب",contactMail:"إيميل",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"اشترك وادفع",subscribeLead:"اختر باقتك لترى بيانات التحويل البنكي، واملأ بياناتك. أرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك وادفع",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payLater:"سنرسل لك تفاصيل الدفع على واتساب.",planBtn:"اشترك",planTrialBtn:"احجز حصتك المجانية",planPayTitle:"تفاصيل الدفع",planWa:"أرسل على واتساب",planForm:"املأ بياناتك",bankTitle:"تحويل بنكي (IBAN)",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
+overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة التفاعلية",materials:"المواد التعليمية",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
+add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
+progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
+loginCard:"بيانات الدخول لتسليمها للشخص:",copy:"نسخ",copied:"تم النسخ!",active:"مفعّل",inactive:"موقوف",
+startDate:"تاريخ البدء",ageGroup:"الفئة العمرية",myStudents:"طلابي",myChildren:"أبنائي",selectStudent:"اختر طالبًا لعرض بروفايله.",
+lessons:"الحصص والجدول",startLesson:"بدء الحصة",startMeet:"إنشاء رابط — Google Meet",startZoom:"إنشاء رابط — Zoom",joinLesson:"دخول الحصة",joinMeet:"دخول Google Meet",joinZoom:"دخول Zoom",endLesson:"إنهاء الحصة",lessonLive:"الحصة شغالة الآن",nextLesson:"الحصة الجاية",noUpcoming:"لا توجد حصص مجدولة قادمة.",lessonWaiting:"بانتظار رابط الحصة على الإيميل — لما المعلم يضيف الرابط هيظهر هنا زر دخول الوسيلة اللي اخترتها.",meetStep:"١) دوس «إنشاء رابط» واعمل الاجتماع وانسخ رابطه. ٢) الصقه هنا واحفظه. ٣) ابعته للطالب إيميل أو واتساب — اختيارك.",pasteMeet:"الصق رابط الاجتماع",sendToStudent:"إرسال الرابط للطالب",sendToStudentEmail:"الإرسال للطالب على الميل",sendToStudentWhatsapp:"الإرسال للطالب على الواتس",saveLink:"حفظ رابط الحصة",pasteFirst:"الصق رابط الحصة أولًا",noStudentEmail:"لا يوجد إيميل مسجل لهذا الطالب",noStudentWhatsapp:"لا يوجد رقم واتساب مسجل لهذا الطالب",linkSaved:"اتحفظ الرابط ✓ ابعته دلوقتي للطالب إيميل أو واتساب:",meetInvalid:"الصق رابط صحيح لوسيلة التواصل اللي اختارها الطالب.",scheduleLesson:"جدولة حصة",lessonTitle:"عنوان الحصة",lessonTime:"التاريخ والوقت",duration:"المدة (دقيقة)",minutes:"دقيقة",cancelLesson:"إلغاء",addCalendar:"إضافة للتقويم",enableReminders:"تفعيل التذكير",reminderSoon:"تذكير: حصتك هتبدأ قريبًا",scheduled:"مجدولة",live:"شغالة",break:"استراحة",ended:"انتهت",cancelled:"ملغية",breakBtn:"☕ بريك — إيقاف الصوت والصورة",resumeBtn:"▶ استئناف الحصة",lessonBreak:"الحصة في استراحة — المعلم هيرجع يكمل بعد دقائق",lessonDefault:"حصة قرآن",homeworkTitle:"الواجب",homeworkDetails:"التفاصيل",dueDate:"تاريخ التسليم",markDone:"تم الإنجاز",done:"منجز",pendingHw:"قيد التنفيذ",levelTitle:"مستوى الطالب",curriculumProgress:"إنجاز المنهج",examAvg:"متوسط الاختبارات",attendanceRate:"الحضور",nextMilestone:"الهدف الجاي",addToStudent:"إضافة للطالب",units:"وحدات",lessonsCount:"دروس",added:"اتضاف ✓",currentAgeGroup:"الفئة العمرية للطالب ده",videoLibrary:"فيديوهات القرآن والتجويد",addVideo:"إضافة فيديو يوتيوب",videoTitle:"عنوان الفيديو",videoUrl:"رابط يوتيوب",play:"تشغيل",pen:"قلم",eraser:"ممحاة",line:"خط",rect:"مستطيل",circle:"دائرة",clearBoard:"مسح السبورة",undo:"تراجع",boardHint:"المعلم يشرح ويرسم هنا، والطالب يشوف مباشرة.",boardReadOnly:"سبورة معلمك — بتتحدث مباشرة.",color:"اللون",brush:"حجم القلم",ytInvalid:"الصق رابط يوتيوب صحيح.",designCurriculum:"إضافة مواد تعليمية",matText:"كتابة / ملاحظات",matPdf:"ملف PDF",matImage:"صورة",matVideo:"فيديو (يوتيوب)",matLink:"رابط",matBody:"نص الدرس",matFile:"اختر ملف (PDF أو صورة أو فيديو، بحد أقصى 20MB)",openMaterial:"فتح",fileTooBig:"الملف أكبر من 20MB.",searchLibrary:"ابحث في المكتبة…",officialSource:"المصدر الرسمي",objective:"هدف الدرس",lessonSteps:"خطوات الدرس",examples:"أمثلة",assignHomework:"تعيين كواجب",addToCurriculum:"إضافة للمنهج"}
+};
+T.fr={...T.en,brand:"Académie Rattil du Coran",courses:"Cours",ages:"Âges",portals:"Se connecter",trial:"Cours d'essai gratuit",contact:"Contact",login:"Se connecter",logout:"Se déconnecter",bookTrial:"Réserver un cours d'essai gratuit",teachersTitle:"Nos enseignants",faqTitle:"Questions fréquentes",subscribeTitle:"S'abonner et payer",contactTitle:"Contactez-nous"};
+T.de={...T.en,brand:"Rattil Koran Akademie",courses:"Kurse",ages:"Altersgruppen",portals:"Anmelden",trial:"Kostenlose Probestunde",contact:"Kontakt",login:"Anmelden",logout:"Abmelden",bookTrial:"Kostenlose Probestunde buchen",teachersTitle:"Unsere Lehrer",faqTitle:"Häufige Fragen",subscribeTitle:"Abonnieren und zahlen",contactTitle:"Kontakt"};
+T.es={...T.en,brand:"Academia Rattil del Corán",courses:"Cursos",ages:"Edades",portals:"Iniciar sesión",trial:"Clase de prueba gratis",contact:"Contacto",login:"Iniciar sesión",logout:"Cerrar sesión",bookTrial:"Reservar clase de prueba gratis",teachersTitle:"Nuestros profesores",faqTitle:"Preguntas frecuentes",subscribeTitle:"Suscribirse y pagar",contactTitle:"Contáctanos"};
+const t = () => T[lang]||T.en;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* v91 (Abu Aisha, 2026-12-28: «عاوزين الرساله تكون منسقه مش كده»):
+   the trial email arrived glued into one paragraph because mailto
+   bodies used bare %0A, which some mail apps (Gmail iOS) collapse.
+   RFC 6068 line breaks are CRLF, so every mailto/wa.me body now goes
+   through encMsg (%0D%0A) and every message is built as a titled,
+   separated block with one «label: value» per line. */
+const encMsg = text => encodeURIComponent(String(text??"").replace(/\r?\n/g,"\r\n"));
+const MSG_SEP="━━━━━━━━━━━━━━━━━━━━";
+function msgBlock(title,rows){ return [MSG_SEP,"📋 "+title,MSG_SEP,
+  ...rows.filter(r=>r&&r[1]!=null&&String(r[1])!=="").map(([k,v])=>`• ${k}: ${v}`),MSG_SEP].join("\n"); }
+const ageGroupOf = age => age<=6?"4-6":age<=9?"7-9":age<=12?"10-12":age<=17?"13-17":"18+";
+const STARTER_VIDEOS=[
+["Noorani Qaida — Full course (17 lessons)","https://www.youtube.com/watch?v=xuLBce8GZQs"],
+["Noorani Qaida Lesson 1 — Arabic alphabet (English-guided)","https://www.youtube.com/watch?v=xa70yXFKxls"],
+["Arabic letters 1: Alif to Raa","https://www.youtube.com/watch?v=3-exsR66wFE"],
+["Arabic letters 2: Zaa to Faa","https://www.youtube.com/watch?v=aAa5MYBYGxY"],
+["Arabic letters 3: Qaaf to Yaa","https://www.youtube.com/watch?v=m2kNCT7FJWA"],
+["Makharij — articulation points of the letters","https://www.youtube.com/watch?v=_YCBbJk31fk"]];
+const ytId=url=>{const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);return m?m[1]:null;};
+const TEACHER_LIBRARY=[
+["مواد الأكاديمية PDF — تصفح مباشر على الموقع",[
+["القاعدة النورانية — دروس التأسيس PDF","الحروف والحركات والتنوين والسكون والشدة والمد وخطة ١٧ درسًا","assets/materials/qaida.pdf"],
+["أحكام التجويد الأساسية PDF","النون الساكنة والميم الساكنة والمدود والقلقلة والوقف","assets/materials/tajweed-rules.pdf"],
+["مخارج الحروف وصفاتها PDF","المخارج الخمسة وصفات الحروف وأخطاء الأعاجم الشائعة","assets/materials/makharij.pdf"],
+["خطة الحفظ والمراجعة PDF","السبق والسبقي والمنزل وخطة جزء عم في ١٢ أسبوعًا","assets/materials/memorization-plan.pdf"],
+["أوراق عمل للأطفال PDF","حروف وحركات وقصار سور وأذكار للطباعة","assets/materials/kids-worksheets.pdf"],
+["الدروس الجاهزة — تحضير المعلم PDF","١٢ درسًا بأهداف وخطوات وتوزيع زمن الحصة","assets/materials/ready-lessons.pdf"],
+["المنهج بحسب الفئات العمرية PDF","من ٤ سنوات حتى الكبار والمسلمين الجدد","assets/materials/curriculum-ages.pdf"],
+["نماذج التقييم والاختبارات PDF","تقييم مستوى واختبار شهري وتقرير تقدم","assets/materials/assessment.pdf"],
+["Noorani Qaida — Foundation Lessons (English PDF)","Letters, vowels, tanween, sukoon, shaddah, madd and a 17-lesson plan","assets/materials/qaida-en.pdf"],
+["Essential Tajweed Rules (English PDF)","Noon and meem rules, madd, qalqalah, ghunnah and stopping signs","assets/materials/tajweed-rules-en.pdf"],
+["Makharij — Articulation Points (English PDF)","The five areas, tongue points and common mistakes","assets/materials/makharij-en.pdf"],
+["Memorization and Revision Plan (English PDF)","Sabaq, sabqi, manzil and Juz Amma in 12 weeks","assets/materials/memorization-plan-en.pdf"],
+["Kids Worksheets (English PDF)","Letters, vowels, short surahs and daily duas","assets/materials/kids-worksheets-en.pdf"],
+["Ready Lessons — Teacher Preparation (English PDF)","Twelve lessons and the 30-minute class structure","assets/materials/ready-lessons-en.pdf"],
+["Curriculum by Age Group (English PDF)","Ages 4-6 to adults and new Muslims","assets/materials/curriculum-ages-en.pdf"],
+["Assessment and Test Forms (English PDF)","Placement, monthly test and progress report","assets/materials/assessment-en.pdf"]]],
+["المصحف والتلاوة — Mushaf & recitation",[
+["مجمع الملك فهد لطباعة المصحف الشريف","المصحف الرسمي وترجمات المعاني وإصدارات المجمع","https://qurancomplex.gov.sa/"],
+["تلاوات مجمع الملك فهد","تلاوات معتمدة من قراء المجمع","https://audio.qurancomplex.gov.sa/"],
+["Quran.com","قراءة واستماع وترجمة وتفسير آية بآية","https://quran.com/"],
+["Tanzil","نص القرآن العثماني وبحث دقيق","https://tanzil.net/"]]],
+["كتب التجويد والمتون — Tajweed books",[
+["متن تحفة الأطفال ومتن الجزرية","المتون المعتمدة في التجويد نصًا كاملًا","https://archive.org/stream/to7fa-jazrya/to7fa-jazrya_djvu.txt"],
+["التعريف بمتون التجويد والقراءات","ترتيب دراسة تحفة الأطفال والجزرية والشاطبية","https://archive-1446.islamqa.info/index.php/ar/answers/372355/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81-%D8%A8%D8%A8%D8%B9%D8%B6-%D9%85%D8%AA%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%8A%D8%AF-%D9%88%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA"],
+["المكتبة الشاملة","كتب التجويد والقراءات والتفسير واللغة","https://shamela.ws/"],
+["الدرر السنية","موسوعة علمية موثقة في التفسير والحديث والسيرة","https://dorar.net/"]]],
+["مواد صوتية — Audio",[
+["EveryAyah","تلاوة آية بآية بأصوات قراء كثيرين للتحفيظ والترديد","https://everyayah.com/"],
+["MP3Quran","مصاحف صوتية كاملة وإذاعات قرآنية","https://mp3quran.net/"],
+["QuranicAudio","تلاوات مرتبة بالسورة والقارئ","https://quranicaudio.com/"],
+["تلاوات مجمع الملك فهد الصوتية","المصدر الرسمي لتلاوات المجمع","https://audio.qurancomplex.gov.sa/"]]],
+["القاعدة النورانية والعربية — Qaida & Arabic",[
+["IslamHouse","كتب ومواد تعليم الإسلام والعربية بلغات كثيرة","https://islamhouse.com/"],
+["دروس العربية — Madinah Arabic","سلسلة دروس اللغة العربية لغير الناطقين بها","https://www.lqtoronto.com/"],
+["Quran.com — Word by word","معاني كلمات القرآن كلمة كلمة","https://quran.com/"]]],
+["تفسير وترجمة — Tafsir & translation",[
+["ترجمات مجمع الملك فهد","ترجمات معاني القرآن المعتمدة بلغات العالم","https://qurancomplex.gov.sa/"],
+["Quran.com Tafsir","تفاسير متعددة مع كل آية","https://quran.com/"],
+["المكتبة الشاملة — التفسير","أمهات كتب التفسير","https://shamela.ws/"]]],
+["كتب ومواد PDF للتحميل — Books & PDFs",[
+["القاعدة النورانية — كتاب كامل PDF","النسخة الكاملة 17 درسًا للتحميل والطباعة","https://katateeb.online/en/noorani-qaida-pdf/"],
+["القاعدة النورانية بالإنجليزية — Jamia Hafs","نسخة إنجليزية 55 صفحة مجانية للطباعة","https://jamiahafs.com/library/noorani-qaida-english/"],
+["إعانة المستفيد بضبط التحفة والجزرية PDF","متنا تحفة الأطفال والجزرية مضبوطين كلمة كلمة","https://archive.org/download/20230303_20230303_0150/%D8%A5%D8%B9%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D8%A8%D8%B6%D8%A8%D8%B7%20%D8%A7%D9%84%D8%AA%D8%AD%D9%81%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%B1%D9%8A%D8%A9.pdf"],
+["التجويد المصور — أيمن سويد","كتاب التجويد المصور باللوحات والرسوم التوضيحية","https://quran-uni.com/quran-sciences/%d8%a7%d9%84%d8%aa%d8%ac%d9%88%d9%8a%d8%af-%d8%a7%d9%84%d9%85%d8%b5%d9%88%d8%b1-%d9%83%d8%aa%d8%a7%d8%a8-%d8%aa%d8%b9%d9%84%d9%8a%d9%85%d9%8a-%d9%85%d8%a8%d8%aa%d9%83%d8%b1-2/?lang=en"],
+["المكتبة الشاملة — تحميل الكتب","أمهات كتب التجويد والقراءات والتفسير واللغة","https://shamela.ws/"]]],
+["مواد الأطفال — Kids materials",[
+["قصار السور للأطفال — EveryAyah","تلاوة آية بآية للترديد والتحفيظ","https://everyayah.com/"],
+["Quran.com للأطفال","قراءة واستماع مع الترجمة","https://quran.com/"],
+["IslamHouse — مواد أطفال بلغات كثيرة","قصص وأذكار ومواد تعليمية للأطفال","https://islamhouse.com/"]]],
+["الحفظ والمراجعة — Memorization",[
+["EveryAyah — تحفيظ آية بآية","تكرار الآيات بأصوات قراء كثيرين","https://everyayah.com/"],
+["MP3Quran — مصاحف كاملة","استماع ومراجعة بأصوات القراء","https://mp3quran.net/"],
+["Quran.com — الحفظ والاختبار","قراءة مع إخفاء الآيات للاختبار الذاتي","https://quran.com/"]]],
+["اللغة العربية — Arabic language",[
+["دروس العربية لغير الناطقين بها","سلسلة المدينة المنورة كاملة","https://www.lqtoronto.com/"],
+["IslamHouse — تعليم العربية","كتب ومواد عربية بلغات العالم","https://islamhouse.com/"],
+["Quran.com — معاني الكلمات","ترجمة كلمة كلمة لآيات القرآن","https://quran.com/"]]],
+["أذكار وسيرة وأدوات المعلم — Duas, seerah & tools",[
+["حصن المسلم — IslamHouse","الأذكار اليومية بلغات متعددة","https://islamhouse.com/"],
+["الدرر السنية — السيرة","السيرة النبوية موسعة وموثقة","https://dorar.net/"],
+["خطوط المصحف — مجمع الملك فهد","خطوط عثمانية رسمية لإعداد أوراق العمل","https://qurancomplex.gov.sa/"]]]];
+const READY_LESSONS=[["الحروف العربية ١ — من الألف إلى الراء", "4-6 / 7-9", "يتعرف الطالب على الحروف العشرة الأولى شكلًا ونطقًا من مخارجها الصحيحة.", "تهيئة: اسأل الطالب عن حروف يعرفها. شرح: اعرض كل حرف على السبورة وانطقه والطالب يردد. تدريب: بطاقات حروف مخلوطة والطالب يسميها. تقويم: ٥ حروف عشوائية دون ترتيب.", "ا ب ت ث ج ح خ د ذ ر", "https://www.youtube.com/watch?v=QACL60whYbA"], ["الحروف العربية ٢ — بقية الحروف", "4-6 / 7-9", "إتمام الحروف الهجائية كلها والتمييز بين المتشابهة في النقط.", "مراجعة سريعة للدرس السابق. شرح الحروف الجديدة مجموعات. تدريب: لعبة صيد الحرف. تقويم: قراءة صف الحروف كاملًا.", "ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي", "https://www.youtube.com/watch?v=xuLBce8GZQs"], ["الحركات القصيرة — الفتحة والكسرة والضمة", "7-9 / 10-12", "قراءة الحروف بالحركات الثلاث ونطق المقاطع القصيرة.", "شرح علامة كل حركة وصوتها. قراءة جماعية ثم فردية. تدريب: كلمات من ثلاثة أحرف. تقويم: ١٠ مقاطع عشوائية.", "بَ بِ بُ — كَتَبَ — عَلِمَ — كَرُمَ", "https://www.youtube.com/watch?v=xuLBce8GZQs"], ["التنوين والسكون والشدة", "7-9 / 10-12", "التمييز بين التنوين والسكون والشدة وقراءتها صحيحة.", "شرح كل علامة بمثال. تدريب ترديدي. قراءة كلمات قرآنية قصيرة. تقويم شفهي.", "كِتَابٌ — مِنْ — إِنَّ — رَبِّ", "https://www.youtube.com/watch?v=xuLBce8GZQs"], ["حروف المد واللين", "10-12 / 13-17", "معرفة حروف المد الثلاثة وأزمنتها ومقدار المد الطبيعي.", "شرح شرط كل حرف مد. أمثلة من الفاتحة. تدريب على العد بالأصابع. تقويم: استخراج المدود من سورة الإخلاص.", "قَالَ — قِيلَ — يَقُولُ — نُوحِيهَا", "https://archive.org/details/altajweedalmoswar"], ["مخارج الحروف — المخارج الخمسة", "10-12 / 13-17 / 18+", "معرفة المخارج العامة: الجوف والحلق واللسان والشفتان والخيشوم.", "عرض خريطة المخارج على السبورة. نطق كل مخرج بأمثلته. تدريب عملي أمام المرآة. تقويم: تحديد مخرج ١٠ حروف.", "ء هـ ع ح غ خ — ق ك — ف ب م و", "https://archive.org/details/altajweedalmoswar"], ["أحكام النون الساكنة والتنوين", "13-17 / 18+", "إتقان الإظهار والإدغام والإقلاب والإخفاء مع الأمثلة.", "شرح كل حكم وحروفه. استخراج من سورة النبأ. تدريب تطبيقي آية آية. واجب استخراج.", "مِنْ هَادٍ — مَن يَعْمَلْ — مِن بَعْدِ — مِن قَبْلِ", "https://archive.org/details/tagweed_713"], ["أحكام الميم الساكنة والغنة", "13-17 / 18+", "معرفة إخفاء الميم وإدغامها وإظهارها ومقدار الغنة.", "شرح الأحكام الثلاثة. أمثلة قرآنية. تدريب على زمن الغنة. تقويم.", "تَرْمِيهِم بِحِجَارَةٍ — لَهُم مَّا — أَنْعَمْتَ", "https://archive.org/details/tagweed_713"], ["سورة الفاتحة — قراءة وحفظ وتجويد", "كل الفئات", "قراءة الفاتحة قراءة صحيحة مجودة وحفظها وفهم معانيها إجمالًا.", "استماع لتلاوة الحصري. تلقين آية آية. تصحيح المخارج. شرح معنى كل آية باختصار. تسميع كامل.", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "https://everyayah.com/"], ["قصار السور — الإخلاص والفلق والناس", "4-6 / 7-9", "حفظ السور الثلاث وقراءتها بالتجويد الأساسي.", "تلقين وترديد جماعي وفردي. ربط كل سورة بمعناها. تسميع متسلسل وعشوائي.", "قُلْ هُوَ اللَّهُ أَحَدٌ — قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ — قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "https://everyayah.com/"], ["جزء عم — خطة الحفظ والمراجعة", "10-12 / 13-17", "حفظ جزء عم بخطة سبق وسبقي ومنزل دون نسيان.", "تحديد ورد الحفظ اليومي. مراجعة قريبة وبعيدة. اختبار أسبوعي تراكمي. متابعة في جدول الحصص.", "النبأ — النازعات — عبس — التكوير", "https://quran.com/"], ["الوقف والابتداء وعلامات المصحف", "13-17 / 18+", "معرفة علامات الوقف في المصحف وأحكام الوقف على أواخر الكلم.", "شرح العلامات: م لا ج صلى قلى. تطبيق على صفحة من المصحف. تدريب وقف وابتداء. تقويم.", "ۘ ۙ ۚ ۛ ۜ — الوقف على السكون والروم والإشمام", "https://archive.org/details/altajweedalmoswar"]];
+const CURRICULUM_LIBRARY={
+"4-6":[["Letters & sounds",["Arabic alphabet song & shapes","Letters ا ب ت ث with pictures","Letters ج ح خ د ذ","Letters ر ز س ش"]],["First reading",["Short vowels: fatha","Kasra & damma","Joining two letters","Reading simple words"]],["Short surahs",["Al-Fatiha memorization","Al-Ikhlas & Al-Falaq","An-Nas & Al-Kawthar","Revision & listening"]],["Daily Islam",["Daily duas","Wudu steps (fun)","Prayer movements","Islamic manners stories"]]],
+"7-9":[["Noorani Qaida 1",["Letters & articulation points","Short vowels","Tanween","Long vowels (madd)"]],["Noorani Qaida 2",["Sukoon","Shadda","Lam shamsiyya & qamariyya","Reading full sentences"]],["Memorization",["Juz Amma: An-Nas to Al-Fil","Juz Amma: Al-Humaza to At-Takathur","Juz Amma: Al-Qaria to Ad-Duha","Revision & tests"]],["Tajweed basics",["Noon sakinah rules intro","Madd rules intro","Qalqalah","Waqf signs"]]],
+"10-12":[["Fluent reading",["Reading Juz Amma fluently","Reading short surahs with tajweed","Speed & accuracy drills","Common reading mistakes"]],["Tajweed",["Noon sakinah & tanween","Meem sakinah","Madd types","Makharij & sifat"]],["Memorization",["Juz Amma complete","Juz Tabarak","Revision system (sabaq/sabqi/manzil)","Memorization tests"]],["Understanding",["Meanings of Juz Amma","Stories of the prophets","Daily duas with meanings","Islamic values"]]],
+"13-17":[["Recitation",["Tajweed applied: full rules","Recitation of Al-Baqarah selections","Waqf & ibtida","Voice & performance"]],["Memorization",["Memorization plan: 1 page/day","Juz 1-5","Revision & mutashabihat","Cumulative tests"]],["Qur'anic Arabic",["Common Qur'anic words","Grammar basics from verses","Understanding Al-Fatiha deeply","Short surah tafseer"]],["Ijazah path",["Ijazah requirements","Sanad & chains","Advanced tajweed texts","Mock ijazah exam"]]],
+"18+":[["Reading from zero",["Alphabet & sounds","Vowels & joining","Noorani Qaida complete","Reading Al-Fatiha correctly"]],["Tajweed",["Makharij al-huroof","Noon & meem sakinah","Madd & qalqalah","Waqf signs & rules"]],["Memorization",["Juz Amma","Al-Mulk, Al-Kahf, Ya-Sin","Personal memorization plan","Revision & retention"]],["Understanding",["Qur'anic Arabic vocabulary","Tafseer of short surahs","Seerah essentials","Ijazah path for qualified students"]]]};
+
+/* ---------- i18n / public page ---------- */
+
+/* Defined before any use: typeof on a later const throws (TDZ) and
+   previously crashed page init before session restore could run. */
+const HOME_NAV=[["assets/step-book.webp","ابدأ حصتك التجريبية","Start your free trial","trial"],["assets/courses.webp","دوراتنا","Our courses","courses"],["assets/why2.webp","لماذا رتل؟","Why Rattil?","why"],["assets/vision2.webp","رؤيتنا","Our vision","vision"],["assets/online-lesson.webp","قارئ القرآن","Qur'an reader","reader"],["assets/login.webp","تسجيل الدخول","Sign in","login"],["assets/subscribe.webp","اشترك وادفع","Subscribe & pay","subscribe"],["assets/apply.webp","قدّم كمعلم","Apply as a teacher","apply-teacher"]];
+const HARD_I18N={"الإدارة — اختر القسم":"Administration — choose a section","قسم المعلمين والإدارة":"Teachers & administration","الطلاب والمتابعة":"Students & follow-up","إنشاء حسابات":"Create accounts","قاعدة بيانات المعلمين والطلاب":"Teachers & students database","طلبات المعلمين":"Teacher applications","طلاب المعلمين":"Teachers' students","الإحصائيات والمالية":"Statistics & finance","إعدادات الموقع":"Site settings","طلاب جدد":"New students","طلاب تم إحالتهم ولم يشتركوا":"Referred, not subscribed","المتابعة":"Follow-up","بيانات":"Records","رسائل جاهزة":"Ready messages","موقعي":"My site","اختر ما يناسبك":"Choose what you need","كل ما تحتاجه لتعلّم القرآن":"Everything you need to learn the Qur'an","تسجيل الدخول":"Sign in","خروج":"Sign out","حذف":"Delete","نظرة عامة":"Overview","ربط بمعلم":"Link teacher","بدء الدرس":"Start lesson","الطلاب":"Students","كل الفئات العمرية":"All age groups","متصل بقاعدة البيانات":"Connected to the academy database","أكاديمية رتل القرآن":"Rattil Quran Academy","تعليم القرآن للأعاجم":"Quran Education for Non-Arabic Speakers"};
+function translateHardcoded(){
+  const rev={}; Object.entries(HARD_I18N).forEach(([a,e])=>rev[e]=a);
+  const map=lang==="en"?HARD_I18N:rev;
+  document.querySelectorAll("body *").forEach(el=>{ if(el.children.length||el.hasAttribute("data-keep-en")) return; const tx=el.textContent.trim();
+    for(const [k,v] of Object.entries(map)){ if(tx===k||tx.endsWith(" "+k)){ el.textContent=tx.replace(k,v); break; } } });
+  const g=document.getElementById("homeNavGrid");
+  if(g) g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+}
+
+/* ---------- country dial-code picker (flag + name + code) ---------- */
+const COUNTRY_DIAL="AF:93 AL:355 DZ:213 AS:1684 AD:376 AO:244 AI:1264 AQ:672 AG:1268 AR:54 AM:374 AW:297 AU:61 AT:43 AZ:994 BS:1242 BH:973 BD:880 BB:1246 BY:375 BE:32 BZ:501 BJ:229 BM:1441 BT:975 BO:591 BQ:599 BA:387 BW:267 BR:55 IO:246 BN:673 BG:359 BF:226 BI:257 KH:855 CM:237 CA:1 KY:1345 CF:236 TD:235 CL:56 CN:86 CX:61 CC:61 CO:57 KM:269 CG:242 CD:243 CK:682 CR:506 CI:225 HR:385 CU:53 CW:599 CY:357 CZ:420 DK:45 DJ:253 DM:1767 DO:1809 EC:593 EG:20 SV:503 GQ:240 ER:291 EE:372 SZ:268 ET:251 FK:500 FO:298 FJ:679 FI:358 FR:33 GF:594 PF:689 GA:241 GM:220 GE:995 DE:49 GH:233 GI:350 GR:30 GL:299 GD:1473 GP:590 GU:1671 GT:502 GG:44 GN:224 GW:245 GY:592 HT:509 HN:504 HK:852 HU:36 IS:354 IN:91 ID:62 IR:98 IQ:964 IE:353 IM:44 IL:972 IT:39 JM:1876 JP:81 JE:44 JO:962 KZ:7 KE:254 KI:686 KP:850 KR:82 KW:965 KG:996 LA:856 LV:371 LB:961 LS:266 LR:231 LY:218 LI:423 LT:370 LU:352 MO:853 MG:261 MW:265 MY:60 MV:960 ML:223 MT:356 MH:692 MQ:596 MR:222 MU:230 YT:262 MX:52 FM:691 MD:373 MC:377 MN:976 ME:382 MS:1664 MA:212 MZ:258 MM:95 NA:264 NR:674 NP:977 NL:31 NC:687 NZ:64 NI:505 NE:227 NG:234 NU:683 NF:672 MK:389 MP:1670 NO:47 OM:968 PK:92 PS:970 PA:507 PG:675 PY:595 PE:51 PH:63 PN:64 PL:48 PT:351 PR:1787 QA:974 RE:262 RO:40 RU:7 RW:250 BL:590 SH:290 KN:1869 LC:1758 MF:590 PM:508 VC:1784 WS:685 SM:378 ST:239 SA:966 SN:221 RS:381 SC:248 SL:232 SG:65 SX:1721 SK:421 SI:386 SB:677 SO:252 ZA:27 SS:211 ES:34 LK:94 SD:249 SR:597 SJ:47 SE:46 CH:41 SY:963 TW:886 TJ:992 TZ:255 TH:66 TL:670 TG:228 TK:690 TO:676 TT:1868 TN:216 TR:90 TM:993 TC:1649 TV:688 UG:256 UA:380 AE:971 GB:44 US:1 UY:598 UZ:998 VU:678 VA:379 VE:58 VN:84 VG:1284 VI:1340 WF:681 EH:212 YE:967 ZM:260 ZW:263 AX:358 XK:383".split(" ").map(x=>x.split(":"));
+function flagEmoji(iso){ return iso.replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0))); }
+function buildCountryCodes(){
+  const sels=document.querySelectorAll("[data-country-code]"); if(!sels.length) return;
+  let names=null; try{ names=new Intl.DisplayNames([lang==="ar"?"ar":"en"],{type:"region"}); }catch(_){}
+  const list=COUNTRY_DIAL.map(([iso,dial])=>({iso,dial,name:(names&&names.of(iso))||iso}))
+    .sort((a,b)=>a.name.localeCompare(b.name,lang==="ar"?"ar":"en"));
+  const guess=((navigator.language||"").split("-")[1]||"").toUpperCase();
+  sels.forEach(sel=>{
+    const prev=sel.dataset.iso||sel.selectedOptions[0]?.dataset.iso||(list.some(c=>c.iso===guess)?guess:"SA");
+    sel.innerHTML=list.map(c=>`<option value="${c.dial}" data-iso="${c.iso}">${flagEmoji(c.iso)} ${esc(c.name)} (+${c.dial})</option>`).join("");
+    const opt=[...sel.options].find(o=>o.dataset.iso===prev)||sel.options[0];
+    if(opt){ sel.selectedIndex=opt.index; sel.dataset.iso=opt.dataset.iso; }
+    sel.setAttribute("aria-label",lang==="ar"?"اختر الدولة وكود الاتصال":"Choose country and dial code");
+    sel.onchange=()=>{ sel.dataset.iso=sel.selectedOptions[0]?.dataset.iso||""; };
+  });
+}
+function fullPhone(form,name){
+  const input=form.querySelector(`[name="${name}"]`); const sel=form.querySelector(`[name="${name}_country"]`);
+  const raw=String(input?.value||"").trim(); if(!raw) return "";
+  const digits=raw.replace(/[^0-9]/g,""); if(!digits) return "";
+  if(raw.startsWith("+")) return "+"+digits;
+  if(digits.startsWith("00")) return "+"+digits.slice(2);
+  const dial=sel?.value||""; const iso=sel?.selectedOptions[0]?.dataset.iso||"";
+  if(dial&&digits.startsWith(dial)&&digits.length>dial.length+6) return "+"+digits;
+  const local=iso==="IT"?digits:digits.replace(/^0+/,"");
+  return dial?"+"+dial+local:"+"+local;
+}
+
+/* v115: every fixed string follows the chosen language (the public page only) */
+function arText(){ return {"Rattil Quran Academy": "أكاديمية رتل القرآن", "Teaching the Qur'an to Non-Arabic Speakers": "تعليم القرآن لغير الناطقين بالعربية", "Rattil Quran Academy logo": "شعار أكاديمية رتل القرآن", "Rattil Quran Academy — Online Qur'an Classes for Non-Arabic Speakers": "أكاديمية رتل القرآن — حصص قرآن أونلاين لغير الناطقين بالعربية", "Country code": "كود الدولة", "e.g. Monday 6pm your time": "مثال: الاثنين ٦ مساءً بتوقيتك", "Coupon code": "كود الخصم", "Placement test": "اختبار تحديد المستوى", "Can you read Arabic letters?": "هل تستطيع قراءة الحروف العربية؟", "No, I am a complete beginner": "لا، أنا مبتدئ تمامًا", "Yes, slowly with spelling": "نعم، ببطء وبالتهجي", "Yes, I read the Qur'an and want Tajweed / memorization": "نعم، أقرأ القرآن وأريد التجويد أو الحفظ", "Show my level": "اعرف مستواك", "Do I need to know Arabic before the free trial?": "هل يلزم أن أعرف العربية قبل الحصة التجريبية؟", "No. We start from the basics if you are a beginner, or tailor your plan if you already read and want to improve pronunciation and Tajweed.": "لا. نبدأ من الأساسيات إن كنت مبتدئًا، أو نضع لك خطة مناسبة إن كنت تقرأ وتريد تحسين النطق والتجويد.", "How do I see class times in my local time zone?": "كيف أعرف مواعيد الحصص بتوقيت بلدي؟", "Your dashboard and reminder messages automatically show times in your local time zone.": "لوحة حسابك ورسائل التذكير تعرض المواعيد بتوقيت بلدك تلقائيًا.", "What if I am late or need to reschedule?": "ماذا لو تأخرت أو احتجت لتغيير الموعد؟", "Let us know in advance through your account or WhatsApp so we can help reschedule based on our class policy.": "أبلغنا مسبقًا من حسابك أو عبر WhatsApp لنساعدك في تغيير الموعد حسب سياسة الحصص.", "How do I join a class? Do I need software?": "كيف أدخل الحصة؟ وهل أحتاج إلى برنامج؟", "Log in 3 minutes early and click Join Class — your class meets on the method you chose in the form — Google Meet or Zoom only — and the class link is sent to your email.": "سجّل الدخول قبل الموعد بثلاث دقائق واضغط على دخول الحصة. تُعقد الحصة على الوسيلة التي اخترتها في النموذج (Google Meet أو Zoom فقط)، ويصلك رابطها على الإيميل.", "What if my internet drops during class?": "ماذا لو انقطع الإنترنت أثناء الحصة؟", "Refresh the page or turn off your camera to save bandwidth, and contact us if the issue continues.": "حدّث الصفحة أو أغلق الكاميرا لتوفير الإنترنت، وتواصل معنا إن استمرت المشكلة.", "How do I submit recitation homework?": "كيف أرسل واجب التلاوة؟", "Record a short audio in the Recitation room section and send it to your teacher, then check your post-session evaluation notes.": "سجّل مقطعًا قصيرًا في غرفة التسميع وأرسله إلى معلمك، ثم راجع ملاحظات التقييم بعد الحصة.", "How do I check my renewal date?": "كيف أعرف موعد تجديد اشتراكي؟", "Your profile shows your next renewal date and plan status, and you receive reminders before it is due.": "يظهر في حسابك موعد التجديد القادم وحالة الباقة، وتصلك رسائل تذكير قبل موعده.", "Class attendance & make-up policy": "سياسة الحضور والحصص التعويضية", "The teacher waits 10 minutes after the scheduled start. If you join within 10 minutes, the class runs for the remaining time. If you are more than 10 minutes late or absent without at least 4 hours' advance notice, the session counts as used. With at least 4 hours' notice, a make-up session is scheduled. If the teacher is more than 10 minutes late or unavailable, you receive a full make-up class free. Technical issues on the platform or teacher side are made up.": "ينتظر المعلم ١٠ دقائق بعد موعد البدء. إذا دخلت خلالها تستمر الحصة في الوقت المتبقي. وإذا تأخرت أكثر من ١٠ دقائق أو غبت دون إبلاغ قبل ٤ ساعات على الأقل، تُحتسب الحصة. ومع الإبلاغ قبل ٤ ساعات على الأقل نحدد حصة تعويضية. وإذا تأخر المعلم أكثر من ١٠ دقائق أو تعذر حضوره، تحصل على حصة تعويضية كاملة مجانًا. ونعوّض أيضًا الأعطال الفنية من جهة المنصة أو المعلم.", "Baa (b)": "باء", "Taa (t)": "تاء", "Thaa (th)": "ثاء", "Correct! Baa — one dot below. Well done.": "صحيح! الباء تحتها نقطة واحدة. أحسنت.", "Try again — look at the dots under the letter.": "حاول مرة أخرى، انظر إلى النقط تحت الحرف.", "Recitation room & quick evaluation": "غرفة التسميع والتقييم السريع", "Live class contact": "التواصل في الحصة المباشرة", "Classes meet on": "تُعقد الحصص على", "or": "أو", "only — whichever method the student chose in the trial / subscription form. The join button for that method appears in the student and teacher portals once the class link is added.": "فقط، حسب ما اختاره الطالب في نموذج التجربة أو الاشتراك. يظهر زر الدخول في حسابي الطالب والمعلم بعد إضافة رابط الحصة.", "Record your recitation": "سجّل تلاوتك", "Record a short recitation and send it to your teacher for correction between lessons.": "سجّل تلاوة قصيرة وأرسلها إلى معلمك ليصححها بين الحصص.", "● Start recording": "● ابدأ التسجيل", "■ Stop": "■ إيقاف", "Download recording": "تنزيل التسجيل", "Send the file to your teacher on WhatsApp, or upload it in your student portal.": "أرسل الملف إلى معلمك على WhatsApp، أو ارفعه من حساب الطالب.", "Quick phrases for teachers": "عبارات سريعة للمعلمين", "Tap to copy:": "اضغط للنسخ:", "Repeat the verse slowly.": "أعد الآية ببطء.", "Watch the kasrah (short i sound).": "انتبه للكسرة.", "Excellent, may Allah bless you.": "ممتاز، بارك الله فيك.", "Listen to the reciter and repeat.": "استمع إلى القارئ وكرر.", "Slow down a little and read clearly.": "تمهّل قليلًا واقرأ بوضوح.", "Copied: ": "تم النسخ: ", "Quick post-session evaluation (under 2 minutes)": "تقييم سريع بعد الحصة (أقل من دقيقتين)", "Student name": "اسم الطالب", "Session date": "تاريخ الحصة", "Session type": "نوع الحصة", "Foundation & Reading": "التأسيس والقراءة", "New Memorization": "حفظ جديد", "Revision": "مراجعة", "Recitation & Tajweed": "التلاوة والتجويد", "Overall": "التقييم العام", "Excellent — Strong mastery": "ممتاز — إتقان قوي", "Very Good — Minor focus needed": "جيد جدًا — يحتاج تركيزًا بسيطًا", "Fair — Needs more repetition": "مقبول — يحتاج تكرارًا أكثر", "Needs Extra Practice": "يحتاج تدريبًا إضافيًا", "Recited today (surah & verses)": "ما تُلي اليوم (السورة والآيات)", "New memorization homework": "واجب الحفظ الجديد", "Revision homework": "واجب المراجعة", "Focus points": "نقاط التركيز", "Letter Articulation (Makharij)": "مخارج الحروف", "Short & Long Vowels (Harakat & Madd)": "الحركات والمدود", "Tajweed Rules (Ghunnah / Madd / Izhar / Ikhfa / Idgham / Qalqalah)": "أحكام التجويد (الغنة / المد / الإظهار / الإخفاء / الإدغام / القلقلة)", "Stopping & Starting (Waqf & Ibtida)": "الوقف والابتداء", "Reading Pace — slower & clearer": "سرعة القراءة — أبطأ وأوضح", "Extra teacher note": "ملاحظة إضافية من المعلم", "Create evaluation message": "إنشاء رسالة التقييم", "Copy message": "نسخ الرسالة", "Copied ✓": "تم النسخ ✓", "Al-Mulk 1-5": "الملك ١-٥", "Al-Mulk 6-10": "الملك ٦-١٠", "Juz Amma / Al-Mulk": "جزء عم / الملك", "Juz Amma / Surah Al-Mulk / Level 1": "جزء عم / سورة الملك / المستوى الأول", "Certificate of completion": "شهادة إتمام", "Completed": "ما أتمه الطالب", "Create certificate": "إنشاء الشهادة", "Student": "الطالب", "Quran level": "مستوى في القرآن", "RATTIL QURAN ACADEMY": "أكاديمية رتل القرآن", "Certificate of Completion": "شهادة إتمام", "This is to certify that": "نشهد بأن", "has successfully completed": "قد أتم بنجاح", "May Allah bless your Quran journey": "بارك الله في رحلتك مع القرآن", "Print / save as PDF": "طباعة / حفظ PDF", "Policies": "السياسات", "Privacy Policy": "سياسة الخصوصية", "Terms & Conditions": "الشروط والأحكام", "Refund Policy": "سياسة الاسترداد", "We collect only the contact and learning information needed to run classes. Children's data is handled through parents/guardians. We do not sell personal data. Contact us on WhatsApp to access or delete your data.": "نجمع فقط بيانات التواصل والتعلّم اللازمة لإدارة الحصص. نتعامل مع بيانات الأطفال من خلال أولياء الأمور. لا نبيع البيانات الشخصية. تواصل معنا على WhatsApp للاطلاع على بياناتك أو حذفها.", "Classes are one-to-one online, 30 minutes unless stated otherwise. Attendance and make-up rules follow the policy in the FAQ. Communication with teachers stays through official academy channels.": "الحصص فردية عبر الإنترنت، مدتها ٣٠ دقيقة ما لم يُذكر غير ذلك. قواعد الحضور والتعويض حسب السياسة المذكورة في الأسئلة الشائعة. التواصل مع المعلمين يكون عبر قنوات الأكاديمية الرسمية.", "Unused paid classes may be refunded or credited by contacting the academy on WhatsApp; completed classes are non-refundable. Quarterly, half-yearly and yearly plans are available on request with the same monthly class structure.": "يمكن استرداد قيمة الحصص المدفوعة غير المستخدمة أو ترحيلها بالتواصل مع الأكاديمية على WhatsApp، أما الحصص المنتهية فلا تُسترد. وتتوفر عند الطلب باقات ربع سنوية ونصف سنوية وسنوية بنفس نظام الحصص الشهري.", "Recording is not supported in this browser. Please open this page in Chrome or Edge, or send a voice note to your teacher on WhatsApp.": "التسجيل غير مدعوم في هذا المتصفح. افتح الصفحة في Chrome أو Edge، أو أرسل رسالة صوتية إلى معلمك على WhatsApp.", "Allow microphone access when your browser asks…": "اسمح باستخدام الميكروفون عندما يطلب المتصفح…", "Recording ready — listen above, or download it and send it to your teacher.": "التسجيل جاهز. استمع إليه بالأعلى، أو نزّله وأرسله إلى معلمك.", "Recording… tap Stop when you finish.": "جارٍ التسجيل… اضغط إيقاف عند الانتهاء.", "Microphone permission was not given, so recording did not start. Allow the microphone in your browser settings and try again, or send a voice note to your teacher on WhatsApp.": "لم يُسمح باستخدام الميكروفون فلم يبدأ التسجيل. اسمح به من إعدادات المتصفح وحاول مرة أخرى، أو أرسل رسالة صوتية إلى معلمك على WhatsApp."}; }
+function say(x){ return lang==="ar" ? (arText()[x]||x) : x; }
+function localizeStatic(){
+  const map=arText(), ar=lang==="ar", norm=s=>s.replace(/\s+/g," ").trim();
+  document.title=say("Rattil Quran Academy — Online Qur'an Classes for Non-Arabic Speakers");
+  document.querySelectorAll("#publicView, footer, .topbar, header").forEach(root=>{
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n;
+    while((n=w.nextNode())){ const el=n.parentElement; if(el.closest("[data-i18n],[data-country-code],script,style")) continue;
+      if(n._en===undefined){ const key=norm(n.nodeValue); if(!map[key]) continue; n._en=n.nodeValue; if(el.tagName==="OPTION"&&!el.hasAttribute("value")) el.value=el.textContent; }
+      const key=norm(n._en); n.nodeValue=ar?n._en.replace(n._en.trim(),()=>map[key]):n._en; }
+    root.querySelectorAll("[placeholder],[alt],[aria-label]").forEach(el=>{ ["placeholder","alt","aria-label"].forEach(a=>{ const k="data-en-"+a; const en=el.getAttribute(k)||el.getAttribute(a); if(!en||!map[en]) return; el.setAttribute(k,en); el.setAttribute(a,ar?map[en]:en); }); });
+  });
+  document.querySelectorAll(".hero-card h2,.hero-card p").forEach(el=>{ el.lang=lang; el.dir=ar?"rtl":"ltr"; });
+}
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(t()[k]) el.textContent=t()[k]; });
+  localStorage.setItem("turjuman-lang",lang); const lb=$("#langBtn"); if(lb){ lb.classList.remove("hidden"); lb.textContent = lang==="ar" ? "English" : "العربية"; }
+  const cards=(id,list,cls="")=>{ $(id).innerHTML=list.map(([h,p])=>`<div class="card ${cls}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join(""); };
+  cards("#valuesGrid",t().valuesList); renderPlans(); cards("#whyGrid",t().why); cards("#courseGrid",t().courseList);
+  $("#ageGrid").innerHTML=t().ageList.map(([n,p])=>`<div class="card"><div class="age-num">${esc(n)}</div><p>${esc(p)}</p></div>`).join("");
+  /* v94: trial topic options exclude Ijazah with Sanad (Abu Aisha request); courseList itself stays for courses/subscribe/account lists. */
+  $("#trialCourse").innerHTML=t().courseList.filter(([c])=>c!=="Ijazah with Sanad"&&c!=="الإجازة بالسند").map(([c])=>`<option>${esc(c)}</option>`).join("");
+  $("#demoHint").textContent = DEMO ? t().demoHint : "";
+  localStorage.setItem("turjuman-lang",lang); buildCountryCodes(); translateHardcoded(); syncContactNotes(); localizeStatic(); if(typeof syncAdhkar==="function") syncAdhkar();
+}
+$("#langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); if(me) renderPortal(); if(document.getElementById("readerSurah")) loadSurahList(); };
+const langSel=$("#langSelect"); if(langSel){ langSel.value=lang; langSel.onchange=()=>{ lang=langSel.value; applyLang(); if(me) renderPortal(); if(document.getElementById("readerSurah")) loadSurahList(); }; }
+
+/* ---------- demo data ---------- */
+const DEMO_KEY="turjuman-demo-v1";
+function demoSeed(){
+  const curr=[["Arabic letters 1","completed"],["Arabic letters 2","completed"],["Short vowels","in_progress"],["Long vowels","pending"],["Sukoon & shadda","pending"]];
+  return {
+    users:[
+      {id:"u-admin",username:"admin",password:"demo1234",role:"admin",full_name:"Mahmoud Elmasry",active:true},
+      {id:"u-teacher",username:"teacher",password:"demo1234",role:"teacher",full_name:"Teacher Ahmad",active:true},
+      {id:"u-student",username:"student",password:"demo1234",role:"student",full_name:"Yusuf Ali",active:true},
+      {id:"u-parent",username:"parent",password:"demo1234",role:"parent",full_name:"Ali (father)",active:true}],
+    students:[{id:"s1",profile_id:"u-student",full_name:"Yusuf Ali",age:8,age_group:"7-9",country:"United Kingdom",course:"Noorani Qaida",teacher_id:"u-teacher",parent_id:"u-parent",start_date:"2026-12-01",status:"active"}],
+    curriculum:curr.map(([title,status],i)=>({id:"c"+i,student_id:"s1",title,status,sort:i})),
+    exams:[{id:"e1",student_id:"s1",title:"Letters test",score:"18/20",exam_date:"2026-12-10"}],
+    revision:[{id:"r1",student_id:"s1",title:"Revise Al-Fatiha",status:"pending"}],
+    attendance:[{id:"a1",student_id:"s1",session_date:"2026-12-12",present:true,note:"Great focus"}],
+    notes:[{id:"n1",student_id:"s1",note:"Homework: practice letters page 12",created_at:"2026-12-12"}],
+    trials:[],
+    videos:[], materials:[], board:{student_id:"s1",strokes:[]},
+    homework:[{id:"h1",student_id:"s1",title:"Practice letters page 12",details:"Read aloud 3 times",due_date:new Date(Date.now()+2*86400000).toISOString().slice(0,10),status:"pending",created_at:new Date().toISOString()}],
+    reports:[],
+    lessons:[{id:"l1",student_id:"s1",teacher_id:"u-teacher",title:"Qur'an lesson",starts_at:new Date(Date.now()+86400000).toISOString(),duration_minutes:45,meet_url:null,status:"scheduled",created_at:new Date().toISOString()}]
+  };
+}
+const demoDb=()=>{ try{return JSON.parse(localStorage.getItem(DEMO_KEY))||demoSeed()}catch{return demoSeed()} };
+const demoSave=d=>VIEW_AS?null:localStorage.setItem(DEMO_KEY,JSON.stringify(d));
+
+/* ---------- data layer ---------- */
+async function login(username,password){
+  if(DEMO){
+    const d=demoDb(); const u=d.users.find(x=>x.username===username.trim().toLowerCase()&&x.password===password&&x.active);
+    if(!u) throw new Error(t().badLogin);
+    me={id:u.id,username:u.username,role:u.role,full_name:u.full_name};
+    sessionStorage.setItem("turjuman-demo-user",u.id); demoSave(d); return;
+  }
+  /* v84: the login hint promises "username or email", but the auth
+     email is username@turjuman.local — a teacher typing his real
+     email was rejected even with the right password. Try, in order:
+     the address as typed, then the username derived from the email
+     prefix exactly as account creation derives it, then the typed
+     username on the internal domain. */
+  const raw=String(username||"").trim().toLowerCase().replace(/\s+/g,"");
+  const derived=(raw.split("@")[0]||"").replace(/[^a-z0-9._-]/g,"").replace(/^[._-]+|[._-]+$/g,"").slice(0,20);
+  const candidates=[...new Set([
+    raw.includes("@")?raw:null,
+    derived?`${derived}@${CFG.USERNAME_DOMAIN}`:null,
+    raw&&!raw.includes("@")?`${raw}@${CFG.USERNAME_DOMAIN}`:null,
+  ].filter(Boolean))];
+  let data=null,error=null;
+  for(const email of candidates){
+    const r=await sb.auth.signInWithPassword({email,password:String(password||"").trim()});
+    if(!r.error&&r.data?.user){ data=r.data; error=null; break; }
+    error=r.error;
+  }
+  if(!data) throw new Error(t().badLogin);
+  const profile=await fetchProfile(data.user.id);
+  if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
+  me=profile; cacheProfile(profile);
+}
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; dropPhotoCache(); showPublic(); }
+/* Profile fetch with retries: a single transient failure (network/RLS
+   timing right after reload) must not look like a forced logout. */
+async function fetchProfile(userId){
+  for(let attempt=0;attempt<3;attempt++){
+    try{ /* Bound each attempt so a hung request cannot hang session restore. */
+      const {data,error}=await Promise.race([
+        sb.from("profiles").select("*").eq("id",userId).maybeSingle(),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error("profile timeout")),4000))]);
+      if(!error&&data) return data;
+      if(!error&&!data) return null;
+    }catch(_){}
+    await new Promise(r=>setTimeout(r,600*(attempt+1)));
+  }
+  return null;
+}
+function cacheProfile(p){ try{localStorage.setItem("turjuman-profile",JSON.stringify({id:p.id,username:p.username,role:p.role,full_name:p.full_name,active:p.active}));}catch(_){} }
+function cachedProfile(userId){ try{const p=JSON.parse(localStorage.getItem("turjuman-profile")||"null");
+  return p&&p.id===userId&&p.active?p:null;}catch(_){return null;} }
+let adoptingSession=false;
+/* Returns true only when this call signed the portal in, so callers do not
+   re-render a portal another path already opened. Concurrent calls wait for
+   the in-flight adoption instead of fetching the profile twice. */
+async function adoptSession(session){
+  if(!session||me) return false;
+  if(adoptingSession){ while(adoptingSession) await new Promise(r=>setTimeout(r,100)); return false; }
+  adoptingSession=true;
+  try{
+    const fetched=await fetchProfile(session.user.id);
+    const cached=fetched?null:cachedProfile(session.user.id);
+    const p=fetched||cached;
+    if(p&&p.active&&!me){ me=p; cacheProfile(p); return true; }
+    return false;
+  }finally{ adoptingSession=false; }
+}
+async function restoreSession(){
+  if(DEMO){ const id=sessionStorage.getItem("turjuman-demo-user"); if(id){ const u=demoDb().users.find(x=>x.id===id); if(u) me={id:u.id,username:u.username,role:u.role,full_name:u.full_name}; } return; }
+  /* Listen for the session Supabase restores asynchronously (INITIAL_SESSION)
+     and for later sign-in/token refresh, instead of relying on one
+     getSession() call at page load. Never call refreshSession() here:
+     with no/racing stored session it can clear a valid stored session. */
+  /* Never call Supabase from inside this callback: supabase-js invokes it
+     while holding the auth lock, so a query here (fetchProfile) waits on
+     that lock and deadlocks session restore — the page then looks signed
+     out after every reload. Defer adoption to a fresh task, outside the lock. */
+  sb.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_OUT"){ me=null; localStorage.removeItem("turjuman-profile"); dropPhotoCache(); return; }
+    if(session&&!me&&!VIEW_AS) setTimeout(async()=>{
+      if(!me&&await adoptSession(session)){ showApp(); renderPortal(); }
+    },0);
+  });
+  try{ /* Bound the wait so restore cannot hang the page; a session that
+          arrives later still opens the portal via the listener above. */
+    let timedOut=false;
+    const {data,error}=await Promise.race([sb.auth.getSession(),
+      new Promise(r=>setTimeout(()=>{timedOut=true;r({data:{session:null}});},4000))]);
+    await adoptSession(data.session);
+  }catch(_){}
+}
+let SITE_SETTINGS={};
+/* Contact methods: Google Meet and Zoom ONLY (Abu Aisha, 2026-12-28).
+   The student chooses one in the trial/subscription form; teacher and
+   student each see only that method's button. Legacy Talky/Jitsi links in
+   old lessons stay historical and never render as a contact button. */
+function methodOf(v){ v=String(v||"").toLowerCase(); return v==="zoom"?"zoom":(v==="meet"||v==="google_meet"||v==="google meet")?"meet":""; }
+function urlMethod(url){ return /zoom\.us/i.test(url||"")?"zoom":/meet\.google\.com/i.test(url||"")?"meet":""; }
+function methodName(m){ return m==="zoom"?"Zoom":m==="meet"?"Google Meet":""; }
+function lessonMethod(s,l){ return methodOf(l&&l.contact_method)||methodOf(s&&s.contact_method)||urlMethod(l&&l.meet_url); }
+function joinLabel(url){ const m=urlMethod(url); return m==="zoom"?t().joinZoom:m==="meet"?t().joinMeet:t().joinLesson; }
+function waitingLinkHtml(s,l){ const m=lessonMethod(s,l);
+  return `<span class="muted">${m?(lang==="ar"?`بانتظار رابط الحصة على الإيميل (${methodName(m)})`:`Waiting for the class link by email (${methodName(m)})`):(lang==="ar"?"لم يختر الطالب وسيلة التواصل بعد":"Student has not chosen a contact method yet")}</span>`; }
+function joinBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
+  if(l&&l.meet_url&&urlMethod(l.meet_url)&&(!m||urlMethod(l.meet_url)===m))
+    return `<a class="btn gold ${cls||""}" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${joinLabel(l.meet_url)}</a>`;
+  return waitingLinkHtml(s,l); }
+function normalizeMeetUrl(url){ url=String(url||"").trim();
+  if(/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(url)) return "https://meet.google.com/"+url.toLowerCase();
+  if(url&&!/^https?:\/\//i.test(url)) url="https://"+url; return url; }
+function validMethodUrl(url,m){ url=normalizeMeetUrl(url);
+  return m==="zoom"?/^https:\/\/([a-z0-9-]+\.)?zoom\.us\/(j|my|s|w)\/[^\s]+/i.test(url)
+    :m==="meet"?/^https:\/\/meet\.google\.com\/[a-z0-9-]+(\?[^\s]*)?$/i.test(url):false; }
+function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); const when=l&&l.starts_at?fmtDT(l.starts_at):"";
+  return lang==="ar"
+    ?{subject:`رابط حصتك في أكاديمية رتل القرآن — ${methodName(m)}`,
+      text:`السلام عليكم ورحمة الله وبركاته ${s.full_name||""}،\n\nرابط حصتك في أكاديمية رتل القرآن جاهز ✅\n\n${msgBlock("بيانات الحصة",[["وسيلة التواصل اللي اخترتها",methodName(m)],...(when?[["موعد الحصة",when]]:[]),["رابط الحصة",url]])}\n\nادخل من الرابط في موعد الحصة، وبارك الله فيك.\nأكاديمية رتل القرآن`}
+    :{subject:`Your Rattil Quran Academy class link — ${methodName(m)}`,
+      text:`Assalamu alaikum ${s.full_name||""},\n\nYour Rattil Quran Academy class link is ready ✅\n\n${msgBlock("Class details",[["Your chosen contact method",methodName(m)],...(when?[["Class time",when]]:[]),["Class link",url]])}\n\nPlease join from this link at your class time. Barakallahu feek.\nRattil Quran Academy`}; }
+/* "Send the link to the student" — TWO buttons, teacher chooses
+   (Abu Aisha, 2026-12-28): email (mailto to the student's registered
+   contact_email only) or WhatsApp (wa.me to the student's registered
+   contact_phone only), never automatic and never the academy's/admin's
+   own data. Both stay disabled with a VISIBLE note until a valid link
+   for the student's chosen method is pasted and saved; a missing
+   email/number disables only its own button, with its own note. */
+function studentWaDigits(s){ let d=String(s.contact_phone||"").replace(/[^0-9]/g,"");
+  if(d.startsWith("00")) d=d.slice(2);
+  if(d.startsWith("0")){ const c=String(s.country||"");
+    if(/saudi|السعودية/i.test(c)) d="966"+d.slice(1);
+    else if(/egypt|مصر/i.test(c)) d="20"+d.slice(1);
+    else return ""; }
+  return d.length>=8&&d.length<=15?d:""; }
+/* Student details as a designed table in the teacher's card
+   (Abu Aisha, 2026-12-28: «تفاصيل الطالب مش ظاهره للمعلم ليه في
+   جدول؟»). Same academy-identity table as the send-to-teacher card.
+   Values come automatically from the registered student/lesson data;
+   a missing value says «غير مسجل» explicitly. The student's password
+   is never shown. */
+function studentDetailsTableHtml(s,l){ const ar=lang==="ar";
+  const missing=ar?"غير مسجل":"Not registered";
+  const val=v=>{ v=String(v??"").trim(); return v?esc(v):`<span class="muted">${missing}</span>`; };
+  const ltr=v=>{ v=String(v??"").trim(); return v?`<span dir="ltr">${esc(v)}</span>`:`<span class="muted">${missing}</span>`; };
+  const m=lessonMethod(s,l);
+  const age=s.age??s.age_group;
+  const topic=s.course||s.plan||(l&&l.title&&l.title!==t().lessonDefault?l.title:"");
+  const notes=String(s.notes||s.note||"").trim();
+  const rows=[
+    [ar?"الاسم":"Name",val(s.full_name)],
+    [ar?"العمر":"Age",val(age!=null&&age!==""?String(age):"")],
+    [ar?"الإيميل":"Email",ltr(s.contact_email)],
+    [ar?"الواتس":"WhatsApp",ltr(s.contact_phone)],
+    [ar?"موضوع / باقة الحصة":"Class topic / plan",val(topic)],
+    [ar?"موعد الحصة":"Class time",l&&l.starts_at?esc(fmtDT(l.starts_at)):`<span class="muted">${missing}</span>`],
+    [ar?"وسيلة التواصل":"Contact method",val(methodName(m))],
+    ...(notes?[[ar?"ملاحظات":"Notes",esc(notes)]]:[]),
+  ];
+  return `<div class="teacher-data-wrap"><table class="teacher-data-table"><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table></div>`; }
+function sendLinkBtnsHtml(s,l,cls){ const m=lessonMethod(s,l);
+  const url=l&&validMethodUrl(l.meet_url,m)?normalizeMeetUrl(l.meet_url):"";
+  const email=String(s.contact_email||"").trim();
+  const rawPhone=String(s.contact_phone||"").trim();
+  const phone=studentWaDigits(s);
+  /* v80 (Abu Aisha): the student's registered email/WhatsApp show
+     automatically in the teacher's card — no manual entry — and the
+     send buttons enable themselves once the class link is saved. */
+  const contacts=`<span class="muted" style="display:block;margin-top:4px">${email?`📧 <span dir="ltr">${esc(email)}</span>`:(lang==="ar"?"📧 لا إيميل مسجل للطالب":"📧 No student email registered")} · ${rawPhone?`💬 <span dir="ltr">${esc(rawPhone)}</span>`:(lang==="ar"?"💬 لا واتساب مسجل للطالب":"💬 No student WhatsApp registered")}</span>`;
+  if(!url) return `<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentEmail}</button><button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().pasteFirst)}">${t().sendToStudentWhatsapp}</button> <span class="muted">${lang==="ar"?"الصق رابط الحصة واحفظه الأول، وهيتفعّل الإرسال تلقائيًا على بيانات الطالب":"Paste and save the class link first — sending then enables automatically to the student's data"}</span>${contacts}`;
+  const msg=studentLinkMsg(s,l,url);
+  const emailBtn=email
+    ?`<a class="btn outline ${cls||""}" href="mailto:${esc(email)}?subject=${encodeURIComponent(msg.subject)}&body=${encMsg(msg.text)}">${t().sendToStudentEmail}</a>`
+    :`<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentEmail)}">${t().sendToStudentEmail}</button>`;
+  const waBtn=phone
+    ?`<a class="btn outline ${cls||""}" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encMsg(msg.text)}">${t().sendToStudentWhatsapp}</a>`
+    :`<button type="button" class="btn outline ${cls||""}" disabled title="${esc(t().noStudentWhatsapp)}">${t().sendToStudentWhatsapp}</button>`;
+  const copyBtn=`<button type="button" class="btn outline ${cls||""}" data-copy-link-msg="${encodeURIComponent(msg.text)}">${lang==="ar"?"نسخ نص الرسالة":"Copy message text"}</button>`;
+  const notes=[email?"":t().noStudentEmail,phone?"":(rawPhone?(lang==="ar"?"رقم الواتساب المسجل ناقص كود الدولة":"Registered WhatsApp is missing its country code"):t().noStudentWhatsapp)].filter(Boolean);
+  return emailBtn+waBtn+copyBtn+(notes.length?` <span class="muted">${notes.map(esc).join(" · ")}</span>`:"")+contacts; }
+/* Get-link button ONLY (no send button glued to it — the single send
+   pair lives in the paste form below, so rows never duplicate).
+   Attribute is data-get-class-link, NOT data-start-lesson: that name is
+   the student-card "start lesson" button (value = student id) wired
+   globally in wireStudentCards, and sharing it let that wiring
+   overwrite this button's handler with the lesson id as a student id
+   ("مش شغاله"). */
+function startBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
+  if(!m) return `<span class="muted">${lang==="ar"?"وسيلة التواصل غير مختارة بعد — حدّدها من اختيار الطالب:":"Contact method not chosen yet — set it from the student's choice:"}</span><select data-method-select style="width:auto"><option value="meet">Google Meet</option><option value="zoom">Zoom</option></select><button type="button" class="btn small outline" data-save-method="${esc(s.id)}">${lang==="ar"?"حفظ الوسيلة":"Save method"}</button>`;
+  const existing=l&&validMethodUrl(l.meet_url,m)?normalizeMeetUrl(l.meet_url):"";
+  return `<button type="button" class="btn gold ${cls||""}" data-get-class-link="${l?esc(l.id):""}" data-platform="${m}" data-existing-url="${esc(existing)}" data-starts-at="${l&&l.starts_at?esc(l.starts_at):""}">${m==="zoom"?t().startZoom:t().startMeet}</button>`; }
+function planList(){ const raw=SITE_SETTINGS.plans||"";
+  const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
+  return list.length?list:(lang==="ar"
+    ?[["حصة تجريبية","مجانية"],["باقة المبتدئين — 8 حصص شهريًا (حصتان أسبوعيًا × 30 دقيقة)","$10 / شهر"],["باقة التأسيس ★ الأكثر شيوعًا — 12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$15 / شهر"],["باقة التجويد والطلاقة — 12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$15 / شهر"],["باقة الحفظ والمراجعة — 16 حصة شهريًا (4 حصص أسبوعيًا × 30 دقيقة)","$20 / شهر"]]
+    :[["Free Trial Class","Free"],["Starter Plan — 8 classes/month (2/week × 30 min) · Arabic letters, vowels & basic spelling","$10 / month"],["Foundation Plan ★ Most Popular — 12 classes/month (3/week × 30 min) · Smooth Mushaf reading","$15 / month"],["Tajweed & Fluency Plan — 12 classes/month (3/week × 30 min) · Articulation, Madd, Ghunnah, stopping rules","$15 / month"],["Memorization & Revision Plan — 16 classes/month (4/week × 30 min) · Structured Hifz & daily revision","$20 / month"]]); }
+const BANK={holder:"Mahmoud Mohamed Elmasry",iban:"SA3530100974016877752008",swift:"ARNBSARI"};
+function bankText(){ return SITE_SETTINGS.bank_details||[BANK.holder,lang==="ar"?"البنك العربي الوطني":"Arab National Bank","IBAN: "+BANK.iban,"SWIFT: "+BANK.swift].filter(Boolean).join("\n"); }
+/* bank details as one row per item, each with its own copy button (copies the value without the "IBAN:" label) */
+function bankHtml(){ const copy=lang==="ar"?"نسخ":"Copy";
+  return `<div class="bank-box" dir="ltr">${bankText().split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=l.match(/^([^:]{1,12}):\s*(.+)$/);
+    return `<div class="bank-row"><span dir="auto">${m?`<small>${esc(m[1])}</small>`:""}<b>${esc(m?m[2]:l)}</b></span><button type="button" class="copy-btn" data-copy="${esc(m?m[2]:l)}">${copy}</button></div>`; }).join("")}</div>`; }
+async function copyText(v,host){ try{ await navigator.clipboard.writeText(v); return true; }catch(_){
+  const a=document.createElement("textarea"); a.value=v; a.setAttribute("readonly",""); a.style.cssText="position:fixed;opacity:0"; host.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; } }
+document.addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return;
+  if(await copyText(b.dataset.copy,b.parentNode)){ b.textContent=lang==="ar"?"✓ تم":"✓"; b.classList.add("done");
+    clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent=lang==="ar"?"نسخ":"Copy"; b.classList.remove("done"); },1800); } });
+function openPlan(card,[name,price],i){
+  if(!/\d/.test(price)){ location.hash="#trial"; return; }
+  const sel=$("#subPlan"); if(sel) sel.selectedIndex=i;
+  document.querySelectorAll("#planGrid .plan-card").forEach(c=>{ const on=c===card; c.classList.toggle("selected",on); c.querySelector(".plan-btn").hidden=on; c.querySelector(".plan-pay").hidden=!on; });
+  let link=SITE_SETTINGS.payment_link; const bank=bankText(); const amt=(price.match(/\$(\d+(?:\.\d+)?)/)||[])[1];
+  if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link="";
+  if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
+  const box=card.querySelector(".plan-pay");
+  box.innerHTML=`<strong>${t().planPayTitle} · <bdi>${esc(price)}</bdi></strong>
+    ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}</a>`:""}
+    ${bank?`<span>${t().bankTitle}</span>${bankHtml()}`:""}
+    <span>${link||bank?t().payReceipt:t().payLater}</span>
+    <a class="btn gold" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n"+name+" — "+price)}" target="_blank" rel="noopener">${t().planWa}</a>
+    <button type="button" class="btn outline" data-plan-form>${t().planForm}</button>`;
+  box.querySelector("[data-plan-form]").onclick=()=>$("#subscribeForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderPlans(){ const plans=planList();
+  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>`<div class="card plan-card" data-plan="${i}"><h3>${esc(n)}</h3><p class="lead">${esc(pr)}</p><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button><div class="plan-pay" hidden></div></div>`).join("");
+    g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=e=>{ if(e.target.closest(".plan-pay")) return; openPlan(c,plans[+c.dataset.plan],+c.dataset.plan); }); }
+  const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
+  const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
+async function loadSettings(){
+  if(DEMO) return;
+  try{ const {data}=await sb.from("site_settings").select("*");
+    (data||[]).forEach(r=>SITE_SETTINGS[r.key]=r.value);
+    const prevWa=CFG.WHATSAPP, prevEmail=String(CFG.EMAIL||"").toLowerCase();
+    if(SITE_SETTINGS.whatsapp) CFG.WHATSAPP=SITE_SETTINGS.whatsapp.replace(/[^0-9]/g,"");
+    if(SITE_SETTINGS.email) CFG.EMAIL=SITE_SETTINGS.email;
+    /* Only the academy's own public contact links follow site settings.
+       Teacher/student confirmation links must keep their own recipient. */
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{
+      const u=new URL(a.href); const digits=u.pathname.replace(/[^0-9]/g,"");
+      if(digits!==prevWa && digits!=="966548797417") return;
+      a.href=`https://wa.me/${CFG.WHATSAPP}`+(u.search||"");
+      if(/\+?[0-9][0-9 ]{7,}/.test(a.textContent)) a.innerHTML=a.innerHTML.replace(/\+?[0-9][0-9 ]{7,}/,"+"+CFG.WHATSAPP); });
+    document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+      const addr=decodeURIComponent(a.getAttribute("href").slice(7).split("?")[0]).toLowerCase();
+      if(addr!==prevEmail && addr!=="mahmoudm.elmasry93@gmail.com") return;
+      const q=a.getAttribute("href").includes("?")?"?"+a.getAttribute("href").split("?").slice(1).join("?"):"";
+      a.href="mailto:"+CFG.EMAIL+q;
+      if(a.textContent.includes("@")) (a.querySelector("span")||a).textContent=CFG.EMAIL; });
+    if(SITE_SETTINGS.announcement){ const bar=document.createElement("div");
+      bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
+      bar.textContent=SITE_SETTINGS.announcement; document.body.prepend(bar); }
+  }catch{}
+}
+async function fetchAll(){
+  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
+  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings]=await Promise.all([
+    sb.from("profiles").select("*").order("created_at"),
+    sb.from("students").select("*").order("created_at"),
+    me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    me.role==="admin"?sb.from("teacher_applications").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    sb.from("lessons").select("*"),sb.from("homework").select("*"),sb.from("curriculum_items").select("*"),
+    /* v96: student ratings go to the administration only — a teacher
+       never loads his students' ratings (RLS in ratings-v96.sql
+       enforces the same server-side). */
+    me.role==="admin"?sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[],error:null}),
+    me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
+    (me.role==="admin"||me.role==="teacher")?sb.from("teacher_pay_settings").select("*"):Promise.resolve({data:[]})]);
+  /* v78: existing student records created before the contact_email fix
+     may have it empty while the student's own profile holds the email/
+     phone entered at creation. Fill the gaps in memory only (no data
+     change) so the teacher's send buttons work; profiles are already
+     fetched above, and account_records (passwords, admin-only) is
+     never used for this. */
+  const profById={}; (users.data||[]).forEach(u=>profById[u.id]=u);
+  const trialByName={}; (trials.data||[]).forEach(r=>{ if(r.name) trialByName[String(r.name).trim().toLowerCase()]=r; });
+  const enrichedStudents=(students.data||[]).map(s=>{ const pr=s.profile_id?profById[s.profile_id]:null;
+    const tr=trialByName[String(s.full_name||"").trim().toLowerCase()]||null;
+    const prEmail=pr&&(pr.email||(String(pr.username||"").includes("@")?pr.username:null));
+    return {...s,contact_email:s.contact_email||prEmail||(tr&&tr.email)||null,
+      contact_phone:s.contact_phone||(pr&&pr.phone)||(tr&&tr.whatsapp)||null,
+      contact_method:s.contact_method||(tr&&tr.contact_method)||null,
+      age:s.age??(tr&&tr.age)??null,course:s.course||(tr&&tr.course)||null,
+      country:s.country||(tr&&tr.country)||null,
+      notes:s.notes||s.note||(tr?trialMeta(tr).notes:"")||null}; });
+  return {users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
+    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],ratingsError:allRatings.error||null,records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[]};
+}
+async function fetchStudentDetail(studentId){
+  if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
+    return {curriculum:f("curriculum"),exams:f("exams"),revision:f("revision"),attendance:f("attendance"),notes:f("notes"),lessons:f("lessons"),homework:f("homework"),videos:f("videos"),materials:f("materials"),reports:me.role==="admin"?f("reports"):me.role==="teacher"?f("reports").filter(x=>x.teacher_id===me.id):[],reportsError:null,myRatings:me.role==="student"?f("ratings"):[],myRatingsError:null,board:d.board&&d.board.student_id===studentId?d.board:{strokes:[]}}; }
+  const q=(table,order)=>sb.from(table).select("*").eq("student_id",studentId).order(order);
+  const [c,e,r,a,n,l,h,v,m,b,rp,rt]=await Promise.all([q("curriculum_items","sort"),q("exams","exam_date"),q("revision_items","created_at"),q("attendance","session_date"),q("progress_notes","created_at"),q("lessons","starts_at"),q("homework","created_at"),q("lesson_videos","created_at"),q("lesson_materials","created_at"),sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle(),(me.role==="admin"||me.role==="teacher")?(()=>{let rq=sb.from("lesson_reports").select("*").eq("student_id",studentId); if(me.role==="teacher") rq=rq.eq("teacher_id",me.id); return rq.order("lesson_date",{ascending:false}).order("created_at",{ascending:false});})():Promise.resolve({data:[],error:null}),me.role==="student"?sb.from("teacher_ratings").select("*").eq("student_id",studentId).order("created_at",{ascending:false}):Promise.resolve({data:[],error:null})]);
+  /* v95: lesson_reports needs reports-v95.sql run once; surface its
+     error in the reports section instead of hiding it as empty.
+     v97 (Abu Aisha): «تقارير المعلم اللي يقدر يشوفها الاداره فقط
+     والمعلم» — admin + the report's own teacher ONLY. Student/parent
+     never query lesson_reports at all (RLS in reports-privacy-v97.sql
+     enforces the same server-side). */
+  return {curriculum:c.data||[],exams:e.data||[],revision:r.data||[],attendance:a.data||[],notes:n.data||[],lessons:l.data||[],homework:h.data||[],videos:v.data||[],materials:m.data||[],reports:rp.data||[],reportsError:rp.error||null,myRatings:rt.data||[],myRatingsError:rt.error||null,board:b.data||{strokes:[]}};
+}
+async function addRow(table,row){
+  if(DEMO){ const d=demoDb(); const map={curriculum_items:"curriculum",exams:"exams",revision_items:"revision",attendance:"attendance",progress_notes:"notes",lessons:"lessons",homework:"homework",lesson_videos:"videos",lesson_materials:"materials",lesson_reports:"reports"};
+    d[map[table]].push({id:"x"+Date.now(),...row}); demoSave(d); return; }
+  if(table==="lessons"){ const {data,error}=await sb.from(table).insert(row).select().single(); if(error) throw error; return data; }
+  const {error}=await sb.from(table).insert(row); if(error) throw error;
+}
+async function saveBoard(studentId,strokes){
+  if(DEMO){ const d=demoDb(); d.board={student_id:studentId,strokes}; demoSave(d); return; }
+  const {error}=await sb.from("whiteboards").upsert({student_id:studentId,strokes,updated_by:me.id,updated_at:new Date().toISOString()},{onConflict:"student_id"});
+  if(error) throw error;
+}
+async function fetchBoard(studentId){
+  if(DEMO){ const d=demoDb(); return d.board&&d.board.student_id===studentId?d.board:{strokes:[]}; }
+  const {data}=await sb.from("whiteboards").select("*").eq("student_id",studentId).maybeSingle();
+  return data||{strokes:[]};
+}
+/* v90 (Abu Aisha 2026-12-28): «السبوره مش شغاله للمعلم». Root cause:
+   the teacher board required an assigned student, so a teacher with no
+   students yet (Sara: 0) got only «لا يوجد طلاب» and no board at all.
+   Teachers now always have their own board (teacher_whiteboards, see
+   whiteboard-v90.sql) plus each student's board. Drawing fixes: tap
+   dots, pointercancel, coalesced touch points, visible save status
+   (errors were swallowed), and a localStorage backup so strokes are
+   never lost if the save fails or the SQL has not run yet. */
+async function fetchTeacherBoard(){
+  if(DEMO){ const d=demoDb(); return {strokes:Array.isArray(d.teacherBoard)?d.teacherBoard:[]}; }
+  const {data,error}=await sb.from("teacher_whiteboards").select("*").eq("teacher_id",me.id).maybeSingle();
+  if(error) return {strokes:[],error};
+  return data||{strokes:[]};
+}
+async function saveTeacherBoard(strokes){
+  if(DEMO){ const d=demoDb(); d.teacherBoard=strokes; demoSave(d); return; }
+  const {error}=await sb.from("teacher_whiteboards").upsert({teacher_id:me.id,strokes,updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
+  if(error) throw error;
+}
+const boardLocalKey=k=>"turjuman-board-"+k;
+function boardLocalLoad(k){ try{ const v=JSON.parse(localStorage.getItem(boardLocalKey(k))||"null");
+  return v&&Array.isArray(v.strokes)?v:null; }catch(_){ return null; } }
+function boardLocalSave(k,strokes){ try{ localStorage.setItem(boardLocalKey(k),JSON.stringify({strokes,at:Date.now()})); }catch(_){} }
+function boardHtml(canEdit){
+  return `<div class="card" style="margin-bottom:14px"><h3>${t().board}</h3><p class="muted">${canEdit?t().boardHint:t().boardReadOnly}</p>
+    ${canEdit?`<div class="row" style="margin-bottom:10px;flex-wrap:wrap">
+      ${[["pen",t().pen],["eraser",t().eraser],["line",t().line],["rect",t().rect],["circle",t().circle]].map(([k,label])=>`<button type="button" class="btn small ${k==="pen"?"gold":"outline"}" data-tool="${k}">${label}</button>`).join("")}
+      <label style="display:flex;align-items:center;gap:6px">${t().color} <input type="color" id="boardColor" value="#5E1A2C" style="width:44px;height:34px;padding:2px"></label>
+      <label style="display:flex;align-items:center;gap:6px">${t().brush} <input type="range" id="boardSize" min="2" max="18" value="4"></label>
+      <button type="button" class="btn small outline" id="boardUndo">${t().undo}</button>
+      <button type="button" class="btn small outline" id="boardClear">${t().clearBoard}</button>
+      <span class="muted small" id="boardStatus" role="status"></span></div>`:""}
+    <canvas id="whiteboard" width="1200" height="800" style="display:block;width:100%;height:auto;background:#fff;border:2px solid var(--gold,#E39A2D);border-radius:12px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none"></canvas></div>`;
+}
+function wireBoard(root,opts){
+  const canvas=root.querySelector("#whiteboard"); if(!canvas) return null;
+  const ctx=canvas.getContext("2d");
+  let strokes=Array.isArray(opts.strokes)?[...opts.strokes]:[];
+  const local=opts.localKey?boardLocalLoad(opts.localKey):null;
+  if(local&&local.strokes.length&&!strokes.length) strokes=[...local.strokes];
+  let tool="pen", drawing=null, saveTimer=null;
+  const statusEl=root.querySelector("#boardStatus");
+  const setStatus=msg=>{ if(statusEl) statusEl.textContent=msg; };
+  const drawStroke=st=>{ ctx.strokeStyle=st.color||"#5E1A2C"; ctx.fillStyle=st.color||"#5E1A2C";
+    ctx.lineWidth=st.width||4; ctx.lineCap="round"; ctx.lineJoin="round";
+    ctx.beginPath();
+    if(st.tool==="line"){ ctx.moveTo(st.x1*canvas.width,st.y1*canvas.height); ctx.lineTo(st.x2*canvas.width,st.y2*canvas.height); ctx.stroke(); }
+    else if(st.tool==="rect"){ ctx.strokeRect(st.x1*canvas.width,st.y1*canvas.height,(st.x2-st.x1)*canvas.width,(st.y2-st.y1)*canvas.height); }
+    else if(st.tool==="circle"){ ctx.ellipse((st.x1+st.x2)/2*canvas.width,(st.y1+st.y2)/2*canvas.height,Math.abs(st.x2-st.x1)*canvas.width/2,Math.abs(st.y2-st.y1)*canvas.height/2,0,0,Math.PI*2); ctx.stroke(); }
+    else if(Array.isArray(st.points)&&st.points.length===1){
+      ctx.arc(st.points[0][0]*canvas.width,st.points[0][1]*canvas.height,Math.max(2,(st.width||4)/2),0,Math.PI*2); ctx.fill(); }
+    else if(Array.isArray(st.points)){ st.points.forEach(([x,y],i)=>i?ctx.lineTo(x*canvas.width,y*canvas.height):ctx.moveTo(x*canvas.width,y*canvas.height)); ctx.stroke(); } };
+  const redraw=()=>{ ctx.fillStyle="#fff"; ctx.fillRect(0,0,canvas.width,canvas.height); strokes.forEach(drawStroke); if(drawing) drawStroke(drawing); };
+  redraw();
+  const queueSave=()=>{ if(opts.localKey) boardLocalSave(opts.localKey,strokes);
+    if(!opts.save) return;
+    setStatus(lang==="ar"?"جارٍ الحفظ…":"Saving…");
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(async()=>{ try{ await opts.save(strokes);
+        setStatus(lang==="ar"?"اتحفظت ✓":"Saved ✓"); }
+      catch(err){ setStatus(lang==="ar"
+        ?"اتحفظت على الجهاز ده بس — الحفظ على السيرفر فشل: "+(err.message||err)
+        :"Saved on this device only — server save failed: "+(err.message||err)); } },600); };
+  if(local&&local.strokes.length&&opts.save) queueSave();
+  if(opts.canEdit){
+    root.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{ tool=b.dataset.tool;
+      root.querySelectorAll("[data-tool]").forEach(x=>x.className="btn small "+(x===b?"gold":"outline")); });
+    const pos=e=>{ const r=canvas.getBoundingClientRect();
+      return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]; };
+    const finish=()=>{ if(!drawing) return; strokes.push(drawing); drawing=null; redraw(); queueSave(); };
+    canvas.addEventListener("pointerdown",e=>{ if(e.isPrimary===false||(e.pointerType==="mouse"&&e.button!==0)) return;
+      e.preventDefault();
+      try{ canvas.setPointerCapture(e.pointerId); }catch(_){}
+      const [x,y]=pos(e);
+      const color=tool==="eraser"?"#ffffff":(root.querySelector("#boardColor")?.value||"#5E1A2C");
+      const width=Number(root.querySelector("#boardSize")?.value||4)*(tool==="eraser"?4:1);
+      drawing=["line","rect","circle"].includes(tool)?{tool,color,width,x1:x,y1:y,x2:x,y2:y}:{tool,color,width,points:[[x,y]]};
+      redraw(); });
+    canvas.addEventListener("pointermove",e=>{ if(!drawing) return; e.preventDefault();
+      const evs=(e.getCoalescedEvents?e.getCoalescedEvents():[e]);
+      for(const ev of evs){ const [x,y]=pos(ev);
+        if(drawing.points) drawing.points.push([x,y]); else { drawing.x2=x; drawing.y2=y; } }
+      redraw(); });
+    canvas.addEventListener("pointerup",e=>{ e.preventDefault(); finish(); });
+    canvas.addEventListener("pointercancel",finish);
+    canvas.addEventListener("lostpointercapture",finish);
+    canvas.addEventListener("contextmenu",e=>e.preventDefault());
+    const undo=root.querySelector("#boardUndo"), clear=root.querySelector("#boardClear");
+    if(undo) undo.onclick=()=>{ strokes.pop(); redraw(); queueSave(); };
+    if(clear) clear.onclick=()=>{ strokes=[]; redraw(); queueSave(); };
+  }
+  return {getStrokes:()=>strokes,setStrokes:next=>{ strokes=Array.isArray(next)?next:[]; redraw(); }};
+}
+async function updateHomework(id,patch){
+  if(DEMO){ const d=demoDb(); const h=(d.homework||[]).find(x=>x.id===id); if(h) Object.assign(h,patch); demoSave(d); return; }
+  const {error}=await sb.from("homework").update(patch).eq("id",id); if(error) throw error;
+}
+async function updateLesson(id,patch){
+  if(DEMO){ const d=demoDb(); const l=(d.lessons||[]).find(x=>x.id===id); if(!l) throw new Error(lang==="ar"?"الحصة غير موجودة":"Lesson not found"); Object.assign(l,patch); demoSave(d); return l; }
+  const {data,error}=await sb.from("lessons").update(patch).eq("id",id).select("id,status");
+  if(error) throw error;
+  /* v98: an RLS-blocked update returns zero rows with NO error, so
+     verify the row really changed (and to the requested status)
+     instead of letting pause/end look like dead buttons. */
+  if(!data||!data.length) throw new Error(lang==="ar"?"ما اتنفذش: مفيش صلاحية تعديل على الحصة دي — بلّغ الإدارة":"Not saved: no permission to update this lesson — tell the administration");
+  if(patch.status&&data[0].status!==patch.status) throw new Error(lang==="ar"?"ما اتغيّرتش حالة الحصة — جرّب تاني أو بلّغ الإدارة":"Lesson status did not change — try again or tell the administration");
+  return data[0];
+}
+const fmtDT=iso=>new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso));
+async function createAccount(payload){
+  if(DEMO){
+    const d=demoDb();
+    if(d.users.some(u=>u.username===payload.username)) throw new Error("Username already exists");
+    const id="u-"+Date.now();
+    d.users.push({id,username:payload.username,password:payload.password,role:payload.role,full_name:payload.full_name,active:true,email:payload.email||null,phone:payload.phone||null});
+    if(payload.role==="student") d.students.push({id:"s-"+Date.now(),profile_id:id,full_name:payload.full_name,age:payload.age,age_group:ageGroupOf(payload.age),country:payload.country,course:payload.course,teacher_id:payload.teacher_id||null,parent_id:payload.parent_id||null,start_date:new Date().toISOString().slice(0,10),status:payload.status||"active",contact_method:payload.contact_method||null,contact_email:payload.contact_email||payload.email||null,contact_phone:payload.contact_phone||payload.phone||null});
+    demoSave(d); return;
+  }
+  const {data,error}=await sb.functions.invoke("admin-create-user",{body:payload});
+  const arErr=m=>{ const x=String(m||"");
+    if(/already.*regist|already exists|duplicate/i.test(x)) return lang==="ar"?"الحساب ده موجود أصلًا بنفس اسم المستخدم — غيّر الإيميل أو احذف الحساب القديم الأول":"An account with this username already exists — change the email or delete the old account first";
+    if(/password/i.test(x)) return lang==="ar"?"الرقم السري مرفوض: لازم 8 خانات على الأقل":"Password rejected: at least 8 characters";
+    if(/invalid username/i.test(x)) return lang==="ar"?"اسم المستخدم المشتق غير صالح — جرّب إيميل بحروف إنجليزية":"Derived username is invalid — try an email with Latin letters";
+    return x; };
+  if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(arErr(msg)); }
+  if(data?.error) throw new Error(arErr(data.error));
+  /* v84: never show "account created" unless the function confirms
+     the auth login account and profile really exist. */
+  if(!data?.ok||!data?.profile_id) throw new Error(lang==="ar"?"ما اتأكدش إنشاء حساب الدخول — الحساب ما اتعملش، جرّب تاني":"Login account creation was not confirmed — the account was not created, try again");
+  return data;
+}
+
+/* ---------- views ---------- */
+function showPublic(){ $("#publicView").classList.remove("hidden"); $("#appView").classList.add("hidden");
+  $("#loginBtn").classList.toggle("hidden",!!me); $("#logoutBtn").classList.toggle("hidden",!me); }
+function showApp(){ $("#publicView").classList.add("hidden"); $("#appView").classList.remove("hidden");
+  $("#loginBtn").classList.add("hidden"); $("#logoutBtn").classList.remove("hidden");
+  $("#roleLabel").textContent=t().roles[me.role]; $("#welcomeTitle").textContent=`${t().welcome}, ${me.full_name}`;
+  $("#modeNote").textContent=DEMO?t().demoMode:t().liveMode; window.scrollTo(0,0); if(!VIEW_AS) showPhoto(); }
+$("#logoutBtn").onclick=logout;
+/* One sign-in for everyone (Abu Aisha, 2026-12-28): a single form —
+   username + password — and each person is routed automatically to
+   their own section by their registered role (site owner/admin,
+   teacher, student, parent). No portal choice, and no remembered
+   username is pre-filled, so nobody's account (least of all the
+   admin's) is ever put into the fields for the next person. */
+function openLogin(){
+  const form=$("#loginForm"), user=$("#loginUsername"), pass=$("#loginPassword");
+  form.setAttribute("name","login"); form.setAttribute("action","#login");
+  user.name="username"; user.setAttribute("autocomplete","username");
+  pass.name="password"; pass.setAttribute("autocomplete","current-password");
+  ["admin","teacher","student","parent","general"].forEach(r=>localStorage.removeItem("turjuman-login-username-"+r));
+  user.value=""; pass.value="";
+  const title=$("#loginTitle"); if(title) title.textContent=t().loginTitle;
+  $("#loginError").textContent=""; $("#loginDialog").showModal();
+  user.focus(); }
+function loginEntry(e){ if(e) e.preventDefault();
+  if(me){ showApp(); renderPortal(); } else openLogin(); }
+$("#loginBtn").onclick=loginEntry;
+const heroLogin=$("#heroLoginBtn"); if(heroLogin) heroLogin.onclick=loginEntry;
+const navLogin=$("#navLogin"); if(navLogin) navLogin.onclick=loginEntry;
+/* side menu: a shortcut to the signed-in user's own section */
+const sideMenu=$("#sideMenu");
+$("#menuBtn").onclick=()=>{ const ar=lang==="ar";
+  sideMenu.dir=ar?"rtl":"ltr";
+  $("#menuName").textContent=me?`${me.full_name}\n${t().roles[me.role]}`:"";
+  $("#menuProfile").textContent=ar?"الملف الشخصي":"My profile";
+  $("#menuHint").textContent=me?"":(ar?"سجّل الدخول لفتح ملفك":"Sign in to open your profile");
+  sideMenu.showModal(); showPhoto(); showPeople(); };
+/* profile photo: each signed-in user keeps one in the private "avatars" bucket (supabase/avatars.sql) */
+const photoKey=id=>"rattil-avatar-"+id;
+/* people list with photos: students/parents see teachers, a teacher sees their students, admin sees both.
+   The database rules decide which profiles and photos each account can read. */
+async function showPeople(){ const box=$("#menuPeople"); box.innerHTML=""; if(!me) return;
+  const id=me.id, ar=lang==="ar";
+  const groups=me.role==="admin"?["teacher","student"]:me.role==="teacher"?["student"]:["teacher"];
+  let people=[];
+  if(DEMO) people=demoDb().users; else { const {data}=await sb.from("profiles").select(me.role==="admin"?"id,full_name,username,role,active,phone,email,created_at":"id,full_name,role,active").in("role",groups).order("full_name"); people=data||[]; }
+  people=people.filter(p=>groups.includes(p.role)&&p.id!==id&&p.active!==false);
+  if(DEMO&&me.role!=="admin"){ const st=demoDb().students;
+    people=people.filter(p=>st.some(s=>me.role==="teacher"?s.teacher_id===id&&s.profile_id===p.id:s.teacher_id===p.id&&(s.profile_id===id||s.parent_id===id))); }
+  const urls={};
+  if(DEMO) people.forEach(p=>urls[p.id]=localStorage.getItem(photoKey(p.id))||"");
+  else if(people.length){ const {data}=await sb.storage.from("avatars").createSignedUrls(people.map(p=>p.id+"/photo.jpg"),3600);
+    (data||[]).forEach((d,i)=>{ if(d.signedUrl&&!d.error) urls[people[i].id]=d.signedUrl; }); }
+  if(!me||me.id!==id) return;
+  const title={teacher:me.role==="admin"?(ar?"المعلمون":"Teachers"):(ar?"المعلم":"Your teacher"),student:me.role==="admin"?(ar?"الطلاب":"Students"):(ar?"طلابك":"Your students")};
+  const tag=me.role==="admin"?"button":"div";
+  box.innerHTML=groups.map(g=>{ const l=people.filter(p=>p.role===g); return l.length?`<h4>${title[g]}</h4>`+l.map(p=>`<${tag} class="person"${tag==="button"?` type="button" data-person="${esc(p.id)}"`:""}><span class="person-pic">${urls[p.id]?`<img src="${esc(urls[p.id])}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span><span dir="auto">${esc(p.full_name)}</span>${tag==="button"?`<span class="person-go" aria-hidden="true">${ar?"‹":"›"}</span>`:""}</${tag}>`).join(""):""; }).join("");
+  box.querySelectorAll("[data-person]").forEach(b=>b.onclick=()=>openPerson(people.find(p=>String(p.id)===b.dataset.person),urls[b.dataset.person])); }
+/* a person's page, admin only: WhatsApp and email on top, then that person's own portal as they see it,
+   loaded read-only (see enterViewAs). Teachers and students never get this page. */
+async function openPerson(p,pic){ if(!me||me.role!=="admin"||!p) return;
+  const ar=lang==="ar"; let st=null, rec=null;
+  if(DEMO){ st=demoDb().students.find(x=>x.profile_id===p.id)||null; }
+  else{ const q=async r=>{ try{ return (await r).data; }catch(_){ return null; } };
+    st=(await q(sb.from("students").select("contact_phone,contact_email,country").eq("profile_id",p.id).limit(1)))?.[0]||null;
+    if(p.username) rec=(await q(sb.from("account_records").select("phone").eq("username",p.username).order("created_at",{ascending:false}).limit(1)))?.[0]||null; }
+  const phone=String(p.phone||rec?.phone||st?.contact_phone||"").trim(), email=String(p.email||st?.contact_email||"").trim();
+  const wa=studentWaDigits({contact_phone:phone,country:st?.country});
+  const waIcon=document.querySelector('a.ce[aria-label="WhatsApp"] svg')?.outerHTML.replace(/wag/g,"wag-pp")||"";
+  const mailIcon=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1A73E8"/><rect x="10" y="14" width="28" height="20" rx="3" fill="#fff"/><path d="M11 16l13 10 13-10" fill="none" stroke="#1A73E8" stroke-width="2.6"/></svg>`;
+  const btn=(href,icon,label)=>href?`<a class="pp-btn" href="${esc(href)}"${href.startsWith("https")?' target="_blank" rel="noopener"':""}>${icon}<span>${label}</span></a>`:`<span class="pp-btn pp-off">${icon}<span>${label}</span></span>`;
+  let d=$("#personPage"); if(!d){ d=document.createElement("dialog"); d.id="personPage"; d.className="person-page"; document.body.appendChild(d); }
+  d.dir=ar?"rtl":"ltr";
+  d.innerHTML=`<div class="pp-head"><div class="pp-top"><button type="button" class="pp-back">${ar?"→ رجوع":"← Back"}</button><strong dir="auto">${esc(p.full_name)}</strong><span class="pp-pic">${pic?`<img src="${esc(pic)}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span></div>
+  <div class="pp-actions">${btn(wa?"https://wa.me/"+wa:"",waIcon,ar?"واتساب":"WhatsApp")}${btn(email?"mailto:"+email:"",mailIcon,ar?"إيميل":"Email")}</div></div>
+  <p class="pp-note">${ar?(p.role==="teacher"?"صفحة المعلم كما يراها · للعرض فقط":"صفحة الطالب كما يراها · للعرض فقط"):"Their own page as they see it. View only."}</p>
+  <iframe class="pp-view" title="${esc(p.full_name)}" src="${esc(location.pathname+"?viewAs="+encodeURIComponent(p.id))}"></iframe>`;
+  d.querySelector(".pp-back").onclick=()=>{ d.close(); d.innerHTML=""; };
+  if(!d.open) d.showModal(); }
+/* Inside that frame: the person's portal, read with the admin's session, with every write switched off. */
+function makeReadOnly(){
+  const msg=()=>lang==="ar"?"للعرض فقط":"View only";
+  const dead=()=>{ const x=new Proxy(function(){},{get:(_,k)=>k==="then"?(ok,no)=>Promise.resolve({data:null,error:{message:msg()}}).then(ok,no):()=>x}); return x; };
+  if(!DEMO){
+    const from=sb.from.bind(sb); sb.from=tb=>{ const q=from(tb); q.insert=q.update=q.upsert=q.delete=dead; return q; };
+    sb.rpc=dead; Object.defineProperty(sb,"functions",{configurable:true,value:{invoke:dead}});
+    const store=sb.storage, bucket=store.from.bind(store);
+    Object.defineProperty(sb,"storage",{configurable:true,value:{from:n=>{ const x=bucket(n); x.upload=x.update=x.remove=x.move=x.copy=x.createSignedUploadUrl=x.uploadToSignedUrl=dead; return x; }}});
+    sb.auth.signOut=async()=>({error:null}); }
+  const stop=e=>{ e.preventDefault(); e.stopImmediatePropagation(); };
+  document.addEventListener("submit",stop,true);
+  document.addEventListener("click",e=>{ if(e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="mailto:"],[data-delete-own-student],[data-delete-student],[data-delete-lesson],[data-delete-report]')) stop(e); },true); }
+async function enterViewAs(){
+  let p=null;
+  if(me&&me.role==="admin") p=DEMO?demoDb().users.find(u=>u.id===VIEW_AS):(await sb.from("profiles").select("*").eq("id",VIEW_AS).maybeSingle()).data;
+  if(!p||(p.role!=="teacher"&&p.role!=="student")){ me=null; document.body.textContent=lang==="ar"?"تعذّر فتح الصفحة":"Could not open this page"; return; }
+  makeReadOnly(); me=p; document.body.classList.add("view-as"); showApp(); renderPortal(); }
+function setPhoto(url){ const img=$("#menuPhoto"), ar=lang==="ar";
+  img.hidden=!url; if(!url) img.removeAttribute("src"); else if(img.getAttribute("src")!==url) img.src=url;
+  $("#menuPhotoBtn").hidden=!me;
+  $("#menuPhotoText").textContent=url?(ar?"غيّر الصورة":"Change photo"):(ar?"أضف صورتك":"Add your photo"); }
+/* A copy of the signed-in user's own photo stays on this device so it shows at once;
+   the stored photo is re-read in the background and the copy is updated. Cleared on sign-out. */
+const photoCacheKey=id=>"rattil-avatar-cache-"+id;
+function photoOwner(){ if(me) return me.id; if(DEMO) return null;
+  try{ if(!authStorage.getItem("turjuman-auth-token")) return null;
+    return JSON.parse(localStorage.getItem("turjuman-profile")||"null")?.id||null; }catch(_){ return null; } }
+function keepPhoto(id,url){ try{ if(url) localStorage.setItem(photoCacheKey(id),url); else localStorage.removeItem(photoCacheKey(id)); }catch(_){} }
+function dropPhotoCache(){ try{ Object.keys(localStorage).filter(k=>k.startsWith("rattil-avatar-cache-")).forEach(k=>localStorage.removeItem(k)); }catch(_){} setPhoto(""); }
+async function showPhoto(){ const id=photoOwner(); if(!id){ setPhoto(""); return; }
+  setPhoto(localStorage.getItem(DEMO?photoKey(id):photoCacheKey(id))||"");
+  if(DEMO||!me) return;
+  try{ const {data,error}=await sb.storage.from("avatars").createSignedUrl(id+"/photo.jpg",3600);
+    let url="";
+    if(data){ const res=await fetch(data.signedUrl+"&v="+Date.now(),{cache:"no-store"}); if(!res.ok) return;
+      const blob=await res.blob();
+      url=await new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(blob); }); }
+    else if(!/not.?found/i.test(error?.message||"")) return;
+    if(me&&me.id===id){ keepPhoto(id,url); setPhoto(url); } }catch(_){} }
+async function squarePhoto(file){ const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const side=Math.min(bmp.width,bmp.height), c=document.createElement("canvas"); c.width=c.height=256;
+  c.getContext("2d").drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,256,256);
+  return c; }
+$("#menuPhotoFile").onchange=async e=>{ const file=e.target.files[0]; e.target.value=""; if(!file||!me) return;
+  const id=me.id, ar=lang==="ar", hint=$("#menuHint"); hint.textContent=ar?"جاري رفع الصورة…":"Uploading…";
+  try{ const c=await squarePhoto(file);
+    if(DEMO) localStorage.setItem(photoKey(id),c.toDataURL("image/jpeg",.85));
+    else { const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
+      const {error}=await sb.storage.from("avatars").upload(id+"/photo.jpg",blob,{upsert:true,contentType:"image/jpeg"}); if(error) throw error; keepPhoto(id,c.toDataURL("image/jpeg",.85)); }
+    hint.textContent=""; showPhoto(); }
+  catch(err){ console.warn(err); hint.textContent=ar?"تعذّر رفع الصورة، جرّب صورة أخرى.":"Could not upload the photo. Try another one."; } };
+$("#menuClose").onclick=()=>sideMenu.close();
+sideMenu.onclick=e=>{ if(e.target===sideMenu){ const r=sideMenu.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right) sideMenu.close(); } };
+$("#menuProfile").onclick=e=>{ sideMenu.close(); loginEntry(e); };
+document.querySelectorAll("[data-login-open]").forEach(b=>b.onclick=loginEntry);
+$("#loginCancel").onclick=()=>$("#loginDialog").close();
+$("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  localStorage.setItem("turjuman-remember",f.get("remember")?"1":"0");
+  const username=$("#loginUsername").value, password=$("#loginPassword").value;
+  try{ await login(username,password);
+    /* Route by the account's own registered role: renderPortal()
+       opens the admin / teacher / student / parent section. */
+    $("#loginPassword").value=""; $("#loginUsername").value="";
+    $("#loginDialog").close(); showApp(); renderPortal(); }
+  catch(err){ $("#loginError").textContent=err.message; } };
+
+let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null;
+async function renderPortal(){
+  const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
+  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
+  ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); ALL_LESSONS_CACHE=allLessons||[];
+  const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
+  let visible=students;
+  if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
+  const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status==="active");
+  if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
+  if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
+  if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
+  /* Teacher portal (Abu Aisha 2026-12-28): ONLY these main sections —
+     trial class students, current students, add educational materials,
+     interactive whiteboard, contact the administration. All uploaded
+     curricula for the teacher (teacher library PDFs, ready lessons,
+     age-group curriculum library) and every other teacher tab
+     (overview/homework/level/exams/revision/attendance/notes) are gone
+     from the teacher portal. Student/admin portals are unchanged. */
+  let html="";
+  if(me.role==="teacher"){
+    const secBtn=(k,label)=>`<button type="button" class="btn ${teacherSection===k?"gold":""}" data-teacher-section="${k}">${label}</button>`;
+    html+=`<div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
+      ${secBtn("trial",`${t().trialClassStudents} (${trialSt.length})`)}
+      ${secBtn("current",`${t().currentStudents} (${mainSt.length})`)}
+      ${secBtn("materials",t().addMaterial)}
+      ${secBtn("board",t().board)}
+      ${secBtn("finance",lang==="ar"?"💰 الماليات":"💰 Finance")}
+      ${secBtn("contact",t().contactAdmin)}
+    </div></div><div id="teacherSection"></div>`;
+  } else {
+    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings});
+    const listTitle = me.role==="parent"?t().myChildren:t().students;
+    if(me.role!=="student"){
+      html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#5E1A2C,#5E1A2C);color:#F8F3E8;border:2px solid #E39A2D;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
+        <div id="studentsPanel" class="hidden"><div class="row" style="margin-bottom:12px">
+        <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
+        <div id="studentList">${studentCards(visible,nameOf)}</div></div>`;
+    }
+  }
+  html+=`<div id="studentDetail"></div>`;
+  box.innerHTML=html;
+  if(me.role==="admin") wireAdmin(users);
+  const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
+  if(me.role!=="teacher") wireStudentCards();
+  const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴"; };
+  if(me.role==="teacher") wireTeacherPortal();
+  else if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+  else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
+
+  function teacherLinkLesson(s){
+    const ls=(allLessons||[]).filter(l=>l.student_id===s.id);
+    return ls.find(l=>l.status==="live"||l.status==="break")
+      ||ls.filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0]
+      ||null;
+  }
+  async function deleteOwnStudent(sid){
+    if(!visible.some(s=>s.id===sid)) throw new Error(lang==="ar"?"هذا الطالب ليس من طلابك":"This student is not assigned to you");
+    if(DEMO){ const d=demoDb(); const before=(d.students||[]).length;
+      d.students=(d.students||[]).filter(x=>x.id!==sid);
+      ["lessons","homework","videos","materials"].forEach(k=>{ d[k]=(d[k]||[]).filter(x=>x.student_id!==sid); });
+      demoSave(d);
+      if(d.students.length===before) throw new Error(lang==="ar"?"لم يتم الحذف: الطالب غير موجود":"Not deleted: student not found");
+      return; }
+    /* Remove the student's uploaded material files first (best effort),
+       then child rows the teacher may delete, then the student row
+       itself — scoped to teacher_id = me so another teacher's student
+       can never be deleted here (RLS policy students_teacher_delete
+       in migration.sql enforces the same server-side). Remaining child
+       tables cascade from students. Session is never signed out. */
+    try{ const {data:mats}=await sb.from("lesson_materials").select("file_path").eq("student_id",sid);
+      const paths=(mats||[]).map(m=>m.file_path).filter(Boolean);
+      if(paths.length) await sb.storage.from("materials").remove(paths); }catch(_){}
+    for(const tbl of ["lessons","homework","whiteboards","lesson_materials","lesson_videos","memorization_progress"]){
+      const {error}=await sb.from(tbl).delete().eq("student_id",sid);
+      if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw error; }
+    const {data:del,error}=await sb.from("students").delete().eq("id",sid).eq("teacher_id",me.id).select();
+    if(error) throw error;
+    if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found");
+    const {data:sess}=await sb.auth.getSession();
+    if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(lang==="ar"?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
+  }
+  function armDeleteBtn(b,fn){
+    b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+      if(!b.dataset.armed){ b.dataset.armed="1"; const old=b.textContent;
+        b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+        setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent=old; } },5000); return; }
+      delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+      try{ await fn(); }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } };
+  }
+  async function wireTeacherPortal(){
+    const sec=$("#teacherSection"); if(!sec) return;
+    document.querySelectorAll("[data-teacher-section]").forEach(b=>b.onclick=()=>{
+      teacherSection=b.dataset.teacherSection;
+      document.querySelectorAll("[data-teacher-section]").forEach(x=>x.classList.toggle("gold",x===b));
+      $("#studentDetail").innerHTML=""; wireTeacherPortal(); });
+    const delBtn=(attr,id)=>`<button type="button" class="btn small" style="background:#B3261E;color:#fff" ${attr}="${esc(id)}">🗑 ${t().deleteBtn}</button>`;
+    if(teacherSection==="trial"||teacherSection==="current"){
+      const list=teacherSection==="trial"?trialSt:mainSt;
+      sec.innerHTML=list.length?`<div class="grid3">${list.map(s=>{
+        const l=teacherLinkLesson(s), m=lessonMethod(s,l);
+        return `<div class="card"><h3>${esc(s.full_name)}</h3>
+        ${studentDetailsTableHtml(s,l)}
+        <div class="row" style="flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn small gold" data-teacher-student="${esc(s.id)}">${m?`${t().createLink} — ${methodName(m)}`:t().createLink}</button>
+          <button type="button" class="btn small outline" data-teacher-reports="${esc(s.id)}">📋 ${lang==="ar"?"تقارير":"Reports"}</button>
+          ${sendLinkBtnsHtml(s,l,"small")}
+          ${delBtn("data-delete-own-student",s.id)}
+        </div></div>`;}).join("")}</div>`
+        :`<p class="muted">${teacherSection==="trial"?t().noTrialStudents:t().noCurrentStudents}</p>`;
+      sec.querySelectorAll("[data-teacher-student]").forEach(b=>b.onclick=()=>{
+        selectedStudent=b.dataset.teacherStudent; currentTab="lessons";
+        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+        setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
+      sec.querySelectorAll("[data-teacher-reports]").forEach(b=>b.onclick=()=>{
+        selectedStudent=b.dataset.teacherReports; currentTab="reports";
+        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+        setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
+      sec.querySelectorAll("[data-delete-own-student]").forEach(b=>armDeleteBtn(b,async()=>{
+        await deleteOwnStudent(b.dataset.deleteOwnStudent);
+        if(selectedStudent===b.dataset.deleteOwnStudent) selectedStudent=null;
+        alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅"); renderPortal(); }));
+      return;
+    }
+    if(teacherSection==="finance"){
+      const row={id:me.id,name:me.full_name,minutes:teacherMinutes(me.id,allLessons||[],students),rate:hourlyRateOf(me.id,paySettings)};
+      sec.innerHTML=`<div class="card"><h3>${lang==="ar"?"الماليات":"Finance"}</h3>${financeTableHtml([row],false)}</div>`;
+      return;
+    }
+    if(teacherSection==="contact"){
+      const wa=String(CFG.WHATSAPP||"").replace(/[^0-9]/g,""), em=String(CFG.EMAIL||"").trim();
+      sec.innerHTML=`<div class="card"><h3>${t().contactAdmin}</h3><p class="muted">${t().contactAdminHint}</p>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+        ${wa?`<a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${wa}">${t().contactAdmin} — WhatsApp</a>`:""}
+        ${em?`<a class="btn outline" href="mailto:${esc(em)}">${t().contactAdmin} — ${t().email}</a>`:""}
+        </div></div>`;
+      return;
+    }
+    if(teacherSection==="board"){
+      /* v90: the board works even with no students assigned yet — the
+         teacher's own board is always available, student boards join
+         the selector as students are assigned. */
+      if(!selectedStudent||!visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
+      sec.innerHTML=`<div class="card" style="margin-bottom:14px"><label><span>${t().boardStudent}</span>
+        <select id="boardStudentSel">
+          <option value="__own__" ${visible.length?"":"selected"}>${lang==="ar"?"سبورتي الخاصة":"My own board"}</option>
+          ${visible.map(s=>`<option value="${esc(s.id)}" ${s.id===selectedStudent?"selected":""}>${esc(s.full_name)}</option>`).join("")}
+        </select></label>
+        ${visible.length?"":`<p class="muted">${t().noStudentsYet} ${lang==="ar"?"ارسم على سبورتك الخاصة لحد ما يتسند لك طالب.":"Draw on your own board until a student is assigned to you."}</p>`}
+        </div><div id="teacherBoardBox"></div>`;
+      const sel=$("#boardStudentSel");
+      const openBoard=async()=>{
+        if(sel.value==="__own__"){
+          $("#studentDetail").innerHTML="";
+          const boxEl=$("#teacherBoardBox");
+          boxEl.innerHTML=boardHtml(true);
+          const own=await fetchTeacherBoard();
+          wireBoard(boxEl,{strokes:own.strokes,canEdit:true,localKey:"teacher-"+me.id,save:saveTeacherBoard});
+          return;
+        }
+        $("#teacherBoardBox").innerHTML="";
+        selectedStudent=sel.value; currentTab="board";
+        renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); };
+      sel.onchange=openBoard; openBoard();
+      return;
+    }
+    /* materials: teacher uploads books (PDF) / images / videos for one
+       of his own students; list shows his students' materials, each
+       with its own delete button. Existing lesson_materials + private
+       "materials" storage bucket (20MB limit) — no new service. */
+    const ids=visible.map(s=>s.id);
+    let mats=[], matsError=null;
+    /* v93: show the section immediately (never leave the previous
+       section on screen while loading) — Sara had 0 students and
+       «مظهرش»: the old trial list stayed visible during the fetch. */
+    sec.innerHTML=`<h3>📚 ${t().myMaterials}</h3><p class="muted">${lang==="ar"?"جارٍ تحميل المواد التعليمية…":"Loading educational materials…"}</p>`;
+    sec.scrollIntoView({behavior:"smooth",block:"start"});
+    /* v89 (Abu Aisha, 2026-12-28): «اعملي في الاداره زر اسمه تحميل
+       كتب، لما احمل تظهر تلقائيا عند المعلمين كانهم هما اللي
+       محملينا». Admin-uploaded books are lesson_materials rows with
+       student_id NULL (see admin-books-v89.sql); they merge into every
+       teacher's «المواد التعليمية» list exactly like his own uploads.
+       If the SQL has not run yet the query simply returns none. */
+    if(DEMO) mats=(demoDb().materials||[]).filter(m=>ids.includes(m.student_id)||!m.student_id);
+    else {
+      /* v93: two plain queries merged — admin materials (student_id
+         NULL) ALWAYS, even with 0 students, plus own students'
+         materials. Errors are surfaced, never swallowed into an
+         empty list (v92 ignored the error, so any RLS/query failure
+         looked like «no materials»). */
+      const [adm,own]=await Promise.all([
+        sb.from("lesson_materials").select("*").is("student_id",null).order("created_at",{ascending:false}),
+        ids.length?sb.from("lesson_materials").select("*").in("student_id",ids).order("created_at",{ascending:false}):Promise.resolve({data:[],error:null})
+      ]);
+      if(adm.error) matsError=adm.error;
+      if(own.error&&!matsError) matsError=own.error;
+      const seen=new Set();
+      mats=[...(adm.data||[]),...(own.data||[])].filter(m=>!seen.has(m.id)&&seen.add(m.id))
+        .sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    }
+    const kindLabel={text:t().matText,pdf:t().matBook,image:t().matImage,video:t().matVideoFile,link:t().matLink};
+    /* v93 keeps v92 list-first; v92 (Abu Aisha): «المواد التعليمية المواد اللي انضافت» — added
+       materials list first (admin + own, with count), then the
+       «إضافة مواد تعليمية» form. Admin materials have no delete
+       button here; teacher deletes only his own (student_id set). */
+    sec.innerHTML=`<h3>📚 ${t().myMaterials} (${mats.length})</h3>`+(matsError?`<p class="error">${lang==="ar"?"تعذّر تحميل بعض المواد التعليمية: ":"Could not load some educational materials: "}${esc(matsError.message||matsError)}</p>`:"")+`<p class="muted">${lang==="ar"?"دي المواد اللي انضافت فعلًا — مواد الإدارة وموادك — وتقدر تضيف موادك من نموذج «إضافة مواد تعليمية» تحت.":"These are the materials actually added — administration materials and yours — and you can add yours from the “Add Educational Materials” form below."}</p>`+(mats.length?mats.map(m=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
+      <p class="muted">${esc(visible.find(s=>s.id===m.student_id)?.full_name||"")}</p>
+      ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
+      ${m.kind==="video"&&m.url&&ytId(m.url)?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}?rel=0" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`:""}
+      ${m.kind==="link"&&m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
+      <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">
+      ${m.file_path?`<button type="button" class="btn small gold" data-open-own-material="${esc(m.id)}">${t().openMaterial}</button>`:""}
+      ${m.student_id?delBtn("data-delete-own-material",m.id):""}
+      </div><div id="tMatView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
+      :`<p class="muted">${lang==="ar"?"لا مواد تعليمية مضافة بعد.":"No educational materials added yet."}</p>`)+(`<form id="teacherMaterialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().addMaterial}</h3>
+      ${visible.length?"":`<p class="muted wide">${lang==="ar"?"مواد الإدارة ظاهرة فوق وتقدر تفتحها دلوقتي. إضافة مادة جديدة من عندك تحتاج طالبًا مسندًا إليك تربط المادة به — أول ما يتسند لك طالب هيتفعّل النموذج.":"Administration materials are listed above and open now. Adding your own material needs a student assigned to you to attach it to — this form activates as soon as a student is assigned."}</p>`}
+      <label><span>${t().materialStudent}</span><select name="student_id" required ${visible.length?"":"disabled"}>${visible.length?visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join(""):`<option value="">${lang==="ar"?"لا طلاب مسندون إليك بعد":"No students assigned yet"}</option>`}</select></label>
+      <label><span>${t().title}</span><input name="title" required></label>
+      <label><span>${t().materialKind}</span><select name="kind" id="tMatKind">
+        <option value="pdf">${t().matBook}</option><option value="image">${t().matImage}</option>
+        <option value="video">${t().matVideoFile}</option><option value="link">${t().matLink}</option></select></label>
+      <label class="wide" id="tMatFileWrap"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*">
+        <span class="muted">${t().materialFileHint}</span></label>
+      <label class="wide hidden" id="tMatUrlWrap"><span>${lang==="ar"?"الرابط":"Link"}</span><input name="url" dir="ltr" placeholder="https://…"></label>
+      <div class="wide row"><button class="btn gold small" ${visible.length?"":"disabled"}>${t().uploadMaterial}</button><span class="error" id="tMatError"></span></div></form>`);
+    const kindSel=$("#tMatKind");
+    if(kindSel){ const sync=()=>{ const isUrl=kindSel.value==="video"||kindSel.value==="link"; $("#tMatUrlWrap").classList.toggle("hidden",!isUrl); const fw=$("#tMatFileWrap"); if(fw) fw.classList.toggle("hidden",kindSel.value==="link"); };
+      kindSel.onchange=sync; sync(); }
+    const form=$("#teacherMaterialForm");
+    if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form);
+      const sid=f.get("student_id"), kind=f.get("kind"), file=f.get("file"), url=String(f.get("url")||"").trim();
+      try{
+        if(!visible.some(s=>s.id===sid)) throw new Error(lang==="ar"?"اختر طالبًا من طلابك":"Choose one of your students");
+        let filePath=null;
+        if(file&&file.size){
+          if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
+          const okType=kind==="pdf"?file.type==="application/pdf":kind==="image"?file.type.startsWith("image/"):file.type.startsWith("video/");
+          if(!okType) throw new Error(lang==="ar"?"نوع الملف لا يناسب نوع المادة المختار":"File type does not match the chosen material type");
+          if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
+          filePath=`${sid}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+          const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
+          if(upErr) throw upErr;
+        }
+        if((kind==="pdf"||kind==="image")&&!filePath) throw new Error(lang==="ar"?"اختر الملف أولًا":"Choose the file first");
+        if(kind==="link"&&!/^https?:\/\//i.test(url)) throw new Error(lang==="ar"?"الصق رابط مادة صحيح يبدأ بـ https://":"Paste a valid material link starting with https://");
+        if(kind==="video"&&!filePath&&!ytId(url)) throw new Error(t().ytInvalid);
+        try{ await addRow("lesson_materials",{student_id:sid,title:f.get("title"),kind,
+          body:null,url:(kind==="link"||(kind==="video"&&!filePath))?url:null,file_path:filePath}); }
+        catch(err){ if(filePath&&!DEMO) await sb.storage.from("materials").remove([filePath]).catch(()=>{}); throw err; }
+        wireTeacherPortal();
+      }catch(err){ $("#tMatError").textContent=err.message||err; } };
+    sec.querySelectorAll("[data-open-own-material]").forEach(b=>b.onclick=async()=>{
+      const m=mats.find(x=>x.id===b.dataset.openOwnMaterial); if(!m||!m.file_path) return;
+      const {data,error}=await sb.storage.from("materials").createSignedUrl(m.file_path,3600);
+      if(error){ alert(error.message); return; }
+      $("#tMatView-"+m.id).innerHTML=m.kind==="image"
+        ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :m.kind==="video"
+        ?`<video controls src="${data.signedUrl}" style="width:100%;border-radius:12px"></video>`
+        :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
+          <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+    sec.querySelectorAll("[data-delete-own-material]").forEach(b=>armDeleteBtn(b,async()=>{
+      const m=mats.find(x=>x.id===b.dataset.deleteOwnMaterial); if(!m) return;
+      if(DEMO){ const d=demoDb(); d.materials=(d.materials||[]).filter(x=>x.id!==m.id); demoSave(d); }
+      else{
+        if(m.file_path){ const {error:rmErr}=await sb.storage.from("materials").remove([m.file_path]); if(rmErr) throw rmErr; }
+        const {data:del,error}=await sb.from("lesson_materials").delete().eq("id",m.id).eq("student_id",m.student_id).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو المادة غير موجودة":"Not deleted: no permission or material not found"); }
+      wireTeacherPortal(); }));
+  }
+
+  function wireStudentCards(){ const listBox=document.getElementById("studentList")||document; listBox.querySelectorAll("[data-delete-student]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete"; setTimeout(()=>{delete b.dataset.armed;},5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+    const sid=b.dataset.deleteStudent;
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d.students||[]).length;
+        d.students=(d.students||[]).filter(x=>x.id!==sid); demoSave(d);
+        if(d.students.length===before) throw new Error(lang==="ar"?"لم يتم الحذف: الطالب غير موجود":"Not deleted: student not found"); }
+      else{
+        for(const tbl of ["lessons","homework","whiteboards","memorization_progress"]){
+          const {error}=await sb.from(tbl).delete().eq("student_id",sid);
+          if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw error; }
+        let {data:del,error}=await sb.from("students").delete().eq("id",sid).select();
+        if(!error&&(!del||!del.length)){ const r2=await sb.from("trial_requests").delete().eq("id",sid).select(); del=r2.data; error=r2.error; }
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found");
+        /* Confirm the admin session survived the delete; refresh it if the
+           token merely expired mid-delete. Never sign out here. */
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(lang==="ar"?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
+      }
+      const card=b.closest(".card")||b.parentElement; if(card) card.remove();
+      const tg=document.getElementById("studentsToggle");
+      if(tg){ const n=parseInt((tg.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        tg.innerHTML=tg.innerHTML.replace(/\(\d+\)/,"("+Math.max(0,n-1)+")"); }
+      alert(lang==="ar"?"تم حذف الطالب ✅":"Student deleted ✅");
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(lang==="ar"?"حذف":"Delete"); alert(err.message||err); }
+  });
+    listBox.querySelectorAll("[data-student]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.student;
+    renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf); });
+    listBox.querySelectorAll("[data-start-lesson]").forEach(b=>b.onclick=()=>{ selectedStudent=b.dataset.startLesson; currentTab="lessons";
+      renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
+      setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300); });
+    listBox.querySelectorAll("[data-link-teacher]").forEach(b=>b.onclick=()=>{
+      const sid=b.dataset.linkTeacher, box3=document.getElementById("linkBox-"+sid); if(!box3) return;
+      box3.innerHTML=`<p style="margin-top:10px"><strong>${t().chooseTeacherList}</strong></p>`+
+        (ALL_TEACHERS.length?ALL_TEACHERS.map(tc=>`<button class="btn small outline" style="margin:3px" data-pick-teacher="${tc.id}" data-for-student="${sid}">${esc(tc.full_name)}</button>`).join("")
+        :`<p class="muted">${t().noData}</p>`);
+      box3.querySelectorAll("[data-pick-teacher]").forEach(pb=>pb.onclick=async()=>{
+        pb.disabled=true;
+        try{
+          if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===sid); if(st) st.teacher_id=pb.dataset.pickTeacher; demoSave(d); }
+          else { const {error}=await sb.from("students").update({teacher_id:pb.dataset.pickTeacher}).eq("id",sid); if(error) throw error; }
+          box3.innerHTML=`<p><strong>${t().linkedOk}: ${esc(pb.textContent)}</strong></p>`;
+          setTimeout(renderPortal,900);
+        }catch(err){ box3.innerHTML=`<p class="error">${esc(err.message||err)}</p>`; }
+      });
+    }); }
+}
+let ALL_TEACHERS=[],ALL_LESSONS_CACHE=[];
+function studentCards(list,nameOf){
+  if(!list.length) return `<p class="muted">${t().noData}</p>`;
+  return `<div class="grid3">${list.map(s=>{
+    const next=(ALL_LESSONS_CACHE||[]).filter(l=>l.student_id===s.id&&l.status==="scheduled"&&new Date(l.starts_at)>new Date()).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
+    return `<div class="card"><h3>${esc(s.full_name)}</h3>
+    <p><span class="chip">${esc(s.age_group)}</span> <span class="chip">${esc(s.course||"")}</span></p>
+    <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(s.status||"active")}</p>
+    <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
+    ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(new Date(next.starts_at).toLocaleString())} · ${esc(next.title||"")}</p>`:""}
+    <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
+    ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}
+    ${me&&(me.role==="teacher"||me.role==="admin")?`<button class="btn small gold" data-start-lesson="${s.id}">${t().startLessonBtn}</button>`:""}
+    ${me&&me.role==="admin"?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-student="${s.id}" data-student-name="${esc(s.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`:""}</div>
+    ${me&&me.role==="teacher"?`<p class="muted small">${t().joinEarly}</p>`:""}
+    <div id="linkBox-${s.id}"></div></div>`;}).join("")}</div>`;
+}
+async function renderStudentDetail(s,nameOf){
+  const box=$("#studentDetail"); if(!s){box.innerHTML="";return;}
+  /* v97: a stale reports tab from another role/session must never
+     render for student/parent. */
+  if(currentTab==="reports"&&me.role!=="admin"&&me.role!=="teacher") currentTab="overview";
+  const d=await fetchStudentDetail(s.id);
+  const done=d.curriculum.filter(c=>c.status==="completed").length;
+  const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
+  const canEdit = me.role==="admin"||me.role==="teacher";
+  /* Teacher sees NO detail tabs (v76): only the lesson card with
+     create-link / send-by-email / send-on-WhatsApp / delete, the
+     lessons list with a delete button per lesson, or the interactive
+     whiteboard when opened from its main button. Admin/student/parent
+     keep their tabs. */
+  const tabs=me.role==="teacher"?[]:[["overview",t().overview],["lessons",t().lessons],["curriculum",t().curriculum],["homework",t().homework],["level",t().level],["library",t().library],["board",t().board],["materials",t().materials],...(canEdit?[["teacherLibrary",t().teacherLibrary],["readyLessons",t().readyLessons]]:[]),["exams",t().exams],["revision",t().revision],["attendance",t().attendance],["notes",t().notes],...(me.role==="admin"?[["reports",lang==="ar"?"تقارير":"Reports"]]:[])];
+  let body="";
+  if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
+    <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
+    <p>${t().course}: ${esc(s.course||"—")} · ${t().teacher}: ${esc(nameOf(s.teacher_id))} · ${t().parent}: ${esc(nameOf(s.parent_id))}</p>
+    <p>${t().startDate}: ${esc(s.start_date||"—")} · ${t().status}: ${esc(s.status||"active")}</p>
+    <p><strong>${t().progress}: ${pct}%</strong></p><div class="progress"><div style="width:${pct}%"></div></div></div>`;
+  const table=(rows,cols)=>rows.length?`<table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</table>`:`<p class="muted">${t().noData}</p>`;
+  if(currentTab==="curriculum") body=table(d.curriculum,[[t().title,r=>r.title],[t().status,r=>r.status]]);
+  if(currentTab==="exams") body=table(d.exams,[[t().title,r=>r.title],[t().score,r=>r.score],[t().date,r=>r.exam_date]]);
+  if(currentTab==="revision") body=table(d.revision,[[t().title,r=>r.title],[t().status,r=>r.status]]);
+  if(currentTab==="attendance") body=table(d.attendance,[[t().date,r=>r.session_date],[t().status,r=>r.present?t().present:t().absent],[t().note,r=>r.note||""]]);
+  if(currentTab==="notes") body=table(d.notes,[[t().note,r=>r.note],[t().date,r=>String(r.created_at||"").slice(0,10)]]);
+  if(currentTab==="homework"){
+    const rows=[...(d.homework||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    body=(canEdit?`<form id="homeworkForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().homework}</h3>
+      <label><span>${t().homeworkTitle}</span><input name="title" required></label>
+      <label><span>${t().dueDate}</span><input name="due_date" type="date"></label>
+      <label class="wide"><span>${t().homeworkDetails}</span><input name="details"></label>
+      <div class="wide"><button class="btn gold small">${t().add}</button></div></form>`:"")
+    +(rows.length?rows.map(h=>`<div class="card" style="margin-bottom:10px"><h3>${esc(h.title)}</h3>
+      ${h.details?`<p>${esc(h.details)}</p>`:""}<p class="muted">${t().dueDate}: ${esc(h.due_date||"—")} · <span class="chip">${h.status==="done"?t().done:t().pendingHw}</span></p>
+      ${h.status!=="done"?`<button class="btn gold small" data-hw-done="${h.id}">${t().markDone}</button>`:""}</div>`).join(""):`<p class="muted">${t().noData}</p>`);
+  }
+  if(currentTab==="level"){
+    const scores=d.exams.map(e=>{const m=String(e.score||"").match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);return m?Number(m[1])/Number(m[2])*100:null;}).filter(v=>v!==null);
+    const examAvg=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null;
+    const att=d.attendance.length?Math.round(d.attendance.filter(a=>a.present).length/d.attendance.length*100):null;
+    const overall=Math.round((pct+(examAvg??pct)+(att??pct))/3);
+    const lvl=overall>=85?"Advanced":overall>=65?"Upper-intermediate":overall>=45?"Intermediate":overall>=25?"Elementary":"Beginner";
+    const next=d.curriculum.find(c=>c.status!=="completed");
+    const bar=(label,v)=>`<p><strong>${label}: ${v===null?"—":v+"%"}</strong></p><div class="progress"><div style="width:${v||0}%"></div></div>`;
+    body=`<div class="card"><h3>${t().levelTitle}: ${lvl} (${overall}%)</h3>
+      ${bar(t().curriculumProgress,pct)}${bar(t().examAvg,examAvg)}${bar(t().attendanceRate,att)}
+      <p style="margin-top:12px"><strong>${t().nextMilestone}:</strong> ${esc(next?next.title:"—")}</p>
+      <p class="muted">${t().ageGroup}: ${esc(s.age_group)} · ${t().course}: ${esc(s.course||"—")}</p></div>`;
+  }
+  if(currentTab==="library"){
+    body=Object.entries(CURRICULUM_LIBRARY).map(([grp,units])=>`<div class="card" style="margin-bottom:14px;${grp===s.age_group?"border:2px solid var(--gold,#E39A2D)":""}">
+      <h3>${t().ageGroup} ${esc(grp)}${grp===s.age_group?` <span class="chip">${t().currentAgeGroup}</span>`:""}</h3>
+      <p class="muted">${units.length} ${t().units} · ${units.reduce((n,u)=>n+u[1].length,0)} ${t().lessonsCount}</p>
+      ${units.map(([unit,lessons],ui)=>`<h4>${ui+1}. ${esc(unit)}</h4><ol>${lessons.map(l=>`<li>${esc(l)}</li>`).join("")}</ol>
+      ${canEdit?`<button class="btn small gold" data-add-unit="${esc(grp)}|${ui}">${t().addToStudent}: ${esc(unit)}</button>`:""}`).join("")}
+      </div>`).join("");
+  }
+  if(currentTab==="board"){
+    const allVideos=[...STARTER_VIDEOS.map(([title,url],i)=>({id:"starter"+i,title,url})),...(d.videos||[])];
+    body=boardHtml(canEdit)
+    +(me.role==="teacher"?"":`<div class="card"><h3>${t().videoLibrary}</h3>
+    <div id="videoPlayer" style="margin-bottom:12px"></div>
+    ${allVideos.map(v=>`<div class="row" style="justify-content:space-between;margin-bottom:8px"><span>${esc(v.title)}</span>
+      <button class="btn small gold" data-play-video="${esc(v.url)}">${t().play}</button></div>`).join("")}
+    ${canEdit?`<form id="videoForm" class="form" style="margin-top:14px"><h4 class="wide">${t().addVideo}</h4>
+      <label><span>${t().videoTitle}</span><input name="title" required></label>
+      <label><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://www.youtube.com/watch?v=…" required></label>
+      <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="videoError"></span></div></form>`:""}
+    </div>`);
+  }
+  if(currentTab==="materials"){
+    const kindLabel={text:t().matText,pdf:t().matPdf,image:t().matImage,video:t().matVideo,link:t().matLink};
+    body=(canEdit?`<form id="materialForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().designCurriculum}</h3>
+      <label><span>${t().title}</span><input name="title" required></label>
+      <label><span>${t().role}</span><select name="kind" id="matKind">
+        <option value="text">${t().matText}</option><option value="pdf">${t().matPdf}</option>
+        <option value="image">${t().matImage}</option><option value="video">${t().matVideo}</option>
+        <option value="link">${t().matLink}</option></select></label>
+      <label class="wide" data-mat="text"><span>${t().matBody}</span><textarea name="body" rows="6" style="width:100%"></textarea></label>
+      <label class="wide hidden" data-mat="file"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*"></label>
+      <label class="wide hidden" data-mat="url"><span>${t().videoUrl}</span><input name="url" dir="ltr" placeholder="https://…"></label>
+      <div class="wide row"><button class="btn gold small">${t().add}</button><span class="error" id="matError"></span></div></form>`:"")
+    +((d.materials||[]).length?[...d.materials].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).map(m=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
+      ${m.kind==="text"?`<p style="white-space:pre-wrap">${esc(m.body||"")}</p>`:""}
+      ${m.kind==="video"&&ytId(m.url)?`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${ytId(m.url)}?rel=0" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`:""}
+      ${m.kind==="link"&&m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
+      ${m.file_path?`<button class="btn small gold" data-open-material="${m.id}">${t().openMaterial}</button>`:""}
+      ${canEdit?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-material="${m.id}">🗑 ${t().deleteBtn}</button>`:""}
+      <div id="matView-${m.id}" style="margin-top:10px"></div>
+      </div>`).join(""):`<p class="muted">${t().noData}</p>`);
+  }
+  if(currentTab==="teacherLibrary"&&canEdit){
+    body=`<div class="card" style="margin-bottom:14px"><h3>${t().teacherLibrary}</h3>
+      <input id="libSearch" placeholder="${t().searchLibrary}" style="width:100%"></div>
+      <div class="card" style="margin-bottom:14px"><h3>${t().videoLibrary}</h3><div id="libPlayer" style="margin-bottom:12px"></div>
+      ${STARTER_VIDEOS.map(([title,url])=>`<div class="row" style="justify-content:space-between;margin-bottom:8px" data-lib-item="${esc(title.toLowerCase())}"><span>${esc(title)}</span>
+        <button class="btn small gold" data-lib-video="${esc(url)}">${t().play}</button></div>`).join("")}</div>`
+    +TEACHER_LIBRARY.map(([cat,items])=>`<div class="card" style="margin-bottom:14px" data-lib-cat><h3>${esc(cat)}</h3>
+      ${items.map(([title,desc,url])=>`<div class="row" style="justify-content:space-between;margin-bottom:10px" data-lib-item="${esc((title+" "+desc).toLowerCase())}">
+        <span><strong>${esc(title)}</strong><br><span class="muted">${esc(desc)} · ${t().officialSource}</span></span>
+        <a class="btn small gold" href="${esc(url)}" target="_blank" rel="noopener">${t().openMaterial}</a></div>`).join("")}</div>`).join("");
+  }
+  if(currentTab==="readyLessons"&&canEdit){
+    body=`<div id="readyPlayer" style="margin-bottom:14px"></div>`+READY_LESSONS.map(([title,age,objective,steps,examples,url],i)=>`
+    <div class="card" style="margin-bottom:14px"><h3>${i+1}. ${esc(title)}</h3>
+      <p><span class="chip">${esc(age)}</span></p>
+      <p><strong>${t().objective}:</strong> ${esc(objective)}</p>
+      <p><strong>${t().lessonSteps}:</strong> ${esc(steps)}</p>
+      <p><strong>${t().examples}:</strong> <span dir="rtl" style="font-size:1.15em">${esc(examples)}</span></p>
+      <div class="row">
+      ${ytId(url)?`<button class="btn small gold" data-ready-video="${esc(url)}">${t().play}</button>`
+        :`<a class="btn small gold" href="${esc(url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`}
+      <button class="btn small outline" data-ready-homework="${i}">${t().assignHomework}</button>
+      <button class="btn small outline" data-ready-curriculum="${i}">${t().addToCurriculum}</button>
+      </div></div>`).join("");
+  }
+  if(currentTab==="reports"&&(me.role==="admin"||me.role==="teacher")){
+    /* v95 (Abu Aisha): «بعد نهايه الحصه تقرير عن الحصه من المعلم هو
+       درس ايه للطالب ويتجدول عنده في زر اسمه تقارير تحت اسم كل
+       طالب» + «تفضل موجود ماتتحذفش الا لما المعلم يحذفها بنفسه».
+       Teacher writes after the lesson; reports stay listed newest
+       first under the student; the ONLY delete is the report's own
+       teacher, two clicks (RLS in reports-v95.sql enforces the same
+       server-side).
+       v97 (Abu Aisha): «تقارير المعلم اللي يقدر يشوفها الاداره فقط
+       والمعلم» — admin reads only, the owning teacher reads/writes/
+       deletes his own; student/parent get NO reports tab, NO fetch,
+       and RLS denies them server-side. */
+    const ar=lang==="ar";
+    const rows=[...(d.reports||[])].sort((a,b)=>String(b.lesson_date||b.created_at||"").localeCompare(String(a.lesson_date||a.created_at||""))||String(b.created_at||"").localeCompare(String(a.created_at||"")));
+    const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+    const pend=ended.find(l=>l.id===pendingReportLessonId)||ended[0]||null;
+    const today=new Date().toISOString().slice(0,10);
+    body=`<h3>📋 ${ar?"تقارير الحصص":"Lesson reports"} — ${esc(s.full_name)} (${rows.length})</h3>`
+    +(d.reportsError?`<p class="error">${ar?"تعذّر تحميل التقارير (لازم تشغيل SQL التقارير مرة واحدة قبل النشر): ":"Could not load reports (the reports SQL must run once before publishing): "}${esc(d.reportsError.message||d.reportsError)}</p>`:"")
+    +(me.role==="teacher"?`<form id="reportForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"تقرير حصة جديد":"New lesson report"}</h3>
+      <label><span>${ar?"الحصة":"Lesson"}</span><select name="lesson_id" id="reportLessonSel">
+        <option value="">${ar?"بدون حصة محددة":"No specific lesson"}</option>
+        ${ended.map(l=>`<option value="${esc(l.id)}" data-date="${esc(String(l.starts_at||"").slice(0,10))}" ${pend&&l.id===pend.id?"selected":""}>${esc(fmtDT(l.starts_at))} · ${esc(l.title||t().lessonDefault)}</option>`).join("")}
+      </select></label>
+      <label><span>${ar?"تاريخ الحصة":"Lesson date"}</span><input name="lesson_date" id="reportDate" type="date" required value="${esc(pend?String(pend.starts_at||today).slice(0,10):today)}"></label>
+      <label class="wide"><span>${ar?"درّست إيه للطالب؟ (موضوع / سورة / آيات / مهارة)":"What did you teach? (topic / surah / verses / skill)"}</span><textarea name="taught" rows="3" required style="width:100%"></textarea></label>
+      <label class="wide"><span>${ar?"ملاحظات":"Notes"}</span><textarea name="notes" rows="2" style="width:100%"></textarea></label>
+      <label class="wide"><span>${ar?"الواجب / الخطوة الجاية":"Homework / next step"}</span><textarea name="homework_next" rows="2" style="width:100%"></textarea></label>
+      <div class="wide row"><button class="btn gold small">${ar?"حفظ التقرير":"Save report"}</button><span class="error" id="reportError"></span></div>
+      <p class="muted wide">${ar?"التقرير يفضل موجود ومش بيتحذف إلا لما تحذفه بنفسك.":"The report stays saved and is only deleted if you delete it yourself."}</p></form>`:"")
+    +(rows.length?rows.map(r=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(r.lesson_date||String(r.created_at||"").slice(0,10))} <span class="muted">· ${esc(r.teacher_name||nameOf(r.teacher_id))}</span></h3>
+      <p><strong>${ar?"درّس:":"Taught:"}</strong> <span style="white-space:pre-wrap">${esc(r.taught||"")}</span></p>
+      ${r.notes?`<p><strong>${ar?"ملاحظات:":"Notes:"}</strong> <span style="white-space:pre-wrap">${esc(r.notes)}</span></p>`:""}
+      ${r.homework_next?`<p><strong>${ar?"الواجب / الخطوة الجاية:":"Homework / next step:"}</strong> <span style="white-space:pre-wrap">${esc(r.homework_next)}</span></p>`:""}
+      ${me.role==="teacher"&&r.teacher_id===me.id?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-report="${esc(r.id)}">🗑 ${t().deleteBtn}</button>`:""}
+      </div>`).join(""):`<p class="muted">${ar?"لا تقارير بعد لهذا الطالب.":"No reports yet for this student."}</p>`);
+  }
+  if(currentTab==="lessons"){
+    const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+    body=(canEdit&&me.role!=="teacher"?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
+      <label><span>${t().lessonTitle}</span><input name="title" value="${esc(t().lessonDefault)}"></label>
+      <label><span>${t().lessonTime}</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${t().duration}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option ${m===45?"selected":""}>${m}</option>`).join("")}</select></label>
+      <div class="wide"><button class="btn gold small">${t().scheduleLesson}</button></div></form>`:"")
+    +(rows.length?rows.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(l.title||t().lessonDefault)}</h3>
+      <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
+      <div class="row">
+      ${(l.status==="live"||l.status==="scheduled")?joinBtnHtml(s,l,"small"):""}
+      ${canEdit&&me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
+      ${canEdit?`<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-lesson="${l.id}">🗑 ${t().deleteBtn}</button>`:""}
+      ${canEdit&&(l.status==="live"||l.status==="scheduled")?`<button type="button" class="btn small" data-break-lesson="${l.id}">${t().breakBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${canEdit&&l.status==="break"?`<button type="button" class="btn gold small" data-resume-lesson="${l.id}" data-url="${esc(l.meet_url||"")}">${t().resumeBtn}</button><button type="button" class="btn small outline" data-end-lesson="${l.id}">${t().endLesson}</button>`:""}
+      ${me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-ics="${l.id}">${t().addCalendar}</button>`:""}
+      </div></div>`).join(""):`<p class="muted">${t().noUpcoming}</p>`);
+  }
+  if(canEdit && !["overview","lessons","homework","level","library","board","materials","teacherLibrary","readyLessons","reports"].includes(currentTab)) body+=`<form id="addForm" class="card form" style="margin-top:14px">
+    <label class="wide"><span>${currentTab==="notes"?t().note:t().title}</span><input name="title" required></label>
+    ${currentTab==="exams"?`<label><span>${t().score}</span><input name="score" placeholder="18/20"></label>`:""}
+    ${currentTab==="attendance"?`<label><span>${t().status}</span><select name="present"><option value="true">${t().present}</option><option value="false">${t().absent}</option></select></label>`:""}
+    ${(currentTab==="curriculum"||currentTab==="revision")?`<label><span>${t().status}</span><select name="status"><option>pending</option><option>in_progress</option><option>completed</option></select></label>`:""}
+    <div class="wide"><button class="btn gold small">${t().add}</button></div></form>`;
+  const now=Date.now();
+  const liveLesson=(d.lessons||[]).find(l=>l.status==="live"||l.status==="break");
+  const nextLesson=(d.lessons||[]).filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>now-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
+  const soon=nextLesson && new Date(nextLesson.starts_at)-now<86400000;
+  if(nextLesson && new Date(nextLesson.starts_at)-now<900000 && "Notification" in window && Notification.permission==="granted" && sessionStorage.getItem("notified-"+nextLesson.id)!=="1"){
+    sessionStorage.setItem("notified-"+nextLesson.id,"1"); new Notification(t().reminderSoon,{body:`${nextLesson.title||t().lessonDefault} · ${fmtDT(nextLesson.starts_at)}`});
+  }
+  /* ONE link-control block for the teacher (Abu Aisha 2026-12-28:
+     "وفي زراير مكرره"): get-link button for the student's chosen
+     method only + paste field + save + the email/WhatsApp send pair,
+     all in a single form. Previously startBtnHtml (get+send) rendered
+     in the next-lesson row AND again in an extra row AND a third send
+     button inside the hidden paste form, plus per-lesson rows in the
+     lessons tab. All of those duplicates are gone; the lessons tab
+     keeps join/cancel/break/end only. Students never get this form. */
+  const linkLesson=liveLesson||nextLesson||null;
+  const linkMethod=lessonMethod(s,linkLesson);
+  const linkExisting=linkLesson&&validMethodUrl(linkLesson.meet_url,linkMethod)?normalizeMeetUrl(linkLesson.meet_url):"";
+  const linkControls=!canEdit?"":linkMethod?`<form id="meetForm" class="form" style="margin-top:12px">
+      <p class="wide muted">${t().meetStep}</p>
+      <input type="hidden" name="lesson_id" value="${linkLesson?esc(linkLesson.id):""}"><input type="hidden" name="contact_method" value="${linkMethod}">
+      <label class="wide"><span id="meetFormLabel">${methodName(linkMethod)}</span><input name="meet_url" dir="ltr" value="${esc(linkExisting)}" placeholder="${linkMethod==="zoom"?"https://zoom.us/j/…":"https://meet.google.com/…"}" required></label>
+      <div class="wide row">${startBtnHtml(s,linkLesson,"")}<button class="btn gold">${t().saveLink}</button><span id="meetSendWrap">${sendLinkBtnsHtml(s,linkLesson,"")}</span><span class="error" id="meetError"></span></div>
+    </form>`
+    :`<div class="row" style="margin-top:10px">${startBtnHtml(s,linkLesson,"")}</div>`;
+  /* v98 (Abu Aisha): «المعلم مش بيعرف يعمل ايقاف او انهاء للحصه من
+     الزراير». Root cause: pause/end rendered ONLY for live/break
+     lessons, and a lesson only turns live when the teacher pastes +
+     saves the meeting link — a scheduled lesson actually being taught
+     (link created/joined but not saved) had NO pause/end buttons at
+     all in the teacher view, and resume vanished in break without a
+     valid meet_url. Pause/end now show for scheduled too, resume
+     always shows in break, and the end handler no longer swallows
+     failures silently (see handlers below). */
+  const lessonCard=`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#E39A2D)">
+    ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:"🔴 "+t().lessonLive}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
+      <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
+      ${canEdit&&liveLesson.status==="live"?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">${t().endLesson}</button>`:""}</div>`
+    :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
+      ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
+      <div class="row">${joinBtnHtml(s,nextLesson,"")}
+      ${canEdit?`<button type="button" class="btn" data-break-lesson="${nextLesson.id}">${t().breakBtn}</button><button type="button" class="btn outline" data-end-lesson="${nextLesson.id}">${t().endLesson}</button>`:""}
+      <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button>
+      ${"Notification" in window&&Notification.permission==="default"?`<button class="btn small outline" id="notifyBtn">${t().enableReminders}</button>`:""}</div>`
+    :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p>`}
+    ${linkControls}
+    ${me.role==="student"&&s.teacher_id&&(d.lessons||[]).some(l=>l.status==="ended")?(()=>{const ar=lang==="ar";
+      /* v96 (Abu Aisha 2026-12-29): «وبالنسبه للطالب يكون في تقييم
+         للحصه ويترسل للاداره ويوصل في زر اسمه تقييمات الطلاب
+         للمعلمين بحيث يوصل اسم الطالب والمعلم والتقييم بالنجوم حط
+         5 نجوم يعلم مثلا 3 او 4 وهكذا مع ملاحظات الطالب يكتبها
+         بنفسه». 5 tappable stars (1-5) + the student's own notes,
+         tied to the ended lesson and its teacher, sent to the
+         administration only. A lesson already rated is not offered
+         again; ratings are never deleted from here. */
+      const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
+      const ratedIds=new Set((d.myRatings||[]).map(r=>r.lesson_id).filter(Boolean));
+      const unrated=ended.filter(l=>!ratedIds.has(l.id));
+      if(d.myRatingsError) return `<p class="error" style="margin-top:12px">${ar?"تعذّر تحميل تقييماتك (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load your ratings (the ratings SQL must run once before publishing): "}${esc(d.myRatingsError.message||d.myRatingsError)}</p>`;
+      if(!unrated.length) return `<p class="muted" style="margin-top:12px">⭐ ${ar?"قيّمت حصصك المنتهية، شكرًا لك — تقييمك وصل للإدارة.":"You rated your finished classes, thank you — your rating reached the administration."}</p>`;
+      return `<form id="ratingForm" class="form" style="margin-top:12px">
+      <h3 class="wide">⭐ ${ar?"تقييم الحصة":"Rate your class"}</h3>
+      <p class="wide muted">${ar?"المعلم":"Teacher"}: <strong>${esc(nameOf(s.teacher_id))}</strong> · ${ar?"تقييمك يوصل للإدارة فقط":"Your rating goes to the administration only"}</p>
+      <label class="wide"><span>${ar?"الحصة":"Class"}</span><select name="lesson_id" required>${unrated.map(l=>`<option value="${esc(l.id)}">${esc(fmtDT(l.starts_at))}${l.title?" — "+esc(l.title):""}</option>`).join("")}</select></label>
+      <div class="wide"><span>${t().teacherRating}</span>
+        <div class="row" id="starRow" role="radiogroup" aria-label="${t().teacherRating}" style="gap:2px;margin-top:4px">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n}" style="background:none;border:none;cursor:pointer;font-size:40px;line-height:1;padding:4px 2px;color:#E39A2D;min-width:44px;min-height:44px">☆</button>`).join("")}<strong id="starVal" style="align-self:center"></strong></div>
+        <input type="hidden" name="rating" value="0"></div>
+      <label class="wide"><span>${ar?"ملاحظاتك (اكتبها بنفسك)":"Your notes (write them yourself)"}</span><textarea name="note" rows="3" style="width:100%" placeholder="${ar?"إيه رأيك في الحصة؟":"How was your class?"}"></textarea></label>
+      <div class="wide row"><button class="btn gold small">${t().sendRating}</button><span class="muted" id="ratingNote2"></span></div>
+    </form>`;})():""}
+    ${s.status==="trial_done"&&(me.role==="student"||me.role==="parent")?`<form id="noSubForm" class="form" style="margin-top:12px">
+      <p class="wide"><strong>We hope you enjoyed your free trial class 🌿</strong><br><span class="muted">If you are not ready to subscribe yet, tell us why — it helps us improve. / لو لسه مش جاهز تشترك، قولنا السبب.</span></p>
+      <label class="wide"><span>Why haven't you subscribed yet? / ليه ما اشتركتش لسه؟</span><textarea name="reason" rows="3" required placeholder="e.g. price, timing, need to think…">${esc(s.non_subscription_reason||"")}</textarea></label>
+      <div class="wide row"><button class="btn gold">Send / إرسال</button><span class="muted" id="noSubNote"></span></div>
+    </form>`:""}
+    </div>`;
+  box.innerHTML=me.role==="teacher"
+    ?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${(currentTab==="board"||currentTab==="reports")?body:lessonCard+body}`
+    :`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
+    <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
+  const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
+  box.querySelectorAll("[data-save-method]").forEach(b=>b.onclick=async()=>{
+    const sel=b.parentElement.querySelector("[data-method-select]"); const m=methodOf(sel&&sel.value); if(!m) return;
+    b.disabled=true;
+    try{
+      if(DEMO){ const dd=demoDb(); const st=dd.students.find(x=>x.id===s.id); if(st) st.contact_method=m;
+        (dd.lessons||[]).filter(l=>l.student_id===s.id&&["scheduled","live","break"].includes(l.status)).forEach(l=>l.contact_method=m); demoSave(dd); }
+      else{ const {error}=await sb.from("students").update({contact_method:m}).eq("id",s.id); if(error) throw error;
+        await sb.from("lessons").update({contact_method:m}).eq("student_id",s.id).in("status",["scheduled","live","break"]); }
+      s.contact_method=m; renderStudentDetail(s,nameOf);
+    }catch(err){ alert(err.message); b.disabled=false; } });
+  box.querySelectorAll("[data-get-class-link]").forEach(b=>b.onclick=async()=>{
+    const platform=methodOf(b.dataset.platform); if(!platform) return;
+    window.open(platform==="zoom"?"https://zoom.us/start/videomeeting":"https://meet.google.com/new","_blank","noopener");
+    const f=$("#meetForm"); if(!f) return; f.lesson_id.value=b.dataset.getClassLink||"";
+    f.contact_method.value=platform; f.meet_url.value=b.dataset.existingUrl||""; f.meet_url.focus();
+    const lbl=$("#meetFormLabel"); if(lbl) lbl.textContent=methodName(platform);
+    f.meet_url.placeholder=platform==="zoom"?"https://zoom.us/j/…":"https://meet.google.com/…";
+    const wrap=$("#meetSendWrap"); if(wrap) wrap.innerHTML=sendLinkBtnsHtml(s,{id:b.dataset.getClassLink||"",meet_url:b.dataset.existingUrl||"",contact_method:platform,starts_at:b.dataset.startsAt||""},"");
+    const err=$("#meetError"); if(err) err.textContent="";
+    const step=f.querySelector("p"); if(step) step.textContent=platform==="zoom"
+      ?(lang==="ar"?"١) سجّل دخول Zoom واعمل اجتماعًا فوريًا، انسخ رابط الدعوة (zoom.us/j/…). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Sign in to Zoom, start an instant meeting and copy the invite link (zoom.us/j/…). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.")
+      :(lang==="ar"?"١) اتفتح Google Meet — اعمل الاجتماع وانسخ رابطه (meet.google.com/xxx-xxxx-xxx). ٢) الصقه هنا واحفظه. ٣) ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس».":"1) Google Meet opened — create the meeting and copy its link (meet.google.com/xxx-xxxx-xxx). 2) Paste it here and save it. 3) Send it with \u201cSend to the student by email\u201d or \u201cSend to the student on WhatsApp\u201d.");
+  });
+  const rf=$("#ratingForm");
+  if(rf){ const ar=lang==="ar";
+    rf.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{
+      const n=Number(b.dataset.star); rf.rating.value=n;
+      rf.querySelectorAll("[data-star]").forEach(x=>x.textContent=Number(x.dataset.star)<=n?"★":"☆");
+      const sv=$("#starVal"); if(sv) sv.textContent=n+" / 5"; });
+    rf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rf);
+      const rating=Number(f.get("rating")||0), lessonId=f.get("lesson_id")||null;
+      const lesson=(d.lessons||[]).find(l=>l.id===lessonId);
+      if(!(rating>=1&&rating<=5)){ $("#ratingNote2").textContent=ar?"اختار عدد النجوم الأول (من 1 لـ5).":"Choose the stars first (1 to 5)."; return; }
+      if(!lesson){ $("#ratingNote2").textContent=ar?"اختار الحصة الأول.":"Choose the class first."; return; }
+      const row={teacher_id:lesson.teacher_id||s.teacher_id,student_id:s.id,lesson_id:lesson.id,rating,note:String(f.get("note")||"").trim()||null};
+      try{ if(DEMO){ const dd=demoDb(); dd.ratings=dd.ratings||[]; dd.ratings.unshift({id:"x"+Date.now(),created_at:new Date().toISOString(),...row}); demoSave(dd); }
+        else{ const {error}=await sb.from("teacher_ratings").insert(row); if(error) throw error; }
+        $("#ratingNote2").textContent=t().ratingThanks;
+        rf.querySelectorAll("button,select,textarea").forEach(x=>x.disabled=true);
+      }catch(err){ $("#ratingNote2").textContent=err.message; } }; }
+  const nsf=$("#noSubForm");
+  if(nsf) nsf.onsubmit=async e=>{ e.preventDefault(); const reason=new FormData(nsf).get("reason");
+    try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st) st.non_subscription_reason=reason; demoSave(d); }
+      else { const {error}=await sb.from("students").update({non_subscription_reason:reason}).eq("id",s.id); if(error) throw error; }
+      s.non_subscription_reason=reason; $("#noSubNote").textContent="Thank you, your message reached the administration. / وصلت رسالتك للإدارة، شكرًا لك.";
+    }catch(err){ $("#noSubNote").textContent=err.message; } };
+  const mf=$("#meetForm");
+  if(mf&&mf.meet_url) mf.meet_url.addEventListener("input",()=>{
+    const wrap=$("#meetSendWrap"); if(!wrap) return;
+    const platform=methodOf(mf.contact_method.value)||lessonMethod(s,null);
+    const pasted=normalizeMeetUrl(mf.meet_url.value);
+    if(validMethodUrl(pasted,platform))
+      wrap.innerHTML=`<span class="muted">${lang==="ar"?"دوس «حفظ رابط الحصة» وبعدها ابعت:":"Tap \u201cSave the class link\u201d, then send:"}</span> ${sendLinkBtnsHtml(s,{meet_url:pasted,contact_method:platform,starts_at:linkLesson?linkLesson.starts_at:""},"")}`;
+  });
+  if(mf) mf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf);
+    const url=normalizeMeetUrl(f.get("meet_url"));
+    const platform=methodOf(f.get("contact_method"))||lessonMethod(s,null);
+    if(!validMethodUrl(url,platform)){ const other=urlMethod(url);
+      $("#meetError").textContent=other&&other!==platform
+        ?(lang==="ar"?`ده رابط ${methodName(other)}، والطالب اختار ${methodName(platform)} — الصق رابط ${methodName(platform)}.`:`That is a ${methodName(other)} link, but the student chose ${methodName(platform)} — paste a ${methodName(platform)} link.`)
+        :(lang==="ar"?`الصق رابط ${methodName(platform)} صحيح — دي الوسيلة اللي اختارها الطالب.`:`Paste a valid ${methodName(platform)} link — that is the method the student chose.`);
+      return; }
+    try{
+      let lesson=(d.lessons||[]).find(l=>l.id===f.get("lesson_id"))||null;
+      if(f.get("lesson_id")) await updateLesson(f.get("lesson_id"),{meet_url:url,contact_method:platform,status:"live",started_at:new Date().toISOString()});
+      else { const row=await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,contact_method:platform,status:"live",started_at:new Date().toISOString()});
+        lesson=row&&row.id?row:{student_id:s.id,starts_at:new Date().toISOString(),meet_url:url,contact_method:platform}; }
+      if(lesson){ lesson.meet_url=url; lesson.contact_method=platform; lesson.status="live"; }
+      await renderStudentDetail(s,nameOf);
+      const f2=$("#meetForm");
+      if(f2){ f2.lesson_id.value=f.get("lesson_id")||(lesson&&lesson.id)||"";
+        f2.contact_method.value=platform; f2.meet_url.value=url;
+        const lbl2=$("#meetFormLabel"); if(lbl2) lbl2.textContent=methodName(platform);
+        const wrap=$("#meetSendWrap");
+        if(wrap) wrap.innerHTML=`<span class="muted">${t().linkSaved}</span> ${sendLinkBtnsHtml(s,lesson||{meet_url:url,contact_method:platform},"")}`; }
+    }catch(err){ $("#meetError").textContent=err.message; } };
+  /* v98: pause/end/resume share one guarded handler — every copy of
+     the button for that lesson disables with visible progress, a
+     failure alerts its real reason and re-enables (the old end
+     handler had no try/catch, so a failed update was an unhandled
+     rejection and the screen never changed: a dead button). Ending
+     still opens the v95 report form for the teacher. */
+  const lessonBtns=(attr,id)=>[...box.querySelectorAll(`[${attr}="${id}"]`)];
+  const setLessonBtns=(attr,id,disabled,label)=>lessonBtns(attr,id).forEach(x=>{ x.disabled=disabled; if(label) x.textContent=label; });
+  box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.endLesson, old=b.textContent;
+    setLessonBtns("data-end-lesson",id,true,lang==="ar"?"جارٍ إنهاء الحصة…":"Ending lesson…");
+    try{ await updateLesson(id,{status:"ended",ended_at:new Date().toISOString()});
+      if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
+        else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } s.status="trial_done"; }catch(err){ alert("انتهت الحصة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
+      if(me.role==="teacher"){ pendingReportLessonId=id; currentTab="reports"; }
+      renderStudentDetail(s,nameOf);
+      if(me.role==="teacher") setTimeout(()=>$("#studentDetail")?.scrollIntoView({behavior:"smooth"}),300);
+    }catch(err){ setLessonBtns("data-end-lesson",id,false,old);
+      alert((lang==="ar"?"تعذّر إنهاء الحصة: ":"Could not end the lesson: ")+(err.message||err)); } });
+  box.querySelectorAll("[data-break-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.breakLesson, old=b.textContent;
+    setLessonBtns("data-break-lesson",id,true,lang==="ar"?"جارٍ الإيقاف…":"Pausing…");
+    try{ if(window.__lessonWindow&&!window.__lessonWindow.closed) window.__lessonWindow.close(); }catch(_){}
+    try{ await updateLesson(id,{status:"break"}); renderStudentDetail(s,nameOf); }
+    catch(err){ setLessonBtns("data-break-lesson",id,false,old);
+      alert((lang==="ar"?"تعذّر إيقاف الحصة مؤقتًا: ":"Could not pause the lesson: ")+(err.message||err)); } });
+  box.querySelectorAll("[data-resume-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.resumeLesson, old=b.textContent;
+    setLessonBtns("data-resume-lesson",id,true,lang==="ar"?"جارٍ الاستئناف…":"Resuming…");
+    if(b.dataset.url) window.__lessonWindow=window.open(b.dataset.url,"_blank","noopener");
+    try{ await updateLesson(id,{status:"live"}); renderStudentDetail(s,nameOf); }
+    catch(err){ setLessonBtns("data-resume-lesson",id,false,old);
+      alert((lang==="ar"?"تعذّر استئناف الحصة: ":"Could not resume the lesson: ")+(err.message||err)); } });
+  box.querySelectorAll("[data-cancel-lesson]").forEach(b=>b.onclick=async()=>{ await updateLesson(b.dataset.cancelLesson,{status:"cancelled"}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-delete-lesson]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+      setTimeout(()=>{delete b.dataset.armed;},5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+    try{
+      if(DEMO){ const dd=demoDb(); dd.lessons=(dd.lessons||[]).filter(x=>x.id!==b.dataset.deleteLesson); demoSave(dd); }
+      else{ const {data:del,error}=await sb.from("lessons").delete().eq("id",b.dataset.deleteLesson).eq("student_id",s.id).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: لا صلاحية أو الحصة غير موجودة":"Not deleted: no permission or lesson not found"); }
+      if(me.role==="teacher") renderPortal(); else renderStudentDetail(s,nameOf);
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
+  box.querySelectorAll("[data-ics]").forEach(b=>b.onclick=()=>{
+    const l=(d.lessons||[]).find(x=>x.id===b.dataset.ics); if(!l) return;
+    const dt=iso=>new Date(iso).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+    const end=new Date(new Date(l.starts_at).getTime()+(l.duration_minutes||45)*60000).toISOString();
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rattil Quran Academy//EN","BEGIN:VEVENT",`UID:${l.id}@turjuman-academy`,`DTSTAMP:${dt(new Date().toISOString())}`,`DTSTART:${dt(l.starts_at)}`,`DTEND:${dt(end)}`,`SUMMARY:${l.title||t().lessonDefault} — Rattil Quran Academy`,"BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY",`DESCRIPTION:${t().reminderSoon}`,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="rattil-lesson.ics"; a.click(); });
+  const sf=$("#scheduleForm");
+  if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
+    try{ await addRow("lessons",{student_id:s.id,teacher_id:s.teacher_id||me.id,title:f.get("title")||t().lessonDefault,
+      starts_at:new Date(f.get("starts_at")).toISOString(),duration_minutes:Number(f.get("duration_minutes"))||45,meet_url:null,contact_method:methodOf(s.contact_method)||null,status:"scheduled"});
+      renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+  const rpf=$("#reportForm");
+  if(rpf){ const lsel=$("#reportLessonSel"), rdate=$("#reportDate");
+    if(lsel&&rdate) lsel.onchange=()=>{ const o=lsel.selectedOptions[0]; if(o&&o.dataset.date) rdate.value=o.dataset.date; };
+    rpf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(rpf);
+      try{ await addRow("lesson_reports",{student_id:s.id,teacher_id:me.id,teacher_name:me.full_name||null,
+        lesson_id:f.get("lesson_id")||null,lesson_date:f.get("lesson_date"),
+        taught:String(f.get("taught")||"").trim(),notes:String(f.get("notes")||"").trim()||null,
+        homework_next:String(f.get("homework_next")||"").trim()||null});
+        pendingReportLessonId=null; renderStudentDetail(s,nameOf);
+      }catch(err){ const el=$("#reportError"); if(el) el.textContent=err.message||err; } }; }
+  box.querySelectorAll("[data-delete-report]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+      setTimeout(()=>{ if(b.dataset.armed){ delete b.dataset.armed; b.textContent="🗑 "+t().deleteBtn; } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=lang==="ar"?"جارٍ الحذف…":"Deleting…";
+    try{
+      if(DEMO){ const dd=demoDb(); dd.reports=(dd.reports||[]).filter(x=>!(x.id===b.dataset.deleteReport&&x.teacher_id===me.id)); demoSave(dd); }
+      else{ const {data:del,error}=await sb.from("lesson_reports").delete().eq("id",b.dataset.deleteReport).eq("teacher_id",me.id).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف: التقرير مش بتاعك أو غير موجود":"Not deleted: not your report or not found"); }
+      renderStudentDetail(s,nameOf);
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
+  const hf=$("#homeworkForm");
+  if(hf) hf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(hf);
+    try{ await addRow("homework",{student_id:s.id,title:f.get("title"),details:f.get("details")||null,due_date:f.get("due_date")||null,status:"pending"});
+      renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+  box.querySelectorAll("[data-hw-done]").forEach(b=>b.onclick=async()=>{ await updateHomework(b.dataset.hwDone,{status:"done"}); renderStudentDetail(s,nameOf); });
+  box.querySelectorAll("[data-add-unit]").forEach(b=>b.onclick=async()=>{
+    const [grp,ui]=b.dataset.addUnit.split("|"); const unit=CURRICULUM_LIBRARY[grp][Number(ui)];
+    b.disabled=true;
+    try{ let sort=d.curriculum.length;
+      for(const lesson of unit[1]) await addRow("curriculum_items",{student_id:s.id,title:`${unit[0]}: ${lesson}`,status:"pending",sort:sort++});
+      b.textContent=t().added; }catch(err){ alert(err.message); b.disabled=false; } });
+  if(currentTab==="board"){
+    const boardApi=wireBoard(box,{strokes:Array.isArray(d.board?.strokes)?d.board.strokes:[],
+      canEdit,localKey:"student-"+s.id,save:canEdit?(st=>saveBoard(s.id,st)):null});
+    if(!canEdit&&boardApi){
+      clearInterval(window._boardPoll);
+      window._boardPoll=setInterval(async()=>{ if(currentTab!=="board"||selectedStudent!==s.id){clearInterval(window._boardPoll);return;}
+        const fresh=await fetchBoard(s.id); const next=Array.isArray(fresh.strokes)?fresh.strokes:[];
+        if(JSON.stringify(next)!==JSON.stringify(boardApi.getStrokes())) boardApi.setStrokes(next); },4000);
+    }
+    box.querySelectorAll("[data-play-video]").forEach(b=>b.onclick=()=>{
+      const id=ytId(b.dataset.playVideo); if(!id) return;
+      $("#videoPlayer").innerHTML=`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="video" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`;
+      $("#videoPlayer").scrollIntoView({behavior:"smooth"}); });
+    const vf=$("#videoForm");
+    if(vf) vf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(vf);
+      if(!ytId(f.get("url"))){ $("#videoError").textContent=t().ytInvalid; return; }
+      try{ await addRow("lesson_videos",{student_id:s.id,title:f.get("title"),url:String(f.get("url")).trim()}); renderStudentDetail(s,nameOf); }
+      catch(err){ $("#videoError").textContent=err.message; } };
+  }
+  if(currentTab==="materials"){
+    const kindSel=$("#matKind");
+    if(kindSel){ const sync=()=>{ const k=kindSel.value;
+      document.querySelectorAll("[data-mat]").forEach(el=>el.classList.toggle("hidden",
+        !(el.dataset.mat===k||(el.dataset.mat==="file"&&["pdf","image","video"].includes(k))||(el.dataset.mat==="url"&&(k==="video"||k==="link"))))); };
+      kindSel.onchange=sync; sync(); }
+    const mf2=$("#materialForm");
+    if(mf2) mf2.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(mf2); const kind=f.get("kind");
+      try{
+        let filePath=null; const file=f.get("file");
+        if(["pdf","image","video"].includes(kind)&&file&&file.size){
+          if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
+          if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
+          filePath=`${s.id}/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+          const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
+          if(upErr) throw upErr;
+        }
+        if(kind==="video"&&!filePath&&!ytId(f.get("url"))) throw new Error(t().ytInvalid);
+        await addRow("lesson_materials",{student_id:s.id,title:f.get("title"),kind,
+          body:kind==="text"?f.get("body"):null,url:(kind==="link"||(kind==="video"&&!filePath))?String(f.get("url")||"").trim():null,file_path:filePath});
+        renderStudentDetail(s,nameOf);
+      }catch(err){ $("#matError").textContent=err.message; } };
+    box.querySelectorAll("[data-open-material]").forEach(b=>b.onclick=async()=>{
+      const m=(d.materials||[]).find(x=>x.id===b.dataset.openMaterial); if(!m||!m.file_path) return;
+      const {data,error}=await sb.storage.from("materials").createSignedUrl(m.file_path,3600);
+      if(error){ alert(error.message); return; }
+      $("#matView-"+m.id).innerHTML=m.kind==="image"
+        ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :m.kind==="video"
+        ?`<video controls src="${data.signedUrl}" style="width:100%;border-radius:12px"></video>`
+        :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
+          <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+    box.querySelectorAll("[data-delete-material]").forEach(b=>b.onclick=async e=>{ e.preventDefault();
+      if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=lang==="ar"?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+        setTimeout(()=>{delete b.dataset.armed;},5000); return; }
+      delete b.dataset.armed; b.disabled=true;
+      const m=(d.materials||[]).find(x=>x.id===b.dataset.deleteMaterial); if(!m) return;
+      try{
+        if(DEMO){ const dd=demoDb(); dd.materials=(dd.materials||[]).filter(x=>x.id!==m.id); demoSave(dd); }
+        else{ if(m.file_path){ const {error:rmErr}=await sb.storage.from("materials").remove([m.file_path]); if(rmErr) throw rmErr; }
+          const {data:del,error}=await sb.from("lesson_materials").delete().eq("id",m.id).eq("student_id",s.id).select();
+          if(error) throw error;
+          if(!del||!del.length) throw new Error(lang==="ar"?"لم يتم الحذف":"Not deleted"); }
+        renderStudentDetail(s,nameOf);
+      }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
+  }
+  if(currentTab==="teacherLibrary"){
+    const search=$("#libSearch");
+    if(search) search.oninput=()=>{ const q=search.value.trim().toLowerCase();
+      box.querySelectorAll("[data-lib-item]").forEach(el=>el.classList.toggle("hidden",!!q&&!el.dataset.libItem.includes(q))); };
+    box.querySelectorAll("[data-lib-video]").forEach(b=>b.onclick=()=>{
+      const id=ytId(b.dataset.libVideo); if(!id) return;
+      $("#libPlayer").innerHTML=`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`;
+      $("#libPlayer").scrollIntoView({behavior:"smooth"}); });
+  }
+  if(currentTab==="readyLessons"){
+    box.querySelectorAll("[data-ready-video]").forEach(b=>b.onclick=()=>{
+      const id=ytId(b.dataset.readyVideo); if(!id) return;
+      $("#readyPlayer").innerHTML=`<div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`;
+      $("#readyPlayer").scrollIntoView({behavior:"smooth"}); });
+    box.querySelectorAll("[data-ready-homework]").forEach(b=>b.onclick=async()=>{
+      const l=READY_LESSONS[Number(b.dataset.readyHomework)];
+      await addRow("homework",{student_id:s.id,title:l[0],details:l[3],status:"pending"}); b.textContent=t().added; b.disabled=true; });
+    box.querySelectorAll("[data-ready-curriculum]").forEach(b=>b.onclick=async()=>{
+      const l=READY_LESSONS[Number(b.dataset.readyCurriculum)];
+      await addRow("curriculum_items",{student_id:s.id,title:l[0],status:"pending",sort:d.curriculum.length}); b.textContent=t().added; b.disabled=true; });
+  }
+  clearTimeout(window._lessonPoll);
+  if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
+  box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
+  const form=$("#addForm");
+  if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form); const today=new Date().toISOString().slice(0,10);
+    const rows={curriculum:["curriculum_items",{student_id:s.id,title:f.get("title"),status:f.get("status"),sort:d.curriculum.length}],
+      exams:["exams",{student_id:s.id,title:f.get("title"),score:f.get("score"),exam_date:today}],
+      revision:["revision_items",{student_id:s.id,title:f.get("title"),status:f.get("status")}],
+      attendance:["attendance",{student_id:s.id,session_date:today,present:f.get("present")==="true",note:f.get("title")}],
+      notes:["progress_notes",{student_id:s.id,note:f.get("title")}]};
+    try{ await addRow(...rows[currentTab]); renderStudentDetail(s,nameOf); }catch(err){ alert(err.message); } };
+}
+function followUpHtml(users,students,an){
+  const teachers=users.filter(u=>u.role==="teacher");
+  const bar=pct=>`<div class="progress"><div style="width:${pct}%"></div></div>`;
+  const cards=teachers.map(tc=>{
+    const mine=students.filter(x=>x.teacher_id===tc.id), ids=mine.map(x=>x.id);
+    const ls=(an.allLessons||[]).filter(l=>l.teacher_id===tc.id||ids.includes(l.student_id));
+    const ended=ls.filter(l=>l.status==="ended").length, cancelled=ls.filter(l=>l.status==="cancelled").length;
+    const commit=(ended+cancelled)?Math.round(ended/(ended+cancelled)*100):100;
+    const hw=(an.allHw||[]).filter(h=>ids.includes(h.student_id));
+    const hwPct=hw.length?Math.round(hw.filter(h=>h.status==="done").length/hw.length*100):0;
+    const curr=(an.allCurr||[]).filter(c=>ids.includes(c.student_id));
+    const prog=curr.length?Math.round(curr.filter(c=>c.status==="completed").length/curr.length*100):0;
+    const rs=(an.allRatings||[]).filter(r=>r.teacher_id===tc.id);
+    const avg=rs.length?(rs.reduce((a,r)=>a+Number(r.rating||0),0)/rs.length).toFixed(1):"—";
+    const stars=rs.length?"★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg)):"";
+    return `<div class="card"><h3>${esc(tc.full_name)}</h3>
+      <p><strong>${t().teacherRating}: ${avg} ${stars}</strong> <span class="muted">(${rs.length} ${t().ratingsCount})</span></p>
+      <p>${t().studentsWith} (${mine.length}): ${mine.map(x=>esc(x.full_name)).join("، ")||"—"}</p>
+      <p>${t().lessonsDone}: ${ended} · ${t().lessonsCancelled}: ${cancelled} · مجدولة: ${ls.filter(l=>l.status==="scheduled").length}</p>
+      ${ls.filter(l=>["scheduled","live","break"].includes(l.status)).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at)).slice(0,5).map(l=>`<p>${l.status==="live"?"🔴 شغالة الآن":l.status==="break"?"☕ استراحة":"📅 مجدولة"} · ${esc(students.find(x=>x.id===l.student_id)?.full_name||"")} · ${esc(fmtDT(l.starts_at))}${urlMethod(l.meet_url)?` · <a href="${esc(l.meet_url)}" target="_blank" rel="noopener">رابط ${methodName(urlMethod(l.meet_url))}</a>`:` · ${waitingLinkHtml(students.find(x=>x.id===l.student_id),l)}`}${l.status==="live"?` <button type="button" class="btn small" data-break-lesson-admin="${l.id}">☕ بريك</button>`:""}${l.status==="break"?` <button type="button" class="btn small gold" data-resume-lesson-admin="${l.id}">▶ استئناف</button>`:""}${(l.status==="live"||l.status==="break")?` <button type="button" class="btn small outline" data-end-lesson-admin="${l.id}" data-student-id="${l.student_id}" data-student-status="${esc(students.find(x=>x.id===l.student_id)?.status||"")}">إنهاء الحصة</button>`:""}</p>`).join("")}
+      <p>${t().commitment}: ${commit}%</p>${bar(commit)}
+      <p>${t().hwRate}: ${hwPct}%</p>${bar(hwPct)}
+      <p>${t().avgProgress}: ${prog}%</p>${bar(prog)}
+      ${rs.slice(0,3).map(r=>`<p class="muted">${"★".repeat(Number(r.rating)||0)} ${esc(r.note||"")} <span>${esc(String(r.created_at||"").slice(0,10))}</span></p>`).join("")}
+    </div>`; }).join("");
+  const unassigned=students.filter(x=>!x.teacher_id);
+  return `<h3 style="margin-top:26px">${t().followUp}</h3>
+    ${teachers.length?`<div class="grid3">${cards}</div>`:`<p class="muted">${t().noData}</p>`}
+    ${unassigned.length?`<p class="muted">${t().noTeacher}: ${unassigned.map(x=>esc(x.full_name)).join("، ")}</p>`:""}`;
+}
+
+const SITE_GUIDE=[
+ ["رابط الموقع","https://rattilquranacademy.pages.dev/ — ده الرابط النهائي الشامل، ابعته لأي طالب أو معلم. الموقع والتعليم بالإنجليزية فقط."],
+ ["الواجهة الرئيسية","أول ما الزائر يشوفه: لوجو الأكاديمية في المنتصف في أول الصفحة وتحته اسمها بالإنجليزية Rattil Quran Academy ثابتًا حتى في الوضع العربي وسطر Teaching the Qur'an to Non-Arabic Speakers دون الاسم العربي، وتحته الآية في المنتصف وباقي الأزرار تحتها مرتبة، ورؤية الأكاديمية والدورات والفئات العمرية. زر «احجز حصة تجريبية مجانية» بلون كحلي غامق مميز بإطار ذهبي عشان يبرز عن باقي الأزرار، وجنبه زر «تواصل مباشرة مع الإدارة واتساب». هدفها تقنع الزائر يحجز حصة تجريبية مجانية."],
+ ["الحصة التجريبية المجانية","نموذج الطالب الجديد: الاسم والعمر والبلد والإيميل والواتساب واختيار معلم أو معلمة وملحوظة ولي الأمر عن مستوى الطالب وشخصيته. الطلب بيوصلك في الإدارة في «طلاب جدد»."],
+ ["اشترك وادفع","الباقات: Starter ‏8 حصص بـ10$، Foundation ‏12 بـ15$ (الأكثر شيوعًا)، Tajweed & Fluency ‏12 بـ15$، Memorization & Revision ‏16 بـ20$، كل حصة 30 دقيقة فردية. الطالب يملأ النموذج (فيه كوبون خصم وإحالة صديق) ثم يدفع من رابط PayPal أو تحويل بنكي ويرسل الإيصال واتساب."],
+ ["قارئ القرآن التفاعلي","كل السور الـ114 من مصدر موثوق: نص عربي وترجمة إنجليزية وترجمة صوتية لاتينية تظهر وتختفي، استماع لكل آية وتكرارها وسرعة بطيئة تعليمية وتظليل الآية أثناء التلاوة وزر «حفظت الآية» وتمرين حروف."],
+ ["غرفة التلاوة والتقييم","التواصل في الحصة Google Meet أو Zoom فقط حسب اختيار الطالب، تسجيل تلاوة الطالب من المتصفح، عبارات توجيهية جاهزة للمعلم، ونموذج التقييم السريع بعد الحصة (نوع الحصة ونطاق التلاوة والواجب ونقاط التركيز) بيطلع رسالة جاهزة للنسخ. وشهادة إتمام باسم الطالب."],
+ ["المعلمون وآراء الطلاب والأسئلة","أقسام تسويقية في الواجهة: تعريف بالمعلمين، آراء الطلاب، وأسئلة شائعة (فيها سياسة الحضور والتعويض)."],
+ ["قدّم كمعلم","استمارة انضمام المعلمين بست خانات فقط: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل. الطلبات بتتسجل في قاعدة البيانات بالبيانات الستة (زر «طلبات المعلمين» اتشال من الإدارة وحل محله «طلاب المعلمين»، والبيانات نفسها ما اتحذفتش)."],
+ ["تسجيل الدخول","واجهة دخول واحدة للجميع وزرها في المنتصف في الواجهة العامة: اسم المستخدم والرقم السري فقط، وكل شخص يدخل تلقائيًا إلى قسمه حسب دوره (صاحب الموقع / معلم / طالب / ولي أمر) دون اختيار بوابة، وخانة «تذكرني» تحفظ الدخول على الجهاز."],
+ ["لوحة الإدارة — الإحصائيات والمالية","عدد المعلمين والطلاب وطلبات التجريبية، وجدول ماليات لكل معلم بأربعة أعمدة: اسم المعلم وعدد الساعات (يتحسب تلقائيًا من الحصص المنتهية) وقيمة الساعة (تدخلها الإدارة وتتحفظ) والإجمالي للمعلم. والمعلم يشوف جدوله هو بس في زر الماليات عنده للمتابعة دون تعديل."],
+ ["لوحة الإدارة — طلاب المعلمين","زر «طلاب المعلمين» مكان «طلبات المعلمين» القديم: جدول تلقائي صف لكل معلم فيه اسم المعلم وعدد الطلاب المسندين إليه وأسماؤهم، وصف أخير للطلاب بلا معلم إن وجدوا. العدد والأسماء يتحدثان تلقائيًا مع كل إسناد أو حذف."],
+ ["لوحة الإدارة — تقييمات الطلاب للمعلمين","بعد الحصة الطالب يقيّم حصته من بوابته: 5 نجوم يختار منها من 1 لـ5 ويكتب ملاحظاته بنفسه، والتقييم يوصل للإدارة فقط في زر «⭐ تقييمات الطلاب للمعلمين» فيه اسم الطالب والمعلم والنجوم والملاحظات والتاريخ الأحدث أولًا ومتوسط كل معلم. المعلم ما يشوفش تقييمات طلابه، والتقييمات تفضل موجودة وما تتحذفش."],
+ ["لوحة الإدارة — المواد التعليمية","زر «📚 المواد التعليمية» في قسم المعلمين والإدارة يعرض المواد اللي انضافت فعلًا بعدّادها، ومنه الإدارة تضيف مادة PDF (حتى 20MB) أو رابطًا بعنوان، فتظهر تلقائيًا عند كل المعلمين في «المواد التعليمية». حذف مواد الإدارة من الإدارة بس، والمعلم يقدر يضيف مواده من زر «إضافة مواد تعليمية» ويحذف مواده هو فقط."],
+ ["لوحة الإدارة — طلاب جدد","طلبات الحصة التجريبية ببطاقات فيها واتساب وإيميل و«تحويل لمعلم»: تختار المعلم وموعد الحصة فيتفتح حساب الطالب ويتسجل في «بيانات» وتتجدول حصة 30 دقيقة وتظهر أزرار إرسال تأكيد واتساب وإيميل بالنص جاهزًا."],
+ ["لوحة الإدارة — الحسابات وربط الطالب بمعلم","إنشاء حسابات معلم وطالب وولي أمر ومنسق حجز ومشرف وإدارة، بيوزر وكلمة سر وتوليد قوي. جنب كل طالب زر «ربط بمعلم» يعرض كل المعلمين وتختار واحد فيظهر الطالب في صفحة المعلم بميعاده وتفاصيله."],
+ ["زر بيانات","سجل كل الحسابات اللي أنشأتها: الاسم واليوزر وكلمة السر والهاتف، مع بحث ونسخ وروابط واتساب واتصال. متزامن بين الموقع واختصار الإدارة هنا في Muse."],
+ ["أزرار الحذف في الإدارة","كل خانة في الإدارة فيها زر «🗑 حذف» جنب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تم إحالتهم ولم يشتركوا، قاعدة بيانات المعلمين والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والتانية للحذف النهائي، وبيتشال السجل المقصود وحده وينقص العداد من غير ما تخرج من الإدارة. حساب الإدارة نفسه محمي بقفل ومفيش جنبه حذف."],
+ ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
+ ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
+ ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: الواتساب والإيميل واسم الأكاديمية وشريط إعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
+ ["لوحة المعلم","أزراره فقط: طلاب الحصص التجريبية، الطلاب الحاليين، إضافة مواد تعليمية (يرفع كتب PDF وصور وفيديوهات لطالب من طلابه، وجنب كل مادة حذف)، السبورة التفاعلية، وتواصل مع الإدارة واتساب/إيميل. داخل بطاقة كل طالب/حصة: إنشاء رابط لوسيلة الطالب Google Meet أو Zoom فقط ولصقه وحفظه، والإرسال للطالب على الميل أو على الواتس، وزر حذف جنب الطالب والحصة والمادة بضغطتين. المناهج المرفوعة للمعلم (مكتبة المعلم والدروس الجاهزة ومنهج الفئات) اتشالت من بوابته نهائيًا."],
+ ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة للتقويم، الواجبات وتعليم الإنجاز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. ولي الأمر يشوف أولاده للعرض فقط."],
+ ["الحصص والجدول","جدولة حصة بعنوان وتاريخ ومدة، الطالب يختار Google Meet أو Zoom في فورم التجريبية/الاشتراك، وعند المعلم زر «الحصول على رابط للحصة» للوسيلة المختارة فقط فيعمل الرابط ويلصقه ويحفظه ثم «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»، وعند الطالب زر دخول الوسيلة المختارة فقط بعد وصول الرابط وقبلها بانتظار رابط الحصة على الإيميل، وإلغاء وإنهاء، وسجل حضور."],
+ ["الأدوار والصلاحيات","إدارة: كل شيء والمالية والإعدادات. مشرف ومنسق حجز: متابعة الحجوزات والمواعيد دون صرف مالي. معلم: طلابه وحصصه ومستحقاته فقط. طالب: حصصه واشتراكه فقط. ولي أمر: متابعة أولاده."],
+ ["الدفع","رابط PayPal.Me محفوظ في إعدادات الموقع ويظهر للطالب بعد الاشتراك، مع بيانات تحويل بنكي لو أضفتها. رسوم سحب البطاقة في السعودية نحو 19 ريالًا فجمّع المبلغ قبل السحب."],
+ ["اختصار الإدارة في Muse","«إدارة أكاديمية رتل» في الشريط الجانبي: إنشاء حسابات وبيانات ومتابعة وطلبات ورسائل جاهزة من هنا دون فتح الموقع. وتطبيق «صفحاتي ومشاريعي» فيه حساباتك ومشاريعك."],
+ ["ملحوظات مهمة","التسويق موقوف بقرارك حتى تطلب استئنافه. الإرسال التلقائي الكامل للواتساب والإيميل يحتاج خدمة مدفوعة، فالأزرار تفتح الرسالة جاهزة وأنت تضغط إرسال. الموقع مجاني بالكامل على GitHub وCloudflare وSupabase بحساباتك، وملكية الكود والبيانات لك."]
+];
+
+function teacherAppMeta(a){
+  /* New 6-field applications pack certificates/age/qualification into
+     the existing about column — no new DB columns needed. */
+  const s=String((a&&a.about)||"");
+  const grab=l=>{const h=s.match(new RegExp("(?:^|\\n)"+l+":\\s*([\\s\\S]*?)(?=\\n(?:Certificates & courses|Age|Qualification):|$)"));return h?h[1].trim():"";};
+  const certificates=grab("Certificates & courses"), age=grab("Age"), qualification=grab("Qualification");
+  return (certificates||age||qualification)?{certificates,age,qualification}:null;
+}
+
+/* v81 finance: one designed table, 4 columns only (teacher, hours,
+   hourly rate, total). Hours auto-counted from ENDED lessons only,
+   using each lesson's duration_minutes (default 45, as in the lesson
+   form). Hourly rate is entered by admin, saved to the existing
+   teacher_pay_settings table (pay_type="hourly") with a localStorage
+   fallback on the same device; teacher sees his own row read-only. */
+const HOURLY_KEY="turjuman-hourly-rates";
+function hourlyRatesLocal(){ try{return JSON.parse(localStorage.getItem(HOURLY_KEY))||{}}catch{return{}} }
+function teacherMinutes(teacherId,lessons,students){
+  const own=new Set((students||[]).filter(x=>x.teacher_id===teacherId).map(x=>x.id));
+  return (lessons||[]).filter(l=>l.status==="ended"&&(l.teacher_id===teacherId||(!l.teacher_id&&own.has(l.student_id))))
+    .reduce((a,l)=>a+(Number(l.duration_minutes)>0?Number(l.duration_minutes):45),0);
+}
+function fmtHours(mins){
+  const h=mins/60, hh=Math.floor(h), mm=Math.round(mins-hh*60);
+  const dec=(Math.round(h*100)/100).toString();
+  return lang==="ar"?`${dec} ساعة (${hh} س ${mm} د)`:`${dec} h (${hh}h ${mm}m)`;
+}
+function hourlyRateOf(teacherId,paySettings){
+  const row=(paySettings||[]).find(x=>x.teacher_id===teacherId&&x.pay_type==="hourly");
+  if(row&&Number(row.pay_value)>=0&&row.pay_value!==null&&row.pay_value!=="") return Number(row.pay_value);
+  const local=hourlyRatesLocal()[teacherId];
+  return local===undefined||local===null||local===""?null:Number(local);
+}
+function financeTableHtml(rows,editable){
+  const ar=lang==="ar";
+  const head=ar?["اسم المعلم","عدد الساعات","قيمة الساعة ($)","الإجمالي للمعلم ($)"]:["Teacher name","Hours","Hourly rate ($)","Teacher total ($)"];
+  if(!rows.length) return `<p class="muted">${ar?"لا معلمين بعد":"No teachers yet"}</p>`;
+  return `<div class="teacher-data-wrap finance-wrap"><table class="teacher-data-table finance-table">
+  <colgroup><col class="fin-col-name"><col class="fin-col-hours"><col class="fin-col-rate"><col class="fin-col-total"></colgroup>
+  <thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
+  ${rows.map(r=>{const total=r.rate===null?null:(r.minutes/60)*r.rate;return `<tr>
+    <td><strong>${esc(r.name)}</strong></td>
+    <td data-fin-hours="${esc(r.id)}">${fmtHours(r.minutes)}</td>
+    <td>${editable?`<input type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" style="max-width:110px" data-hourly-rate="${esc(r.id)}" data-minutes="${r.minutes}" value="${r.rate===null?"":r.rate}" placeholder="0.00" aria-label="${head[2]}"> <span class="muted" data-rate-saved="${esc(r.id)}"></span>`
+      :(r.rate===null?(ar?"لم تُحدد بعد":"Not set yet"):"$"+r.rate.toFixed(2))}</td>
+    <td><strong data-fin-total="${esc(r.id)}">${total===null?"—":"$"+total.toFixed(2)}</strong></td></tr>`;}).join("")}
+  </tbody></table></div>
+  <p class="muted">${ar?"عدد الساعات يتحسب تلقائيًا من الحصص المنتهية ومدة كل حصة.":"Hours are counted automatically from ended lessons and each lesson's duration."}</p>`;
+}
+
+/* v86 (Abu Aisha, 2026-12-28): «حط لي زر طلاب المعلمين بدل زر
+   طلبات المعلمين، عشان اعرف كل معلم معاه كم طالب، يظهر في جدول
+   تلقائي امام كل معلم». Designed table, one row per teacher with the
+   automatic count and names of students currently assigned to him,
+   plus a final row for students with no teacher. Recomputed from the
+   live students list on every render, so assignment/deletion updates
+   it at once. Teacher-application data stays in the database; only
+   its admin button/section was replaced. */
+function teacherStudentsTableHtml(users,students){
+  const ar=lang==="ar";
+  const teachers=(users||[]).filter(u=>u.role==="teacher");
+  const namesOf=list=>list.map(x=>x.full_name||"").filter(Boolean)
+    .sort((a,b)=>a.localeCompare(b,ar?"ar":"en"));
+  const unassigned=namesOf((students||[]).filter(x=>!x.teacher_id||!teachers.some(u=>u.id===x.teacher_id)));
+  const unassignedNote=unassigned.length
+    ?`<p class="muted">${ar?"طلاب بلا معلم":"Students with no teacher"} (${unassigned.length}): ${unassigned.map(esc).join(ar?"، ":", ")}</p>`:"";
+  if(!teachers.length) return `<p class="muted">${ar?"لا معلمين بعد":"No teachers yet"}</p>`+unassignedNote;
+  const head=ar?["اسم المعلم","عدد الطلاب","أسماء الطلاب"]:["Teacher name","Number of students","Student names"];
+  const row=(name,names,strong)=>`<tr><td>${strong?`<strong>${esc(name)}</strong>`:esc(name)}</td>
+    <td><strong>${names.length}</strong></td>
+    <td>${names.length?names.map(esc).join(ar?"، ":", "):`<span class="muted">${ar?"لا طلاب بعد":"No students yet"}</span>`}</td></tr>`;
+  return `<div class="teacher-data-wrap finance-wrap"><table class="teacher-data-table finance-table ts-table">
+  <colgroup><col class="ts-col-name"><col class="ts-col-count"><col class="ts-col-names"></colgroup>
+  <thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
+  ${teachers.map(u=>row(u.full_name||"",namesOf((students||[]).filter(x=>x.teacher_id===u.id)),true)).join("")}
+  ${unassigned.length?row(ar?"طلاب بلا معلم":"Students with no teacher",unassigned,false):""}
+  </tbody></table></div>
+  <p class="muted">${ar?"عدد الطلاب وأسماؤهم يتحسبان تلقائيًا من إسناد الطلاب الحالي لكل معلم.":"Student counts and names are counted automatically from each teacher's current assigned students."}</p>`;
+}
+/* v96: admin-only «تقييمات الطلاب للمعلمين» — every student rating
+   with student name, teacher name, stars, the student's own notes and
+   date, newest first, plus a per-teacher average. No delete button:
+   ratings stay unless Abu Aisha asks later (RLS also blocks delete). */
+function ratingsHtml(users,students,an){
+  const ar=lang==="ar";
+  const rows=[...(an.allRatings||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const studentName=id=>students.find(x=>x.id===id)?.full_name||"—";
+  const teacherName=id=>users.find(u=>u.id===id)?.full_name||"—";
+  const lessonOf=id=>(an.allLessons||[]).find(l=>l.id===id)||null;
+  const stars=n=>{const v=Math.max(0,Math.min(5,Number(n)||0));return "★".repeat(v)+"☆".repeat(5-v);};
+  const teachers=users.filter(u=>u.role==="teacher");
+  const avgRows=teachers.map(tc=>{const rs=rows.filter(r=>r.teacher_id===tc.id);
+    const avg=rs.length?(rs.reduce((a,r)=>a+Number(r.rating||0),0)/rs.length):null;
+    return {name:tc.full_name,count:rs.length,avg};}).sort((a,b)=>(b.avg||0)-(a.avg||0));
+  return `<h3 style="margin-top:26px">⭐ ${ar?"تقييمات الطلاب للمعلمين":"Student ratings for teachers"} (${rows.length})</h3>
+  ${an.ratingsError?`<p class="error">${ar?"تعذّر تحميل التقييمات (لازم تشغيل SQL التقييمات مرة واحدة قبل النشر): ":"Could not load ratings (the ratings SQL must run once before publishing): "}${esc(an.ratingsError.message||an.ratingsError)}</p>`:""}
+  <h4>${ar?"متوسط كل معلم":"Average per teacher"}</h4>
+  ${avgRows.length?`<div class="teacher-data-wrap"><table class="teacher-data-table"><thead><tr><th>${ar?"المعلم":"Teacher"}</th><th>${ar?"المتوسط":"Average"}</th><th>${ar?"عدد التقييمات":"Ratings"}</th></tr></thead><tbody>
+    ${avgRows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.avg===null?"—":`<span style="color:#E39A2D;font-size:18px">${stars(Math.round(r.avg))}</span> ${r.avg.toFixed(1)} / 5`}</td><td>${r.count}</td></tr>`).join("")}
+  </tbody></table></div>`:`<p class="muted">${t().noData}</p>`}
+  <h4 style="margin-top:20px">${ar?"كل التقييمات — الأحدث أولًا":"All ratings — newest first"}</h4>
+  ${rows.length?rows.map(r=>{const l=lessonOf(r.lesson_id);return `<div class="card" style="margin-bottom:10px">
+    <p style="margin:0"><strong>${esc(studentName(r.student_id))}</strong> ← ${ar?"المعلم":"Teacher"}: <strong>${esc(teacherName(r.teacher_id))}</strong>
+    <span style="color:#E39A2D;font-size:20px">${stars(r.rating)}</span> <strong>${Number(r.rating)||0} / 5</strong></p>
+    ${r.note?`<p style="margin:6px 0;white-space:pre-line">📝 ${esc(r.note)}</p>`:`<p class="muted" style="margin:6px 0">${ar?"بدون ملاحظات":"No notes"}</p>`}
+    <p class="muted" style="margin:0">${ar?"تاريخ التقييم":"Rated"}: ${esc(String(r.created_at||"").slice(0,10))}${l&&l.starts_at?` · ${ar?"الحصة":"Class"}: ${esc(fmtDT(l.starts_at))}`:""}</p>
+  </div>`;}).join(""):`<p class="muted">${ar?"لا تقييمات بعد من الطلاب.":"No student ratings yet."}</p>`}`;
+}
+const ADMIN_ICONS={"create": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" /></svg>", "accounts": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "teacherstudents": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\" /><path d=\"M22 10v6\" /><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\" /></svg>", "books": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M12 5v16\" /><path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "stats": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" /></svg>", "settings": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /><circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "trials": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" /></svg>", "subs": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\" /><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\" /><path d=\"M6 14h2\" /></svg>", "notsub": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"17\" x2=\"22\" y1=\"8\" y2=\"13\" /><line x1=\"22\" x2=\"17\" y1=\"8\" y2=\"13\" /></svg>", "follow": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M16 7h6v6\" /><path d=\"m22 7-8.5 8.5-5-5L2 17\" /></svg>", "ratings": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" /></svg>", "data": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" /></svg>", "tpl": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /></svg>", "guide": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /><path d=\"M2 12h20\" /></svg>", "chev": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" ><path d=\"m15 18-6-6 6-6\" /></svg>"};
+/* accounts list: teachers first, then students, each under its own heading; the cards are unchanged */
+const ACC_GROUPS=[["teacher","المعلمين","Teachers"],["student","الطلاب","Students"],["parent","أولياء الأمور","Parents"],["admin","الإدارة","Administration"]];
+const accRank=u=>{ const i=ACC_GROUPS.findIndex(g=>g[0]===u.role); return i<0?ACC_GROUPS.length-1:i; };
+const accountsByRole=users=>[...users].sort((a,b)=>accRank(a)-accRank(b));
+/* teachers and students headings carry their count, worked out from the cards on screen */
+const accTitle=(g,n)=>(lang==="ar"?g[1]:g[2])+(g[0]==="teacher"||g[0]==="student"?` (${n})`:"");
+function recountAccounts(){ const list=document.querySelector(".accounts-list"); if(!list) return;
+  list.querySelectorAll(".acc-group").forEach(h=>{ let n=0; for(let e=h.nextElementSibling;e&&!e.classList.contains("acc-group");e=e.nextElementSibling) if(e.classList.contains("account-card")) n++;
+    const g=ACC_GROUPS.find(x=>x[0]===h.dataset.accRole); if(g) h.textContent=accTitle(g,n); });
+  const cnt=document.getElementById("accountsCount"); if(cnt) cnt.textContent=`${t().users} (${list.querySelectorAll(".account-card").length})`; }
+function accountsHead(u,prev,list){ if(prev&&accRank(prev)===accRank(u)) return ""; const g=ACC_GROUPS[accRank(u)];
+  return `<h4 class="acc-group" data-keep-en data-acc-role="${g[0]}">${accTitle(g,list.filter(x=>accRank(x)===accRank(u)).length)}</h4>`; }
+function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
+  const finTeachers=users.filter(u=>u.role==="teacher");
+  const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
+  const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات والمالية":"Statistics & finance"}</h3>
+  <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
+  <h4>${lang==="ar"?"الماليات — لكل معلم":"Finance — per teacher"}</h4>
+  ${financeTableHtml(finRows,true)}
+  </div>`;
+  setTimeout(()=>{ document.querySelectorAll("[data-hourly-rate]").forEach(inp=>{
+    const update=()=>{ const mins=Number(inp.dataset.minutes||0), rate=inp.value===""?null:Number(inp.value);
+      const cell=document.querySelector(`[data-fin-total="${inp.dataset.hourlyRate}"]`);
+      if(cell) cell.textContent=rate===null||isNaN(rate)?"—":"$"+((mins/60)*rate).toFixed(2);
+      const local=hourlyRatesLocal(); if(rate===null||isNaN(rate)) delete local[inp.dataset.hourlyRate]; else local[inp.dataset.hourlyRate]=rate;
+      try{localStorage.setItem(HOURLY_KEY,JSON.stringify(local));}catch(_){} };
+    inp.oninput=update;
+    inp.onchange=async()=>{ update(); const note=document.querySelector(`[data-rate-saved="${inp.dataset.hourlyRate}"]`);
+      const rate=inp.value===""?null:Number(inp.value);
+      if(DEMO){ const d=demoDb(); d.paySettings=(d.paySettings||[]).filter(x=>!(x.teacher_id===inp.dataset.hourlyRate&&x.pay_type==="hourly"));
+        if(rate!==null&&!isNaN(rate)) d.paySettings.push({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate}); demoSave(d);
+        if(note) note.textContent=lang==="ar"?"اتحفظت ✓":"Saved ✓"; return; }
+      if(!sb||rate===null||isNaN(rate)) return;
+      const {error}=await sb.from("teacher_pay_settings").upsert({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate,updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
+      if(note) note.textContent=error?(lang==="ar"?"اتحفظت على الجهاز فقط":"Saved on this device only"):(lang==="ar"?"اتحفظت ✓":"Saved ✓"); };
+  }); },50);
+  const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
+  const recs=an.records||[];
+  /* v85 (Abu Aisha, 2026-12-28): «عاوز لما انسخ البيانات انسخ الرقم
+     السري برده ويظهر». Passwords saved at account creation in
+     account_records (admin-only; fetchAll loads them only for admin)
+     are shown in the admin accounts table/records and included in the
+     «نسخ بيانات» text. Never rendered in teacher/student portals. */
+  const pwByUsername={}; recs.forEach(r=>{ const k=String(r.username||"").toLowerCase();
+    if(k&&r.password&&!(k in pwByUsername)) pwByUsername[k]=r.password; });
+  const savedPw=u=>pwByUsername[String(u.username||"").toLowerCase()]||"";
+  const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3><span id="recordsCount">${t().recordsTitle} (${recs.length})</span></h3><p class="muted" id="recordsNote"></p>
+    ${recs.length?recs.map(r=>`<p data-record-row><strong>${esc(r.full_name)}</strong> <span class="muted">(${esc(t().roles[r.role]||r.role)})</span><br>
+      ${t().username}: <b dir="ltr">${esc(r.username)}</b> · ${t().password}: ${r.password?`<b dir="ltr">${esc(r.password)}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ — أنشئ الحساب من جديد أو غيّره":"Not saved — recreate the account or change it"}</span>`} · ${t().phone}: <b dir="ltr">${esc(r.phone||"—")}</b>
+      <button type="button" class="btn small outline" data-copy-rec="${esc(r.full_name)}|${esc(r.username)}|${esc(r.password)}|${esc(r.phone||"")}">${t().copy}</button> <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-record="${esc(r.id||"")}" data-record-username="${esc(r.username)}" data-record-name="${esc(r.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></p>`).join(""):`<p class="muted">${t().noData}</p>`}
+  </div>`;
+  const siteUrl=location.origin+location.pathname;
+  const TEMPLATES=[
+   ["قبول وموعد الحصة التجريبية",`Assalamu alaikum [Name],\nGreat news — you have been accepted at Rattil Quran Academy.\nYour free trial class is on [Day, Date] at [Time] (your local time).\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]\nPlease sign in from the Students button a few minutes before your class. We look forward to seeing you, in sha Allah.`],
+   ["تذكير قبل الحصة",`Assalamu alaikum [Name], a kind reminder: your Qur'an class at Rattil Quran Academy is today at [Time].\nSign in here: ${siteUrl} (Students button).\nUsername: [username]\nSee you soon, in sha Allah.`],
+   ["ترحيب بطالب جديد",`Assalamu alaikum [Name], welcome to Rattil Quran Academy!\nYour teacher is [Teacher name] and your first class is on [Day, Date] at [Time].\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]\nMay Allah bless your learning journey.`],
+   ["متابعة بعد الحصة التجريبية",`Assalamu alaikum [Name], we hope you enjoyed your free trial class at Rattil Quran Academy.\nTo continue, choose your plan here: ${siteUrl} (Subscribe & pay section).\nPlans start from $10/month for 8 one-to-one classes. We would be honored to teach you.`],
+   ["تأكيد اشتراك ودفع",`Assalamu alaikum [Name], your subscription at Rattil Quran Academy is confirmed. Barakallahu feek.\nYour classes start on [Day, Date] at [Time] with teacher [Teacher name].\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
+   ["اعتذار وتأجيل حصة",`Assalamu alaikum [Name], we apologize — your class scheduled for [Day, Date] at [Time] needs to be rescheduled.\nPlease tell us a time that suits you, and we will confirm the new appointment right away. Jazakumullahu khairan for your understanding.`],
+   ["تفعيل حساب معلم",`أهلًا بك في فريق معلمي أكاديمية رتل القرآن، أستاذ/ [اسم المعلم]\nتم تفعيل حسابك بنجاح. راجع جدولك واضبط منطقتك الزمنية وساعات التوافر، وادخل الحصة قبل الموعد بـ 3 دقائق عبر زر «الحصول على رابط للحصة» ثم «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»، وبعد كل حصة املأ نموذج التقييم السريع وحدد واجب الحفظ والمراجعة. يمكنك متابعة مستحقاتك ومواعيد الصرف من الإدارة. بارك الله في علمك وجهدك.`],
+   ["تفعيل حساب طالب (English)",`السلام عليكم ورحمة الله وبركاته — Welcome, [Student Name]!\nYour account is now active at Rattil Quran Academy. Class times are shown in your local time zone. Log in 3 minutes before your session and click Join Class. Send short audio recordings of your homework to your teacher, and view your progress and next renewal date from your profile. May Allah bless your Quran journey!\nWebsite: ${siteUrl}\nUsername: [username]\nPassword: [password]`],
+   ["تذكير تجديد اشتراك (English)",`Subscription Renewal Reminder, [Student Name]\nYour current plan renews on [Renewal Date] ([Days] day(s) remaining) so your classes continue without interruption.\nPlan: [Plan / classes] — Amount due: [Amount]\nRenew here: ${siteUrl} (Subscribe & pay) or reply to this message.`],
+   ["تأكيد حصة تجريبية للطالب (English)",`السلام عليكم ورحمة الله وبركاته — Your Free Trial Class is Confirmed, [Student Name]!\nYour complimentary Quran session is scheduled with [Teacher Name].\nDate & Time: [Date] at [Time in your local time zone]\nDuration: 30 minutes\nClass link: [Join Class Link]\nPlease join 3 minutes early from a quiet place with a stable internet connection. We look forward to meeting you!`],
+   ["إسناد حصة تجريبية للمعلم",`إسناد حصة تجريبية مجانية جديدة، أستاذ/ [اسم المعلم]\nالطالب: [اسم الطالب] — اللغة: [لغة الطالب] — المستوى: [مبتدئ / يقرأ / يحتاج تجويد]\nالموعد بتوقيتك: [التاريخ] الساعة [الوقت]\nرابط غرفة التلاوة: [رابط الحصة]\nيرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.`],
+   ["متابعة بعد الحصة التجريبية (English)",`السلام عليكم ورحمة الله وبركاته — How was your trial class, [Student Name]?\nBased on today's class with [Teacher Name], we recommend: [Recommended Plan].\nPlans: 8 classes/month — $10 · 12 classes — $15 · 16 classes — $20 (30-minute one-to-one classes).\nChoose your plan here: ${siteUrl} (Subscribe & pay). Questions? Just reply.`],
+   ["متابعة ثانية بعد 24-48 ساعة (English)",`Assalamu Alaikum, [Student Name]\nYour teacher [Teacher Name] still has open slots in your preferred time window. Consistent short sessions make learning the Quran much smoother.\nLock in your spot here: ${siteUrl} (Subscribe & pay). Need help choosing? We're happy to help!`],
+   ["تنبيه تأخر طالب 5 دقائق (English)",`Assalamu Alaikum, [Student Name]\nYour class with [Teacher Name] started 5 minutes ago and we noticed you haven't joined yet.\nJoin now: [Class Link]\nIf you have a technical issue or need to reschedule, let us know right away.`],
+   ["تنبيه تأخر معلم 5 دقائق (English)",`Assalamu Alaikum, [Student Name]\nWe apologize for the slight delay — [Teacher Name] is running a few minutes behind schedule. Please stay ready on the class page: [Class Link]. We are following up with the teacher and appreciate your patience!`],
+   ["تنبيه تأخر تجديد (English)",`Assalamu Alaikum, [Student Name]\nYour plan ([Plan Name]) expired on [Renewal Date] and we haven't received your renewal yet.\nAmount due: [Amount] — Status: Renewal Overdue\nRenew here to keep your schedule with [Teacher Name]: ${siteUrl} (Subscribe & pay). If you already paid, please reply.`],
+   ["تنبيه مبلغ متبقي (English)",`Assalamu Alaikum, [Student Name]\nPlan: [Plan Name] — Total: [Total] — Paid: [Paid] — Remaining balance: [Remaining] (due [Due Date]).\nSettle here: ${siteUrl} (Subscribe & pay). Thank you, and may Allah bless your Quran learning!`],
+   ["تأكيد اشتراك ودفع (English)",`السلام عليكم ورحمة الله وبركاته — Welcome to your Monthly Quran Plan, [Student Name]!\nPayment confirmed and your regular classes are active.\nPlan: [Plan Name] — Classes: [Number]/month — Teacher: [Teacher Name] — Paid: [Amount] — Next renewal: [Date]\nJoin each session 3 minutes early. May Allah bless your journey!`],
+  ];
+  const templatesHtml=`<div class="card hidden" id="templatesCard" style="margin-top:26px"><h3>${t().templates}</h3>
+    ${TEMPLATES.map(([title,text],i)=>`<p><strong>${esc(title)}</strong></p><p class="muted" style="white-space:pre-line">${esc(text)}</p>
+    <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
+  </div>`;
+  window._templates=TEMPLATES;
+  const ab=(a,id,c)=>`<button type="button" class="btn admin-nav-btn ${c}" data-admin-nav="${id}"><span class="i">${ADMIN_ICONS[id]}</span><span class="l">${a.replace(/^[^\u0600-\u06FFA-Za-z]+/,"")}</span>${id==="create"?"":`<span class="c">${ADMIN_ICONS.chev}</span>`}</button>`;
+  return `<div class="card adm" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3>
+  ${ab("👤 إنشاء حسابات","create","admin-wide")}
+  <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
+  ${ab("👨‍🏫 قاعدة بيانات المعلمين والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("📊 الإحصائيات والمالية","stats","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
+  </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
+  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
+  </div></div></div>`+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم وبيعمل إيه</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  ${templatesHtml}
+  ${recordsHtml}
+  <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
+  <form id="createForm" class="form">
+    <label><span>${t().role}</span><select name="role" id="roleSel"><option value="teacher">${t().teacher}</option><option value="student">${t().students}</option><option value="parent">${t().parent}</option><option value="admin">${t().roles.admin}</option><option value="coordinator">Booking coordinator / منسق الحجز</option><option value="supervisor">Supervisor / مشرف</option></select></label>
+    <label><span id="createNameLabel">${t().fullName}</span><input name="full_name" required autocomplete="name"></label>
+    <label id="usernameLabel"><span>${t().username}</span><input name="username" required dir="ltr" pattern="[a-zA-Z0-9_.-]+"></label>
+    <label><span>${t().password}</span><span class="row"><input name="password" id="passInput" required minlength="8" style="flex:1"><button type="button" class="btn small outline" id="genPass">${t().genPass}</button></span></label>
+    <label><span id="createEmailLabel">${lang==="ar"?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)"}</span><input name="email" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email"></label>
+    <label><span id="createPhoneLabel">${t().phone}</span><span class="phone-row" dir="ltr"><select class="country-code" name="phone_country" data-country-code aria-label="Country code"></select><input name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+    <label class="student-only hidden"><span>${t().age}</span><input name="age" type="number" min="3" max="99"></label>
+    <label class="student-only hidden"><span>${t().country}</span><input name="country"></label>
+    <label class="student-only hidden"><span>${t().course}</span><select name="course">${t().courseList.map(([c])=>`<option>${esc(c)}</option>`).join("")}</select></label>
+    <label class="student-only hidden"><span>${t().teacher}</span><select name="teacher_id"><option value="">—</option>${opts("teacher")}</select></label>
+    <label class="student-only hidden"><span>${t().parent}</span><select name="parent_id"><option value="">—</option>${opts("parent")}</select></label>
+    <label class="student-only hidden"><span>${lang==="ar"?"وسيلة التواصل (اختيار الطالب)":"Contact method (student's choice)"}</span><select name="contact_method"><option value="meet">Google Meet</option><option value="zoom">Zoom</option></select></label>
+    <label class="student-only hidden"><span>حالة الطالب</span><select name="status"><option value="trial">طالب تجريبي (يُحال للمعلم)</option><option value="active">طالب أساسي</option></select></label>
+    <div class="wide row"><button class="btn gold">${t().createAccount}</button><span class="error" id="createError"></span></div>
+    <div class="wide hidden" id="loginCard"></div>
+  </form></div>
+  <div class="card hidden" data-admin-sec="settings" style="margin-top:26px"><h3>${t().siteSettings}</h3>
+  <form id="settingsForm" class="form">
+    <label><span>${t().setWhatsapp}</span><input name="whatsapp" dir="ltr" value="${esc(SITE_SETTINGS.whatsapp||CFG.WHATSAPP||"")}"></label>
+    <label><span>${t().setEmail}</span><input name="email" type="email" dir="ltr" value="${esc(SITE_SETTINGS.email||CFG.EMAIL||"")}"></label>
+    <label><span>${t().setBrandEn}</span><input name="brand_en" dir="ltr" value="${esc(SITE_SETTINGS.brand_en||"Rattil Quran Academy")}"></label>
+    <label><span>${t().setBrandAr}</span><input name="brand_ar" value="${esc(SITE_SETTINGS.brand_ar||"أكاديمية رتل القرآن")}"></label>
+    <label class="wide"><span>${t().setAnnouncement}</span><input name="announcement" value="${esc(SITE_SETTINGS.announcement||"")}"></label>
+    <label class="wide"><span>${t().setPayLink}</span><input name="payment_link" dir="ltr" placeholder="https://paypal.me/… or Wise link" value="${esc(SITE_SETTINGS.payment_link||"")}"></label>
+    <label class="wide"><span>${t().setBank}</span><textarea name="bank_details" rows="3" style="width:100%">${esc(SITE_SETTINGS.bank_details||"")}</textarea></label>
+    <label class="wide"><span>${t().setPlans}</span><textarea name="plans" rows="4" style="width:100%" placeholder="Starter Plan — 8 classes/month | $10 / month">${esc(SITE_SETTINGS.plans||"")}</textarea></label>
+    <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
+  </form></div>
+  <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
+  <div class="hidden" data-admin-sec="ratings">${ratingsHtml(users,students,an)}</div>
+  <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
+  <p class="muted" id="accountsNote"></p>
+  <div class="accounts-list">${accountsByRole(users).map((u,i,list)=>accountsHead(u,list[i-1],list)+`<div class="account-card"><div class="acc-head"><span class="acc-name">${esc(u.full_name)}</span><span class="muted">${esc(t().roles[u.role]||u.role)} · ${u.active?t().active:t().inactive}</span></div><div class="acc-meta"><span>${t().username}: <b dir="ltr">${esc(u.username)}</b></span><span>${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr" data-pw-display>${esc(savedPw(u))}</b>`:`<span class="muted" data-pw-display>${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</span></div><div class="acc-actions">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ":"Copy"}</button><button type="button" class="btn small outline" style="white-space:nowrap;min-height:40px" data-reset-pw-toggle="${esc(u.id)}">🔑 ${lang==="ar"?"تغيير الرقم السري":"Change password"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</div>${(u.role==="teacher"||u.role==="student")?`<div class="hidden" data-reset-pw-panel="${esc(u.id)}" style="margin-top:10px"><div class="row" style="flex-wrap:wrap;gap:8px"><input type="text" dir="ltr" autocomplete="off" minlength="8" data-reset-pw-input placeholder="${lang==="ar"?"الرقم السري الجديد (8 خانات على الأقل)":"New password (at least 8 characters)"}" style="flex:1;min-width:180px;min-height:40px"><button type="button" class="btn small outline" data-reset-pw-gen>${t().genPass}</button><button type="button" class="btn small gold" data-reset-pw-save="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-phone="${esc(u.phone||u.whatsapp||"")}">${lang==="ar"?"حفظ الرقم الجديد":"Save new password"}</button></div><p class="muted" data-reset-pw-note style="margin:6px 0 0"></p></div>`:""}</div>`).join("")}</div>
+  </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px"><span id="trialsCount">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</span></h3>
+  <p class="muted" id="trialsNote"></p>
+  ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
+    <p class="muted">${esc(r.age)} · ${esc(r.country)} · ${esc(r.course)} · ${esc(String(r.created_at||"").slice(0,10))}</p>
+    ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
+    ${(()=>{const mt=trialMeta(r);const nm=v=>v==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English");return `<p>🌐 ${lang==="ar"?"لغة الموقع":"Site language"}: ${nm(mt.siteLang)}<br>📹 ${lang==="ar"?"وسيلة التواصل اللي اختارها الطالب":"Student's chosen contact method"}: <strong>${mt.contactMethod?methodName(mt.contactMethod):(lang==="ar"?"غير مسجلة":"Not recorded")}</strong></p>`;})()}
+    ${(()=>{const nt=trialMeta(r).notes;return nt?`<p>📝 ${lang==="ar"?"ملاحظات":"Notes"}: ${esc(nt)}</p>`:"";})()}
+    ${r.message?`<p>${esc(String(r.message).replace(/\nNotes:[\s\S]*$/,""))}</p>`:""}
+    <div class="row">
+      ${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب: تأكيد الحجز":"WhatsApp: booking confirmation"}</a>`:""}
+      ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}?text=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
+      ${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(bookingConfirmMsg(r).subject)}&body=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"إيميل: تأكيد الحجز":"Email: booking confirmation"}</a>`:""}
+      <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-trial="${esc(r.id)}" data-trial-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>
+    </div>
+    <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||"",timezone:trialMeta(r).timezone,site_language:trialMeta(r).siteLang,study_language:trialMeta(r).studyLang,message:r.message||"",contact_method:trialMeta(r).contactMethod||""}))}' style="margin-top:10px">
+      <label><span>${t().chooseTeacher}</span><select name="teacher_id" required><option value="">—</option>${opts("teacher")}</select></label>
+      <label><span>${t().chooseTime}</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${lang==="ar"?"وسيلة التواصل (اختيار الطالب)":"Contact method (student's choice)"}</span><select name="contact_method" required><option value="meet" ${trialMeta(r).contactMethod==="zoom"?"":"selected"}>Google Meet</option><option value="zoom" ${trialMeta(r).contactMethod==="zoom"?"selected":""}>Zoom</option></select></label>
+      <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
+      <div class="wide assign-result"></div>
+    </form></div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
+  </div><div class="hidden" data-admin-sec="notsub"><h3 id="notsubCount" style="margin-top:26px">${lang==="ar"?"طلاب تم إحالتهم ولم يشتركوا":"Referred students who did not subscribe"} (${students.filter(x=>x.status==="trial_done").length})</h3>
+  <p class="muted">${lang==="ar"?"الطالب بيتنقل هنا تلقائيًا بعد ما يحضر الحصة التجريبية مع المعلم وتنتهي، وبيتشال من «طلاب تجريبي» عند المعلم. لو اشترك فعّله من الزر فيبقى طالبًا أساسيًا ويتشال من هنا.":"A student moves here automatically after attending the trial class with the teacher; he is removed from the teacher's trial students. If he subscribes, activate him with the button to become a regular student and leave this list."}</p>
+  <p class="muted" id="notsubNote"></p>
+  ${students.filter(x=>x.status==="trial_done").length?`<div class="grid3">${students.filter(x=>x.status==="trial_done").map(x=>{const tr=trials.find(r=>r.name===x.full_name);const rec=(an.records||[]).find(r=>r.full_name===x.full_name);const phone=x.contact_phone||tr?.whatsapp||rec?.phone||"";const email=x.contact_email||tr?.email||"";return `<div class="card"><strong>${esc(x.full_name)}</strong>
+    <p class="muted">${esc(x.course||"")} · ${esc(x.country||"")} · ${lang==="ar"?"المعلم":"Teacher"}: ${esc(nameOf(x.teacher_id))}${x.trial_attended_at?" · "+(lang==="ar"?"حضر التجريبية":"Trial attended")+": "+esc(String(x.trial_attended_at).slice(0,10)):""}</p>
+    ${phone?`<p dir="ltr">📱 ${esc(phone)}</p>`:`<p class="muted">📱 ${lang==="ar"?"لا رقم مسجل":"No phone recorded"}</p>`}
+    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ ${lang==="ar"?"لا إيميل مسجل":"No email recorded"}</p>`}
+    <p><strong>${lang==="ar"?"ليه ما اشتركش؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لسه ما كتبش سبب":"No reason written yet"}</span>`}</p>
+    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
+  </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
+  </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"طلبات الاشتراك":"Subscription requests"} (${(an.subs||[]).length})</span></h3>
+  <p class="muted" id="subsNote"></p>
+  ${(an.subs||[]).length?`<div class="grid3">${(an.subs||[]).map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
+    <p class="muted">${esc(r.plan||"")} · ${esc(r.course||"")} · ${esc(r.country||"")} · ${esc(String(r.created_at||"").slice(0,10))}</p>
+    ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
+    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"إيميل":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
+  </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
+  </div><div class="hidden" data-admin-sec="teacherstudents"><h3 style="margin-top:26px">${lang==="ar"?"طلاب المعلمين":"Teachers' students"} (${finTeachers.length})</h3>
+  ${teacherStudentsTableHtml(users,students)}
+  </div><div class="hidden" data-admin-sec="books"><h3 style="margin-top:26px">${lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials"}</h3>
+  <p class="muted">${lang==="ar"?"دي المواد اللي انضافت فعلًا، وكل مادة تضيفها هنا تظهر تلقائيًا عند كل المعلمين في «المواد التعليمية» من غير أي خطوة منهم.":"These are the materials actually added; anything you add here appears automatically for every teacher under “Educational Materials”."}</p>
+  <h3 style="margin-top:20px">${lang==="ar"?"المواد التعليمية المضافة":"Added educational materials"} (<span id="aBooksCount">…</span>)</h3>
+  <div id="adminBooksList"><p class="muted">…</p></div>
+  <div class="card" style="margin-top:26px"><h3>${lang==="ar"?"➕ إضافة مواد تعليمية":"➕ Add Educational Materials"}</h3>
+  <form id="adminBookForm" class="form">
+    <label><span>${t().title}</span><input name="title" required></label>
+    <label><span>${t().materialKind}</span><select name="kind" id="aBookKind"><option value="pdf">${t().matBook}</option><option value="link">${t().matLink}</option><option value="image">${t().matImage}</option><option value="video">${t().matVideoFile}</option></select></label>
+    <label class="wide" id="aBookFileWrap"><span>${t().matFile}</span><input name="file" type="file" accept="application/pdf,image/*,video/*"><span class="muted">${t().materialFileHint}</span></label>
+    <label class="wide hidden" id="aBookUrlWrap"><span>${lang==="ar"?"رابط المادة":"Material link"}</span><input name="url" dir="ltr" placeholder="https://…"></label>
+    <div class="wide row"><button class="btn gold small">${lang==="ar"?"إضافة المادة":"Add material"}</button><span class="error" id="aBookError"></span><span class="muted" id="aBookNote"></span></div>
+  </form></div></div>`;
+}
+function wireAdmin(users=[]){
+  /* v89: admin books — lesson_materials rows with student_id NULL,
+     shown to every teacher as his own materials. Requires
+     admin-books-v89.sql (nullable student_id + RLS/storage policies);
+     without it, upload/list fail with a clear message, nothing breaks. */
+  const aBookAr=lang==="ar";
+  async function loadAdminBooks(){
+    const list=document.getElementById("adminBooksList"); if(!list) return;
+    let books=[];
+    try{
+      if(DEMO) books=(demoDb().materials||[]).filter(m=>!m.student_id);
+      else { const {data,error}=await sb.from("lesson_materials").select("*").is("student_id",null).order("created_at",{ascending:false});
+        if(error) throw error; books=data||[]; }
+    }catch(err){ list.innerHTML=`<p class="error">${aBookAr?"تعذّر تحميل قائمة المواد التعليمية — شغّل ملف admin-books-v89.sql في Supabase الأول: ":"Could not load educational materials — run admin-books-v89.sql in Supabase first: "}${esc(err.message||err)}</p>`; return; }
+    const cnt=document.getElementById("aBooksCount"); if(cnt) cnt.textContent=books.length;
+    const kindLabel={pdf:t().matBook,link:t().matLink,image:t().matImage,video:t().matVideoFile,text:t().matText};
+    list.innerHTML=books.length?books.map(m=>`<div class="card" style="margin-bottom:10px">
+      <h3>${esc(m.title)} <span class="chip">${esc(kindLabel[m.kind]||m.kind)}</span></h3>
+      <p class="muted">${esc(String(m.created_at||"").slice(0,10))}</p>
+      <div class="row" style="flex-wrap:wrap;gap:6px">
+      ${m.url?`<a class="btn small gold" href="${esc(m.url)}" target="_blank" rel="noopener">${t().openMaterial}</a>`:""}
+      ${m.file_path?`<button type="button" class="btn small gold" data-open-admin-book="${esc(m.id)}">${t().openMaterial}</button>`:""}
+      <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-admin-book="${esc(m.id)}">🗑 ${t().deleteBtn}</button>
+      </div><div id="aBookView-${esc(m.id)}" style="margin-top:10px"></div></div>`).join("")
+      :`<p class="muted">${aBookAr?"لا مواد تعليمية مضافة بعد.":"No educational materials added yet."}</p>`;
+    list.querySelectorAll("[data-open-admin-book]").forEach(b=>b.onclick=async()=>{
+      const m=books.find(x=>x.id===b.dataset.openAdminBook); if(!m||!m.file_path) return;
+      const {data,error}=await sb.storage.from("materials").createSignedUrl(m.file_path,3600);
+      if(error){ alert(error.message); return; }
+      document.getElementById("aBookView-"+m.id).innerHTML=m.kind==="image"
+        ?`<img src="${data.signedUrl}" alt="${esc(m.title)}" style="max-width:100%;border-radius:12px">`
+        :m.kind==="video"
+        ?`<video controls src="${data.signedUrl}" style="width:100%;border-radius:12px"></video>`
+        :`<iframe src="${data.signedUrl}" title="${esc(m.title)}" style="width:100%;height:70vh;border:0;border-radius:12px"></iframe>
+          <p><a href="${data.signedUrl}" target="_blank" rel="noopener">${t().openMaterial} PDF</a></p>`; });
+    list.querySelectorAll("[data-delete-admin-book]").forEach(b=>b.onclick=async()=>{
+      if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=aBookAr?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete";
+        setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+t().deleteBtn; } },5000); return; }
+      delete b.dataset.armed; b.disabled=true; b.textContent=aBookAr?"جارٍ الحذف…":"Deleting…";
+      try{
+        const m=books.find(x=>x.id===b.dataset.deleteAdminBook); if(!m) return;
+        if(DEMO){ const d=demoDb(); d.materials=(d.materials||[]).filter(x=>x.id!==m.id); demoSave(d); }
+        else{
+          if(m.file_path){ const {error:rmErr}=await sb.storage.from("materials").remove([m.file_path]); if(rmErr) throw rmErr; }
+          const {data:del,error}=await sb.from("lesson_materials").delete().eq("id",m.id).is("student_id",null).select();
+          if(error) throw error;
+          if(!del||!del.length) throw new Error(aBookAr?"لم يتم الحذف: لا صلاحية أو المادة غير موجودة":"Not deleted: no permission or material not found"); }
+        loadAdminBooks();
+      }catch(err){ b.disabled=false; b.textContent="🗑 "+t().deleteBtn; alert(err.message||err); } });
+  }
+  const aBookKind=document.getElementById("aBookKind");
+  if(aBookKind){ const sync=()=>{ const isLink=aBookKind.value==="link";
+      document.getElementById("aBookUrlWrap").classList.toggle("hidden",!isLink);
+      document.getElementById("aBookFileWrap").classList.toggle("hidden",isLink); };
+    aBookKind.onchange=sync; sync(); }
+  const aBookForm=document.getElementById("adminBookForm");
+  if(aBookForm) aBookForm.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(aBookForm);
+    const kind=f.get("kind"), file=f.get("file"), url=String(f.get("url")||"").trim();
+    const errBox=document.getElementById("aBookError"), note=document.getElementById("aBookNote");
+    errBox.textContent=""; note.textContent="";
+    try{
+      let filePath=null;
+      if(kind==="link"){ if(!/^https?:\/\//i.test(url)) throw new Error(aBookAr?"الصق رابط مادة صحيح يبدأ بـ https://":"Paste a valid material link starting with https://"); }
+      else{
+        if(!file||!file.size) throw new Error(aBookAr?"اختر ملف المادة أولًا":"Choose the material file first");
+        if(file.size>20*1024*1024) throw new Error(t().fileTooBig);
+        const okType=kind==="pdf"?file.type==="application/pdf":kind==="image"?file.type.startsWith("image/"):file.type.startsWith("video/");
+        if(!okType) throw new Error(aBookAr?"نوع الملف لا يناسب نوع المادة المختار":"File type does not match the chosen type");
+        if(DEMO) throw new Error("Demo mode: file upload needs the live site.");
+        filePath=`admin-books/${Date.now()}-${file.name.replace(/[^A-Za-z0-9._-]/g,"_")}`;
+        const {error:upErr}=await sb.storage.from("materials").upload(filePath,file);
+        if(upErr) throw upErr;
+      }
+      try{ await addRow("lesson_materials",{student_id:null,title:f.get("title"),kind,
+        body:null,url:kind==="link"?url:null,file_path:filePath}); }
+      catch(err){ if(filePath&&!DEMO) await sb.storage.from("materials").remove([filePath]).catch(()=>{});
+        throw new Error((aBookAr?"ما اتحفظتش المادة — شغّل ملف admin-books-v89.sql في Supabase الأول. السبب: ":"Material was not saved — run admin-books-v89.sql in Supabase first. Reason: ")+(err.message||err)); }
+      aBookForm.reset(); if(aBookKind){ aBookKind.value="pdf"; aBookKind.onchange(); }
+      note.textContent=aBookAr?"اتضافت المادة ✅ وظهرت عند كل المعلمين":"Material added ✅ and now shows for every teacher";
+      loadAdminBooks();
+    }catch(err){ errBox.textContent=err.message||err; } };
+  loadAdminBooks();
+  /* v85: «نسخ بيانات» beside every teacher/student — formatted text
+     ready to send, including the saved password itself (Abu Aisha:
+     «انسخ الرقم السري برده ويظهر»). Accounts created before v85 may
+     have no saved password; the text says so plainly. */
+  document.querySelectorAll("[data-copy-teacher]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar"; let d={}; try{d=JSON.parse(decodeURIComponent(b.dataset.copyTeacher||"{}"));}catch(_){}
+    const pw=d.password||(ar?"غير محفوظ — أنشئ الحساب من جديد أو غيّره":"Not saved — recreate the account or change it");
+    const nameLabel=d.role==="student"?(ar?"اسم الطالب":"Student name"):(ar?"اسم المعلم":"Teacher name");
+    const text=(ar?"أكاديمية رتل القرآن":"Rattil Quran Academy")+"\n\n"+msgBlock(ar?"بيانات الحساب":"Account data",[
+      [nameLabel,d.name||""],[ar?"اسم المستخدم":"Username",d.username||""],[ar?"الرقم السري":"Password",pw],
+      [ar?"الإيميل":"Email",d.email||(ar?"غير مسجل":"Not registered")],
+      [ar?"الواتس":"WhatsApp",d.phone||(ar?"غير مسجل":"Not registered")],
+      [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"]]);
+    try{ await navigator.clipboard.writeText(text); }
+    catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
+    const old=b.textContent; b.textContent=ar?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{if(b.isConnected)b.textContent=old;},2000); });
+  /* v88 (Abu Aisha, 2026-12-28): accounts created before v85 show
+     «الرقم السري: غير محفوظ» («مش بيظهر برده»). «🔑 تغيير الرقم
+     السري» in each teacher/student card sets a NEW login password via
+     the admin-create-user edge function (action:"reset_password",
+     added in v88 — the function must be redeployed for this to work)
+     and only after the auth change is confirmed is the new password
+     saved to account_records so it shows and copies immediately.
+     No false success: an unconfirmed change saves nothing. */
+  document.querySelectorAll("[data-reset-pw-toggle]").forEach(b=>b.onclick=()=>{
+    const panel=document.querySelector(`[data-reset-pw-panel="${b.dataset.resetPwToggle}"]`);
+    if(!panel) return; panel.classList.toggle("hidden");
+    if(!panel.classList.contains("hidden")){ const inp=panel.querySelector("[data-reset-pw-input]"); if(inp) inp.focus(); } });
+  document.querySelectorAll("[data-reset-pw-gen]").forEach(b=>b.onclick=()=>{
+    const panel=b.closest("[data-reset-pw-panel]"); const inp=panel&&panel.querySelector("[data-reset-pw-input]"); if(!inp) return;
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    const buf=new Uint32Array(12); (window.crypto||{}).getRandomValues?crypto.getRandomValues(buf):buf.forEach((_,i)=>buf[i]=Math.floor(Math.random()*1e9));
+    inp.value=Array.from(buf,n=>chars[n%chars.length]).join(""); inp.focus(); });
+  document.querySelectorAll("[data-reset-pw-save]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar"; const panel=b.closest("[data-reset-pw-panel]");
+    const inp=panel&&panel.querySelector("[data-reset-pw-input]");
+    const note=panel&&panel.querySelector("[data-reset-pw-note]");
+    const say=m=>{ if(note) note.textContent=m; };
+    const password=inp?inp.value:"";
+    if(password.length<8){ say(ar?"الرقم السري لازم 8 خانات على الأقل":"Password must be at least 8 characters"); return; }
+    if(password!==password.trim()){ say(ar?"الرقم السري ما يبدأش ولا ينتهيش بمسافة":"Password must not start or end with a space"); return; }
+    const userId=b.dataset.resetPwSave, username=b.dataset.username||"";
+    b.disabled=true; const oldLabel=b.textContent; b.textContent=ar?"جارٍ الحفظ…":"Saving…"; say("");
+    try{
+      let recordSaved=false;
+      if(DEMO){ const d=demoDb(); const u=(d.users||[]).find(x=>String(x.id)===String(userId));
+        if(!u) throw new Error(ar?"الحساب غير موجود":"Account not found");
+        u.password=password;
+        d.records=d.records||[]; const rec=d.records.find(r=>String(r.username||"").toLowerCase()===username.toLowerCase());
+        if(rec) rec.password=password; else d.records.unshift({id:"r"+Date.now(),full_name:b.dataset.fullName||"",username,password,phone:b.dataset.phone||null,role:b.dataset.role||""});
+        demoSave(d); recordSaved=true; }
+      else{
+        const {data,error}=await sb.functions.invoke("admin-create-user",{body:{action:"reset_password",user_id:userId,username,password}});
+        if(error){ let msg=error.message; try{ const j=await error.context.json(); if(j?.error) msg=j.error; }catch(_){}
+          if(/invalid role|invalid username|full name/i.test(String(msg))) throw new Error(ar?"دالة تغيير الرقم السري لسه ما اتحدّثتش على السيرفر — الرقم ما اتغيّرش":"The password-reset function is not updated on the server yet — nothing was changed");
+          throw new Error(msg); }
+        if(data?.error) throw new Error(data.error);
+        if(!data?.ok||data?.reset!==true) throw new Error(ar?"ما اتأكدش تغيير الرقم السري — ما اتحفظش حاجة، جرّب تاني":"Password change was not confirmed — nothing was saved, try again");
+        recordSaved=data.record_saved===true;
+        if(!recordSaved){
+          /* Auth password already changed; persist it in the admin
+             record so it shows/copies. Update the newest record for
+             this username, or insert one if none exists (pre-v85). */
+          const {data:existing}=await sb.from("account_records").select("id").eq("username",username).order("created_at",{ascending:false}).limit(1).maybeSingle();
+          const row={full_name:b.dataset.fullName||"",username,password,phone:b.dataset.phone||null,role:b.dataset.role||""};
+          const res=existing&&existing.id
+            ? await sb.from("account_records").update(row).eq("id",existing.id).select("id")
+            : await sb.from("account_records").insert(row).select("id");
+          if(res.error||!res.data||!res.data.length)
+            throw new Error(ar?"الرقم السري اتغيّر فعلًا في حساب الدخول، لكن حفظه في بيانات التسجيل فشل — انسخه من الخانة دلوقتي قبل ما تقفل":"The login password was changed, but saving it to the records failed — copy it from the field now");
+          recordSaved=true;
+        }
+      }
+      /* Reflect immediately: shown password + copy-button payload. */
+      const card=b.closest(".account-card");
+      if(card){ const disp=card.querySelector("[data-pw-display]");
+        if(disp){ disp.textContent=password; disp.className=""; disp.setAttribute("dir","ltr"); disp.style.fontWeight="700"; }
+        const copyBtn=card.querySelector("[data-copy-teacher]");
+        if(copyBtn){ try{ const d=JSON.parse(decodeURIComponent(copyBtn.dataset.copyTeacher||"{}")); d.password=password;
+          copyBtn.dataset.copyTeacher=encodeURIComponent(JSON.stringify(d)); }catch(_){} } }
+      say(ar?`✅ اتغيّر الرقم السري لـ${b.dataset.fullName||username} واتحفظ — زر «نسخ» هينسخه دلوقتي`:`✅ Password changed and saved for ${b.dataset.fullName||username} — the Copy button copies it now`);
+      if(inp) inp.value=password;
+    }catch(err){ say((ar?"تعذّر تغيير الرقم السري: ":"Could not change password: ")+err.message); }
+    finally{ b.disabled=false; b.textContent=oldLabel; }
+  });
+  /* v66: two-click delete in every admin list that lacked one —
+     teacher applications, subscription requests, account records and
+     finance rows (trial/new students, not-subscribed, accounts and
+     student cards already had theirs). Deletes only the intended row,
+     updates the counter/list at once, never signs the admin out. */
+  const wireDelete=(sel,opt)=>document.querySelectorAll(sel).forEach(b=>b.onclick=async e=>{
+    e.preventDefault(); e.stopPropagation(); const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const note=opt.note?document.getElementById(opt.note):null;
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d[opt.demo]||[]).length;
+        d[opt.demo]=(d[opt.demo]||[]).filter(x=>String(x.id)!==String(opt.id(b))&&x.username!==opt.id(b));
+        if(d[opt.demo].length===before) throw new Error(ar?"لم يتم الحذف: السجل غير موجود":"Not deleted: record not found");
+        demoSave(d); }
+      else{
+        let q=sb.from(opt.table).delete();
+        q=opt.byUsername&&!opt.id(b)?q.eq("username",b.dataset.recordUsername):q.eq("id",opt.id(b));
+        const {data:del,error}=await q.select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو السجل غير موجود":"Not deleted: no permission or record not found");
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم الحذف، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Deleted, but the session expired — please sign in again"); }
+      }
+      const row=b.closest(opt.row||".card")||b.parentElement; if(row) row.remove();
+      const cnt=opt.count?document.getElementById(opt.count):null;
+      if(cnt) cnt.textContent=cnt.textContent.replace(/\(\d+\)/,m=>"("+Math.max(0,parseInt(m.slice(1),10)-1)+")");
+      if(opt.after) opt.after();
+      if(note) note.textContent=(ar?opt.okAr:opt.okEn)+" "+opt.name(b);
+      else if(opt.alert) alert((ar?opt.okAr:opt.okEn)+" "+opt.name(b));
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر الحذف: ":"Could not delete: ")+err.message; else alert(err.message); }
+  });
+  wireDelete("[data-delete-sub]",{table:"subscription_requests",demo:"subs",id:b=>b.dataset.deleteSub,name:b=>b.dataset.subName,note:"subsNote",count:"subsCount",okAr:"تم حذف طلب الاشتراك نهائيًا ✅",okEn:"Subscription request deleted permanently ✅"});
+  wireDelete("[data-delete-record]",{table:"account_records",demo:"records",byUsername:true,id:b=>b.dataset.deleteRecord,name:b=>b.dataset.recordName,note:"recordsNote",count:"recordsCount",row:"[data-record-row]",okAr:"تم حذف سجل البيانات نهائيًا ✅ (الحساب نفسه لم يُحذف؛ حذفه من «قاعدة بيانات المعلمين والطلاب»)",okEn:"Record deleted permanently ✅ (the account itself was not deleted; delete it from Teachers & students database)"});
+  document.querySelectorAll("[data-delete-trial]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const note=document.getElementById("trialsNote");
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d.trials||[]).length;
+        d.trials=(d.trials||[]).filter(x=>x.id!==b.dataset.deleteTrial);
+        if(d.trials.length===before) throw new Error(ar?"لم يتم الحذف: الطلب غير موجود":"Not deleted: request not found");
+        demoSave(d); }
+      else{
+        const {data,error}=await sb.rpc("delete_trial_request",{p_id:b.dataset.deleteTrial});
+        if(error) throw error;
+        if(data!==true) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الطلب غير موجود":"Not deleted: no permission or request not found");
+      }
+      const card=b.closest(".card"); if(card) card.remove();
+      const cnt=document.getElementById("trialsCount");
+      if(cnt){ const n=parseInt((cnt.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        cnt.textContent=`${t().newStudents} (${Math.max(0,n-1)})`; }
+      if(note) note.textContent=(ar?"تم حذف طلب الحصة التجريبية نهائيًا ✅ ":"Trial request deleted permanently ✅ ")+b.dataset.trialName;
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر حذف الطلب: ":"Could not delete request: ")+err.message; else alert(err.message); }
+  });
+  /* v83 (Abu Aisha, 2026-12-28): «زر الحذف مش شغال جنب لما احب احذف
+     معلم». The old handler was bound per-render, its only feedback was
+     a note above the table (easy to miss on a phone), and if the edge
+     function failed there was no fallback or verification. Now: one
+     delegated handler (survives re-renders), a confirm step naming the
+     teacher and any linked students/lessons that will be unlinked (not
+     deleted), edge-function delete with a direct-cleanup fallback,
+     verification that the profile is really gone before the row is
+     removed, and a visible success/error alert. Admin stays protected
+     (no button rendered, and the edge function refuses admins too). */
+  if(!window.__deleteAccountWired){ window.__deleteAccountWired=1;
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest&&e.target.closest("[data-delete-account]"); if(!b||b.disabled) return;
+    e.preventDefault(); e.stopPropagation();
+    const ar=lang==="ar", name=b.dataset.fullName||b.dataset.username||"";
+    const linkedS=Number(b.dataset.linkedStudents||0), linkedL=Number(b.dataset.linkedLessons||0);
+    if(!b.dataset.armed){ b.dataset.armed="1";
+      b.textContent=ar?`⚠ اضغط مرة أخرى لحذف ${name} نهائيًا`:`⚠ Click again to permanently delete ${name}`;
+      const note0=document.getElementById("accountsNote");
+      if(note0&&(linkedS||linkedL)) note0.textContent=ar
+        ?`تنبيه: ${name} مرتبط بـ ${linkedS} طالب و${linkedL} حصة — عند الحذف هيتفك ارتباطهم بالمعلم (مش هيتحذفوا) وتقدر تسندهم لمعلم تاني.`
+        :`Note: ${name} is linked to ${linkedS} student(s) and ${linkedL} lesson(s) — they will be unlinked (not deleted) and can be reassigned.`;
+      setTimeout(()=>{ if(b.isConnected&&b.dataset.armed){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },8000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const note=document.getElementById("accountsNote");
+    const show=(msg)=>{ if(note){ note.textContent=msg; note.scrollIntoView({behavior:"smooth",block:"center"}); } alert(msg); };
+    try{
+      let partial=false;
+      if(DEMO){ const d=demoDb(); const before=d.users.length;
+        d.users=d.users.filter(u=>u.id!==b.dataset.deleteAccount);
+        if(d.users.length===before) throw new Error(ar?"لم يتم الحذف: الحساب غير موجود":"Not deleted: account not found");
+        d.students=(d.students||[]).map(x=>x.teacher_id===b.dataset.deleteAccount?{...x,teacher_id:null}:x);
+        demoSave(d); }
+      else{
+        let edgeOk=false, edgeErr=null;
+        try{
+          const invoke=sb.functions.invoke("admin-create-user",{body:{action:"delete_user",user_id:b.dataset.deleteAccount,username:b.dataset.username}});
+          const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error(ar?"انتهت مهلة دالة الحذف":"Delete function timed out")),25000));
+          const {data,error}=await Promise.race([invoke,timeout]);
+          if(error){ let msg=error.message; try{ const j=await error.context.clone().json(); if(j?.error) msg=j.error; }catch(_){} throw new Error(msg); }
+          if(data?.error) throw new Error(data.error);
+          if(!data?.ok||!data?.deleted) throw new Error(ar?"لم يتأكد حذف الحساب":"Account deletion was not confirmed");
+          edgeOk=true;
+        }catch(err){ edgeErr=err; }
+        if(!edgeOk){
+          /* Fallback: unlink dependents, remove the teacher's own rows,
+             then the profile itself; verify it is gone. The auth login
+             is only removed by the edge function, so say so plainly. */
+          const uid=b.dataset.deleteAccount, un=b.dataset.username;
+          const step=async(label,q)=>{ const {error}=await q; if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw new Error(label+": "+error.message); };
+          await step("students",sb.from("students").update({teacher_id:null}).eq("teacher_id",uid));
+          await step("students",sb.from("students").update({parent_id:null}).eq("parent_id",uid));
+          await step("lessons",sb.from("lessons").update({teacher_id:null}).eq("teacher_id",uid));
+          if(un) await step("account_records",sb.from("account_records").delete().eq("username",un));
+          await step("teacher_pay_settings",sb.from("teacher_pay_settings").delete().eq("teacher_id",uid));
+          /* v96: student ratings are never deleted here — they stay
+             for the administration even if a teacher account goes. */
+          const {data:del,error:delErr}=await sb.from("profiles").delete().eq("id",uid).neq("role","admin").select();
+          if(delErr) throw new Error((ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+(edgeErr?edgeErr.message+" — ":"")+delErr.message);
+          if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الحساب غير موجود":"Not deleted: no permission or account not found");
+          partial=true;
+        }
+        const {data:gone}=await sb.from("profiles").select("id").eq("id",b.dataset.deleteAccount).maybeSingle();
+        if(gone) throw new Error(ar?"الحساب لسه موجود بعد محاولة الحذف — جرّب تاني أو ابعت لقطة":"Account still exists after the delete attempt — try again or send a screenshot");
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم حذف الحساب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Account deleted, but the session expired — please sign in again"); }
+      }
+      const row=b.closest(".account-card"); if(row) row.remove();
+      recountAccounts();
+      show(partial
+        ?(ar?`اتشال ${name} من القوائم ✅ لكن حذف حساب الدخول نفسه لم يتأكد — لو ظهر تاني ابعت لقطة`:`${name} was removed from the lists ✅ but the login account deletion was not confirmed`)
+        :(ar?`تم حذف الحساب نهائيًا ✅ ${name}`:`Account deleted permanently ✅ ${name}`));
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      show((ar?"تعذّر حذف الحساب: ":"Could not delete account: ")+(err.message||err)); }
+  }); }
+  document.querySelectorAll("[data-end-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ await updateLesson(b.dataset.endLessonAdmin,{status:"ended",ended_at:new Date().toISOString()});
+      if(b.dataset.studentStatus==="trial"&&!DEMO){ const {error}=await sb.rpc("mark_trial_attended",{sid:b.dataset.studentId}); if(error) throw error; }
+      renderPortal();
+    }catch(err){ alert("تعذّر إنهاء الحصة: "+err.message); b.disabled=false; } });
+  document.querySelectorAll("[data-break-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ if(window.__lessonWindow&&!window.__lessonWindow.closed) window.__lessonWindow.close(); }catch(_){}
+    try{ await updateLesson(b.dataset.breakLessonAdmin,{status:"break"}); renderPortal(); }
+    catch(err){ alert("تعذّر بدء الاستراحة: "+err.message); b.disabled=false; } });
+  document.querySelectorAll("[data-resume-lesson-admin]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ await updateLesson(b.dataset.resumeLessonAdmin,{status:"live"}); renderPortal(); }
+    catch(err){ alert("تعذّر استئناف الحصة: "+err.message); b.disabled=false; } });
+  const roleSel=$("#roleSel");
+  /* v79 (Abu Aisha, 2026-12-28): creating a teacher asks only for
+     الاسم، الرقم السري، الإيميل، الواتس — no separate username field
+     (derived automatically from the email) and no extra fields. The
+     email/WhatsApp entered here are saved on the teacher's record so
+     «إرسال البيانات للمعلم» works immediately without re-typing. */
+  const sync=()=>{ const isTeacher=roleSel.value==="teacher", ar=lang==="ar";
+    document.querySelectorAll(".student-only").forEach(el=>el.classList.toggle("hidden",roleSel.value!=="student"));
+    const form=$("#createForm"); if(!form) return;
+    const userLabel=$("#usernameLabel"), userInput=form.querySelector('[name="username"]');
+    if(userLabel) userLabel.classList.toggle("hidden",isTeacher);
+    if(userInput){ userInput.required=!isTeacher; if(isTeacher) userInput.value=""; }
+    const nameLabel=$("#createNameLabel"), emailLabel=$("#createEmailLabel"), phoneLabel=$("#createPhoneLabel");
+    if(nameLabel) nameLabel.textContent=isTeacher?(ar?"الاسم":"Name"):t().fullName;
+    if(emailLabel) emailLabel.textContent=isTeacher?(ar?"الإيميل":"Email"):(ar?"البريد الإلكتروني (لإرسال التأكيدات)":"Email (for confirmations)");
+    if(phoneLabel) phoneLabel.textContent=isTeacher?(ar?"الواتس":"WhatsApp"):t().phone;
+    const emailInput=form.querySelector('[name="email"]'), phoneInput=form.querySelector('[name="phone"]');
+    if(emailInput) emailInput.required=isTeacher;
+    if(phoneInput) phoneInput.required=isTeacher;
+    buildCountryCodes(); };
+  roleSel.onchange=sync; sync();
+  $("#genPass").onclick=()=>{ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
+  const sf=$("#settingsForm");
+  if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
+    const rows=["whatsapp","email","brand_en","brand_ar","announcement","payment_link","bank_details","plans"].map(k=>({key:k,value:String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
+    const {error}=await sb.from("site_settings").upsert(rows,{onConflict:"key"});
+    $("#settingsNote").textContent=error?error.message:t().settingsSaved;
+    if(!error){ rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); await loadSettings(); } };
+  document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=async()=>{
+    const {data,error}=await sb.storage.from("teacher-cvs").createSignedUrl(b.dataset.cv,3600);
+    if(error){ alert(error.message); return; } window.open(data.signedUrl,"_blank"); });
+  document.querySelectorAll("[data-delete-notsub]").forEach(b=>b.onclick=async e=>{ e.preventDefault(); e.stopPropagation();
+    const ar=lang==="ar";
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    const sid=b.dataset.deleteNotsub; const note=document.getElementById("notsubNote");
+    try{
+      if(DEMO){ const d=demoDb(); const before=(d.students||[]).length;
+        d.students=(d.students||[]).filter(x=>x.id!==sid); demoSave(d);
+        if(d.students.length===before) throw new Error(ar?"لم يتم الحذف: الطالب غير موجود":"Not deleted: student not found"); }
+      else{
+        for(const tbl of ["lessons","homework","whiteboards","memorization_progress"]){
+          const {error}=await sb.from(tbl).delete().eq("student_id",sid);
+          if(error&&!/does not exist|schema cache|PGRST205|42P01/i.test(String(error.message||error.code||""))) throw error; }
+        const {data:del,error}=await sb.from("students").delete().eq("id",sid).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو الطالب غير موجود":"Not deleted: no permission or student not found");
+        /* Confirm the admin session survived the delete; never sign out here. */
+        const {data:sess}=await sb.auth.getSession();
+        if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(ar?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
+      }
+      const card=b.closest(".card"); if(card) card.remove();
+      const cnt=document.getElementById("notsubCount");
+      if(cnt){ const n=parseInt((cnt.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
+        cnt.textContent=cnt.textContent.replace(/\(\d+\)/,"("+Math.max(0,n-1)+")"); }
+      if(note) note.textContent=(ar?"تم حذف الطالب نهائيًا ✅ ":"Student deleted permanently ✅ ")+b.dataset.studentName;
+    }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
+      if(note) note.textContent=(ar?"تعذّر حذف الطالب: ":"Could not delete student: ")+err.message; else alert(err.message); }
+  });
+  document.querySelectorAll("[data-activate-student]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===b.dataset.activateStudent); if(st) st.status="active"; demoSave(d); }
+      else { const {error}=await sb.from("students").update({status:"active"}).eq("id",b.dataset.activateStudent); if(error) throw error; }
+      renderPortal(); }catch(err){ alert(err.message); b.disabled=false; } });
+  document.querySelectorAll(".assign-form").forEach(form=>form.onsubmit=async e=>{ e.preventDefault();
+    const r=JSON.parse(form.dataset.trial); const f=new FormData(form); const out=form.querySelector(".assign-result");
+    const submitBtn=form.querySelector('button[type="submit"],button:not([type])');
+    if(submitBtn&&submitBtn.disabled) return; if(submitBtn) submitBtn.disabled=true;
+    const username=((r.name||"student").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,12)||"student")+Math.floor(100+Math.random()*900);
+    const password="Tq"+Math.random().toString(36).slice(2,8)+Math.floor(10+Math.random()*90);
+    try{
+      const teacherId=f.get("teacher_id");
+      if(!teacherId) throw new Error("اختر المعلم أولًا قبل إحالة الطالب");
+      out.innerHTML="<p>جارٍ إحالة الطالب للمعلم…</p>";
+      const startsAt=new Date(f.get("starts_at"));
+      if(!f.get("starts_at")||isNaN(startsAt)) throw new Error(lang==="ar"?"اختر موعد الحصة أولًا قبل تحويل الطالب للمعلم":"Choose the class date & time before assigning the student to the teacher");
+      const contactMethod=methodOf(f.get("contact_method"))||methodOf(r.contact_method)||"meet";
+      const created=await createAccount({role:"student",full_name:r.name,username,password,age:Number(r.age)||null,country:r.country||null,course:r.course||null,teacher_id:teacherId,parent_id:null,status:"trial",contact_phone:r.whatsapp||null,contact_email:r.email||null,contact_method:contactMethod});
+      if(!DEMO){ try{ await sb.from("account_records").insert({full_name:r.name,username,password,phone:r.whatsapp||null,role:"student"}); }catch(_){}
+        let studentId=created?.student_id||null;
+        if(!studentId&&created?.profile_id){ const {data:byProfile}=await sb.from("students").select("id").eq("profile_id",created.profile_id).maybeSingle(); studentId=byProfile?.id||null; }
+        if(!studentId){ const {data:prof}=await sb.from("profiles").select("id").eq("username",username).maybeSingle();
+          if(prof){ const {data:byProfile}=await sb.from("students").select("id").eq("profile_id",prof.id).maybeSingle(); studentId=byProfile?.id||null; } }
+        if(!studentId) throw new Error("تم إنشاء حساب الطالب لكن تعذّر العثور على ملفه لإحالته للمعلم — راجع قائمة الطلاب واربطه بمعلم من زر «ربط بمعلم»");
+        const {data:linked,error:linkErr}=await sb.from("students").update({status:"trial",teacher_id:teacherId,contact_phone:r.whatsapp||null,contact_email:r.email||null,contact_method:contactMethod}).eq("id",studentId).select("id,full_name,status,teacher_id").single();
+        if(linkErr) throw new Error("تعذّرت إحالة الطالب للمعلم: "+linkErr.message);
+        if(!linked||linked.teacher_id!==teacherId||linked.status!=="trial") throw new Error("لم تتأكد إحالة الطالب للمعلم في قاعدة البيانات");
+        window.__trialRoom="";
+        const {data:lesson,error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:startsAt.toISOString(),duration_minutes:30,meet_url:null,contact_method:contactMethod,status:"scheduled"}).select("id,student_id,teacher_id,starts_at,contact_method,status").single();
+        if(lessonErr) throw new Error("تم ربط الطالب بالمعلم، لكن تعذّرت جدولة الحصة فلم يكتمل التحويل: "+lessonErr.message);
+        if(r.id){ const {data:trialUpd,error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id).select("id,status").maybeSingle();
+          if(trialErr) throw new Error("تم ربط الطالب والحصة بالمعلم، لكن تعذّر تحديث طلب الحجز فلم يكتمل التحويل: "+trialErr.message);
+          if(!trialUpd||trialUpd.status!=="assigned") throw new Error("تم ربط الطالب والحصة بالمعلم، لكن لم يتأكد تحديث طلب الحجز في قاعدة البيانات"); }
+        /* v77: re-read from the database before claiming success — the
+           student must already sit in this teacher's account (trial
+           list) with this scheduled lesson, method and time. */
+        const {data:verifyStudent,error:verifyErr}=await sb.from("students").select("id,full_name,status,teacher_id,contact_method").eq("id",studentId).maybeSingle();
+        if(verifyErr) throw new Error("تعذّر التأكد من وصول الطالب لحساب المعلم: "+verifyErr.message);
+        if(!verifyStudent||verifyStudent.teacher_id!==teacherId||verifyStudent.status!=="trial"||methodOf(verifyStudent.contact_method)!==contactMethod)
+          throw new Error("لم يتأكد وصول الطالب لحساب المعلم في قاعدة البيانات — لم يُعرض تأكيد نجاح");
+        const {data:verifyLesson,error:verifyLessonErr}=await sb.from("lessons").select("id,student_id,teacher_id,starts_at,contact_method,status").eq("id",lesson.id).maybeSingle();
+        if(verifyLessonErr) throw new Error("تعذّر التأكد من حصة الطالب عند المعلم: "+verifyLessonErr.message);
+        if(!verifyLesson||verifyLesson.student_id!==studentId||verifyLesson.teacher_id!==teacherId||verifyLesson.status!=="scheduled"||methodOf(verifyLesson.contact_method)!==contactMethod||new Date(verifyLesson.starts_at).getTime()!==startsAt.getTime())
+          throw new Error("لم تتأكد حصة الطالب عند المعلم في قاعدة البيانات — لم يُعرض تأكيد نجاح");
+      }
+      const when=startsAt.toLocaleString();
+      const teacherName2=form.querySelector('select[name="teacher_id"] option:checked')?.textContent?.trim()||"";
+      const conf=assignmentConfirmMsg(r,when,username,password,"",teacherName2,contactMethod);
+      const msg=conf.text;
+      const tc=await resolveTeacherContact(teacherId,teacherName2);
+      const tconf=teacherAssignMsg(r,when,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:tc.password});
+      const ar=lang==="ar";
+      /* v77 (Abu Aisha, 2026-12-28): after assigning a student to a
+         teacher, Abu Aisha himself sends the data with one of two big
+         buttons — email or WhatsApp. Nothing is sent automatically. */
+      const waBtn=(num,text,label,big)=>num?`<a class="btn ${big?"":"small "}gold" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encMsg(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}gold" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم":"⚠️ No WhatsApp number registered for this teacher"}</span></span>`;
+      const mailBtn=(addr,subject,text,label,cls="",big)=>addr?`<a class="btn ${big?"":"small "}outline ${cls}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encMsg(text)}">${label}</a>`:`<span><button type="button" class="btn ${big?"":"small "}outline" disabled>${label}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد إيميل مسجل لهذا المعلم":"⚠️ No email registered for this teacher"}</span></span>`;
+      out.innerHTML=`<p><strong>✅ ${ar?`تم تحويل الطالب ${esc(r.name)} إلى حساب المعلم ${esc(tc.name||teacherName2)} على موقع الأكاديمية، وسيظهر عنده مباشرة في «طلاب الحصص التجريبية» بحصته وموعدها ووسيلتها.`:`Student ${esc(r.name)} has been assigned to teacher ${esc(tc.name||teacherName2)}'s account on the academy website and will appear directly under “Trial class students” with the class, its time and contact method.`} ${t().confirmReady}</strong></p>
+        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل اللي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويبعته للطالب إيميل أو واتساب)</p>
+        <div class="card" style="margin-top:10px"><strong>${ar?"📤 إرسال البيانات للمعلم":"📤 Send the data to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
+          <p class="muted">${ar?"اختار إيميل أو واتس ودوس بنفسك عشان تبعت بيانات الطالب والحصة للمعلم.":"Choose email or WhatsApp and press it yourself to send the student and class data to the teacher."}</p>
+          <div class="teacher-data-wrap"><table class="teacher-data-table"><tbody>${tconf.rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
+          <p style="margin-top:10px"><strong>${ar?"إيميل المعلم":"Teacher email"}:</strong> ${tc.email?`<span dir="ltr">${esc(tc.email)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد إيميل مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no email registered for this teacher; add it to the teacher's records first"}</span>`}<br>
+          <strong>${ar?"واتس المعلم":"Teacher WhatsApp"}:</strong> ${tc.phone?`<span dir="ltr">${esc(tc.phone)}</span>`:`<span class="muted">${ar?"غير مسجل — ⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم، سجّله في بياناته أولًا":"Not registered — ⚠️ no WhatsApp number registered for this teacher; add it to the teacher's records first"}</span>`}</p>
+          <p class="muted">${ar?"أكّد على المعلم بنفسك من الزرين اللي تحت:":"Confirm with the teacher yourself using the two buttons below:"}</p>
+          ${tc.email&&tc.password?`<p class="muted">${ar?"الإيميل هيتضمن رابط الأكاديمية ويوزر المعلم وباسورده (الباسورد مش ظاهر هنا).":"The email will include the academy link and the teacher's username and password (the password is not shown here)."}</p>`:""}
+          ${tc.email&&!tc.password?`<label>${ar?"باسورد المعلم (اختياري — للإيميل فقط)":"Teacher password (optional — for the email only)"}<input type="password" class="teacher-pass-input" autocomplete="off" placeholder="${ar?"اكتب باسورد المعلم هنا قبل إرسال الإيميل":"Type the teacher's password here before sending the email"}"></label>
+          <p class="muted">${ar?"⚠️ باسورد هذا المعلم غير محفوظ في بيانات الأكاديمية، فمش هيظهر في الإيميل إلا لو كتبته هنا. اللي تكتبه هيتضمّن في نص الإيميل فقط، ومش هيتحفظ في قاعدة البيانات، وهيتمسح من الخانة بعد ما تدوس إرسال.":"⚠️ This teacher's password is not saved in the academy records, so it will only appear in the email if you type it here. What you type is included in the email text only, is not saved to the database, and is cleared from this field after you press send."}</p>`:""}
+          <div class="row">${mailBtn(tc.email,tconf.subject,tconf.emailText,ar?"إرسال البيانات للمعلم إيميل":"Send the data to the teacher by email","teacher-mail-btn",true)}${waBtn(tc.phone,tconf.text,ar?"إرسال البيانات للمعلم واتس":"Send the data to the teacher on WhatsApp",true)}</div>
+        </div>
+        <div class="card" style="margin-top:10px"><strong>${ar?"✉️ تأكيد للطالب":"✉️ Confirmation to the student"}: ${esc(r.name)}</strong>
+          <p dir="ltr">📱 ${r.whatsapp?esc(r.whatsapp):(ar?"لا رقم مسجل":"No number registered")}</p>
+          <p dir="ltr">✉️ ${r.email?esc(r.email):(ar?"لا إيميل مسجل":"No email registered")}</p>
+          <div class="row">${r.whatsapp?waBtn(r.whatsapp,msg,ar?"إرسال تأكيد واتساب للطالب":"Send WhatsApp confirmation to student"):""}${r.email?mailBtn(r.email,conf.subject,msg,ar?"إرسال تأكيد إيميل للطالب":"Send email confirmation to student"):""}</div>
+        </div>`;
+      const passInput=out.querySelector(".teacher-pass-input"), teacherMail=out.querySelector(".teacher-mail-btn");
+      if(passInput&&teacherMail){ const syncTeacherMail=()=>{ const m=teacherAssignMsg(r,when,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:passInput.value});
+          teacherMail.href=`mailto:${tc.email}?subject=${encodeURIComponent(m.subject)}&body=${encMsg(m.emailText)}`; };
+        passInput.addEventListener("input",syncTeacherMail);
+        teacherMail.addEventListener("click",()=>setTimeout(()=>{ passInput.value=""; syncTeacherMail(); },0)); }
+    }catch(err){ if(submitBtn) submitBtn.disabled=false;
+      out.innerHTML=`<p class="error">⚠️ ${lang==="ar"?"لم يكتمل تحويل الطالب للمعلم: ":"The student was not assigned to the teacher: "}${esc(err.message)}</p>`; } });
+  const gb=$("#guideBtn"); if(gb) gb.onclick=()=>{ const c=$("#guideCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
+  const tb=$("#tplBtn"); if(tb) tb.onclick=()=>{ const c=$("#templatesCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
+  document.querySelectorAll("[data-copy-tpl]").forEach(b=>b.onclick=async()=>{ await navigator.clipboard.writeText((window._templates||[])[Number(b.dataset.copyTpl)]?.[1]||""); b.textContent=t().copied; });
+  const db=$("#dataBtn"); if(db) db.onclick=()=>{ const c=$("#recordsCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
+  document.querySelectorAll("[data-copy-rec]").forEach(b=>b.onclick=async()=>{ const [n,u,pw,ph]=b.dataset.copyRec.split("|");
+    await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().fullName}: ${n}\n${t().username}: ${u}\n${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr">${esc(savedPw(u))}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}\n${t().phone}: ${ph}`); b.textContent=t().copied; });
+  $("#createForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target); const ar=lang==="ar";
+    $("#createError").textContent="";
+    const role=f.get("role");
+    const email=String(f.get("email")||"").trim().toLowerCase();
+    const phone=fullPhone(e.target,"phone")||null;
+    /* Teacher username is derived automatically (email prefix, else the
+       Latin part of the name, else "teacher") and made unique against
+       the accounts already loaded; it is shown after creation. */
+    const deriveUsername=()=>{ const taken=new Set((users||[]).map(u=>String(u.username||"").toLowerCase()));
+      let base=(email.split("@")[0]||"").replace(/[^a-z0-9._-]/g,"").replace(/^[._-]+|[._-]+$/g,"").slice(0,20);
+      if(base.length<3) base=String(f.get("full_name")||"").toLowerCase().replace(/[^a-z0-9]+/g,"").slice(0,20);
+      if(base.length<3) base="teacher";
+      let candidate=base;
+      while(taken.has(candidate)) candidate=base+Math.floor(100+Math.random()*900);
+      return candidate; };
+    if(role==="teacher"){
+      if(!String(f.get("full_name")||"").trim()){ $("#createError").textContent=ar?"اكتب اسم المعلم أولًا":"Enter the teacher's name first"; return; }
+      if(String(f.get("password")||"")!==String(f.get("password")||"").trim()){ $("#createError").textContent=ar?"الرقم السري فيه مسافة في الأول أو الآخر — شيلها عشان المعلم يقدر يدخل بيه":"The password has a leading/trailing space — remove it so the teacher can sign in with it"; return; }
+      if(String(f.get("password")||"").length<8){ $("#createError").textContent=ar?"الرقم السري لازم يكون 8 خانات على الأقل — أو دوس «توليد كلمة سر»":"The password must be at least 8 characters — or press “Generate password”"; return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ $("#createError").textContent=ar?"اكتب إيميل المعلم صح، زي name@example.com — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher email, like name@example.com — it is saved automatically so you can send to it"; return; }
+      const digits=String(phone||"").replace(/[^0-9]/g,"");
+      if(!phone||digits.length<8||digits.length>15){ $("#createError").textContent=ar?"اكتب واتس المعلم صح واختار كود الدولة — هيتضاف تلقائيًا عشان تبعت له عليه":"Enter a valid teacher WhatsApp number and choose the country code — it is saved automatically so you can send to it"; return; }
+    }
+    const payload={role,full_name:String(f.get("full_name")||"").trim(),username:role==="teacher"?deriveUsername():String(f.get("username")||"").trim().toLowerCase(),password:f.get("password"),
+      age:Number(f.get("age"))||null,country:f.get("country")||null,course:f.get("course")||null,
+      teacher_id:f.get("teacher_id")||null,parent_id:f.get("parent_id")||null,status:f.get("status")||"active"};
+    payload.phone=phone; payload.email=email||null;
+    if(payload.role==="student"){ payload.contact_method=methodOf(f.get("contact_method"))||"meet";
+      /* v78 fix: admin-create-user saves students.contact_email from
+         payload.contact_email only (phone had a payload.phone fallback,
+         email did not), so the form's email field never reached the
+         student record and the teacher's email button stayed disabled. */
+      payload.contact_email=payload.email||null; payload.contact_phone=payload.phone||null; }
+    if(payload.role==="student"&&payload.status==="trial"&&!payload.teacher_id){ $("#createError").textContent="اختر المعلم أولًا عشان الطالب التجريبي يتحال له ويظهر عنده"; return; }
+    try{ const createdAcc=await createAccount(payload);
+      if(!DEMO&&payload.role==="student"&&createdAcc?.student_id){ const {error:linkErr}=await sb.from("students").update({status:payload.status,teacher_id:payload.teacher_id,contact_method:payload.contact_method||null,contact_email:payload.contact_email||null,contact_phone:payload.contact_phone||null}).eq("id",createdAcc.student_id); if(linkErr) throw new Error("تم إنشاء الحساب لكن تعذّرت إحالته للمعلم: "+linkErr.message); }
+      if(!DEMO){ try{ await sb.from("account_records").insert({full_name:payload.full_name,username:payload.username,password:payload.password,phone:payload.phone,role:payload.role}) /* v85: password saved in the admin-only record so «نسخ بيانات» can copy and show it later (Abu Aisha's request) */; }catch(_){}
+        /* v79: the teacher's email/WhatsApp must land on profiles (what
+           resolveTeacherContact reads first) even when the edge function
+           returns no profile_id — fall back to lookup by username. */
+        let profileId=createdAcc?.profile_id||null;
+        if(!profileId&&(payload.email||payload.phone)){ try{ const {data:prof}=await sb.from("profiles").select("id").eq("username",payload.username).maybeSingle(); profileId=prof?.id||null; }catch(_){} }
+        if(profileId&&(payload.email||payload.phone)){ const patch={}; if(payload.phone) patch.phone=payload.phone; if(payload.email) patch.email=payload.email;
+          const {error:profErr}=await sb.from("profiles").update(patch).eq("id",profileId);
+          if(profErr&&payload.role==="teacher") throw new Error((ar?"تم إنشاء حساب المعلم، لكن تعذّر حفظ الإيميل/الواتس في بياناته: ":"Teacher account created, but saving the email/WhatsApp to the teacher's record failed: ")+profErr.message); } }
+      const card=$("#loginCard"); card.classList.remove("hidden");
+      /* v82: the success card stays visible until Abu Aisha closes it
+         himself — no auto re-render that hides it before copying.
+         v85: the password is also saved in the admin-only record. */
+      const cardText=t().brand+"\n\n"+msgBlock(ar?"بيانات الحساب":"Account data",[
+        [payload.role==="student"?(ar?"اسم الطالب":"Student name"):(ar?"اسم المعلم":"Teacher name"),payload.full_name],
+        [ar?"اسم المستخدم للدخول (أو إيميلك)":"Login username (or your email)",payload.username],
+        [ar?"الرقم السري":"Password",payload.password],
+        ...(payload.role==="teacher"?[[ar?"الإيميل":"Email",payload.email||""],[ar?"الواتس":"WhatsApp",payload.phone||""]]:[]),
+        [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"]]);
+      card.innerHTML=`<div class="card"><strong>✅ ${ar?"تم إنشاء الحساب":"Account created"} — ${t().loginCard}</strong><br>${ar?"الاسم":"Name"}: <b>${esc(payload.full_name)}</b><br>${t().username}: <b dir="ltr">${esc(payload.username)}</b><br>${ar?"الرقم السري":"Password"}: <b dir="ltr">${esc(payload.password)}</b>${payload.role==="teacher"?`<br>${ar?"الإيميل":"Email"}: <b dir="ltr">${esc(payload.email||"")}</b><br>${ar?"الواتس":"WhatsApp"}: <b dir="ltr">${esc(payload.phone||"")}</b><br><span class="muted">${ar?"اتضافوا تلقائيًا لبيانات المعلم — هتلاقيهم جاهزين في «إرسال البيانات للمعلم» لما تحوّل له طالب، وزر «نسخ بيانات» جنب المعلم في «قاعدة بيانات المعلمين والطلاب». الرقم السري اتحفظ في بيانات التسجيل عند الإدارة، وزر «نسخ بيانات» جنب المعلم هينسخه ويظهره في أي وقت.":"Saved automatically to the teacher's record — ready in “Send the data to the teacher”, and the “Copy data” button beside the teacher copies and shows the password any time."}</span>`:""}<br>
+      <span class="row"><button type="button" class="btn small gold" id="copyCard">📋 ${ar?"نسخ بيانات":"Copy data"}</button>${payload.role==="teacher"&&payload.email?`<a class="btn small outline" href="mailto:${esc(payload.email)}?subject=${encodeURIComponent(ar?"بيانات حسابك في أكاديمية رتل القرآن":"Your Rattil Quran Academy account")}&body=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم إيميل":"Send data to teacher by email"}</a>`:""}${payload.role==="teacher"&&payload.phone?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${String(payload.phone).replace(/[^0-9]/g,"")}?text=${encMsg(cardText)}">${ar?"إرسال البيانات للمعلم واتس":"Send data to teacher on WhatsApp"}</a>`:""}<button type="button" class="btn small" id="closeLoginCard">${ar?"تم — إغلاق":"Done — close"}</button></span></div>`;
+      card.scrollIntoView({behavior:"smooth",block:"center"});
+      $("#copyCard").onclick=async()=>{ try{ await navigator.clipboard.writeText(cardText); }
+        catch(_){ const ta=document.createElement("textarea"); ta.value=cardText; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
+        $("#copyCard").textContent=ar?"اتنسخت ✓":"Copied ✓"; };
+      $("#closeLoginCard").onclick=()=>{ card.classList.add("hidden"); card.innerHTML=""; renderPortal(); };
+    }catch(err){ $("#createError").textContent=err.message; } };
+}
+
+
+/* ---------- ready confirmation messages (manual send, student site language) ---------- */
+function trialMeta(r){ const m=String((r&&r.message)||"");
+  const grab=l=>{const h=m.match(new RegExp("^"+l+":\\s*(.+)$","mi"));const v=h?h[1].trim():"";return v&&v!=="-"?v:"";};
+  const site=(r&&r.site_language)||grab("Site language")||grab("لغة الموقع");
+  const study=(r&&r.study_language)||grab("Study language")||grab("لغة الدراسة");
+  return {contactMethod:methodOf(r&&r.contact_method)||methodOf(grab("Contact method")),
+    siteLang:/^ar/i.test(site)?"ar":"en",
+    studyLang:/^(ar|arabic|عربي)/i.test(study)?"ar":(/^(en|english|إنجليزي)/i.test(study)?"en":""),
+    preferredTimes:grab("Class appointment")||grab("Preferred times"),timezone:grab("Timezone"),
+    notes:(()=>{const h=m.match(/^Notes:\s*([\s\S]*)$/mi);return h?h[1].trim():"";})()}; }
+async function resolveTeacherContact(teacherId,fallbackName){
+  /* The teacher's own registered contact data only — never site settings/admin. */
+  let prof=null, rec=null, app=null;
+  if(DEMO){ prof=(demoDb().users||[]).find(u=>u.id===teacherId)||null; }
+  if(!DEMO){
+    try{ const {data}=await sb.from("profiles").select("*").eq("id",teacherId).maybeSingle(); prof=data; }catch(_){}
+    if(prof?.username){ try{ const {data}=await sb.from("account_records").select("*").eq("username",prof.username).order("created_at",{ascending:false}).limit(1).maybeSingle(); rec=data; }catch(_){} }
+    try{ const {data}=await sb.from("teacher_applications").select("*").order("created_at",{ascending:false});
+      const norm=v=>String(v||"").trim().toLowerCase();
+      app=(data||[]).find(a=>norm(a.name)===norm(prof?.full_name||fallbackName))||(data||[]).find(a=>prof?.username&&norm(a.email)===norm(prof.username))||null; }catch(_){}
+  }
+  const username=prof?.username||"";
+  return { name:prof?.full_name||fallbackName||"", username,
+    /* Teacher's own password as saved at account creation in
+       account_records (admin-only, masked in Records). Empty when the
+       account predates that record or the password was changed. */
+    password:rec?.password||"",
+    phone:prof?.phone||prof?.whatsapp||rec?.phone||app?.whatsapp||"",
+    email:prof?.email||prof?.contact_email||app?.email||(username.includes("@")?username:"") };
+}
+function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
+  const ar=lang==="ar";
+  const cred=credentials||{};
+  const method=methodName(methodOf(contactMethod))||"Google Meet";
+  /* v77: one ordered row list drives both the designed table in the
+     admin card and the plain-text email/WhatsApp rows (mailto has no
+     HTML table). Password is never a table row. */
+  const baseRows=[
+    [ar?"الطالب":"Student",r.name||""],
+    ...(r.age?[[ar?"العمر":"Age",String(r.age)]]:[]),
+    ...(r.course?[[ar?"الدورة / موضوع الحصة":"Course / class topic",r.course]]:[]),
+    ...(r.country?[[ar?"البلد":"Country",r.country]]:[]),
+    [ar?"موعد الحصة":"Date & time",when],
+    [ar?"المدة":"Duration",ar?"30 دقيقة":"30 minutes"],
+    [ar?"وسيلة التواصل":"Contact method",method],
+    ...(room?[[ar?"رابط الحصة":"Class link",room]]:[]),
+    [ar?"المعلم":"Teacher",teacherName||""],
+  ];
+  const loginRows=[
+    ...(cred.username?[[ar?"يوزر المعلم":"Teacher username",cred.username]]:[]),
+    [ar?"رابط الأكاديمية":"Academy link","https://rattilquranacademy.pages.dev/"],
+  ];
+  const rows=[...baseRows,...loginRows];
+  /* v77 (Abu Aisha, 2026-12-28 17:41): the data that actually reaches
+     the teacher must itself be a formatted table, not only the admin
+     preview. mailto/wa.me are plain text (no HTML table), so the
+     message carries a fixed-width text table: a clean frame, a
+     header row, and «label │ value» rows with the label column
+     padded to one width and long values wrapped under the value
+     column (URLs/long tokens are never broken). WhatsApp gets the
+     table in a monospace block so the columns line up; email keeps
+     the same frame without backticks. Arabic lines start with a
+     right-to-left mark so label │ value order survives in plain
+     text. Honest limit: in a proportional email font the pipes may
+     not align perfectly — the frame and row order still read as a
+     table on mobile. */
+  const dispW=s=>[...String(s)].reduce((n,ch)=>n+(/[\u064B-\u0652\u0670]/.test(ch)?0:1),0);
+  const padTo=(s,w)=>String(s)+" ".repeat(Math.max(0,w-dispW(s)));
+  const wrapText=(s,w)=>{ const words=String(s||"").split(/\s+/).filter(Boolean); if(!words.length) return [""];
+    const lines=[]; let cur="";
+    for(const word of words){ if(!cur) cur=word;
+      else if(dispW(cur)+1+dispW(word)<=w) cur+=" "+word;
+      else { lines.push(cur); cur=word; } }
+    if(cur) lines.push(cur); return lines; };
+  const rowsText=(list,mono)=>{
+    const labelW=Math.min(18,Math.max(ar?6:5,...list.map(([k])=>dispW(k))));
+    const valueW=26, mark=ar?"\u200F":"";
+    const border="─".repeat(labelW+2)+"┼"+"─".repeat(valueW+2);
+    const lines=[border,`${mark} ${padTo(ar?"البيان":"Field",labelW)} │ ${ar?"القيمة":"Value"}`,border];
+    for(const [k,v] of list){ const kl=wrapText(k,labelW), vl=wrapText(v,valueW);
+      for(let i=0;i<Math.max(kl.length,vl.length);i++)
+        lines.push(`${mark} ${padTo(kl[i]||"",labelW)} │ ${vl[i]||""}`.trimEnd()); }
+    lines.push(border);
+    const table=lines.join("\n");
+    return mono?"```\n"+table+"\n```":table; };
+  const tableTitle=ar?"📋 بيانات الطالب والحصة:\n":"📋 Student & class data:\n";
+  const waiting=room?"":(ar?`\nبانتظار رابط ${method} — أضفه من زر «الحصول على رابط للحصة» عندك ثم ابعته للطالب من زر «الإرسال للطالب على الميل» أو «الإرسال للطالب على الواتس»\n`
+    :`\nWaiting for the ${method} link — add it from your “Get the class link” button, then send it to the student with “Send to the student by email” or “Send to the student on WhatsApp”\n`);
+  const head=ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية رتل القرآن ✅\n`
+    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Rattil Quran Academy ✅\n`;
+  const foot=ar?`\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية رتل القرآن`
+    :`\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nRattil Quran Academy`;
+  const text=`${head}${tableTitle}${rowsText(baseRows,true)}\n${waiting}${foot}`;
+  /* Login details (username, academy link, password) go in the email
+     only — never in the WhatsApp text and never in the card table. */
+  const emailRows=[...baseRows,...loginRows.slice(0,cred.username?1:0),
+    ...(cred.password?[[ar?"كلمة سر المعلم":"Teacher password",cred.password]]:[]),
+    ...loginRows.slice(cred.username?1:0)];
+  const emailText=`${head}${tableTitle}${rowsText(emailRows,false)}\n${waiting}${foot}`;
+  return {subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية رتل القرآن":"New trial class assigned — Rattil Quran Academy",
+    text,emailText,rows};
+}
+function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTimes;
+  const study=mt.studyLang?(mt.siteLang==="ar"?(mt.studyLang==="ar"?"العربية":"الإنجليزية"):(mt.studyLang==="ar"?"Arabic":"English")):"";
+  if(mt.siteLang==="ar") return {subject:"تم حجز حصتك التجريبية — أكاديمية رتل القرآن",text:
+`السلام عليكم ورحمة الله وبركاته ${r.name||""}،
+
+بارك الله فيك! تم حجز حصتك التجريبية المجانية في أكاديمية رتل القرآن بنجاح ✅
+\n${msgBlock("بيانات الحجز",[...(times?[["موعد الحصة اللي اخترته",times]]:[]),...(mt.timezone?[["منطقتك الزمنية / مدينتك",mt.timezone]]:[]),...(study?[["لغة الدراسة المفضلة",study]]:[]),...(mt.contactMethod?[["وسيلة التواصل اللي اخترتها",methodName(mt.contactMethod)],["رابط الحصة","سيتم إرسال رابط الحصة على الإيميل"]]:[])])}\n
+هذا تأكيد لاستلام حجزك، والموعد النهائي لم يُحدد بعد. بمجرد إسنادك إلى معلم وتحديد الموعد، سنرسل لك رسالة أخرى فيها الموعد المؤكد واسم المعلم ورابط الحصة وبيانات الدخول، إن شاء الله.
+
+لو تغيّرت الأوقات المناسبة لك، رد على هذه الرسالة أو كلّمنا واتساب وسنعدّلها لك.
+
+أكاديمية رتل القرآن — تعليم القرآن لغير الناطقين بالعربية
+https://rattilquranacademy.pages.dev/`};
+  return {subject:"Your free trial class is booked — Rattil Quran Academy",text:
+`Assalamu alaikum ${r.name||""},
+
+Barakallahu feek! Your free trial class at Rattil Quran Academy has been booked successfully ✅
+\n${msgBlock("Booking details",[...(times?[["Your chosen class appointment",times]]:[]),...(mt.timezone?[["Your timezone / city",mt.timezone]]:[]),...(study?[["Preferred study language",study]]:[]),...(mt.contactMethod?[["Your chosen contact method",methodName(mt.contactMethod)],["Class link","The class link will be sent to your email"]]:[])])}\n
+This message confirms we received your booking; your exact class date and time are not fixed yet. As soon as we assign your teacher and set the appointment, we will send you another message with the confirmed date and time, your teacher's name, the class link, and your student login details, in sha Allah.
+
+If your preferred times change, just reply to this message or contact us on WhatsApp and we will adjust them for you.
+
+Rattil Quran Academy — Qur'an classes for non-Arabic speakers
+https://rattilquranacademy.pages.dev/`}; }
+function assignmentConfirmMsg(r,when,username,password,room,teacherName,contactMethod){ const mt=trialMeta(r);
+  if(mt.siteLang==="ar") return {subject:"تم تأكيد موعد حصتك التجريبية — أكاديمية رتل القرآن",text:
+`السلام عليكم ورحمة الله وبركاته ${r.name||""}،
+
+تم تأكيد موعد حصتك التجريبية المجانية في أكاديمية رتل القرآن ✅
+\n${msgBlock("بيانات الحصة والدخول",[...(teacherName?[["المعلم",teacherName]]:[]),["الموعد",when],["المدة","30 دقيقة"],["وسيلة التواصل اللي اخترتها",methodName(methodOf(contactMethod))||"Google Meet"],["رابط الحصة",room||`بانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — سيتم إرسال رابط الحصة على الإيميل، وهيظهر عندك في بوابة الطالب قبل الحصة`],["الموقع",location.origin+location.pathname],["اسم المستخدم",username],["كلمة السر",password]])}
+
+ادخل من زر «الطلاب» قبل الحصة بدقائق، ثم افتح رابط الحصة في الموعد. لو احتجت تغيير الموعد كلّمنا قبل الحصة وسنرتبه لك، إن شاء الله.
+
+بارك الله فيك، ونراك في الحصة!
+أكاديمية رتل القرآن`};
+  return {subject:"Your free trial class is confirmed — Rattil Quran Academy",text:
+`Assalamu alaikum ${r.name||""},
+
+Your free trial class at Rattil Quran Academy is confirmed ✅
+\n${msgBlock("Class & login details",[...(teacherName?[["Teacher",teacherName]]:[]),["Date & time",when],["Duration","30 minutes"],["Your chosen contact method",methodName(methodOf(contactMethod))||"Google Meet"],["Class link",room||`Waiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — the class link will be sent to your email and will appear in your student portal before the class`],["Website",location.origin+location.pathname],["Username",username],["Password",password]])}
+
+Sign in from the "Students" button a few minutes before your class, then open the class link at the lesson time. If you need to reschedule, message us before your class and we will arrange it, in sha Allah.
+
+Barakallahu feek — see you in class!
+Rattil Quran Academy`}; }
+
+/* Mandatory contact-method choice (Meet/Zoom only): as soon as the
+   student picks one, tell them the class link will be sent by email. */
+function contactNoteText(m){ return m?t().contactEmailNote.replace("{method}",methodName(m)):""; }
+function syncContactNotes(){ document.querySelectorAll("form").forEach(form=>{
+  const sel=form.querySelector('select[name="contact_method"]'), note=form.querySelector("[data-contact-note]");
+  if(!sel||!note) return; const m=methodOf(sel.value);
+  note.textContent=contactNoteText(m); note.classList.toggle("hidden",!m); }); }
+document.querySelectorAll('select[name="contact_method"]').forEach(sel=>sel.addEventListener("change",syncContactNotes));
+function requireContactMethod(form,noteEl){ const sel=form.querySelector('select[name="contact_method"]');
+  const m=methodOf(sel&&sel.value);
+  if(!m){ if(noteEl) noteEl.textContent=t().contactChooseRequired;
+    if(sel){ sel.focus(); if(sel.reportValidity) sel.reportValidity(); } return ""; }
+  return m; }
+
+/* ---------- trial form ---------- */
+function trialDetails(f,form){ const notes=String(f.get("notes")||"").trim();
+  return [`Parent WhatsApp: ${(form&&fullPhone(form,"parent_whatsapp"))||"-"}`,
+ `Contact method: ${methodName(methodOf(f.get("contact_method")))||"-"}`,`Site language: ${lang}`,`Class appointment: ${f.get("times")||"-"}`,
+ ...(notes?[`Notes: ${notes}`]:[])].join("\n"); }
+function trialText(){ const form=$("#trialForm"); const f=new FormData(form); const ar=lang==="ar";
+  const notes=String(f.get("notes")||"").trim();
+  return (ar?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")+"\n\n"+msgBlock(ar?"بيانات طلب الحصة التجريبية":"Free trial class request",[
+    [ar?"الاسم":"Name",f.get("name")],
+    [ar?"العمر":"Age",f.get("age")],
+    [ar?"الإيميل":"Email",f.get("email")||"-"],
+    [ar?"واتساب الطالب":"Student WhatsApp",fullPhone(form,"whatsapp")||"-"],
+    [ar?"موضوع الحصة التجريبية":"Trial class in",f.get("course")],
+    [ar?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(form,"parent_whatsapp")||"-"],
+    [ar?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))||"-"],
+    [ar?"لغة الموقع":"Site language",ar?"العربية":"English"],
+    [ar?"موعد الحصة":"Class appointment",f.get("times")||"-"],
+    ...(notes?[[ar?"ملاحظات":"Notes",notes]]:[])]); }
+async function saveTrial(){ const form=$("#trialForm"); const f=new FormData(form);
+  const row={name:f.get("name"),age:Number(f.get("age")),country:null,course:f.get("course"),teacher_gender:"any",contact_method:methodOf(f.get("contact_method")),email:f.get("email")||null,whatsapp:fullPhone(form,"whatsapp")||null,message:trialDetails(f,form)};
+  let note=t().trialSaved+" "+contactNoteText(methodOf(f.get("contact_method")));
+  if(DEMO){ const d=demoDb(); d.trials.unshift({id:"t"+Date.now(),...row,created_at:new Date().toISOString()}); demoSave(d); }
+  else {
+    // Client-generated id: anon can insert but not select the row back, and
+    // the confirmation function verifies this id + email against the DB row.
+    const trialId=(crypto.randomUUID?crypto.randomUUID():null);
+    const {error:insErr}=await sb.from("trial_requests").insert(trialId?{id:trialId,...row}:row);
+    if(insErr) throw insErr;
+  }
+  $("#trialNote").textContent=note; }
+let trialSending=false;
+$("#trialForm").onsubmit=async e=>{ e.preventDefault(); if(trialSending) return;
+  if(!requireContactMethod(e.target,$("#trialNote"))) return; trialSending=true;
+  try{ await saveTrial(); }catch(err){ $("#trialNote").textContent=(lang==="ar"?"تعذّر حفظ الحجز: ":"Could not save your booking: ")+err.message; trialSending=false; return; }
+  window.open(`https://wa.me/${CFG.WHATSAPP}?text=${encMsg(trialText())}`,"_blank"); };
+$("#trialEmail").onclick=async()=>{ if(!requireContactMethod($("#trialForm"),$("#trialNote"))) return;
+  try{ await saveTrial(); }catch(err){ console.warn(err); }
+  location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent(lang==="ar"?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")}&body=${encMsg(trialText())}`; };
+
+$("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  const note=$("#subNote"), err=$("#subError"); err.textContent="";
+  if(!requireContactMethod(e.target,err)) return;
+  try{
+    if(!DEMO){ const {error}=await sb.from("subscription_requests").insert({
+      name:f.get("name"),email:f.get("email"),whatsapp:fullPhone(e.target,"whatsapp"),country:f.get("country"),
+      course:f.get("course"),plan:f.get("plan")+(fullPhone(e.target,"parent_whatsapp")?` | parent_whatsapp:${fullPhone(e.target,"parent_whatsapp")}`:"")+(f.get("coupon")?` | coupon:${f.get("coupon")}`:"")+(f.get("referral")?` | referral:${f.get("referral")}`:""),teacher_gender:f.get("teacher_gender")||"any",contact_method:methodOf(f.get("contact_method"))}); if(error) throw error; }
+    let link=SITE_SETTINGS.payment_link; if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link=""; const bank=bankText(); const amt=(String(f.get("plan")||"").match(/\$(\d+(?:\.\d+)?)/)||[])[1]; if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
+    note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br><span>${esc(contactNoteText(methodOf(f.get("contact_method"))))}</span><br>
+      ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}${amt?" $"+esc(amt):""}</a><br><br>`:""}
+      ${bank?`<span>${link?t().payBank:t().bankTitle}</span>${bankHtml()}`:""}
+      ${!link&&!bank?`<span>${t().payLater}</span><br>`:""}
+      <span>${t().payReceipt}</span><br>
+      <a class="btn outline" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n\n"+msgBlock(lang==="ar"?"بيانات الاشتراك":"Subscription details",[[lang==="ar"?"الاسم":"Name",f.get("name")],[lang==="ar"?"الباقة":"Plan",f.get("plan")],[lang==="ar"?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))],[lang==="ar"?"واتساب الطالب":"Student WhatsApp",fullPhone(e.target,"whatsapp")],...(fullPhone(e.target,"parent_whatsapp")?[[lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(e.target,"parent_whatsapp")]]:[])]))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+    note.scrollIntoView({behavior:"smooth"});
+  }catch(ex){ err.textContent=ex.message; } };
+$("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
+  const note=$("#teacherNote"), err=$("#teacherError"); err.textContent="";
+  try{
+    const name=String(f.get("name")||"").trim(), email=String(f.get("email")||"").trim(),
+      whatsapp=String(f.get("whatsapp")||"").trim(),
+      certificates=String(f.get("certificates")||"").trim(),
+      age=Number(f.get("age")), qualification=String(f.get("qualification")||"").trim();
+    if(!name||!email||!whatsapp||!certificates||!qualification||!(age>=16&&age<=99))
+      throw new Error(lang==="ar"?"املأ الخانات الستة كلها: الاسم، الإيميل، الواتس، الشهادات والدورات، العمر، المؤهل.":"Please fill in all six fields: name, email, WhatsApp, certificates & courses, age, and qualification.");
+    if(!DEMO){
+      const {error}=await sb.from("teacher_applications").insert({
+        name,email,whatsapp,
+        about:`Certificates & courses: ${certificates}\nAge: ${age}\nQualification: ${qualification}`});
+      if(error) throw error;
+    }
+    note.textContent=t().tDone; e.target.reset();
+  }catch(ex){ err.textContent=ex.message; } };
+(async()=>{
+  /* Each init step is isolated: a failure in one (e.g. language rendering)
+     must never stop session restore — that previously left a signed-in
+     admin looking signed out after every reload. */
+  try{ applyLang(); }catch(_){}
+  try{ if(!VIEW_AS) showPhoto(); }catch(_){}
+  /* Restore the session before loading settings: a settings query first
+     races Supabase auth initialization and can make getSession() miss
+     the stored session, showing the public page as if signed out. */
+  try{ await restoreSession(); }catch(_){}
+  try{ if(VIEW_AS) await enterViewAs(); else if(me){ showApp(); renderPortal(); } else showPublic(); }catch(_){ if(VIEW_AS) document.body.textContent=""; }
+  try{ loadSettings(); }catch(_){}
+})();
+
+
+let readerFont=30, showTrans=true, showTranslit=true, readerData=null;
+async function loadSurahList(){
+  const sel=document.getElementById("readerSurah"); if(!sel) return;
+  try{
+    const r=await fetch("https://api.alquran.cloud/v1/surah"); const j=await r.json();
+    sel.innerHTML=j.data.map(x=>`<option value="${x.number}">${x.number}. ${lang==="ar"?x.name:x.englishName} (${x.numberOfAyahs} ${t().versesWord})</option>`).join("");
+  }catch(e){ sel.innerHTML=[1,112,113,114].map(n=>`<option value="${n}">${t().surahWord} ${n}</option>`).join(""); }
+  sel.value=localStorage.getItem("turjuman-surah")||"1";
+  sel.onchange=()=>{localStorage.setItem("turjuman-surah",sel.value);loadReader();};
+  loadReader();
+}
+async function loadReader(){
+  const sel=document.getElementById("readerSurah"); const box=document.getElementById("readerVerses");
+  box.innerHTML=`<p class="muted">${t().loadingVerses}</p>`;
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/surah/${sel.value}/editions/quran-uthmani,en.sahih,en.transliteration,ar.alafasy`);
+    const j=await r.json(); readerData=j.data; renderReader();
+  }catch(e){ box.innerHTML=`<p class="error">${t().loadVersesError}</p>`; }
+}
+function renderReader(){
+  if(!readerData) return;
+  const [ar,tr,tl,audio]=readerData;
+  const mem=JSON.parse(localStorage.getItem("turjuman-memorized")||"{}");
+  document.getElementById("readerVerses").innerHTML=ar.ayahs.map((v,i)=>{
+    const key=ar.number+":"+v.numberInSurah;
+    return `<div class="card verse-card" id="verse-${v.numberInSurah}" style="margin-bottom:10px">
+      <div class="verse-text" lang="ar" dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v.text} <span class="chip">${v.numberInSurah}</span></div>
+      ${showTranslit&&lang!=="ar"?`<p class="muted"><em>${tl.ayahs[i].text}</em></p>`:""}
+      ${showTrans&&lang!=="ar"?`<p>${tr.ayahs[i].text}</p>`:""}
+      <div class="row">
+      <button class="btn gold small" type="button" onclick="playVerse(${i})">${t().listenRepeat}</button>
+      <button class="btn small" type="button" onclick="toggleMemorized('${key}')">${mem[key]?t().memorizedLabel:t().markMemorized}</button>
+      </div></div>`;}).join("");
+}
+window.toggleMemorized=async key=>{
+  const mem=JSON.parse(localStorage.getItem("turjuman-memorized")||"{}");
+  mem[key]=!mem[key]; localStorage.setItem("turjuman-memorized",JSON.stringify(mem)); renderReader();
+  try{ if(sb&&me){ const [surah,ayah]=key.split(":").map(Number);
+    await sb.from("memorization_progress").upsert({student_id:me.id,surah_number:surah,ayah_number:ayah,status:mem[key]?"memorized":"in_progress",mastery_score:mem[key]?100:50,repetition_count:1,last_reviewed_at:new Date().toISOString(),next_review_at:new Date(Date.now()+864e5).toISOString()},{onConflict:"student_id,surah_number,ayah_number"}); } }catch(e){}
+};
+window.playVerse=i=>{
+  const audio=document.getElementById("readerAudio");
+  let left=Number(document.getElementById("repeatCount").value||1);
+  document.querySelectorAll(".verse-card").forEach(c=>c.style.outline="");
+  const card=document.getElementById("verse-"+(i+1)); if(card){card.style.outline="3px solid #E39A2D";card.scrollIntoView({behavior:"smooth",block:"center"});}
+  const sn=String(readerData[0].number).padStart(3,"0"), an=String(i+1).padStart(3,"0"); audio.src=`https://everyayah.com/data/Alafasy_128kbps/${sn}${an}.mp3`; audio.onerror=()=>{audio.src=readerData[3].ayahs[i].audio;audio.load();audio.play().catch(()=>{});};
+  audio.playbackRate=Number(document.getElementById("readerSpeed").value||1);
+  audio.onended=()=>{ if(--left>0){ audio.currentTime=0; audio.play(); } };
+  audio.load(); const pr=audio.play(); if(pr&&pr.catch) pr.catch(()=>{ audio.controls=true; audio.scrollIntoView({behavior:"smooth"}); alert(t().pressPlay); });
+};
+document.addEventListener("DOMContentLoaded",()=>{
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=91").catch(()=>{});
+  const sel=document.getElementById("readerSurah"); if(!sel) return;
+  loadSurahList();
+  document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
+  document.getElementById("toggleTranslit").onclick=()=>{showTranslit=!showTranslit;renderReader();};
+  document.getElementById("fontPlus").onclick=()=>{readerFont=Math.min(48,readerFont+3);renderReader();};
+  document.getElementById("fontMinus").onclick=()=>{readerFont=Math.max(20,readerFont-3);renderReader();};
+  document.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{
+    document.getElementById("quizMsg").textContent=b.dataset.ok==="1"?say("Correct! Baa — one dot below. Well done."):say("Try again — look at the dots under the letter.");});
+});
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const phrases=["Repeat the verse slowly.","Watch the kasrah (short i sound).","Excellent, may Allah bless you.","Listen to the reciter and repeat.","Slow down a little and read clearly."];
+  const pr=document.getElementById("phraseRow");
+  if(pr) pr.innerHTML=phrases.map(x=>`<button class="btn small phrase" type="button">${x}</button>`).join("");
+  localizeStatic();
+  document.querySelectorAll(".phrase").forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.textContent);document.getElementById("phraseMsg").textContent=say("Copied: ")+b.textContent;}catch(e){}});
+  let rec,chunks=[];
+  const rs=document.getElementById("recStart"), rp=document.getElementById("recStop"), rm=document.getElementById("recMsg");
+  const recSay=t=>{if(rm)rm.textContent=say(t);};
+  if(rs) rs.onclick=async()=>{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+      recSay("Recording is not supported in this browser. Please open this page in Chrome or Edge, or send a voice note to your teacher on WhatsApp.");return;}
+    recSay("Allow microphone access when your browser asks…");
+    try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      rec=new MediaRecorder(stream); chunks=[];
+      rec.ondataavailable=e=>chunks.push(e.data);
+      rec.onstop=()=>{const blob=new Blob(chunks,{type:"audio/webm"});const url=URL.createObjectURL(blob);
+        document.getElementById("recAudio").src=url;
+        const dl=document.getElementById("recDownload"); dl.href=url; dl.classList.remove("hidden");
+        stream.getTracks().forEach(t=>t.stop()); recSay("Recording ready — listen above, or download it and send it to your teacher.");};
+      rec.start(); rs.disabled=true; rp.disabled=false; recSay("Recording… tap Stop when you finish.");
+    }catch(e){ recSay("Microphone permission was not given, so recording did not start. Allow the microphone in your browser settings and try again, or send a voice note to your teacher on WhatsApp."); }};
+  if(rp) rp.onclick=()=>{ if(rec&&rec.state!=="inactive") rec.stop(); rs.disabled=false; rp.disabled=true; };
+  const ef=document.getElementById("evalForm");
+  if(ef) ef.onsubmit=e=>{e.preventDefault(); const f=new FormData(ef);
+    const focus=[...ef.querySelector('[name=focus]').selectedOptions].map(o=>o.value).join(", ")||"—";
+    document.getElementById("evalOut").value=
+`Rattil Quran Academy — Session Evaluation
+Student: ${f.get("student")} · Date: ${f.get("date")} · Type: ${f.get("type")}
+Recited today: ${f.get("recited")||"—"}
+New memorization homework: ${f.get("homework")||"—"}
+Revision homework: ${f.get("revision")||"—"}
+Overall: ${f.get("overall")}
+Focus points: ${focus}
+Well done today. Keep listening to the reciter and repeating the verses before the next class.${f.get("note")?"\nTeacher note: "+f.get("note"):""}`;};
+  const ec=document.getElementById("evalCopy");
+  if(ec) ec.onclick=async()=>{const t=document.getElementById("evalOut").value;
+    if(t){try{await navigator.clipboard.writeText(t);ec.textContent=say("Copied ✓");}catch(e){}}};
+});
+
+async function loadFinance(){
+  const box=document.getElementById("finSummary"); if(!box||!sb) return;
+  try{
+    const {data:rows}=await sb.from("finance_records").select("*").order("created_at",{ascending:false}).limit(200);
+    const {data:settings}=await sb.from("teacher_pay_settings").select("*");
+    const inn=(rows||[]).filter(r=>r.record_type==="student_payment").reduce((a,r)=>a+Number(r.amount),0);
+    const out=(rows||[]).filter(r=>r.record_type==="teacher_payout").reduce((a,r)=>a+Number(r.amount),0);
+    const soon=(rows||[]).filter(r=>r.due_date && new Date(r.due_date)<=new Date(Date.now()+7*864e5));
+    box.innerHTML=`<p><strong>Money in:</strong> $${inn.toFixed(2)} · <strong>Paid out to teachers:</strong> $${out.toFixed(2)} · <strong>Balance:</strong> $${(inn-out).toFixed(2)}</p>
+    <p><strong>Due within 7 days / overdue:</strong> ${soon.length}</p>
+    <p><strong>Teacher pay systems:</strong> ${(settings||[]).map(x=>`${x.pay_type} = ${x.pay_value}`).join(" · ")||"none set yet"}</p>
+    ${(rows||[]).slice(0,10).map(r=>`<div data-fin-row>${r.record_type==="student_payment"?"⬇ In":"⬆ Out"} $${Number(r.amount).toFixed(2)} — ${esc(r.note||"")} ${r.due_date?"· due "+r.due_date:""} <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-fin="${esc(r.id)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>`).join("")}`;
+    box.querySelectorAll("[data-delete-fin]").forEach(b=>b.onclick=async()=>{
+      const ar=lang==="ar";
+      if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+        setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="🗑 "+(ar?"حذف":"Delete"); } },5000); return; }
+      delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+      try{
+        const {data:del,error}=await sb.from("finance_records").delete().eq("id",b.dataset.deleteFin).select();
+        if(error) throw error;
+        if(!del||!del.length) throw new Error(ar?"لم يتم الحذف: لا صلاحية أو السجل غير موجود":"Not deleted: no permission or record not found");
+        loadFinance();
+      }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete"); alert((ar?"تعذّر حذف سجل المالية: ":"Could not delete finance record: ")+err.message); }
+    });
+  }catch(e){ box.textContent="Finance tables are being set up."; }
+}
+document.addEventListener("click",async e=>{
+  const cp=e.target.closest&&e.target.closest("[data-copy-link-msg]");
+  if(cp){ const text=decodeURIComponent(cp.dataset.copyLinkMsg||"");
+    try{ await navigator.clipboard.writeText(text); }
+    catch(_){ const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(__){} ta.remove(); }
+    const old=cp.textContent; cp.textContent=lang==="ar"?"اتنسخت ✓":"Copied ✓"; setTimeout(()=>{cp.textContent=old;},2000); return; }
+  const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
+  if(nav){ const k=nav.dataset.adminNav;
+    document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
+    if(k==="data"){const b=document.getElementById("dataBtn"); if(b) b.click();}
+    if(k==="tpl"){const b=document.getElementById("tplBtn"); if(b) b.click();}
+    if(k==="guide"){const b=document.getElementById("guideBtn"); if(b) b.click();}
+    const el=document.querySelector(`[data-admin-sec="${k}"]`); if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+    return; }
+  if(e.target.id==="dueCalc"){
+    const lessons=Number(document.getElementById("dueLessons").value||0), mins=Number(document.getElementById("dueMins").value||30);
+    const paid=Number(document.getElementById("duePaid").value||0), ded=Number(document.getElementById("dueDeduct").value||0);
+    const type=document.getElementById("payType").value, val=Number(document.getElementById("payValue").value||0);
+    let gross= type==="percent" ? paid*val/100 : type==="fixed_lesson" ? lessons*val : val;
+    const net=Math.max(0,gross-ded), hours=(lessons*mins/60).toFixed(1);
+    document.getElementById("dueResult").innerHTML=`عدد الساعات هذا الشهر: <strong>${hours} ساعة</strong> (${lessons} حصة) · المستحق قبل الخصم: <strong>$${gross.toFixed(2)}</strong> · خصومات: <strong>$${ded.toFixed(2)}</strong> (${esc(document.getElementById("dueReason").value)}) · <strong>الصافي المستحق: $${net.toFixed(2)}</strong>`;
+    const amt=document.getElementById("finAmount"); if(amt) amt.value=net.toFixed(2);
+    const note=document.getElementById("finNote"); if(note) note.value=`${lessons} lessons · ${hours}h · deduct $${ded} (${document.getElementById("dueReason").value})`;
+  }
+  if(e.target.id==="paySave"&&sb){
+    const teacher_id=document.getElementById("payTeacher").value;
+    if(!teacher_id){alert("No teacher yet.");return;}
+    const {error}=await sb.from("teacher_pay_settings").upsert({teacher_id,pay_type:document.getElementById("payType").value,pay_value:Number(document.getElementById("payValue").value||0),updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
+    alert(error?error.message:"Pay system saved."); loadFinance();
+  }
+  if(e.target.id==="finSave"&&sb){
+    const {error}=await sb.from("finance_records").insert({record_type:document.getElementById("finType").value,person_id:document.getElementById("finPerson").value,amount:Number(document.getElementById("finAmount").value||0),due_date:document.getElementById("finDue").value||new Date(Date.now()+30*864e5).toISOString().slice(0,10),note:document.getElementById("finNote").value});
+    alert(error?error.message:"Recorded."); loadFinance();
+  }
+});
+setInterval(()=>{ if(document.getElementById("finSummary")&&!document.getElementById("finSummary").dataset.loaded){document.getElementById("finSummary").dataset.loaded=1;loadFinance();} },1500);
+
+document.addEventListener("click",e=>{
+  if(e.target.id==="certBtn"){
+    const name=document.getElementById("certName").value||say("Student");
+    const what=document.getElementById("certWhat").value||say("Quran level");
+    document.getElementById("certOut").innerHTML=
+    `<div style="border:3px solid #E39A2D;border-radius:16px;padding:34px;text-align:center;background:#F8F3E8">
+      <div style="font-size:15px;letter-spacing:.15em;color:#5E1A2C">${say("RATTIL QURAN ACADEMY")}</div>
+      <h2 style="color:#5E1A2C;margin:10px 0">${say("Certificate of Completion")}</h2>
+      <p>${say("This is to certify that")}</p><h3 style="font-size:30px;color:#5E1A2C">${name}</h3>
+      <p>${say("has successfully completed")}</p><p style="font-size:22px"><strong>${what}</strong></p>
+      <p class="muted">${new Date().toLocaleDateString(lang==="ar"?"ar-EG":"en-GB")} · ${say("May Allah bless your Quran journey")}</p>
+      <button class="btn gold small" onclick="window.print()" type="button">${say("Print / save as PDF")}</button></div>`;
+  }
+});
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const g=document.getElementById("homeNavGrid"); if(!g) return;
+  g.innerHTML=HOME_NAV.map(([ic,ar,en,id])=>`<button type="button" class="card" data-home-nav="${id}" style="text-align:center;cursor:pointer;font-size:18px"><img src="${ic}" alt="" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px"><strong>${lang==="ar"?ar:en}</strong></button>`).join("");
+  /* v110: each button opens its own page showing only its content */
+  const back=document.createElement("div"); back.className="panel-back hidden";
+  back.innerHTML='<button type="button"><span class="b-en">\u2190 Back to menu</span><span class="b-ar">\u2192 رجوع للقائمة</span></button>';
+  const pub=document.getElementById("publicView"); pub.prepend(back);
+  const panelOf=hash=>{ const el=hash.length>1&&document.getElementById(hash.slice(1)); return el&&el.dataset.panel; };
+  let current=null;
+  const route=()=>{ const id=panelOf(location.hash)||null, was=current; current=id;
+    [...pub.children].forEach(el=>{ if(el===back) return;
+      if(el.dataset.panel) el.classList.toggle("hidden",el.dataset.panel!==id);
+      else el.classList.toggle("page-off",!!id); });
+    back.classList.toggle("hidden",!id);
+    document.querySelectorAll("[data-home-nav]").forEach(x=>x.classList.remove("active","pressed"));
+    if(id) window.scrollTo(0,0);
+    else if(was) document.getElementById("homeNav").scrollIntoView({block:"start"}); };
+  const open=hash=>{ if(panelOf(hash)===current) return window.scrollTo(0,0);
+    history.pushState({panel:((history.state&&history.state.panel)||0)+1},"",hash); route(); };
+  const goHome=()=>{ history.pushState(null,"",location.pathname+location.search); route(); };
+  back.addEventListener("click",()=>{ const n=history.state&&history.state.panel; if(n) history.go(-n); else goHome(); });
+  /* v111: the header logo takes you back to the site's home, from any page */
+  document.querySelector(".topbar .brand").addEventListener("click",e=>{ e.preventDefault(); showPublic();
+    if(current||location.hash) goHome(); window.scrollTo(0,0); });
+  /* v113: a touched button comes alive, then its page opens */
+  let waiting=false;
+  g.addEventListener("click",e=>{ const b=e.target.closest("[data-home-nav]"); if(!b||waiting) return;
+    if(!b.classList.contains("alive")) b.classList.add("alive");
+    waiting=true; const calm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(()=>{ waiting=false; open("#"+b.dataset.homeNav); },calm?0:620); });
+  document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a) return;
+    const hash=a.getAttribute("href"); if(hash.length<2) return;
+    if(panelOf(hash)){ e.preventDefault(); open(hash); return; }
+    const el=document.getElementById(hash.slice(1));
+    if(current&&el&&pub.contains(el)){ e.preventDefault(); goHome(); el.scrollIntoView({block:"start"}); } });
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  window.addEventListener("popstate",route); window.addEventListener("hashchange",route); route();
+});
+
+/* v78: rotating adhkar where the fixed "Share the Academy" button was.
+   Four adhkar only (Abu Aisha, 2026-12-28),
+   Arabic or English following the chosen site language, no sound.
+   Display only: pointer-events none so it never blocks buttons. */
+const ADHKAR=[
+  {ar:"سبحان الله",en:"SubhanAllah",meaning:"Glory be to Allah"},
+  {ar:"الحمد لله",en:"Alhamdulillah",meaning:"All praise is due to Allah"},
+  {ar:"الله أكبر",en:"Allahu Akbar",meaning:"Allah is the Greatest"},
+  {ar:"أستغفر الله",en:"Astaghfirullah",meaning:"I seek Allah's forgiveness"}
+];
+/* v116: the four adhkar run as one strip at the very top of the page, moving right to left. */
+function syncAdhkar(){
+  const box=document.getElementById("adhkarBox"); if(!box) return;
+  const ar=lang==="ar";
+  box.setAttribute("aria-label",ar?"أذكار":"Adhkar");
+  const items=copy=>ADHKAR.map(d=>`<span class="adhkar-item"${copy?' aria-hidden="true"':""} dir="${ar?"rtl":"ltr"}">${ar?`<b>${d.ar}</b>`:`<b>${d.en}</b><small>${d.meaning}</small>`}</span><i aria-hidden="true">۞</i>`).join("");
+  /* two identical halves, each wider than any screen, so the loop has no gap */
+  const half=n=>items(n>0)+items(true)+items(true);
+  box.innerHTML=`<div class="adhkar-track"><div class="adhkar-half">${half(0)}</div><div class="adhkar-half" aria-hidden="true">${half(0)}</div></div>`;
+  const w=box.querySelector(".adhkar-half").offsetWidth;
+  if(w) box.firstElementChild.style.animationDuration=(w/55).toFixed(1)+"s";
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  if(document.getElementById("adhkarBox")) return;
+  const box=document.createElement("div"); box.id="adhkarBox"; box.dir="ltr";
+  document.body.prepend(box);
+  syncAdhkar();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(syncAdhkar);
+});
+
+/* v106: keep the press colour visible for a moment on quick taps */
+(function(){const off=b=>setTimeout(()=>b.classList.remove("pressed"),300);
+document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-home-nav]"); if(!b) return; b.classList.add("pressed");
+  const end=()=>{off(b);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end);};
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);});})();
+
+/* v113: tiles and contact icons move when touched */
+document.addEventListener("pointerdown",e=>{ const b=e.target.closest&&e.target.closest("[data-home-nav],.ce"); if(!b) return;
+  b.classList.remove("alive"); void b.offsetWidth; b.classList.add("alive");
+  clearTimeout(b._alive); b._alive=setTimeout(()=>b.classList.remove("alive"),900); });
