@@ -204,3 +204,12 @@ dialog.side-menu[dir=rtl][open]{animation-name:side-in-rtl}
 .side-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .side-avatar img[hidden],.side-photo-btn[hidden]{display:none}
 .side-photo-btn{cursor:pointer;color:#5E1A2C;font-size:14px;font-weight:600;text-decoration:underline}
+.bank-box{border:1px dashed #C8902F;border-radius:10px;padding:4px 8px;text-align:left}
+.bank-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e6dccb}
+.bank-row:last-child{border-bottom:0}
+.bank-row span{min-width:0;display:flex;flex-direction:column}
+.bank-row small{font-size:12px;opacity:.7}
+.bank-row b{font-weight:500;font-size:13px;overflow-wrap:anywhere}
+.copy-btn{flex:none;min-width:52px;font:inherit;font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid #5E1A2C;background:none;color:#5E1A2C;cursor:pointer}
+.copy-btn.done{background:#5E1A2C;color:#F8F3E8}
+@media (max-width:420px){.plan-card.selected{padding-inline:14px}}

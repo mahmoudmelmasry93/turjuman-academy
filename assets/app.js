@@ -463,6 +463,15 @@ function planList(){ const raw=SITE_SETTINGS.plans||"";
     :[["Free Trial Class","Free"],["Starter Plan — 8 classes/month (2/week × 30 min) · Arabic letters, vowels & basic spelling","$10 / month"],["Foundation Plan ★ Most Popular — 12 classes/month (3/week × 30 min) · Smooth Mushaf reading","$15 / month"],["Tajweed & Fluency Plan — 12 classes/month (3/week × 30 min) · Articulation, Madd, Ghunnah, stopping rules","$15 / month"],["Memorization & Revision Plan — 16 classes/month (4/week × 30 min) · Structured Hifz & daily revision","$20 / month"]]); }
 const BANK={holder:"Mahmoud Mohamed Elmasry",iban:"SA3530100974016877752008",swift:"ARNBSARI"};
 function bankText(){ return SITE_SETTINGS.bank_details||[BANK.holder,lang==="ar"?"البنك العربي الوطني":"Arab National Bank","IBAN: "+BANK.iban,"SWIFT: "+BANK.swift].filter(Boolean).join("\n"); }
+/* bank details as one row per item, each with its own copy button (copies the value without the "IBAN:" label) */
+function bankHtml(){ const copy=lang==="ar"?"نسخ":"Copy";
+  return `<div class="bank-box" dir="ltr">${bankText().split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=l.match(/^([^:]{1,12}):\s*(.+)$/);
+    return `<div class="bank-row"><span dir="auto">${m?`<small>${esc(m[1])}</small>`:""}<b>${esc(m?m[2]:l)}</b></span><button type="button" class="copy-btn" data-copy="${esc(m?m[2]:l)}">${copy}</button></div>`; }).join("")}</div>`; }
+async function copyText(v,host){ try{ await navigator.clipboard.writeText(v); return true; }catch(_){
+  const a=document.createElement("textarea"); a.value=v; a.setAttribute("readonly",""); a.style.cssText="position:fixed;opacity:0"; host.appendChild(a); a.select(); const ok=document.execCommand("copy"); a.remove(); return ok; } }
+document.addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return;
+  if(await copyText(b.dataset.copy,b.parentNode)){ b.textContent=lang==="ar"?"✓ تم":"✓"; b.classList.add("done");
+    clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent=lang==="ar"?"نسخ":"Copy"; b.classList.remove("done"); },1800); } });
 function openPlan(card,[name,price],i){
   if(!/\d/.test(price)){ location.hash="#trial"; return; }
   const sel=$("#subPlan"); if(sel) sel.selectedIndex=i;
@@ -473,7 +482,7 @@ function openPlan(card,[name,price],i){
   const box=card.querySelector(".plan-pay");
   box.innerHTML=`<strong>${t().planPayTitle} · <bdi>${esc(price)}</bdi></strong>
     ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}</a>`:""}
-    ${bank?`<span>${t().bankTitle}</span><pre dir="auto">${esc(bank)}</pre>`:""}
+    ${bank?`<span>${t().bankTitle}</span>${bankHtml()}`:""}
     <span>${link||bank?t().payReceipt:t().payLater}</span>
     <a class="btn gold" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n"+name+" — "+price)}" target="_blank" rel="noopener">${t().planWa}</a>
     <button type="button" class="btn outline" data-plan-form>${t().planForm}</button>`;
@@ -2713,7 +2722,7 @@ $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData
     let link=SITE_SETTINGS.payment_link; if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link=""; const bank=bankText(); const amt=(String(f.get("plan")||"").match(/\$(\d+(?:\.\d+)?)/)||[])[1]; if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
     note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br><span>${esc(contactNoteText(methodOf(f.get("contact_method"))))}</span><br>
       ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}${amt?" $"+esc(amt):""}</a><br><br>`:""}
-      ${bank?`<span>${link?t().payBank:t().bankTitle}</span><pre dir="ltr" style="white-space:pre-wrap">${esc(bank)}</pre>`:""}
+      ${bank?`<span>${link?t().payBank:t().bankTitle}</span>${bankHtml()}`:""}
       ${!link&&!bank?`<span>${t().payLater}</span><br>`:""}
       <span>${t().payReceipt}</span><br>
       <a class="btn outline" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n\n"+msgBlock(lang==="ar"?"بيانات الاشتراك":"Subscription details",[[lang==="ar"?"الاسم":"Name",f.get("name")],[lang==="ar"?"الباقة":"Plan",f.get("plan")],[lang==="ar"?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))],[lang==="ar"?"واتساب الطالب":"Student WhatsApp",fullPhone(e.target,"whatsapp")],...(fullPhone(e.target,"parent_whatsapp")?[[lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(e.target,"parent_whatsapp")]]:[])]))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
