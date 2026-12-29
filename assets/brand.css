@@ -9,7 +9,7 @@ html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand strong{f
 .topbar{background:var(--cream);border-bottom:1px solid var(--line);backdrop-filter:none;gap:14px;min-height:72px}
 .brand{color:var(--deep)}
 .brand strong{font-family:"Fraunces",Georgia,serif;font-size:19px;font-weight:600;color:var(--deep);line-height:1.2;display:block}
-.brand .brand-mark{width:40px;height:45px;border:0;border-radius:0;background:none;flex:none}
+.brand .brand-mark{width:52px;height:52px;border:0;border-radius:0;background:none;flex:none}
 .nav a{color:var(--deep);font-weight:500}
 .nav a:hover{color:var(--gold2)}
 #navLogin{display:none}
@@ -58,7 +58,7 @@ footer a{color:var(--gold)}
 @media(max-width:760px){
 .topbar{min-height:64px;padding:8px 14px;gap:8px;flex-wrap:nowrap}
 .brand{flex:1;min-width:0;gap:8px}
-.brand .brand-mark{width:32px;height:36px}
+.brand .brand-mark{width:44px;height:44px}
 .brand strong{font-size:14px}
 .brand small{display:none}
 .topbar .btn{padding:7px 12px;font-size:14px}
@@ -81,6 +81,6 @@ footer a{color:var(--gold)}
 .hero .hero-cta .btn{font-size:15px;padding:13px 20px}
 }
 button,input,select,textarea{font-family:inherit}
-[data-home-nav] img[src*="logo-"]{object-fit:contain!important;background:var(--deep)}
+[data-home-nav] img[src*="logo-"]{object-fit:contain!important;background:#F8F3E8}
 html[dir=rtl] .brand strong{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:700}
 @media(min-width:761px){.hero .hero-cta .btn.outline{padding:11px 12px}}
