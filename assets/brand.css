@@ -84,3 +84,14 @@ button,input,select,textarea{font-family:inherit}
 [data-home-nav] img[src*="logo-"]{object-fit:contain!important;background:#F8F3E8}
 html[dir=rtl] .brand strong{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:700}
 @media(min-width:761px){.hero .hero-cta .btn.outline{padding:11px 12px}}
+
+/* v106: home tiles as raised buttons with a press colour */
+button.card[data-home-nav]{display:flex!important;flex-direction:column;justify-content:space-between;padding:9px!important;background:#fff!important;border:2px solid #5E1A2C!important;border-radius:18px!important;box-shadow:0 7px 0 #3B0F1C,0 14px 22px rgba(94,26,44,.28)!important}
+button.card[data-home-nav] strong{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;padding:8px 6px;border-radius:12px;background:#5E1A2C;color:#F8F3E8!important;font-size:16px;line-height:1.2}
+button.card[data-home-nav] strong::after{content:"›";font-size:24px;line-height:1;color:#E39A2D}
+[dir=rtl] button.card[data-home-nav] strong::after{content:"‹"}
+button.card[data-home-nav].pressed,button.card[data-home-nav]:active{transform:translateY(7px);background:#E39A2D!important;border-color:#5E1A2C!important;box-shadow:0 0 0 #3B0F1C,0 3px 8px rgba(94,26,44,.3)!important}
+button.card[data-home-nav].pressed strong,button.card[data-home-nav]:active strong{background:#F8F3E8;color:#5E1A2C!important}
+button.card[data-home-nav].pressed strong::after,button.card[data-home-nav]:active strong::after{color:#5E1A2C}
+button.card[data-home-nav]{transition:transform .1s,box-shadow .1s,background-color .1s;-webkit-tap-highlight-color:transparent;user-select:none}
+button.card[data-home-nav].active:not(.pressed):not(:active){background:#E39A2D!important}
