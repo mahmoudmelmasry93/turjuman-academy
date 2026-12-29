@@ -146,3 +146,6 @@ button.card[data-home-nav].alive strong::after{animation:tile-arrow .4s ease-in-
 @keyframes tile-arrow-rtl{50%{transform:translateX(-7px)}}
 @keyframes icon-wiggle{20%{transform:scale(1.3) rotate(-14deg)}45%{transform:scale(1.3) rotate(12deg)}70%{transform:scale(1.15) rotate(-6deg)}}
 @media (prefers-reduced-motion:reduce){button.card[data-home-nav].alive,button.card[data-home-nav].alive::after,button.card[data-home-nav].alive img,button.card[data-home-nav].alive strong::after,.ce.alive svg{animation:none!important}}
+
+/* v115: the reader in Arabic shows Arabic only */
+html[lang="ar"] #toggleTrans,html[lang="ar"] #toggleTranslit{display:none}
