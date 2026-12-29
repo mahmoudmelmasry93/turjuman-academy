@@ -750,9 +750,26 @@ $("#menuBtn").onclick=()=>{ const ar=lang==="ar";
   $("#menuName").textContent=me?`${me.full_name}\n${t().roles[me.role]}`:"";
   $("#menuProfile").textContent=ar?"الملف الشخصي":"My profile";
   $("#menuHint").textContent=me?"":(ar?"سجّل الدخول لفتح ملفك":"Sign in to open your profile");
-  sideMenu.showModal(); showPhoto(); };
+  sideMenu.showModal(); showPhoto(); showPeople(); };
 /* profile photo: each signed-in user keeps one in the private "avatars" bucket (supabase/avatars.sql) */
 const photoKey=id=>"rattil-avatar-"+id;
+/* people list with photos: students/parents see teachers, a teacher sees their students, admin sees both.
+   The database rules decide which profiles and photos each account can read. */
+async function showPeople(){ const box=$("#menuPeople"); box.innerHTML=""; if(!me) return;
+  const id=me.id, ar=lang==="ar";
+  const groups=me.role==="admin"?["teacher","student"]:me.role==="teacher"?["student"]:["teacher"];
+  let people=[];
+  if(DEMO) people=demoDb().users; else { const {data}=await sb.from("profiles").select("id,full_name,role,active").in("role",groups).order("full_name"); people=data||[]; }
+  people=people.filter(p=>groups.includes(p.role)&&p.id!==id&&p.active!==false);
+  if(DEMO&&me.role!=="admin"){ const st=demoDb().students;
+    people=people.filter(p=>st.some(s=>me.role==="teacher"?s.teacher_id===id&&s.profile_id===p.id:s.teacher_id===p.id&&(s.profile_id===id||s.parent_id===id))); }
+  const urls={};
+  if(DEMO) people.forEach(p=>urls[p.id]=localStorage.getItem(photoKey(p.id))||"");
+  else if(people.length){ const {data}=await sb.storage.from("avatars").createSignedUrls(people.map(p=>p.id+"/photo.jpg"),3600);
+    (data||[]).forEach((d,i)=>{ if(d.signedUrl&&!d.error) urls[people[i].id]=d.signedUrl; }); }
+  if(!me||me.id!==id) return;
+  const title={teacher:me.role==="admin"?(ar?"المعلمون":"Teachers"):(ar?"المعلم":"Your teacher"),student:me.role==="admin"?(ar?"الطلاب":"Students"):(ar?"طلابك":"Your students")};
+  box.innerHTML=groups.map(g=>{ const l=people.filter(p=>p.role===g); return l.length?`<h4>${title[g]}</h4>`+l.map(p=>`<div class="person"><span class="person-pic">${urls[p.id]?`<img src="${esc(urls[p.id])}" alt="">`:esc(String(p.full_name||"?").trim().charAt(0))}</span><span dir="auto">${esc(p.full_name)}</span></div>`).join(""):""; }).join(""); }
 function setPhoto(url){ const img=$("#menuPhoto"), ar=lang==="ar";
   img.hidden=!url; if(url) img.src=url; else img.removeAttribute("src");
   $("#menuPhotoBtn").hidden=!me;
