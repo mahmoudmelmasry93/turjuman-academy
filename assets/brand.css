@@ -24,8 +24,8 @@ html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3,html[dir=rtl] .brand strong{f
 .hero{background:var(--deep);grid-template-columns:1.15fr 1fr;gap:40px;padding:48px 6vw 0;align-items:end;color:var(--cream)}
 .hero::before{display:none}
 .hero .hero-text{grid-column:1;grid-row:1;text-align:start;align-self:center;padding-bottom:48px}
-.hero .hero-card{grid-column:2;grid-row:1;width:min(440px,100%);justify-self:center;align-self:end}
-.hero .hero-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;border:0;border-radius:999px 999px 0 0!important;box-shadow:none}
+.hero .hero-card{grid-column:2;grid-row:1;width:min(460px,100%);justify-self:center;align-self:center;margin-bottom:48px}
+.hero .hero-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#F7F4E8;border:0;border-radius:28px!important;box-shadow:none}
 .hero .hero-card h2,.hero .hero-card p{display:none}
 .hero h1{color:var(--cream);font-size:clamp(34px,4.8vw,62px);line-height:1.1}
 .hero .lead{color:var(--blush);margin-inline:0;font-size:19px}
@@ -65,8 +65,8 @@ footer a{color:var(--gold)}
 .topbar .top-actions .btn{padding:7px 4px}
 .hero{grid-template-columns:1fr;padding:24px 20px 0;gap:20px}
 .hero .hero-text{grid-column:1;grid-row:1;padding:0}
-.hero .hero-card{grid-column:1;grid-row:2;width:100%}
-.hero .hero-card img{aspect-ratio:1/1;border-radius:175px 175px 0 0!important}
+.hero .hero-card{grid-column:1;grid-row:2;width:100%;margin-bottom:24px}
+.hero .hero-card img{border-radius:22px!important}
 .hero h1{font-size:36px;margin:.25em 0}
 .hero .lead{font-size:16px}
 .hero .hero-cta{flex-direction:column;align-items:stretch;gap:10px;margin:16px 0 0;text-align:center}
