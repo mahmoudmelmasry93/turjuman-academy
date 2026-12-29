@@ -219,3 +219,24 @@ dialog.side-menu[open]{overflow-y:auto}
 .side-people .person{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:14px;line-height:1.3}
 .person-pic{flex:none;width:36px;height:36px;border-radius:50%;background:#5E1A2C;color:#F8F3E8;display:grid;place-items:center;overflow:hidden}
 .person-pic img{width:100%;height:100%;object-fit:cover}
+
+/* Admin section chooser: list style */
+.card.adm{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.adm>h3{color:#5E1A2C;margin:0 0 14px}
+.adm [data-admin-nav] .i,.adm [data-admin-nav] .c{display:grid;place-items:center;flex:none}
+.adm [data-admin-nav] svg{width:100%;height:100%;stroke-width:1.8}
+.adm [data-admin-nav]{margin:0!important;box-shadow:none!important}
+.adm .admin-wide{width:100%;display:flex!important;align-items:center;justify-content:center;gap:10px;background:#5E1A2C!important;border:0!important;border-radius:999px!important;color:#F8F3E8!important;padding:16px!important;margin-bottom:6px!important}
+.adm .admin-wide .i{width:24px;height:24px;color:#E39A2D}
+.adm .admin-cols{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:760px){.adm .admin-cols{grid-template-columns:1fr 1fr}}
+.adm .admin-col{background:#fff;border:1px solid #E4DCCB;border-radius:20px;overflow:hidden;margin-top:6px}
+.adm .admin-col-title{text-align:start;margin:0;padding:13px 16px;background:#F1E6D2;color:#5E1A2C;font-weight:700}
+.adm .admin-col .btn{display:flex!important;align-items:center;gap:13px;width:100%;text-align:start!important;background:#fff!important;border:0!important;border-top:1px solid #EFE8DA!important;border-radius:0!important;color:#231A1C!important;padding:11px 14px!important;font-size:1rem!important;line-height:1.45}
+.adm .admin-col .btn .i{width:40px;height:40px;padding:9px;border-radius:12px;background:#5E1A2C;color:#E39A2D;box-sizing:border-box}
+.adm .admin-col .btn .l{flex:1}
+.adm .admin-col .btn .c{width:20px;height:20px;color:#8A5A14}
+[dir=ltr] .adm .admin-col .btn .c{transform:scaleX(-1)}
+.adm .admin-col .btn.admin-nav-btn.active{background:#FBE9C6!important}
+.adm .admin-wide.active{background:#E39A2D!important;color:#3D0F1B!important}
+.adm .admin-wide.active .i{color:#3D0F1B}
