@@ -169,3 +169,8 @@ footer strong{font-size:24px;font-weight:700;line-height:1.5;color:#fff;-webkit-
 /* v124: approved verse banner */
 .verse-strip.verse-banner{background:#F8F3E8!important;border:0;padding:12px 10px!important}
 .verse-banner img{display:block;width:min(760px,100%);height:auto;margin:0 auto}
+
+/* Gold dot on the i of the name */
+.idot{background:linear-gradient(to bottom,#C8902F var(--dot,30%),currentColor var(--dot,30%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+@media (max-width:370px){.topbar .brand .brand-mark{height:30px}}
