@@ -271,3 +271,4 @@ body.view-as #modeNote{display:none}
 @keyframes ll-head{from{stroke-dashoffset:-21}to{stroke-dashoffset:-121}}
 .book-btn:active+.light-line{transform:translateY(5px)}
 @media (prefers-reduced-motion:reduce){.light-line{display:none}}
+.light-wrap .book-btn{font-weight:900;-webkit-text-stroke:.8px currentColor}
