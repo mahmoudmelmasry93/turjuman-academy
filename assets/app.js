@@ -741,7 +741,29 @@ $("#menuBtn").onclick=()=>{ const ar=lang==="ar";
   $("#menuName").textContent=me?`${me.full_name}\n${t().roles[me.role]}`:"";
   $("#menuProfile").textContent=ar?"الملف الشخصي":"My profile";
   $("#menuHint").textContent=me?"":(ar?"سجّل الدخول لفتح ملفك":"Sign in to open your profile");
-  sideMenu.showModal(); };
+  sideMenu.showModal(); showPhoto(); };
+/* profile photo: each signed-in user keeps one in the private "avatars" bucket (supabase/avatars.sql) */
+const photoKey=id=>"rattil-avatar-"+id;
+function setPhoto(url){ const img=$("#menuPhoto"), ar=lang==="ar";
+  img.hidden=!url; if(url) img.src=url; else img.removeAttribute("src");
+  $("#menuPhotoBtn").hidden=!me;
+  $("#menuPhotoText").textContent=url?(ar?"غيّر الصورة":"Change photo"):(ar?"أضف صورتك":"Add your photo"); }
+async function showPhoto(){ setPhoto(""); if(!me) return; const id=me.id; let url="";
+  if(DEMO) url=localStorage.getItem(photoKey(id))||"";
+  else { const {data}=await sb.storage.from("avatars").createSignedUrl(id+"/photo.jpg",3600); if(data) url=data.signedUrl+"&v="+Date.now(); }
+  if(me&&me.id===id) setPhoto(url); }
+async function squarePhoto(file){ const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const side=Math.min(bmp.width,bmp.height), c=document.createElement("canvas"); c.width=c.height=256;
+  c.getContext("2d").drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,256,256);
+  return c; }
+$("#menuPhotoFile").onchange=async e=>{ const file=e.target.files[0]; e.target.value=""; if(!file||!me) return;
+  const id=me.id, ar=lang==="ar", hint=$("#menuHint"); hint.textContent=ar?"جاري رفع الصورة…":"Uploading…";
+  try{ const c=await squarePhoto(file);
+    if(DEMO) localStorage.setItem(photoKey(id),c.toDataURL("image/jpeg",.85));
+    else { const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));
+      const {error}=await sb.storage.from("avatars").upload(id+"/photo.jpg",blob,{upsert:true,contentType:"image/jpeg"}); if(error) throw error; }
+    hint.textContent=""; showPhoto(); }
+  catch(err){ console.warn(err); hint.textContent=ar?"تعذّر رفع الصورة، جرّب صورة أخرى.":"Could not upload the photo. Try another one."; } };
 $("#menuClose").onclick=()=>sideMenu.close();
 sideMenu.onclick=e=>{ if(e.target===sideMenu){ const r=sideMenu.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right) sideMenu.close(); } };
 $("#menuProfile").onclick=e=>{ sideMenu.close(); loginEntry(e); };
