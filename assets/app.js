@@ -301,6 +301,8 @@ async function login(username,password){
     raw.includes("@")?raw:null,
     derived?`${derived}@${CFG.USERNAME_DOMAIN}`:null,
     raw&&!raw.includes("@")?`${raw}@${CFG.USERNAME_DOMAIN}`:null,
+    /* the academy email signs in to the admin account (still needs the admin password) */
+    raw===String(CFG.EMAIL||"").toLowerCase()?`admin@${CFG.USERNAME_DOMAIN}`:null,
   ].filter(Boolean))];
   let data=null,error=null;
   for(const email of candidates){
@@ -877,7 +879,13 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
     $("#loginDialog").close(); showApp(); renderPortal(); }
   catch(err){ $("#loginError").textContent=err.message; } };
 
-let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null;
+let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null, openedLive=false;
+const AR_VALUES={active:"نشط",trial:"تجريبي",trial_done:"أنهى التجربة",pending:"لم يبدأ",in_progress:"جارٍ",completed:"مكتمل",
+  Beginner:"مبتدئ",Elementary:"أساسي",Intermediate:"متوسط","Upper-intermediate":"فوق المتوسط",Advanced:"متقدم",
+  "Fluent reading":"القراءة بطلاقة","Tajweed basics":"أساسيات التجويد","Memorization plan":"خطة الحفظ","Revision routine":"نظام المراجعة"};
+const arv=v=>lang==="ar"?(AR_VALUES[v]||v):v;
+const localDay=v=>(v?new Date(v):new Date()).toLocaleDateString("en-CA");
+const isRunning=l=>l.status==="live"||l.status==="break";
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
   const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
@@ -898,6 +906,9 @@ async function renderPortal(){
      from the teacher portal. Student/admin portals are unchanged. */
   let html="";
   if(me.role==="teacher"){
+    /* first load: open on the section that has a running lesson */
+    const running=list=>list.some(s=>(allLessons||[]).some(l=>l.student_id===s.id&&isRunning(l)));
+    if(!openedLive){ openedLive=true; if(!running(trialSt)&&running(mainSt)) teacherSection="current"; }
     const secBtn=(k,label)=>`<button type="button" class="btn ${teacherSection===k?"gold":""}" data-teacher-section="${k}">${label}</button>`;
     html+=`<div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
       ${secBtn("trial",`${t().trialClassStudents} (${trialSt.length})`)}
@@ -920,6 +931,7 @@ async function renderPortal(){
   html+=`<div id="studentDetail"></div>`;
   box.innerHTML=html;
   if(me.role==="admin") wireAdmin(users);
+  if(me.role==="admin"&&lang==="en") translateHardcoded();
   const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
   if(me.role!=="teacher") wireStudentCards();
   const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴"; };
@@ -987,6 +999,8 @@ async function renderPortal(){
           ${delBtn("data-delete-own-student",s.id)}
         </div></div>`;}).join("")}</div>`
         :`<p class="muted">${teacherSection==="trial"?t().noTrialStudents:t().noCurrentStudents}</p>`;
+      const liveSt=list.find(s=>(allLessons||[]).some(l=>l.student_id===s.id&&isRunning(l)));
+      if(liveSt){ selectedStudent=liveSt.id; currentTab="lessons"; renderStudentDetail(liveSt,nameOf); }
       sec.querySelectorAll("[data-teacher-student]").forEach(b=>b.onclick=()=>{
         selectedStudent=b.dataset.teacherStudent; currentTab="lessons";
         renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
@@ -1206,7 +1220,7 @@ function studentCards(list,nameOf){
     const next=(ALL_LESSONS_CACHE||[]).filter(l=>l.student_id===s.id&&l.status==="scheduled"&&new Date(l.starts_at)>new Date()).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
     return `<div class="card"><h3>${esc(s.full_name)}</h3>
     <p><span class="chip">${esc(s.age_group)}</span> <span class="chip">${esc(s.course||"")}</span></p>
-    <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(s.status||"active")}</p>
+    <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(arv(s.status||"active"))}</p>
     <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
     ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(new Date(next.starts_at).toLocaleString())} · ${esc(next.title||"")}</p>`:""}
     <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
@@ -1235,12 +1249,12 @@ async function renderStudentDetail(s,nameOf){
   if(currentTab==="overview") body=`<div class="card"><h3>${esc(s.full_name)}</h3>
     <p>${t().age}: ${esc(s.age)} · ${t().ageGroup}: ${esc(s.age_group)} · ${t().country}: ${esc(s.country||"—")}</p>
     <p>${t().course}: ${esc(s.course||"—")} · ${t().teacher}: ${esc(nameOf(s.teacher_id))} · ${t().parent}: ${esc(nameOf(s.parent_id))}</p>
-    <p>${t().startDate}: ${esc(s.start_date||"—")} · ${t().status}: ${esc(s.status||"active")}</p>
+    <p>${t().startDate}: ${esc(s.start_date||"—")} · ${t().status}: ${esc(arv(s.status||"active"))}</p>
     <p><strong>${t().progress}: ${pct}%</strong></p><div class="progress"><div style="width:${pct}%"></div></div></div>`;
   const table=(rows,cols)=>rows.length?`<table><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(c[1](r))}</td>`).join("")}</tr>`).join("")}</table>`:`<p class="muted">${t().noData}</p>`;
-  if(currentTab==="curriculum") body=table(d.curriculum,[[t().title,r=>r.title],[t().status,r=>r.status]]);
+  if(currentTab==="curriculum") body=table(d.curriculum,[[t().title,r=>arv(r.title)],[t().status,r=>arv(r.status)]]);
   if(currentTab==="exams") body=table(d.exams,[[t().title,r=>r.title],[t().score,r=>r.score],[t().date,r=>r.exam_date]]);
-  if(currentTab==="revision") body=table(d.revision,[[t().title,r=>r.title],[t().status,r=>r.status]]);
+  if(currentTab==="revision") body=table(d.revision,[[t().title,r=>r.title],[t().status,r=>arv(r.status)]]);
   if(currentTab==="attendance") body=table(d.attendance,[[t().date,r=>r.session_date],[t().status,r=>r.present?t().present:t().absent],[t().note,r=>r.note||""]]);
   if(currentTab==="notes") body=table(d.notes,[[t().note,r=>r.note],[t().date,r=>String(r.created_at||"").slice(0,10)]]);
   if(currentTab==="homework"){
@@ -1262,9 +1276,9 @@ async function renderStudentDetail(s,nameOf){
     const lvl=overall>=85?"Advanced":overall>=65?"Upper-intermediate":overall>=45?"Intermediate":overall>=25?"Elementary":"Beginner";
     const next=d.curriculum.find(c=>c.status!=="completed");
     const bar=(label,v)=>`<p><strong>${label}: ${v===null?"—":v+"%"}</strong></p><div class="progress"><div style="width:${v||0}%"></div></div>`;
-    body=`<div class="card"><h3>${t().levelTitle}: ${lvl} (${overall}%)</h3>
+    body=`<div class="card"><h3>${t().levelTitle}: ${arv(lvl)} (${overall}%)</h3>
       ${bar(t().curriculumProgress,pct)}${bar(t().examAvg,examAvg)}${bar(t().attendanceRate,att)}
-      <p style="margin-top:12px"><strong>${t().nextMilestone}:</strong> ${esc(next?next.title:"—")}</p>
+      <p style="margin-top:12px"><strong>${t().nextMilestone}:</strong> ${esc(next?arv(next.title):"—")}</p>
       <p class="muted">${t().ageGroup}: ${esc(s.age_group)} · ${t().course}: ${esc(s.course||"—")}</p></div>`;
   }
   if(currentTab==="library"){
@@ -1351,15 +1365,15 @@ async function renderStudentDetail(s,nameOf){
     const rows=[...(d.reports||[])].sort((a,b)=>String(b.lesson_date||b.created_at||"").localeCompare(String(a.lesson_date||a.created_at||""))||String(b.created_at||"").localeCompare(String(a.created_at||"")));
     const ended=[...(d.lessons||[])].filter(l=>l.status==="ended").sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     const pend=ended.find(l=>l.id===pendingReportLessonId)||ended[0]||null;
-    const today=new Date().toISOString().slice(0,10);
+    const today=localDay();
     body=`<h3>📋 ${ar?"تقارير الحصص":"Lesson reports"} — ${esc(s.full_name)} (${rows.length})</h3>`
     +(d.reportsError?`<p class="error">${ar?"تعذّر تحميل التقارير (لازم تشغيل SQL التقارير مرة واحدة قبل النشر): ":"Could not load reports (the reports SQL must run once before publishing): "}${esc(d.reportsError.message||d.reportsError)}</p>`:"")
     +(me.role==="teacher"?`<form id="reportForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"تقرير حصة جديد":"New lesson report"}</h3>
       <label><span>${ar?"الحصة":"Lesson"}</span><select name="lesson_id" id="reportLessonSel">
         <option value="">${ar?"بدون حصة محددة":"No specific lesson"}</option>
-        ${ended.map(l=>`<option value="${esc(l.id)}" data-date="${esc(String(l.starts_at||"").slice(0,10))}" ${pend&&l.id===pend.id?"selected":""}>${esc(fmtDT(l.starts_at))} · ${esc(l.title||t().lessonDefault)}</option>`).join("")}
+        ${ended.map(l=>`<option value="${esc(l.id)}" data-date="${esc(l.starts_at?localDay(l.starts_at):"")}" ${pend&&l.id===pend.id?"selected":""}>${esc(fmtDT(l.starts_at))} · ${esc(l.title||t().lessonDefault)}</option>`).join("")}
       </select></label>
-      <label><span>${ar?"تاريخ الحصة":"Lesson date"}</span><input name="lesson_date" id="reportDate" type="date" required value="${esc(pend?String(pend.starts_at||today).slice(0,10):today)}"></label>
+      <label><span>${ar?"تاريخ الحصة":"Lesson date"}</span><input name="lesson_date" id="reportDate" type="date" required value="${esc(pend&&pend.starts_at?localDay(pend.starts_at):today)}"></label>
       <label class="wide"><span>${ar?"درّست إيه للطالب؟ (موضوع / سورة / آيات / مهارة)":"What did you teach? (topic / surah / verses / skill)"}</span><textarea name="taught" rows="3" required style="width:100%"></textarea></label>
       <label class="wide"><span>${ar?"ملاحظات":"Notes"}</span><textarea name="notes" rows="2" style="width:100%"></textarea></label>
       <label class="wide"><span>${ar?"الواجب / الخطوة الجاية":"Homework / next step"}</span><textarea name="homework_next" rows="2" style="width:100%"></textarea></label>
@@ -1729,7 +1743,7 @@ async function renderStudentDetail(s,nameOf){
   if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
   box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
   const form=$("#addForm");
-  if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form); const today=new Date().toISOString().slice(0,10);
+  if(form) form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form); const today=localDay();
     const rows={curriculum:["curriculum_items",{student_id:s.id,title:f.get("title"),status:f.get("status"),sort:d.curriculum.length}],
       exams:["exams",{student_id:s.id,title:f.get("title"),score:f.get("score"),exam_date:today}],
       revision:["revision_items",{student_id:s.id,title:f.get("title"),status:f.get("status")}],
@@ -1923,7 +1937,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const finTeachers=users.filter(u=>u.role==="teacher");
   const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
   const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات والمالية":"Statistics & finance"}</h3>
-  <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
+  <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.filter(r=>!r.status||r.status==="new").length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
   <h4>${lang==="ar"?"الماليات — لكل معلم":"Finance — per teacher"}</h4>
   ${financeTableHtml(finRows,true)}
   </div>`;
@@ -2865,7 +2879,7 @@ $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e
 })();
 
 
-let readerFont=30, showTrans=true, showTranslit=true, readerData=null;
+let readerFont=30, showTrans=null, showTranslit=null, readerData=null;
 async function loadSurahList(){
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   try{
@@ -2892,8 +2906,8 @@ function renderReader(){
     const key=ar.number+":"+v.numberInSurah;
     return `<div class="card verse-card" id="verse-${v.numberInSurah}" style="margin-bottom:10px">
       <div class="verse-text" lang="ar" dir="rtl" style="font-size:${readerFont}px;line-height:1.9;text-align:right">${v.text} <span class="chip">${v.numberInSurah}</span></div>
-      ${showTranslit&&lang!=="ar"?`<p class="muted"><em>${tl.ayahs[i].text}</em></p>`:""}
-      ${showTrans&&lang!=="ar"?`<p>${tr.ayahs[i].text}</p>`:""}
+      ${(showTranslit??lang!=="ar")?`<p class="muted" dir="ltr"><em>${tl.ayahs[i].text}</em></p>`:""}
+      ${(showTrans??lang!=="ar")?`<p dir="ltr">${tr.ayahs[i].text}</p>`:""}
       <div class="row">
       <button class="btn gold small" type="button" onclick="playVerse(${i})">${t().listenRepeat}</button>
       <button class="btn small" type="button" onclick="toggleMemorized('${key}')">${mem[key]?t().memorizedLabel:t().markMemorized}</button>
@@ -2919,8 +2933,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js?v=91").catch(()=>{});
   const sel=document.getElementById("readerSurah"); if(!sel) return;
   loadSurahList();
-  document.getElementById("toggleTrans").onclick=()=>{showTrans=!showTrans;renderReader();};
-  document.getElementById("toggleTranslit").onclick=()=>{showTranslit=!showTranslit;renderReader();};
+  document.getElementById("toggleTrans").onclick=()=>{showTrans=!(showTrans??lang!=="ar");renderReader();};
+  document.getElementById("toggleTranslit").onclick=()=>{showTranslit=!(showTranslit??lang!=="ar");renderReader();};
   document.getElementById("fontPlus").onclick=()=>{readerFont=Math.min(48,readerFont+3);renderReader();};
   document.getElementById("fontMinus").onclick=()=>{readerFont=Math.max(20,readerFont-3);renderReader();};
   document.querySelectorAll(".quiz-opt").forEach(b=>b.onclick=()=>{
