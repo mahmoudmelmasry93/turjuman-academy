@@ -36,7 +36,7 @@ welcome:"Welcome",demoMode:"Demo mode: sample data in this browser only. Add Sup
 liveMode:"Connected to the academy database.",demoHint:"Demo logins: admin / teacher / student / parent — password: demo1234",
 badLogin:"Wrong username or password.",trialSaved:"Thank you! Your request was saved and WhatsApp will open to confirm.",trialEmailSent:"A booking confirmation email was sent to your inbox. Your exact class time and class link will arrive by email once your teacher is assigned.",trialEmailFailed:"Your booking was saved, but the confirmation email could not be sent automatically — we will still contact you on WhatsApp/email.",
 createAccount:"Create account",role:"Role",fullName:"Full name",age:"Age",country:"Country",course:"Course",
-teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAttach:"Required attachments",tFileCerts:"Photos of certificates and ijazahs",tFileCv:"CV",tFileAudio:"Short recitation recording (1-2 minutes)",tFileHint:"Up to 10 MB per file.",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan to see the bank transfer details, and fill in your details. Send us the receipt on WhatsApp and we activate your classes.",plan:"Plan",subscribeBtn:"Subscribe & pay",fReceipt:"Transfer receipt: photo or PDF (optional)",payNow:"Pay now",payBank:"Or pay by bank transfer:",payLater:"We will send you the payment details on WhatsApp.",planBtn:"Subscribe",planTrialBtn:"Book your free trial",planPayTitle:"Payment details",planWa:"Send on WhatsApp",planForm:"Fill in your details",bankTitle:"Bank transfer (IBAN)",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
+teacher:"Teacher",parent:"Parent",genPass:"Generate password",students:"Students",users:"All accounts",trials:"Trial requests",applyTeacher:"Apply as a teacher",applyTeacherTitle:"Apply as a teacher",applyTeacherLead:"Are you a Qur'an teacher? Fill in your details and our administration will contact you.",tCertificates:"Certificates & courses",tAttach:"Required attachments",tFileCerts:"Photos of certificates and ijazahs",tFileCv:"CV",tFileAudio:"Short recitation recording (1-2 minutes)",tFileHint:"Up to 10 MB per file.",tAge:"Age",tQualification:"Qualification",tLanguages:"Languages you teach in",tSpecialization:"Specialization",tExperience:"Years of experience",tIjazah:"Do you hold an Ijazah?",tAgeGroups:"Age groups you teach",tAvailability:"Availability (days & times, your timezone)",tAbout:"About yourself & qualifications",tCv:"Upload your CV (PDF, max 10MB)",tSubmit:"Submit application",tDone:"Application received. Thank you — we will contact you soon.",teacherApps:"Teacher applications",followUp:"Follow-up",portalAdmin:"Administration",dataBtn:"Records",newStudents:"New students",templates:"Ready messages",myLessons:"My lessons",teacherServices:"Teacher services",noStudentsYet:"No students assigned yet.",assignSend:"Assign to teacher",chooseTeacher:"Choose teacher",chooseTime:"Lesson date & time",confirmReady:"Student created and lesson scheduled. Send the confirmation:",sendWa:"Send WhatsApp confirmation",sendMail:"Send email confirmation",contactWa:"WhatsApp",contactMail:"Email",fEmail:"Email",fWhatsapp:"WhatsApp number",fStudentWhatsapp:"Student WhatsApp number",fParentWhatsapp:"Parent / guardian number (WhatsApp)",phone:"Contact phone",recordsTitle:"Account records",commitment:"Commitment",lessonsDone:"Lessons completed",lessonsCancelled:"Cancelled",hwRate:"Homework completion",avgProgress:"Avg. student progress",teacherRating:"Teacher rating",rateTeacher:"Rate your teacher",ratingNote:"Your comment (optional)",sendRating:"Send rating",ratingThanks:"Thank you, your rating was sent to the administration.",ratingsCount:"ratings",noTeacher:"No teacher assigned",studentsWith:"Students",siteSettings:"Edit site settings",setWhatsapp:"WhatsApp number (with country code, digits only)",setEmail:"Contact email",setBrandEn:"Academy name (English)",setBrandAr:"Academy name (Arabic)",setAnnouncement:"Announcement bar (optional, leave empty to hide)",saveSettings:"Save settings",settingsSaved:"Settings saved. Refresh the site to see them everywhere.",subscribe:"Subscribe & pay",subscribeTitle:"Subscribe & pay",subscribeLead:"Choose your plan to see the bank transfer details, then fill in your details and attach the transfer receipt so we can activate your classes.",plan:"Plan",subscribeBtn:"Send on WhatsApp",fReceipt:"Transfer receipt: photo or PDF (required)",payNow:"Pay now",payBank:"Or pay by bank transfer:",payLater:"We will send you the payment details on WhatsApp.",planBtn:"Subscribe now",planTrialBtn:"Book your free trial",planPayTitle:"Payment details",planWa:"Send on WhatsApp",planForm:"Fill in your details",bankTitle:"Bank transfer (IBAN)",payReceipt:"After paying, send the receipt on WhatsApp to activate your classes.",subDone:"Your subscription request was received.",setPayLink:"Payment link (PayPal / Wise / card link)",setBank:"Bank transfer details shown to students",setPlans:"Plans (one per line: name | price)",
 overview:"Overview",curriculum:"Current curriculum",homework:"Homework",level:"Level",library:"Full teacher curriculum",board:"Interactive whiteboard",materials:"Educational materials",teacherLibrary:"Teacher library",readyLessons:"Ready lessons",exams:"Exams",revision:"Revision",attendance:"Attendance & progress",notes:"Notes & homework",
 add:"Add",title:"Title",status:"Status",score:"Score",date:"Date",present:"Present",absent:"Absent",note:"Note",
 progress:"Overall progress",noData:"Nothing here yet.",allAges:"All age groups",assign:"Assign",save:"Save",
@@ -62,7 +62,7 @@ welcome:"أهلًا",demoMode:"وضع تجريبي: بيانات عينة في �
 liveMode:"متصل بقاعدة بيانات الأكاديمية.",demoHint:"دخول تجريبي: admin / teacher / student / parent — كلمة السر: demo1234",
 badLogin:"اسم المستخدم أو كلمة السر غير صحيحة.",trialSaved:"شكرًا! حُفظ طلبك وسيُفتح واتساب للتأكيد.",trialEmailSent:"أُرسلت رسالة تأكيد الحجز إلى بريدك. موعد الحصة النهائي ورابط الحصة سيصلانك بالبريد الإلكتروني بعد إسنادك لمعلم.",trialEmailFailed:"حُفظ حجزك، لكن تعذّر إرسال رسالة التأكيد تلقائيًا — سنتواصل معك على واتساب أو البريد الإلكتروني.",
 createAccount:"إنشاء حساب",role:"الدور",fullName:"الاسم الكامل",age:"العمر",country:"البلد",course:"الدورة",
-teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAttach:"المرفقات المطلوبة",tFileCerts:"صور الشهادات والإجازات",tFileCv:"السيرة الذاتية",tFileAudio:"تسجيل صوتي قصير من تلاوتك (دقيقة إلى دقيقتين)",tFileHint:"حتى 10 ميجابايت للملف الواحد.",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال التأكيد بالبريد",contactWa:"واتساب",contactMail:"البريد الإلكتروني",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"ابدأ رحلة التعلم",subscribeLead:"اختر باقتك لترى بيانات التحويل البنكي، واملأ بياناتك. أرسل الإيصال على واتساب لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"اشترك الآن",fReceipt:"صورة إيصال التحويل أو ملف PDF (اختياري)",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payLater:"سنرسل لك تفاصيل الدفع على واتساب.",planBtn:"اشترك",planTrialBtn:"احجز حصتك المجانية",planPayTitle:"تفاصيل الدفع",planWa:"أرسل على واتساب",planForm:"املأ بياناتك",bankTitle:"تحويل بنكي (IBAN)",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
+teacher:"المعلم",parent:"ولي الأمر",genPass:"توليد كلمة سر",students:"الطلاب",users:"كل الحسابات",trials:"طلبات الحصة التجريبية",applyTeacher:"قدّم كمعلم",applyTeacherTitle:"قدّم كمعلم",applyTeacherLead:"هل أنت معلم قرآن؟ املأ بياناتك وستتواصل معك الإدارة.",tCertificates:"الشهادات والدورات",tAttach:"المرفقات المطلوبة",tFileCerts:"صور الشهادات والإجازات",tFileCv:"السيرة الذاتية",tFileAudio:"تسجيل صوتي قصير من تلاوتك (دقيقة إلى دقيقتين)",tFileHint:"حتى 10 ميجابايت للملف الواحد.",tAge:"العمر",tQualification:"المؤهل",tLanguages:"اللغات التي تدرّس بها",tSpecialization:"التخصص",tExperience:"سنوات الخبرة",tIjazah:"هل معك إجازة؟",tAgeGroups:"الفئات العمرية التي تدرّسها",tAvailability:"أوقات التوفر (الأيام والساعات بتوقيتك)",tAbout:"نبذة عنك ومؤهلاتك",tCv:"ارفع سيرتك الذاتية CV (PDF بحد أقصى 10MB)",tSubmit:"إرسال الطلب",tDone:"تم استلام طلبك، شكرًا لك — سنتواصل معك قريبًا.",teacherApps:"طلبات المعلمين",followUp:"المتابعة",portalAdmin:"الإدارة",dataBtn:"بيانات",newStudents:"طلاب جدد",templates:"رسائل جاهزة",myLessons:"حصصي",teacherServices:"خدمات المعلم",noStudentsYet:"لا يوجد طلاب مسندون إليك بعد.",assignSend:"تحويل لمعلم",chooseTeacher:"اختر المعلم",chooseTime:"موعد الحصة",confirmReady:"تم إنشاء الطالب وجدولة الحصة. أرسل التأكيد:",sendWa:"إرسال تأكيد واتساب",sendMail:"إرسال التأكيد بالبريد",contactWa:"واتساب",contactMail:"البريد الإلكتروني",fEmail:"البريد الإلكتروني",fWhatsapp:"رقم الواتساب",fStudentWhatsapp:"رقم واتساب الطالب",fParentWhatsapp:"رقم ولي الأمر (واتساب)",phone:"هاتف التواصل",recordsTitle:"بيانات التسجيل",commitment:"الالتزام",lessonsDone:"حصص مكتملة",lessonsCancelled:"ملغية",hwRate:"إنجاز الواجبات",avgProgress:"متوسط تقدم الطلاب",teacherRating:"تقييم المعلم",rateTeacher:"قيّم معلمك بعد الحصة",ratingNote:"تعليقك (اختياري)",sendRating:"إرسال التقييم",ratingThanks:"شكرًا، وصل تقييمك للإدارة.",ratingsCount:"تقييم",noTeacher:"بدون معلم",studentsWith:"الطلاب",siteSettings:"تعديل إعدادات الموقع",setWhatsapp:"رقم الواتساب (بكود الدولة، أرقام فقط)",setEmail:"بريد التواصل",setBrandEn:"اسم الأكاديمية (إنجليزي)",setBrandAr:"اسم الأكاديمية (عربي)",setAnnouncement:"شريط إعلان (اختياري، اتركه فارغًا للإخفاء)",saveSettings:"حفظ الإعدادات",settingsSaved:"تم حفظ الإعدادات. حدّث الصفحة لتراها في كل الموقع.",subscribe:"اشترك وادفع",subscribeTitle:"ابدأ رحلة التعلم",subscribeLead:"اختر باقتك لترى بيانات التحويل البنكي، ثم املأ بياناتك وأرفق إيصال التحويل لنفعّل حصصك.",plan:"الباقة",subscribeBtn:"إرسال واتس",fReceipt:"صورة إيصال التحويل أو ملف PDF (مطلوب)",payNow:"ادفع الآن",payBank:"أو ادفع بتحويل بنكي:",payLater:"سنرسل لك تفاصيل الدفع على واتساب.",planBtn:"اشترك الآن",planTrialBtn:"احجز حصتك المجانية",planPayTitle:"تفاصيل الدفع",planWa:"أرسل على واتساب",planForm:"املأ بياناتك",bankTitle:"تحويل بنكي (IBAN)",payReceipt:"بعد الدفع أرسل الإيصال على واتساب لتفعيل حصصك.",subDone:"تم استلام طلب اشتراكك.",setPayLink:"رابط الدفع (PayPal / Wise / رابط بطاقة)",setBank:"بيانات التحويل البنكي التي تظهر للطلاب",setPlans:"الباقات (كل سطر: الاسم | السعر)",
 overview:"نظرة عامة",curriculum:"المنهج الحالي",homework:"الواجبات",level:"المستوى",library:"منهج المعلم الكامل",board:"السبورة التفاعلية",materials:"المواد التعليمية",teacherLibrary:"مكتبة المعلم",readyLessons:"دروس جاهزة",exams:"الاختبارات",revision:"المراجعة",attendance:"الحضور والتقدم",notes:"الملاحظات والواجبات",
 add:"إضافة",title:"العنوان",status:"الحالة",score:"الدرجة",date:"التاريخ",present:"حاضر",absent:"غائب",note:"ملاحظة",
 progress:"التقدم العام",noData:"لا يوجد شيء بعد.",allAges:"كل الفئات العمرية",assign:"إسناد",save:"حفظ",
@@ -493,29 +493,64 @@ async function copyText(v,host){ try{ await navigator.clipboard.writeText(v); re
 document.addEventListener("click",async e=>{ const b=e.target.closest("[data-copy]"); if(!b) return;
   if(await copyText(b.dataset.copy,b.parentNode)){ b.textContent=lang==="ar"?"✓ تم":"✓"; b.classList.add("done");
     clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent=lang==="ar"?"نسخ":"Copy"; b.classList.remove("done"); },1800); } });
+/* a package button opens one page: the bank details for that package, then the form */
 function openPlan(card,[name,price],i){
   if(!/\d/.test(price)){ location.hash="#trial"; return; }
-  const sel=$("#subPlan"); if(sel) sel.selectedIndex=i; syncReceipt();
-  document.querySelectorAll("#planGrid .plan-card").forEach(c=>{ const on=c===card; c.classList.toggle("selected",on); c.querySelector(".plan-btn").hidden=on; c.querySelector(".plan-pay").hidden=!on; });
+  const sel=$("#subPlan"); if(sel) sel.selectedIndex=i; syncReceipt(); renderPayBox();
+  $("#subNote").innerHTML=""; subFormOnly(true); $("#subscribe").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderPayBox(){ const box=$("#subPayBox"), plan=planList()[$("#subPlan").selectedIndex]; if(!box||!plan) return;
+  const [name,price]=plan, paid=/\d/.test(price); box.dataset.paid=paid?"1":"";
+  if(!paid){ box.innerHTML=""; return; }
   let link=SITE_SETTINGS.payment_link; const bank=bankText(); const amt=(price.match(/\$(\d+(?:\.\d+)?)/)||[])[1];
   if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link="";
   if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
-  const box=card.querySelector(".plan-pay");
-  box.innerHTML=`<strong>${t().planPayTitle} · <bdi>${esc(price)}</bdi></strong>
+  box.innerHTML=`<strong>${esc(name.split(" — ")[0].split("★")[0].trim())} · <bdi>${esc(price)}</bdi></strong>
     ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}</a>`:""}
-    ${bank?`<span>${t().bankTitle}</span>${bankHtml()}`:""}
-    <span>${link||bank?t().payReceipt:t().payLater}</span>
-    <a class="btn gold" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n"+name+" — "+price)}" target="_blank" rel="noopener">${t().planWa}</a>
-    <button type="button" class="btn outline" data-plan-form>${t().planForm}</button>`;
-  box.querySelector("[data-plan-form]").onclick=()=>{ $("#subscribeForm").classList.remove("hidden"); syncReceipt(); $("#subscribeForm").scrollIntoView({behavior:"smooth",block:"start"}); };
+    ${bank?`<span>${t().bankTitle}</span>${bankHtml()}`:`<span>${t().payLater}</span>`}`;
 }
+/* receipt actions on a subscriber card: open, download, delete the file to free storage */
+const receiptOf=plan=>(String(plan||"").match(/\| receipt:([0-9a-f-]+\/receipt\.[a-z0-9]+)/)||[])[1];
+function receiptButtons(r){ const ar=lang==="ar", p=receiptOf(r.plan);
+  if(!p) return / \| receipt:deleted/.test(r.plan||"")?`<span class="muted">${ar?"تم حذف ملف الإيصال":"Receipt file deleted"}</span>`:"";
+  return `<span class="row receipt-row"><button type="button" class="btn small outline" data-receipt="${esc(p)}">📎 ${ar?"الإيصال":"Receipt"}</button><button type="button" class="btn small outline" data-receipt-get="${esc(p)}" data-name="${esc(r.name)}">⬇ ${ar?"تحميل الملف":"Download file"}</button><button type="button" class="btn small outline receipt-del" data-receipt-del="${esc(r.id)}">🗑 ${ar?"حذف الملف":"Delete file"}</button></span>`;
+}
+async function downloadReceipt(path,name){
+  const file=`receipt-${String(name||"").trim().replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g,"-")}.${path.split(".").pop()}`;
+  const {data,error}=DEMO?{error:true}:await sb.storage.from("receipts").createSignedUrl(path,600,{download:file});
+  if(error||!data){ alert(lang==="ar"?"الملف غير موجود.":"File not found."); return; }
+  const a=document.createElement("a"); a.href=data.signedUrl; a.download=file; document.body.append(a); a.click(); a.remove();
+}
+async function removeReceiptFile(path){
+  if(DEMO) return;
+  const {data,error}=await sb.storage.from("receipts").remove([path]);
+  if(error) throw error;
+  if(!data||!data.length) throw new Error(lang==="ar"?"لم يُحذف الملف":"The file was not deleted");
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-receipt-get]"); if(b) downloadReceipt(b.dataset.receiptGet,b.dataset.name); });
+document.addEventListener("change",e=>{ if(e.target&&e.target.id==="subPlan") renderPayBox(); });
+/* "fill in your details" turns the page into the form alone; the back button brings the plans back */
+function subFormOnly(on){ const s=$("#subscribe"); if(!s) return; s.classList.toggle("form-only",on); $("#subscribeForm").classList.toggle("hidden",!on); $("#subPayBox").classList.toggle("hidden",!on);
+  const b=$("#subBack"); if(b) b.textContent=lang==="ar"?"العودة إلى الباقات":"Back to the plans"; }
+window.addEventListener("hashchange",()=>subFormOnly(false));
+document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("#subBack,#langBtn"); if(!x) return;
+  if(x.id==="subBack"){ subFormOnly(false); return; }
+  setTimeout(()=>{ const on=$("#subscribe").classList.contains("form-only"); if(on) renderPayBox(); subFormOnly(on); },0); });
+/* the details as one WhatsApp message to the academy */
+function subMessage(form,hasReceipt){ const f=new FormData(form), ar=lang==="ar", picked=n=>form.elements[n].selectedOptions[0]?.textContent||"";
+  return (ar?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n\n"+msgBlock(ar?"بيانات الاشتراك":"Subscription details",[
+    [ar?"الاسم":"Name",f.get("name")],[ar?"البلد":"Country",f.get("country")],[ar?"البريد الإلكتروني":"Email",f.get("email")],
+    [ar?"واتساب الطالب":"Student WhatsApp",fullPhone(form,"whatsapp")],[ar?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(form,"parent_whatsapp")],
+    [ar?"الدورة":"Course",f.get("course")],[ar?"الباقة":"Plan",f.get("plan")],[ar?"أفضّل الدراسة مع":"Teacher preference",picked("teacher_gender")],
+    [ar?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))],
+    [ar?"إيصال التحويل":"Receipt",hasReceipt?(ar?"أرفقته في النموذج":"Attached in the form"):""]]); }
 /* the receipt upload is for paid plans only, never for the free trial */
 function syncReceipt(){ const box=$("#subReceipt"), sel=$("#subPlan"); if(!box||!sel) return;
   const paid=/\d/.test(String(sel.value).split(" — ").pop());
-  box.hidden=!paid; if(!paid) box.querySelector("input").value=""; sel.onchange=syncReceipt; }
+  box.hidden=!paid; const file=box.querySelector("input"); file.required=paid; if(!paid) file.value=""; sel.onchange=syncReceipt; }
 /* receipts go to the private "receipts" bucket (supabase/receipts.sql): anyone can add, only the admin can open */
 async function uploadReceipt(file){
-  if(file.size>5242880) throw new Error(lang==="ar"?"حجم الملف أكبر من 5 ميجا.":"The file is larger than 5 MB.");
+  if(file.size>26214400) throw new Error(lang==="ar"?"حجم الملف أكبر من 25 ميجابايت.":"The file is larger than 25 MB.");
   const ext=((file.name.match(/\.([a-z0-9]{1,5})$/i)||[])[1]||"bin").toLowerCase(), path=`${crypto.randomUUID()}/receipt.${ext}`;
   if(DEMO) return path;
   const {error}=await sb.storage.from("receipts").upload(path,file,{contentType:file.type||undefined}); if(error) throw error;
@@ -538,9 +573,9 @@ function planTableHtml(n,pr){ const ar=lang==="ar";
   const star=title.includes("★"), name=title.split("★")[0].trim(), tag=star?title.split("★")[1].trim():"";
   return `<table class="plan-table"><thead><tr><th colspan="2">${esc(name)}${tag?`<span>★ ${esc(tag)}</span>`:""}</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td><bdi>${esc(v)}</bdi></td></tr>`).join("")}</tbody></table>`; }
 function renderPlans(){ const plans=planList();
-  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>`<div class="card plan-card" data-plan="${i}">${planTableHtml(n,pr)}<span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="18"')}</span><div class="plan-pay" hidden></div></div>`).join("");
+  const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>!/\d/.test(pr)?"":`<div class="card plan-card" data-plan="${i}">${planTableHtml(n,pr)}<span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="18"')}</span><div class="plan-pay" hidden></div></div>`).join("");
     g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=e=>{ if(e.target.closest(".plan-pay")) return; openPlan(c,plans[+c.dataset.plan],+c.dataset.plan); }); }
-  const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
+  const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option${/\d/.test(pr)?"":" disabled hidden"}>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
   syncReceipt();
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
 async function loadSettings(){
@@ -956,7 +991,7 @@ const isRunning=l=>l.status==="live"||l.status==="break";
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
   const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
-  ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); ALL_LESSONS_CACHE=allLessons||[];
+  ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); window.ADMIN_SUBS=subs; ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
@@ -2237,7 +2272,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
   ${ab("👨‍🏫 قاعدة بيانات المعلمين والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("💰 حساب المعلمين","pay","admin-green")}${ab("📊 الإحصائيات","stats","admin-green")}${ab(lang==="ar"?"📝 استمارة المعلم":"📝 Teacher form","tform","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
-  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 طلبات الاشتراك":"💳 Subscription requests","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
+  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 الطلاب المشتركون":"💳 Subscribed students","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
   </div></div></div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم ووظيفته</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
@@ -2307,12 +2342,14 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <p><strong>${lang==="ar"?"لماذا لم يشترك؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لم يكتب السبب بعد":"No reason written yet"}</span>`}</p>
     <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
   </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
-  </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"طلبات الاشتراك":"Subscription requests"} (${(an.subs||[]).length})</span></h3>
+  </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"الطلاب المشتركون":"Subscribed students"} (${(an.subs||[]).length})</span></h3>
+  <p class="muted">${lang==="ar"?"يظهر هنا تلقائيًا كل طالب يرسل نموذج الاشتراك. أكّد الدفع بعد وصول التحويل، أو احذف من لم يدفع.":"Every student who sends the subscription form appears here automatically. Confirm payment once the transfer arrives, or delete those who did not pay."}</p>
   <p class="muted" id="subsNote"></p>
   ${(an.subs||[]).length?`<div class="grid3">${(an.subs||[]).map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
+    <p><span class="sub-state${r.paid_at?" paid":""}">${r.paid_at?(lang==="ar"?"✅ تم الدفع":"✅ Paid"):(lang==="ar"?"⏳ لم يُؤكَّد الدفع":"⏳ Payment not confirmed")}</span></p>
     <p class="muted">${esc(String(r.plan||"").replace(/ \| receipt:[^ ]+/,""))} · ${esc(r.course||"")} · ${esc(r.country||"")} · ${esc(localDay(r.created_at))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
-    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>${((p)=>p?`<button type="button" class="btn small outline" data-receipt="${esc(p)}">📎 ${lang==="ar"?"الإيصال":"Receipt"}</button>`:"")((String(r.plan||"").match(/\| receipt:([0-9a-f-]+\/receipt\.[a-z0-9]+)/)||[])[1])}</div>
+    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button><button type="button" class="btn small outline" data-sub-paid="${esc(r.id)}">${r.paid_at?(lang==="ar"?"إلغاء تأكيد الدفع":"Undo payment"):(lang==="ar"?"تأكيد الدفع":"Confirm payment")}</button><button type="button" class="btn small outline" data-sub-account="${esc(r.id)}">${lang==="ar"?"إنشاء حساب دخول":"Create login"}</button>${receiptButtons(r)}</div>
   </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
   </div><div class="hidden" data-admin-sec="teacherstudents"><h3 style="margin-top:26px">${lang==="ar"?"طلاب المعلمين":"Teachers' students"} (${finTeachers.length})</h3>
   ${teacherStudentsTableHtml(users,students)}
@@ -2508,6 +2545,7 @@ function wireAdmin(users=[]){
     delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
     const note=opt.note?document.getElementById(opt.note):null;
     try{
+      if(opt.before) await opt.before(b);
       if(DEMO){ const d=demoDb(); const before=(d[opt.demo]||[]).length;
         d[opt.demo]=(d[opt.demo]||[]).filter(x=>String(x.id)!==String(opt.id(b))&&x.username!==opt.id(b));
         if(d[opt.demo].length===before) throw new Error(ar?"لم يتم الحذف: السجل غير موجود":"Not deleted: record not found");
@@ -2530,7 +2568,39 @@ function wireAdmin(users=[]){
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
       if(note) note.textContent=(ar?"تعذّر الحذف: ":"Could not delete: ")+err.message; else alert(err.message); }
   });
-  wireDelete("[data-delete-sub]",{table:"subscription_requests",demo:"subs",id:b=>b.dataset.deleteSub,name:b=>b.dataset.subName,note:"subsNote",count:"subsCount",okAr:"تم حذف طلب الاشتراك نهائيًا ✅",okEn:"Subscription request deleted permanently ✅"});
+  document.querySelectorAll("[data-sub-paid]").forEach(b=>b.onclick=async()=>{
+    const r=(ADMIN_SUBS||[]).find(x=>String(x.id)===b.dataset.subPaid); if(!r) return; const paid_at=r.paid_at?null:new Date().toISOString(); b.disabled=true;
+    try{ if(DEMO){ const d=demoDb(); const x=(d.subs||[]).find(x=>String(x.id)===b.dataset.subPaid); if(x) x.paid_at=paid_at; demoSave(d); }
+      else{ const {data,error}=await sb.from("subscription_requests").update({paid_at}).eq("id",r.id).select(); if(error) throw error; if(!data||!data.length) throw new Error(lang==="ar"?"لم يُحفظ التغيير":"Not saved"); }
+      r.paid_at=paid_at; const card=b.closest(".card"), st=card.querySelector(".sub-state"), ar=lang==="ar";
+      st.classList.toggle("paid",!!paid_at); st.textContent=paid_at?(ar?"✅ تم الدفع":"✅ Paid"):(ar?"⏳ لم يُؤكَّد الدفع":"⏳ Payment not confirmed");
+      b.textContent=paid_at?(ar?"إلغاء تأكيد الدفع":"Undo payment"):(ar?"تأكيد الدفع":"Confirm payment");
+    }catch(err){ alert(err.message); } b.disabled=false; });
+  /* a login needs a password only the administration can set: open the account form already filled */
+  document.querySelectorAll("[data-sub-account]").forEach(b=>b.onclick=()=>{
+    const r=(ADMIN_SUBS||[]).find(x=>String(x.id)===b.dataset.subAccount), form=$("#createForm"); if(!r||!form) return;
+    document.querySelector('[data-admin-nav="create"]').click();
+    const set=(n,v)=>{ const e=form.elements[n]; if(e&&v){ e.value=v; e.dispatchEvent(new Event("change",{bubbles:true})); } };
+    set("role","student"); set("full_name",r.name); set("email",r.email); set("phone",r.whatsapp); set("country",r.country); set("course",r.course); set("contact_method",r.contact_method); set("status","active");
+    form.scrollIntoView({behavior:"smooth",block:"start"}); });
+  document.querySelectorAll("[data-receipt-del]").forEach(b=>b.onclick=async()=>{
+    const ar=lang==="ar", idle="🗑 "+(ar?"حذف الملف":"Delete file");
+    if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent=ar?"⚠ اضغط مرة أخرى للحذف النهائي":"⚠ Click again to delete permanently";
+      setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent=idle; } },5000); return; }
+    const r=(ADMIN_SUBS||[]).find(x=>String(x.id)===b.dataset.receiptDel), path=r&&receiptOf(r.plan); if(!path) return;
+    delete b.dataset.armed; b.disabled=true; b.textContent=ar?"جارٍ الحذف…":"Deleting…";
+    try{
+      await removeReceiptFile(path);
+      const plan=String(r.plan).replace(`receipt:${path}`,"receipt:deleted");
+      if(DEMO){ const d=demoDb(); const x=(d.subs||[]).find(x=>String(x.id)===String(r.id)); if(x) x.plan=plan; demoSave(d); }
+      else{ const {error}=await sb.from("subscription_requests").update({plan}).eq("id",r.id); if(error) throw error; }
+      r.plan=plan; b.closest(".receipt-row").outerHTML=receiptButtons(r);
+      const note=$("#subsNote"); if(note) note.textContent=(ar?"تم حذف ملف الإيصال ✅ ":"Receipt file deleted ✅ ")+r.name;
+    }catch(err){ b.disabled=false; b.textContent=idle; alert((ar?"تعذّر الحذف: ":"Could not delete: ")+err.message); }
+  });
+  /* removing a subscriber also removes their receipt file, so nothing is left filling the storage */
+  document.querySelectorAll("[data-delete-sub]").forEach(b=>b.dataset.receiptPath=receiptOf(((ADMIN_SUBS||[]).find(x=>String(x.id)===b.dataset.deleteSub)||{}).plan)||"");
+  wireDelete("[data-delete-sub]",{table:"subscription_requests",demo:"subs",id:b=>b.dataset.deleteSub,name:b=>b.dataset.subName,note:"subsNote",count:"subsCount",okAr:"تم حذف طلب الاشتراك نهائيًا ✅",okEn:"Subscription request deleted permanently ✅",before:b=>b.dataset.receiptPath?removeReceiptFile(b.dataset.receiptPath).catch(()=>{}):null});
   wireDelete("[data-delete-record]",{table:"account_records",demo:"records",byUsername:true,id:b=>b.dataset.deleteRecord,name:b=>b.dataset.recordName,note:"recordsNote",count:"recordsCount",row:"[data-record-row]",okAr:"تم حذف سجل البيانات نهائيًا ✅ (الحساب نفسه لم يُحذف؛ حذفه من «قاعدة بيانات المعلمين والطلاب»)",okEn:"Record deleted permanently ✅ (the account itself was not deleted; delete it from Teachers & students database)"});
   document.querySelectorAll("[data-delete-trial]").forEach(b=>b.onclick=async()=>{
     const ar=lang==="ar";
@@ -3065,21 +3135,18 @@ $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData
   if(!requireContactMethod(e.target,err)) return;
   const sendBtn=e.target.querySelector('button[type="submit"]'), receipt=$("#subReceipt").hidden?null:f.get("receipt");
   sendBtn.disabled=true;
+  const wa=window.open("","_blank"); /* opened on the tap itself, or phones block it after the saving */
   try{
     const receiptPath=receipt&&receipt.size?await uploadReceipt(receipt):"";
     if(!DEMO){ const {error}=await sb.from("subscription_requests").insert({
       name:f.get("name"),email:f.get("email"),whatsapp:fullPhone(e.target,"whatsapp"),country:f.get("country"),
       course:f.get("course"),plan:f.get("plan")+(fullPhone(e.target,"parent_whatsapp")?` | parent_whatsapp:${fullPhone(e.target,"parent_whatsapp")}`:"")+(receiptPath?` | receipt:${receiptPath}`:""),teacher_gender:f.get("teacher_gender")||"any",contact_method:methodOf(f.get("contact_method"))}); if(error) throw error; }
-    let link=SITE_SETTINGS.payment_link; if(/paypal\.me\/TurjumanAcademy/i.test(link||"")) link=""; const bank=bankText(); const amt=(String(f.get("plan")||"").match(/\$(\d+(?:\.\d+)?)/)||[])[1]; if(link&&amt&&/paypal\.me\/[^/]+\/?$/i.test(link.trim())) link=link.trim().replace(/\/$/,"")+"/"+amt;
-    note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br><span>${esc(contactNoteText(methodOf(f.get("contact_method"))))}</span><br>
-      ${link?`<a class="btn gold" href="${esc(link)}" target="_blank" rel="noopener">${t().payNow}${amt?" $"+esc(amt):""}</a><br><br>`:""}
-      ${bank?`<span>${link?t().payBank:t().bankTitle}</span>${bankHtml()}`:""}
-      ${!link&&!bank?`<span>${t().payLater}</span><br>`:""}
-      <span>${t().payReceipt}</span><br>
-      <a class="btn outline" href="https://wa.me/${CFG.WHATSAPP}?text=${encMsg((lang==="ar"?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n\n"+msgBlock(lang==="ar"?"بيانات الاشتراك":"Subscription details",[[lang==="ar"?"الاسم":"Name",f.get("name")],[lang==="ar"?"الباقة":"Plan",f.get("plan")],[lang==="ar"?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))],[lang==="ar"?"واتساب الطالب":"Student WhatsApp",fullPhone(e.target,"whatsapp")],...(fullPhone(e.target,"parent_whatsapp")?[[lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(e.target,"parent_whatsapp")]]:[])]))}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+    const url=`https://wa.me/${CFG.WHATSAPP}?text=${encMsg(subMessage(e.target,!!receiptPath))}`;
+    if(wa) wa.location.href=url;
+    note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br><a class="btn outline" href="${url}" target="_blank" rel="noopener">${lang==="ar"?"لم يُفتح واتساب؟ اضغط هنا":"WhatsApp did not open? Tap here"}</a></div>`;
     e.target.elements.receipt.value="";
     note.scrollIntoView({behavior:"smooth"});
-  }catch(ex){ err.textContent=ex.message; }
+  }catch(ex){ if(wa) wa.close(); err.textContent=ex.message; }
   sendBtn.disabled=false; };
 $("#teacherForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
   const note=$("#teacherNote"), err=$("#teacherError"); err.textContent="";
