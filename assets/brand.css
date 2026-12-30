@@ -443,3 +443,6 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 @media (prefers-reduced-motion:reduce){.vp-word{animation:none;max-width:150px}.verse-play::before{animation:none}}
 html[lang="ar"] .verse-play .b-en,html:not([lang="ar"]) .verse-play .b-ar{display:none}
 .verse-strip.verse-banner{padding-bottom:22px!important}
+
+/* logo tagline follows the page language */
+html[lang="ar"] .hero-card .hero-tag-en,html:not([lang="ar"]) .hero-card .hero-tag-ar{display:none!important}
