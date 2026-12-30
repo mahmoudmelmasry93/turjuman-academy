@@ -1369,6 +1369,8 @@ async function renderPortal(){
         if(!sess.session){ const r=await sb.auth.refreshSession(); if(r.error||!r.data.session) throw new Error(lang==="ar"?"تم حذف الطالب، لكن الجلسة انتهت — سجّل الدخول مرة أخرى":"Student deleted, but the session expired — please sign in again"); }
       }
       const card=b.closest(".card")||b.parentElement; if(card) card.remove();
+      /* do not leave the deleted student's details on screen */
+      if(selectedStudent===sid){ selectedStudent=null; const det=document.getElementById("studentDetail"); if(det) det.innerHTML=""; }
       const tg=document.getElementById("studentsToggle");
       if(tg){ const n=parseInt((tg.textContent.match(/\((\d+)\)/)||[])[1]||"0",10);
         tg.innerHTML=tg.innerHTML.replace(/\(\d+\)/,"("+Math.max(0,n-1)+")"); }
