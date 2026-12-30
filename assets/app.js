@@ -83,9 +83,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
    through encMsg (%0D%0A) and every message is built as a titled,
    separated block with one «label: value» per line. */
 const encMsg = text => encodeURIComponent(String(text??"").replace(/\r?\n/g,"\r\n"));
-const MSG_SEP="━━━━━━━━━━━━━━━━━━━━";
-function msgBlock(title,rows){ return [MSG_SEP,"📋 "+title,MSG_SEP,
-  ...rows.filter(r=>r&&r[1]!=null&&String(r[1])!=="").map(([k,v])=>`• ${k}: ${v}`),MSG_SEP].join("\n"); }
+/* short and tidy: a title, then one line per item */
+function msgBlock(title,rows){ return ["📋 "+title,...rows.filter(r=>r&&r[1]!=null&&String(r[1])!=="").map(([k,v])=>`▪️ ${k}: ${v}`)].join("\n"); }
 const ageGroupOf = age => age<=6?"4-6":age<=9?"7-9":age<=12?"10-12":age<=17?"13-17":"18+";
 const STARTER_VIDEOS=[
 ["Noorani Qaida — Full course (17 lessons)","https://www.youtube.com/watch?v=xuLBce8GZQs"],
@@ -404,9 +403,9 @@ function validMethodUrl(url,m){ url=normalizeMeetUrl(url);
 function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); const when=l&&l.starts_at?fmtDT(l.starts_at):"";
   return lang==="ar"
     ?{subject:`رابط حصتك في أكاديمية رتل القرآن — ${methodName(m)}`,
-      text:`السلام عليكم ورحمة الله وبركاته ${s.full_name||""}،\n\nرابط حصتك في أكاديمية رتل القرآن جاهز ✅\n\n${msgBlock("بيانات الحصة",[["وسيلة التواصل التي اخترتها",methodName(m)],...(when?[["موعد الحصة",when]]:[]),["رابط الحصة",url]])}\n\nادخل من الرابط في موعد الحصة، وبارك الله فيك.\nأكاديمية رتل القرآن`}
+      text:`السلام عليكم ${s.full_name||""}، رابط حصتك جاهز ✅\n\n${msgBlock("أكاديمية رتل القرآن",[["الموعد",when],["الرابط",url]])}`}
     :{subject:`Your Rattil Quran Academy class link — ${methodName(m)}`,
-      text:`Assalamu alaikum ${s.full_name||""},\n\nYour Rattil Quran Academy class link is ready ✅\n\n${msgBlock("Class details",[["Your chosen contact method",methodName(m)],...(when?[["Class time",when]]:[]),["Class link",url]])}\n\nPlease join from this link at your class time. Barakallahu feek.\nRattil Quran Academy`}; }
+      text:`Assalamu alaikum ${s.full_name||""}, your class link is ready ✅\n\n${msgBlock("Rattil Quran Academy",[["Time",when],["Link",url]])}`}; }
 /* "Send the link to the student" — TWO buttons, teacher chooses
    (Abu Aisha, 2026-12-28): email (mailto to the student's registered
    contact_email only) or WhatsApp (wa.me to the student's registered
@@ -545,7 +544,7 @@ document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closes
   setTimeout(()=>{ const on=$("#subscribe").classList.contains("form-only"); if(on) renderPayBox(); subFormOnly(on); },0); });
 /* the details as one WhatsApp message to the academy */
 function subMessage(form,hasReceipt){ const f=new FormData(form), ar=lang==="ar", picked=n=>form.elements[n].selectedOptions[0]?.textContent||"";
-  return (ar?"طلب اشتراك — أكاديمية رتل القرآن":"Subscription — Rattil Quran Academy")+"\n\n"+msgBlock(ar?"بيانات الاشتراك":"Subscription details",[
+  return (ar?"السلام عليكم، أرسلت طلب اشتراك.":"Assalamu alaikum, I sent a subscription request.")+"\n\n"+msgBlock(ar?"طلبي":"My request",[
     [ar?"الاسم":"Name",f.get("name")],[ar?"البلد":"Country",f.get("country")],[ar?"البريد الإلكتروني":"Email",f.get("email")],
     [ar?"واتساب الطالب":"Student WhatsApp",fullPhone(form,"whatsapp")],[ar?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(form,"parent_whatsapp")],
     [ar?"الدورة":"Course",f.get("course")],[ar?"الباقة":"Plan",f.get("plan")],[ar?"أفضّل الدراسة مع":"Teacher preference",picked("teacher_gender")],
@@ -2275,8 +2274,12 @@ function recountAccounts(){ const list=document.querySelector(".accounts-list");
 function accountsHead(u,prev,list){ if(prev&&accRank(prev)===accRank(u)) return ""; const g=ACC_GROUPS[accRank(u)];
   return `<h4 class="acc-group" data-keep-en data-acc-role="${g[0]}">${accTitle(g,list.filter(x=>accRank(x)===accRank(u)).length)}</h4>`; }
 /* one-button acceptance: the card shows "accept" until a student with this name and email exists */
-function acceptedStudent(r,students){ const mail=String(r.email||"").toLowerCase();
-  return students.find(s=>s.full_name===r.name&&String(s.contact_email||"").toLowerCase()===mail&&s.profile_id); }
+/* the same person in a subscription, a trial request and a student record: same first name, plus the
+   same email or phone (siblings share a contact, so the name must agree too) */
+function samePerson(a,b){ const first=x=>String(x.name||x.full_name||"").trim().toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").split(/\s+/)[0]||"";
+  const mail=x=>String(x.email||x.contact_email||"").trim().toLowerCase(), tel=x=>String(x.whatsapp||x.contact_phone||x.phone||"").replace(/\D/g,"").slice(-9);
+  return !!first(a)&&first(a)===first(b)&&((!!mail(a)&&mail(a)===mail(b))||(tel(a).length>=7&&tel(a)===tel(b))); }
+function acceptedStudent(r,students){ return students.find(s=>s.profile_id&&samePerson(r,s)); }
 function acceptHtml(r,users,students,savedPw){
   const ar=lang==="ar", st=acceptedStudent(r,students);
   if(!st){
@@ -2292,8 +2295,8 @@ function acceptHtml(r,users,students,savedPw){
   }
   const acc=users.find(u=>u.id===st.profile_id), tc=users.find(u=>u.id===st.teacher_id), pw=acc?savedPw(acc):"";
   const wa=(num,text)=>`https://wa.me/${String(num||"").replace(/[^0-9]/g,"")}?text=${encMsg(text)}`;
-  const toStudent="أكاديمية رتل القرآن\n\n"+msgBlock("بيانات الحساب",[["اسم الطالب",st.full_name],["اسم المستخدم",acc?.username],["الرقم السري",pw],["المعلم",tc?.full_name],["رابط الأكاديمية","https://rattilquranacademy.pages.dev/"]]);
-  const toTeacher="السلام عليكم، أُسند إليك طالب جديد في أكاديمية رتل القرآن: "+st.full_name+"\nالرجاء تسجيل الدخول وجدولة حصصه من زر «جدولة الحصص».\nhttps://rattilquranacademy.pages.dev/";
+  const toStudent="السلام عليكم، تم قبولك في أكاديمية رتل القرآن ✅\n\n"+msgBlock("بيانات دخولك",[["اسم المستخدم",acc?.username],["الرقم السري",pw],["المعلم",tc?.full_name],["الموقع","https://rattilquranacademy.pages.dev/"]]);
+  const toTeacher="السلام عليكم، أُسند إليك طالب جديد ✅\n\n"+msgBlock("أكاديمية رتل القرآن",[["الطالب",st.full_name],["الموقع","https://rattilquranacademy.pages.dev/"]])+"\n\nأضف مواعيده من «جدولة الحصص».";
   return `<div style="margin:10px 0"><p><strong>${ar?"تم القبول":"Accepted"} · ${ar?"المعلم":"Teacher"}: ${esc(tc?.full_name||"—")}</strong></p><div class="row">
     <a class="btn small gold" target="_blank" rel="noopener" href="${esc(wa(st.contact_phone||r.whatsapp,toStudent))}">${ar?"إرسال البيانات للطالب":"Send login to student"}</a>
     ${tc?`<a class="btn small outline" target="_blank" rel="noopener" href="${esc(wa(tc.phone,toTeacher))}">${ar?"إبلاغ المعلم":"Tell the teacher"}</a>`:""}</div></div>`;
@@ -2331,6 +2334,7 @@ function wireAccept(users){
   });
 }
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
+  trials=trials.filter(r=>!(an.subs||[]).some(x=>samePerson(x,r)));
   const finTeachers=users.filter(u=>u.role==="teacher");
   const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
   const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات":"Statistics"}</h3>
@@ -3120,87 +3124,37 @@ function teacherAssignMsg(r,when,room,teacherName,contactMethod,credentials){
      text. Honest limit: in a proportional email font the pipes may
      not align perfectly — the frame and row order still read as a
      table on mobile. */
-  const dispW=s=>[...String(s)].reduce((n,ch)=>n+(/[\u064B-\u0652\u0670]/.test(ch)?0:1),0);
-  const padTo=(s,w)=>String(s)+" ".repeat(Math.max(0,w-dispW(s)));
-  const wrapText=(s,w)=>{ const words=String(s||"").split(/\s+/).filter(Boolean); if(!words.length) return [""];
-    const lines=[]; let cur="";
-    for(const word of words){ if(!cur) cur=word;
-      else if(dispW(cur)+1+dispW(word)<=w) cur+=" "+word;
-      else { lines.push(cur); cur=word; } }
-    if(cur) lines.push(cur); return lines; };
-  const rowsText=(list,mono)=>{
-    const labelW=Math.min(18,Math.max(ar?6:5,...list.map(([k])=>dispW(k))));
-    const valueW=26, mark=ar?"\u200F":"";
-    const border="─".repeat(labelW+2)+"┼"+"─".repeat(valueW+2);
-    const lines=[border,`${mark} ${padTo(ar?"البيان":"Field",labelW)} │ ${ar?"القيمة":"Value"}`,border];
-    for(const [k,v] of list){ const kl=wrapText(k,labelW), vl=wrapText(v,valueW);
-      for(let i=0;i<Math.max(kl.length,vl.length);i++)
-        lines.push(`${mark} ${padTo(kl[i]||"",labelW)} │ ${vl[i]||""}`.trimEnd()); }
-    lines.push(border);
-    const table=lines.join("\n");
-    return mono?"```\n"+table+"\n```":table; };
-  const tableTitle=ar?"📋 بيانات الطالب والحصة:\n":"📋 Student & class data:\n";
-  const waiting=room?"":(ar?`\nبانتظار رابط ${method} — أضف رابط الحصة من صفحتك ثم أرسله إلى الطالب عبر البريد الإلكتروني أو واتساب\n`
-    :`\nWaiting for the ${method} link — add it from your “Get the class link” button, then send it to the student with “Send to the student by email” or “Send to the student on WhatsApp”\n`);
-  const head=ar?`السلام عليكم ورحمة الله وبركاته ${teacherName||""}،\n\nتم إسناد حصة تجريبية مجانية جديدة إليك في أكاديمية رتل القرآن ✅\n`
-    :`Assalamu alaikum ${teacherName||""},\n\nA new free trial class has been assigned to you at Rattil Quran Academy ✅\n`;
-  const foot=ar?`\nالطالب سيظهر عندك في «طلاب تجريبي». يرجى الدخول قبل الموعد بـ 3 دقائق وتعبئة نموذج التقييم السريع فور انتهاء الحصة.\n\nبارك الله فيك،\nأكاديمية رتل القرآن`
-    :`\nThe student will appear under your trial students. Please join 3 minutes early and complete the quick evaluation form right after the class.\n\nBarakallahu feek,\nRattil Quran Academy`;
-  const text=`${head}${tableTitle}${rowsText(baseRows,true)}\n${waiting}${foot}`;
-  /* Login details (username, academy link, password) go in the email
-     only — never in the WhatsApp text and never in the card table. */
-  const emailRows=[...baseRows,...loginRows.slice(0,cred.username?1:0),
-    ...(cred.password?[[ar?"كلمة سر المعلم":"Teacher password",cred.password]]:[]),
-    ...loginRows.slice(cred.username?1:0)];
-  const emailText=`${head}${tableTitle}${rowsText(emailRows,false)}\n${waiting}${foot}`;
+  const head=ar?`السلام عليكم ${teacherName||""}، أُسندت إليك حصة تجريبية ✅`:`Assalamu alaikum ${teacherName||""}, a new trial class is yours ✅`;
+  const short=[[ar?"الطالب":"Student",(r.name||"")+(r.age?` (${r.age} ${ar?"سنة":"years"})`:"")],[ar?"الدورة":"Course",r.course],[ar?"الموعد":"Time",when],[ar?"وسيلة التواصل":"Contact method",method],[ar?"رابط الحصة":"Class link",room]];
+  const next=room?"":(ar?`\n\nأضف رابط الحصة من صفحتك وأرسله إلى الطالب.`:`\n\nAdd the class link from your page and send it to the student.`);
+  const block=list=>msgBlock(ar?"أكاديمية رتل القرآن":"Rattil Quran Academy",list);
+  const text=`${head}\n\n${block(short)}${next}`;
+  const emailText=`${head}\n\n${block([...short,[ar?"اسم المستخدم":"Username",cred.username],[ar?"كلمة السر":"Password",cred.password],[ar?"الموقع":"Website","https://rattilquranacademy.pages.dev/"]])}${next}`;
   return {subject:ar?"إسناد حصة تجريبية جديدة — أكاديمية رتل القرآن":"New trial class assigned — Rattil Quran Academy",
     text,emailText,rows};
 }
-function bookingConfirmMsg(r){ const mt=trialMeta(r); const times=mt.preferredTimes;
-  const study=mt.studyLang?(mt.siteLang==="ar"?(mt.studyLang==="ar"?"العربية":"الإنجليزية"):(mt.studyLang==="ar"?"Arabic":"English")):"";
+function bookingConfirmMsg(r){ const mt=trialMeta(r), times=mt.preferredTimes, m=mt.contactMethod?methodName(mt.contactMethod):"";
   if(mt.siteLang==="ar") return {subject:"تم حجز حصتك التجريبية — أكاديمية رتل القرآن",text:
-`السلام عليكم ورحمة الله وبركاته ${r.name||""}،
+`السلام عليكم ${r.name||""}، استلمنا حجز حصتك التجريبية ✅
 
-بارك الله فيك! تم حجز حصتك التجريبية المجانية في أكاديمية رتل القرآن بنجاح ✅
-\n${msgBlock("بيانات الحجز",[...(times?[["موعد الحصة الذي اخترته",times]]:[]),...(mt.timezone?[["منطقتك الزمنية / مدينتك",mt.timezone]]:[]),...(study?[["لغة الدراسة المفضلة",study]]:[]),...(mt.contactMethod?[["وسيلة التواصل التي اخترتها",methodName(mt.contactMethod)],["رابط الحصة","سيتم إرسال رابط الحصة على البريد الإلكتروني"]]:[])])}\n
-هذا تأكيد لاستلام حجزك، والموعد النهائي لم يُحدد بعد. بمجرد إسنادك إلى معلم وتحديد الموعد، سنرسل لك رسالة أخرى فيها الموعد المؤكد واسم المعلم ورابط الحصة وبيانات الدخول، إن شاء الله.
+${msgBlock("أكاديمية رتل القرآن",[["الوقت الذي اخترته",times],["وسيلة التواصل",m]])}
 
-إذا تغيّرت الأوقات المناسبة لك، يمكنك الرد على هذه الرسالة أو مراسلتنا على واتساب وسنعدّلها لك.
-
-أكاديمية رتل القرآن — تعليم القرآن لغير الناطقين بالعربية
-https://rattilquranacademy.pages.dev/`};
+سنرسل إليك الموعد المؤكد واسم المعلم قريبًا، إن شاء الله.`};
   return {subject:"Your free trial class is booked — Rattil Quran Academy",text:
-`Assalamu alaikum ${r.name||""},
+`Assalamu alaikum ${r.name||""}, we received your free trial booking ✅
 
-Barakallahu feek! Your free trial class at Rattil Quran Academy has been booked successfully ✅
-\n${msgBlock("Booking details",[...(times?[["Your chosen class appointment",times]]:[]),...(mt.timezone?[["Your timezone / city",mt.timezone]]:[]),...(study?[["Preferred study language",study]]:[]),...(mt.contactMethod?[["Your chosen contact method",methodName(mt.contactMethod)],["Class link","The class link will be sent to your email"]]:[])])}\n
-This message confirms we received your booking; your exact class date and time are not fixed yet. As soon as we assign your teacher and set the appointment, we will send you another message with the confirmed date and time, your teacher's name, the class link, and your student login details, in sha Allah.
+${msgBlock("Rattil Quran Academy",[["Your chosen time",times],["Contact method",m]])}
 
-If your preferred times change, just reply to this message or contact us on WhatsApp and we will adjust them for you.
-
-Rattil Quran Academy — Qur'an classes for non-Arabic speakers
-https://rattilquranacademy.pages.dev/`}; }
-function assignmentConfirmMsg(r,when,username,password,room,teacherName,contactMethod){ const mt=trialMeta(r);
+We will send you the confirmed time and your teacher's name soon, in sha Allah.`}; }
+function assignmentConfirmMsg(r,when,username,password,room,teacherName,contactMethod){ const mt=trialMeta(r), method=methodName(methodOf(contactMethod))||"Google Meet";
   if(mt.siteLang==="ar") return {subject:"تم تأكيد موعد حصتك التجريبية — أكاديمية رتل القرآن",text:
-`السلام عليكم ورحمة الله وبركاته ${r.name||""}،
+`السلام عليكم ${r.name||""}، تأكد موعد حصتك التجريبية ✅
 
-تم تأكيد موعد حصتك التجريبية المجانية في أكاديمية رتل القرآن ✅
-\n${msgBlock("بيانات الحصة والدخول",[...(teacherName?[["المعلم",teacherName]]:[]),["الموعد",when],["المدة","30 دقيقة"],["وسيلة التواصل التي اخترتها",methodName(methodOf(contactMethod))||"Google Meet"],["رابط الحصة",room||`بانتظار رابط ${methodName(methodOf(contactMethod))||"Google Meet"} — سيتم إرسال رابط الحصة على البريد الإلكتروني، وسيظهر لك في بوابة الطالب قبل الحصة`],["الموقع",location.origin+location.pathname],["اسم المستخدم",username],["كلمة السر",password]])}
-
-ادخل من زر «الطلاب» قبل الحصة بدقائق، ثم افتح رابط الحصة في الموعد. إذا احتجت إلى تغيير الموعد فراسلنا قبل الحصة وسنرتبه لك، إن شاء الله.
-
-بارك الله فيك، ونراك في الحصة!
-أكاديمية رتل القرآن`};
+${msgBlock("أكاديمية رتل القرآن",[["الموعد",when],["المعلم",teacherName],["رابط الحصة",room||`يصلك رابط ${method} قبل الحصة`],["الموقع",location.origin+location.pathname],["اسم المستخدم",username],["الرقم السري",password]])}`};
   return {subject:"Your free trial class is confirmed — Rattil Quran Academy",text:
-`Assalamu alaikum ${r.name||""},
+`Assalamu alaikum ${r.name||""}, your free trial class is confirmed ✅
 
-Your free trial class at Rattil Quran Academy is confirmed ✅
-\n${msgBlock("Class & login details",[...(teacherName?[["Teacher",teacherName]]:[]),["Date & time",when],["Duration","30 minutes"],["Your chosen contact method",methodName(methodOf(contactMethod))||"Google Meet"],["Class link",room||`Waiting for the ${methodName(methodOf(contactMethod))||"Google Meet"} link — the class link will be sent to your email and will appear in your student portal before the class`],["Website",location.origin+location.pathname],["Username",username],["Password",password]])}
-
-Sign in from the "Students" button a few minutes before your class, then open the class link at the lesson time. If you need to reschedule, message us before your class and we will arrange it, in sha Allah.
-
-Barakallahu feek — see you in class!
-Rattil Quran Academy`}; }
+${msgBlock("Rattil Quran Academy",[["Time",when],["Teacher",teacherName],["Class link",room||`Your ${method} link arrives before the class`],["Website",location.origin+location.pathname],["Username",username],["Password",password]])}`}; }
 
 /* Mandatory contact-method choice (Meet/Zoom only): as soon as the
    student picks one, tell them the class link will be sent by email. */
@@ -3225,19 +3179,11 @@ function trialDetails(f,form){ const notes=String(f.get("notes")||"").trim();
  ...(notes?[`Notes: ${notes}`]:[])].join("\n"); }
 function trialText(){ const form=$("#trialForm"); const f=new FormData(form); const ar=lang==="ar";
   const notes=String(f.get("notes")||"").trim();
-  return (ar?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")+"\n\n"+msgBlock(ar?"بيانات طلب الحصة التجريبية":"Free trial class request",[
-    [ar?"الاسم":"Name",f.get("name")],
-    [ar?"العمر":"Age",f.get("age")],
-    [ar?"بلد الإقامة":"Country of residence",f.get("residence_country")||"-"],
-    ...(f.get("origin_country")?[[ar?"بلد الأصل":"Country of origin",f.get("origin_country")]]:[]),
-    [ar?"البريد الإلكتروني":"Email",f.get("email")||"-"],
-    [ar?"واتساب الطالب":"Student WhatsApp",fullPhone(form,"whatsapp")||"-"],
-    [ar?"موضوع الحصة التجريبية":"Trial class in",f.get("course")],
-    [ar?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(form,"parent_whatsapp")||"-"],
-    [ar?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))||"-"],
-    [ar?"لغة الموقع":"Site language",ar?"العربية":"English"],
-    [ar?"موعد الحصة":"Class appointment",f.get("times")||"-"],
-    ...(notes?[[ar?"ملاحظات":"Notes",notes]]:[])]); }
+  return (ar?"السلام عليكم، أريد حصة تجريبية مجانية.":"Assalamu alaikum, I would like a free trial class.")+"\n\n"+msgBlock(ar?"طلبي":"My request",[
+    [ar?"الاسم":"Name",f.get("name")],[ar?"العمر":"Age",f.get("age")],[ar?"البلد":"Country",f.get("residence_country")],
+    [ar?"واتساب":"WhatsApp",fullPhone(form,"whatsapp")],[ar?"واتساب ولي الأمر":"Parent WhatsApp",fullPhone(form,"parent_whatsapp")],
+    [ar?"البريد":"Email",f.get("email")],[ar?"الدورة":"Course",f.get("course")],[ar?"الموعد المناسب":"Preferred time",f.get("times")],
+    [ar?"وسيلة التواصل":"Contact method",methodName(methodOf(f.get("contact_method")))],[ar?"ملاحظات":"Notes",notes]]); }
 async function saveTrial(){ const form=$("#trialForm"); const f=new FormData(form);
   const row={name:f.get("name"),age:Number(f.get("age")),country:f.get("residence_country")||null,course:f.get("course"),teacher_gender:"any",contact_method:methodOf(f.get("contact_method")),email:f.get("email")||null,whatsapp:fullPhone(form,"whatsapp")||null,message:trialDetails(f,form)};
   let note=t().trialSaved+" "+contactNoteText(methodOf(f.get("contact_method")));
