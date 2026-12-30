@@ -3255,16 +3255,25 @@ async function saveTrial(){ const form=$("#trialForm"); const f=new FormData(for
     if(insErr) throw insErr;
   }
   $("#trialNote").textContent=note; }
+/* a sent booking leaves nothing behind for the next person */
+function clearSentForm(form){ form.reset();
+  form.querySelectorAll("[data-country-code]").forEach(sel=>{ delete sel.dataset.iso; sel.innerHTML=""; }); buildCountryCodes(); }
 let trialSending=false;
 $("#trialForm").onsubmit=async e=>{ e.preventDefault(); if(trialSending) return;
   if(!requireContactMethod(e.target,$("#trialNote"))) return; trialSending=true;
   try{ await saveTrial(); }catch(err){ $("#trialNote").textContent=(lang==="ar"?"تعذّر حفظ الحجز: ":"Could not save your booking: ")+err.message; trialSending=false; return; }
-  window.open(`https://wa.me/${CFG.WHATSAPP}?text=${encMsg(trialText())}`,"_blank"); };
+  const url=`https://wa.me/${CFG.WHATSAPP}?text=${encMsg(trialText())}`;
+  window.open(url,"_blank");
+  const again=document.createElement("a"); again.className="btn outline"; again.href=url; again.target="_blank"; again.rel="noopener";
+  again.textContent=lang==="ar"?"لم يُفتح واتساب؟ اضغط هنا":"WhatsApp did not open? Tap here";
+  $("#trialNote").append(document.createElement("br"),again);
+  clearSentForm(e.target); trialSending=false; };
 $("#trialEmail").onclick=async()=>{ const rc=$("#trialForm").querySelector('[name="residence_country"]'); if(!rc.value){ rc.focus(); rc.reportValidity(); return; }
   const badWa=[...$("#trialForm").querySelectorAll('[name$="whatsapp"]')].find(i=>i.value&&!i.checkValidity()); if(badWa){ badWa.focus(); badWa.reportValidity(); return; }
   if(!requireContactMethod($("#trialForm"),$("#trialNote"))) return;
-  try{ await saveTrial(); }catch(err){ console.warn(err); }
-  location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent(lang==="ar"?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")}&body=${encMsg(trialText())}`; };
+  let saved=true; try{ await saveTrial(); }catch(err){ saved=false; console.warn(err); }
+  location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent(lang==="ar"?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")}&body=${encMsg(trialText())}`;
+  if(saved) clearSentForm($("#trialForm")); };
 
 $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
   const note=$("#subNote"), err=$("#subError"); err.textContent="";
@@ -3280,7 +3289,7 @@ $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData
     const url=`https://wa.me/${CFG.WHATSAPP}?text=${encMsg(subMessage(e.target,!!receiptPath))}`;
     if(wa) wa.location.href=url;
     note.innerHTML=`<div class="card"><strong>${t().subDone}</strong><br><a class="btn outline" href="${url}" target="_blank" rel="noopener">${lang==="ar"?"لم يُفتح واتساب؟ اضغط هنا":"WhatsApp did not open? Tap here"}</a></div>`;
-    e.target.elements.receipt.value="";
+    clearSentForm(e.target); syncReceipt(); renderPayBox();
     note.scrollIntoView({behavior:"smooth"});
   }catch(ex){ if(wa) wa.close(); err.textContent=ex.message; }
   sendBtn.disabled=false; };
