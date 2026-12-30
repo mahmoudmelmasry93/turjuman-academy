@@ -378,3 +378,20 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 .tfiles legend{font-weight:700;color:#5E1A2C;padding:0 8px}
 .tfiles input[type=file]{width:100%;min-width:0;font:inherit;font-size:14px}
 .tfiles p{margin:0;font-size:13px}
+.sub-state{display:inline-block;padding:3px 12px;border-radius:999px;background:#fff3d6;color:#7a4e00;font-weight:700;font-size:14px;border:1px solid #E39A2D}.sub-state.paid{background:#e4f5ea;color:#1f7a45;border-color:#1f7a45}
+.receipt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;margin:0}.receipt-del{color:#B3261E;border-color:#B3261E}
+/* subscription: the form alone once "fill in your details" is tapped */
+#subBack{display:none;margin-bottom:12px}
+#subscribe.form-only #subBack{display:inline-block}
+#subscribe.form-only #planGrid,#subscribe.form-only>p.muted{display:none!important}
+#subscribeForm .sub-wa{background:#1f7a45;color:#fff}
+#subPayBox{margin-bottom:14px;border-top:0;padding-top:18px}
+#subPayBox.hidden,#subPayBox:empty{display:none}
+/* each package button hangs from its own box by two chains, so it reads as that box's button */
+.plan-card{gap:0!important}
+.plan-lit{margin:46px 0 8px!important}
+.plan-lit::before,.plan-lit::after{content:"";position:absolute;bottom:calc(100% - 9px);height:62px;width:16px;z-index:3;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='20'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Crect x='3.5' y='1.5' width='9' height='13' rx='4.5' stroke='%238A5A12' stroke-width='3.6'/%3E%3Crect x='3.5' y='1.5' width='9' height='13' rx='4.5' stroke='%23E8B04B' stroke-width='1.8'/%3E%3Cpath d='M8 12v10M8 -8v10' stroke='%238A5A12' stroke-width='4.2'/%3E%3Cpath d='M8 12v10M8 -8v10' stroke='%23F2C879' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") center top/16px 20px repeat-y}
+.plan-lit::before{left:14%}
+.plan-lit::after{right:14%}
+.plan-lit:has(.plan-btn[hidden])::before,.plan-lit:has(.plan-btn[hidden])::after{display:none}
