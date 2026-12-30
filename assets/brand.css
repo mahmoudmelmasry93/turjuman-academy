@@ -402,3 +402,10 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 .adm .adm-main .i{width:30px;height:30px}
 .adm .adm-main svg{width:100%;height:100%;stroke-width:1.8}
 .adm .adm-main.active{background:#5E1A2C!important;color:#F8F3E8!important}
+
+/* one lesson time on two clocks */
+.tz2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.tz-box{display:block;background:#F8F3E8;border:1px solid #E39A2D;border-radius:12px;padding:8px 10px}
+.tz-box small{display:block;color:#6b5a60;font-size:.78rem}
+.tz-box b{display:block;color:#5E1A2C}
+.tz2.one{grid-template-columns:1fr}

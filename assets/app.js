@@ -319,7 +319,7 @@ async function login(username,password){
   if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
   me=profile; cacheProfile(profile);
 }
-async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; adminNavKey=null; stayPublic=false; sessionStorage.removeItem("turjuman-view"); dropPhotoCache(); showPublic(); }
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; adminNavKey=null; teacherSection=null; homeShownFor=null; stayPublic=false; sessionStorage.removeItem("turjuman-view"); dropPhotoCache(); showPublic(); }
 /* Profile fetch with retries: a single transient failure (network/RLS
    timing right after reload) must not look like a forced logout. */
 async function fetchProfile(userId){
@@ -400,7 +400,7 @@ function normalizeMeetUrl(url){ url=String(url||"").trim();
 function validMethodUrl(url,m){ url=normalizeMeetUrl(url);
   return m==="zoom"?/^https:\/\/([a-z0-9-]+\.)?zoom\.us\/(j|my|s|w)\/[^\s]+/i.test(url)
     :m==="meet"?/^https:\/\/meet\.google\.com\/[a-z0-9-]+(\?[^\s]*)?$/i.test(url):false; }
-function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); const when=l&&l.starts_at?fmtDT(l.starts_at):"";
+function studentLinkMsg(s,l,url){ const m=lessonMethod(s,l)||urlMethod(url); const when=l&&l.starts_at?msgWhen(l.starts_at,tzOf(s.profile_id),null):"";
   return lang==="ar"
     ?{subject:`رابط حصتك في أكاديمية رتل القرآن — ${methodName(m)}`,
       text:`السلام عليكم ${s.full_name||""}، رابط حصتك جاهز ✅\n\n${msgBlock("أكاديمية رتل القرآن",[["الموعد",when],["الرابط",url]])}`}
@@ -440,7 +440,7 @@ function studentDetailsTableHtml(s,l){ const ar=lang==="ar";
     [ar?"البريد الإلكتروني":"Email",ltr(s.contact_email)],
     [ar?"واتساب":"WhatsApp",ltr(s.contact_phone)],
     [ar?"موضوع / باقة الحصة":"Class topic / plan",val(topic)],
-    [ar?"موعد الحصة":"Class time",l&&l.starts_at?esc(fmtDT(l.starts_at)):`<span class="muted">${missing}</span>`],
+    [ar?"موعد الحصة":"Class time",l&&l.starts_at?dual(l.starts_at,s):`<span class="muted">${missing}</span>`],
     [ar?"وسيلة التواصل":"Contact method",val(methodName(m))],
     ...(notes?[[ar?"ملاحظات":"Notes",esc(notes)]]:[]),
   ];
@@ -529,9 +529,10 @@ async function removeReceiptFile(path){
 }
 document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.closest("[data-activate-student]"); if(!b) return; b.disabled=true;
   const id=b.dataset.activateStudent, subId=b.dataset.subId, paid_at=new Date().toISOString();
-  try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===id); if(st) st.status="active"; const r=(d.subs||[]).find(x=>String(x.id)===subId); if(r) r.paid_at=paid_at; demoSave(d); }
-    else { const {error}=await sb.from("students").update({status:"active"}).eq("id",id); if(error) throw error;
-      if(subId){ const {error:pe}=await sb.from("subscription_requests").update({paid_at}).eq("id",subId); if(pe) throw pe; } }
+  try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===id); if(st) st.status="active"; const r=(d.subs||[]).find(x=>String(x.id)===subId); if(r&&!r.paid_at) r.paid_at=paid_at; demoSave(d); }
+    else { const sr=(window.ADMIN_SUBS||[]).find(x=>String(x.id)===subId), n=Number((String(sr?.plan||"").match(/(\d+)\s*(?:حصة|حصص|classes|lessons)/i)||[])[1])||null;
+      const {error}=await sb.from("students").update(n?{status:"active",lessons_per_month:n}:{status:"active"}).eq("id",id); if(error) throw error;
+      if(subId){ const {error:pe}=await sb.from("subscription_requests").update({paid_at}).eq("id",subId).is("paid_at",null); if(pe) throw pe; } }
     adminNavKey="subs"; await renderPortal(); }catch(err){ alert(err.message); b.disabled=false; } });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-receipt-get]"); if(b) downloadReceipt(b.dataset.receiptGet,b.dataset.name); });
 document.addEventListener("change",e=>{ if(e.target&&e.target.id==="subPlan") renderPayBox(); });
@@ -610,7 +611,7 @@ async function loadSettings(){
   }catch{}
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); d.students.forEach((x,i)=>{ if(!x.student_no) x.student_no=i+1; }); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
+  if(DEMO){ const d=demoDb(); d.students.forEach((x,i)=>{ if(!x.student_no) x.student_no=i+1; }); return {requests:d.requests||[],users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
   const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
@@ -641,7 +642,8 @@ async function fetchAll(){
       age:s.age??(tr&&tr.age)??null,course:s.course||(tr&&tr.course)||null,
       country:s.country||(tr&&tr.country)||null,
       notes:s.notes||s.note||(tr?trialMeta(tr).notes:"")||null}; });
-  return {users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
+  const reqs=await sb.from("schedule_requests").select("*").order("created_at");
+  return {requests:reqs.data||[],users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
     allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],ratingsError:allRatings.error||null,records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[]};
 }
 async function fetchStudentDetail(studentId){
@@ -814,7 +816,48 @@ async function updateLesson(id,patch){
   if(patch.status&&data[0].status!==patch.status) throw new Error(lang==="ar"?"لم تتغير حالة الحصة — حاول مرة أخرى أو أبلغ الإدارة":"Lesson status did not change — try again or tell the administration");
   return data[0];
 }
-const fmtDT=iso=>new Intl.DateTimeFormat(lang==="ar"?"ar-EG":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(new Date(iso));
+/* lesson times are stored as one moment (UTC). Every screen shows the viewer's own
+   time with the city name; each account's zone is read from the device at login. */
+const MYTZ=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Riyadh"; }catch{ return "Asia/Riyadh"; } })();
+const CITIES={"Asia/Riyadh":["الرياض","Riyadh"],"Africa/Cairo":["القاهرة","Cairo"],"Asia/Dubai":["دبي","Dubai"],"Asia/Qatar":["الدوحة","Doha"],"Asia/Kuwait":["الكويت","Kuwait"],"Asia/Bahrain":["المنامة","Manama"],"Asia/Muscat":["مسقط","Muscat"],"Asia/Amman":["عمّان","Amman"],"Asia/Beirut":["بيروت","Beirut"],"Asia/Damascus":["دمشق","Damascus"],"Asia/Baghdad":["بغداد","Baghdad"],"Asia/Jerusalem":["القدس","Jerusalem"],"Asia/Hebron":["الخليل","Hebron"],"Asia/Gaza":["غزة","Gaza"],"Asia/Aden":["عدن","Aden"],"Africa/Khartoum":["الخرطوم","Khartoum"],"Africa/Tripoli":["طرابلس","Tripoli"],"Africa/Tunis":["تونس","Tunis"],"Africa/Algiers":["الجزائر","Algiers"],"Africa/Casablanca":["الدار البيضاء","Casablanca"],"Europe/Istanbul":["إسطنبول","Istanbul"],"Europe/London":["لندن","London"],"Europe/Dublin":["دبلن","Dublin"],"Europe/Paris":["باريس","Paris"],"Europe/Berlin":["برلين","Berlin"],"Europe/Madrid":["مدريد","Madrid"],"Europe/Rome":["روما","Rome"],"Europe/Amsterdam":["أمستردام","Amsterdam"],"Europe/Brussels":["بروكسل","Brussels"],"Europe/Vienna":["فيينا","Vienna"],"Europe/Stockholm":["ستوكهولم","Stockholm"],"Europe/Moscow":["موسكو","Moscow"],"America/New_York":["نيويورك","New York"],"America/Chicago":["شيكاغو","Chicago"],"America/Denver":["دنفر","Denver"],"America/Los_Angeles":["لوس أنجلوس","Los Angeles"],"America/Toronto":["تورنتو","Toronto"],"America/Sao_Paulo":["ساو باولو","Sao Paulo"],"Asia/Karachi":["كراتشي","Karachi"],"Asia/Kolkata":["كولكاتا","Kolkata"],"Asia/Calcutta":["كولكاتا","Kolkata"],"Asia/Dhaka":["دكا","Dhaka"],"Asia/Jakarta":["جاكرتا","Jakarta"],"Asia/Kuala_Lumpur":["كوالالمبور","Kuala Lumpur"],"Asia/Singapore":["سنغافورة","Singapore"],"Australia/Sydney":["سيدني","Sydney"]};
+const cityOf=tz=>(CITIES[tz]||[])[lang==="ar"?0:1]||String(tz||"").split("/").pop().replace(/_/g," ");
+const fmtIn=(iso,tz,opt)=>{ const o=opt||{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}; const loc=lang==="ar"?"ar-EG":"en-GB";
+  try{ return new Intl.DateTimeFormat(loc,{...o,timeZone:tz||MYTZ}).format(new Date(iso)); }catch{ return new Intl.DateTimeFormat(loc,o).format(new Date(iso)); } };
+const zoneTag=tz=>lang==="ar"?`بتوقيت ${cityOf(tz||MYTZ)}`:`${cityOf(tz||MYTZ)} time`;
+const myTag=()=>lang==="ar"?`بتوقيتك (${cityOf(MYTZ)})`:`your time (${cityOf(MYTZ)})`;
+const fmtDT=iso=>`${fmtIn(iso)} ${myTag()}`;
+/* the same moment on the other person's clock; empty when it reads the same or the zone is unknown */
+const otherClock=(iso,tz)=>tz&&fmtIn(iso,tz)!==fmtIn(iso)?`${fmtIn(iso,tz)} (${cityOf(tz)})`:"";
+/* for messages: the reader's time (or the sender's when unknown), then the other side's */
+const msgWhen=(iso,toTz,otherTz)=>{ const a=toTz||MYTZ; let out=`${fmtIn(iso,a)} ${zoneTag(a)}`;
+  if(otherTz&&otherTz!==a&&fmtIn(iso,otherTz)!==fmtIn(iso,a)) out+=` / ${fmtIn(iso,otherTz)} ${zoneTag(otherTz)}`; return out; };
+const tzOf=id=>(ALL_USERS_CACHE.find(u=>u.id===id)||{}).timezone||null;
+const COUNTRIES={"Asia/Riyadh":["السعودية","Saudi Arabia"],"Africa/Cairo":["مصر","Egypt"],"Asia/Dubai":["الإمارات","UAE"],"Asia/Qatar":["قطر","Qatar"],"Asia/Kuwait":["الكويت","Kuwait"],"Asia/Bahrain":["البحرين","Bahrain"],"Asia/Muscat":["عُمان","Oman"],"Asia/Amman":["الأردن","Jordan"],"Asia/Beirut":["لبنان","Lebanon"],"Asia/Damascus":["سوريا","Syria"],"Asia/Baghdad":["العراق","Iraq"],"Asia/Aden":["اليمن","Yemen"],"Africa/Khartoum":["السودان","Sudan"],"Africa/Tripoli":["ليبيا","Libya"],"Africa/Tunis":["تونس","Tunisia"],"Africa/Algiers":["الجزائر","Algeria"],"Africa/Casablanca":["المغرب","Morocco"],"Europe/Istanbul":["تركيا","Turkey"],"Europe/London":["بريطانيا","UK"],"Europe/Dublin":["أيرلندا","Ireland"],"Europe/Paris":["فرنسا","France"],"Europe/Berlin":["ألمانيا","Germany"],"Europe/Madrid":["إسبانيا","Spain"],"Europe/Rome":["إيطاليا","Italy"],"Europe/Amsterdam":["هولندا","Netherlands"],"Europe/Brussels":["بلجيكا","Belgium"],"Europe/Vienna":["النمسا","Austria"],"Europe/Stockholm":["السويد","Sweden"],"Europe/Moscow":["روسيا","Russia"],"America/New_York":["أمريكا","USA"],"America/Chicago":["أمريكا","USA"],"America/Denver":["أمريكا","USA"],"America/Los_Angeles":["أمريكا","USA"],"America/Toronto":["كندا","Canada"],"America/Sao_Paulo":["البرازيل","Brazil"],"Asia/Karachi":["باكستان","Pakistan"],"Asia/Kolkata":["الهند","India"],"Asia/Calcutta":["الهند","India"],"Asia/Dhaka":["بنغلاديش","Bangladesh"],"Asia/Jakarta":["إندونيسيا","Indonesia"],"Asia/Kuala_Lumpur":["ماليزيا","Malaysia"],"Asia/Singapore":["سنغافورة","Singapore"],"Australia/Sydney":["أستراليا","Australia"]};
+const placeOf=tz=>{ const c=(COUNTRIES[tz]||[])[lang==="ar"?0:1]; return c&&c!==cityOf(tz)?`${cityOf(tz)}${lang==="ar"?"، ":", "}${c}`:cityOf(tz); };
+const SHORT={weekday:"long",hour:"numeric",minute:"2-digit"};
+/* one moment on both clocks: the viewer's and the other side's (student for staff, teacher for the student) */
+function dual(iso,s,opt){ const ar=lang==="ar", staff=me&&(me.role==="teacher"||me.role==="admin"), tz=staff?tzOf(s&&s.profile_id):null;
+  const box=(label,value)=>`<span class="tz-box"><small>${esc(label)}</small><b>${esc(value)}</b></span>`;
+  if(!staff) return `<span class="tz2 one">${box(`${ar?"توقيتك":"Your time"} · ${placeOf(MYTZ)}`,fmtIn(iso,MYTZ,opt))}</span>`;
+  return `<span class="tz2">${box(`${ar?"توقيتك":"Your time"} · ${placeOf(MYTZ)}`,fmtIn(iso,MYTZ,opt))}${box((ar?"توقيت الطالب":"Student's time")+(tz?` · ${placeOf(tz)}`:""), tz?fmtIn(iso,tz,opt):(ar?"يظهر بعد دخول الطالب إلى حسابه":"Shows after the student signs in"))}</span>`; }
+/* the weekly pattern of a list of dates, one two-clock line per weekday and time */
+const weeklyDual=(list,s)=>[...new Map(list.map(x=>[`${x.getDay()}-${x.getHours()}-${x.getMinutes()}`,x])).values()].map(x=>dual(x,s,SHORT)).join("");
+const WEEKDAYS=()=>lang==="ar"?["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"]:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+/* lessons a month for this student (set from the package); the smallest package until set */
+const quotaOf=s=>Number(s&&s.lessons_per_month)||8;
+const upcomingOf=(ls,id)=>(ls||[]).filter(l=>l.student_id===id&&l.status==="scheduled"&&new Date(l.starts_at)>Date.now());
+/* the next `count` dates on the picked weekdays at one wall-clock time, in this device's zone */
+function weeklySlots(days,time,from,count,taken){ if(!days.length||!time||!from||count<1) return [];
+  const [y,m,d]=from.split("-").map(Number), [h,mi]=time.split(":").map(Number), out=[];
+  for(let i=0;i<400&&out.length<count;i++){ const at=new Date(y,m-1,d+i,h,mi); if(days.includes(at.getDay())&&at>Date.now()&&!(taken&&taken.has(at.getTime()))) out.push(at); }
+  return out; }
+async function saveRequest(id,patch){ if(DEMO){ const d=demoDb(); const r=(d.requests||[]).find(x=>x.id===id); if(r) Object.assign(r,patch); demoSave(d); return; }
+  const {error}=await sb.from("schedule_requests").update(patch).eq("id",id); if(error) throw error; }
+async function addLessonRows(rows){ if(DEMO){ const d=demoDb(); rows.forEach((r,i)=>d.lessons.push({id:"x"+Date.now()+"-"+i,...r})); demoSave(d); return; }
+  const {error}=await sb.from("lessons").insert(rows); if(error) throw error; }
+/* remember this account's zone; never while the admin is viewing as someone else */
+async function rememberZone(users){ if(VIEW_AS||!me) return; const u=users.find(x=>x.id===me.id); if(!u||u.timezone===MYTZ) return; u.timezone=MYTZ;
+  try{ if(DEMO){ const d=demoDb(); const x=d.users.find(k=>k.id===me.id); if(x) x.timezone=MYTZ; demoSave(d); } else await sb.rpc("set_my_timezone",{tz:MYTZ}); }catch(_){} }
 async function createAccount(payload){
   if(DEMO){
     const d=demoDb();
@@ -995,8 +1038,10 @@ const ADMIN_SECS={trials:["trials","current"],subs:["subs","current"]};
 const secsOf=k=>ADMIN_SECS[k]||[k];
 let ADMIN_STUDENT_LIST=null;
 function markAdmin(k){ const g=ADMIN_GROUP[k]||"";
+  document.querySelectorAll(".adm [data-admin-home]").forEach(x=>x.classList.toggle("hidden",!!k));
+  document.querySelectorAll("[data-admin-back]").forEach(x=>x.classList.toggle("hidden",!k));
   document.querySelectorAll("[data-admin-group]").forEach(x=>x.classList.toggle("active",x.dataset.adminGroup===g));
-  document.querySelectorAll("[data-admin-tabs]").forEach(x=>x.classList.toggle("hidden",x.dataset.adminTabs!==g));
+  document.querySelectorAll("[data-admin-tabs]").forEach(x=>x.classList.toggle("hidden",k!=="g:"+x.dataset.adminTabs));
   document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("gold",x.dataset.adminNav===k));
   document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); }
 /* the books section has no tab of its own, so it is shown directly */
@@ -1005,19 +1050,27 @@ function showAdmin(k){ const btn=document.querySelector(`[data-admin-nav="${k}"]
   ["templatesCard","recordsCard","guideCard"].forEach(id=>document.getElementById(id)?.classList.add("hidden"));
   document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k)); }
 /* keep the open section after the page redraws itself */
+/* one step back: from a section to its group's buttons, and from there to the main buttons */
+function adminBack(){ const k=adminNavKey||"", g=ADMIN_GROUP[k];
+  if(g&&g!=="books"&&!k.startsWith("g:")){ showAdmin("g:"+g); return; }
+  adminNavKey=null; selectedStudent=null; const det=document.getElementById("studentDetail"); if(det) det.innerHTML="";
+  ["templatesCard","recordsCard","guideCard"].forEach(id=>document.getElementById(id)?.classList.add("hidden"));
+  document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.add("hidden")); markAdmin(null); }
 function restoreAdmin(){ const k=adminNavKey; if(!k||k==="tpl") return; markAdmin(k);
   document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",!secsOf(k).includes(el.dataset.adminSec)));
   if(ADMIN_STUDENT_LIST) ADMIN_STUDENT_LIST(k); }
-let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null, openedLive=false;
+let currentTab="overview", selectedStudent=null, teacherSection=null, pendingReportLessonId=null, openedLive=false;
 const AR_VALUES={active:"نشط",trial:"تجريبي",trial_done:"أنهى التجربة",pending:"لم يبدأ",in_progress:"جارٍ",completed:"مكتمل",
   Beginner:"مبتدئ",Elementary:"أساسي",Intermediate:"متوسط","Upper-intermediate":"فوق المتوسط",Advanced:"متقدم",
   "Fluent reading":"القراءة بطلاقة","Tajweed basics":"أساسيات التجويد","Memorization plan":"خطة الحفظ","Revision routine":"نظام المراجعة"};
 const arv=v=>lang==="ar"?(AR_VALUES[v]||v):v;
 const localDay=v=>(v?new Date(v):new Date()).toLocaleDateString("en-CA");
 const isRunning=l=>l.status==="live"||l.status==="break";
+let ALL_REQUESTS=[];
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
+  const {requests,users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
+  ALL_USERS_CACHE=users; ALL_REQUESTS=requests||[]; rememberZone(users);
   ALL_USERS_CACHE=users; ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); window.ADMIN_SUBS=subs; ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
@@ -1038,17 +1091,21 @@ async function renderPortal(){
   if(me.role==="teacher"){
     /* first load: open on the section that has a running lesson */
     const running=list=>list.some(s=>(allLessons||[]).some(l=>l.student_id===s.id&&isRunning(l)));
-    if(!openedLive){ openedLive=true; if(!running(trialSt)&&running(mainSt)) teacherSection="current"; }
-    const secBtn=(k,label)=>`<button type="button" class="btn ${teacherSection===k?"gold":""}" data-teacher-section="${k}">${label}</button>`;
-    html+=`<div id="lessonClock"></div><div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
-      ${secBtn("trial",`${t().trialClassStudents} (${trialSt.length})`)}
-      ${secBtn("current",`${t().currentStudents} (${mainSt.length})`)}
-      ${secBtn("schedule",lang==="ar"?"📅 جدولة الحصص":"📅 Schedule lessons")}
-      ${secBtn("materials",t().addMaterial)}
-      ${secBtn("board",t().board)}
-      ${secBtn("finance",lang==="ar"?"💰 حسابي":"💰 My pay")}
-      ${secBtn("contact",t().contactAdmin)}
-    </div></div><div id="teacherSection"></div>`;
+        const secBtn=(k,label)=>`<button type="button" class="btn ${teacherSection===k?"gold":""}" data-teacher-section="${k}">${label}</button>`;
+    /* four clear buttons, the rest under "More", laid out like the administration */
+    const L=(a,e)=>lang==="ar"?a:e, waiting=ALL_REQUESTS.filter(r=>r.status==="pending"&&visible.some(s=>s.id===r.student_id)).length;
+    const mine=["mine","trial","current"].includes(teacherSection);
+    const main=(k,icon,label,on)=>`<button type="button" class="btn adm-main ${on?"active":""}" data-teacher-section="${k}"><span class="i">${ADMIN_ICONS[icon]}</span><span class="l">${label}</span></button>`;
+    html+=`<div id="lessonClock"></div><div class="card adm" style="margin-bottom:16px"><button type="button" class="btn small outline hidden" id="teacherBack">${L("→ رجوع","← Back")}</button><div class="adm-grid" data-teacher-home>
+      ${main("mine","teacherstudents",L("طلابي","My students"),mine)}
+      ${main("schedule","follow",L("المواعيد","Schedule")+(waiting?` <span class="chip" style="background:#B3261E;color:#fff">${waiting}</span>`:""),teacherSection==="schedule")}
+      ${main("materials","books",L("المواد التعليمية","Materials"),teacherSection==="materials")}
+      ${main("board","guide",L("السبورة","Board"),teacherSection==="board")}</div>
+      <div class="row ${mine?"":"hidden"}" id="teacherStudentTabs" style="flex-wrap:wrap;gap:8px;margin-top:12px">
+        ${secBtn("trial",`${L("طلاب تجريبي","Trial students")} (${trialSt.length})`)}${secBtn("current",`${L("طلاب مشتركين","Subscribed students")} (${mainSt.length})`)}</div>
+      <details data-teacher-home style="margin-top:12px"><summary>${L("المزيد","More")}</summary><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">
+        ${secBtn("finance",L("حسابي","My pay"))}${secBtn("contact",t().contactAdmin)}</div></details>
+    </div><div id="teacherSection"></div>`;
   } else {
     if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings});
     const listTitle = me.role==="parent"?t().myChildren:t().students;
@@ -1062,7 +1119,7 @@ async function renderPortal(){
   }
   html+=`<div id="studentDetail"></div>`;
   if(me.role==="admin") html+=`</div>`;
-  if(me.role==="student") html+=adminContactHtml();
+  
   box.innerHTML=html;
   ADMIN_STUDENT_LIST=null;
   if(me.role==="admin") wireAdmin(users);
@@ -1238,17 +1295,46 @@ async function renderPortal(){
     const booked=(allLessons||[]).filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000&&visible.some(s=>s.id===l.student_id))
       .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
     const name=id=>visible.find(s=>s.id===id)?.full_name||"";
-    sec.innerHTML=`<form id="teacherScheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"جدولة حصة جديدة":"Schedule a new lesson"}</h3>
+    const days=WEEKDAYS(), stu=id=>visible.find(s=>s.id===id);
+    const pending=ALL_REQUESTS.filter(r=>r.status==="pending"&&visible.some(s=>s.id===r.student_id));
+    const reqHtml=pending.map(r=>{ const times=(r.times||[]).map(x=>new Date(x)); if(!times.length) return "";
+      return `<div class="card" style="margin-bottom:12px;border:2px solid #E39A2D"><h3>🕒 ${ar?"طلب مواعيد من":"Times requested by"} ${esc(name(r.student_id))}</h3>
+        ${weeklyDual(times,stu(r.student_id))}
+        <p class="muted">${times.length} ${ar?"حصص":"lessons"} · ${esc(r.duration_minutes||30)} ${t().minutes} · ${ar?"أولها":"first on"} ${esc(fmtIn(times[0],MYTZ,{day:"numeric",month:"long"}))}</p>
+        <div class="row"><button type="button" class="btn gold" data-req-accept="${esc(r.id)}">✅ ${ar?"قبول":"Accept"}</button><button type="button" class="btn outline" data-req-edit="${esc(r.id)}">✏️ ${ar?"تعديل":"Change"}</button></div>
+        <form class="form hidden" data-req-form="${esc(r.id)}" style="margin-top:12px"><fieldset class="wide" style="border:0;padding:0;margin:0"><div class="row" style="flex-wrap:wrap;gap:8px">${days.map((d,i)=>`<label class="chip" style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;margin:0"><input type="checkbox" name="day" value="${i}" style="width:auto" ${times.some(x=>x.getDay()===i)?"checked":""}>${d}</label>`).join("")}</div></fieldset>
+        <label class="wide"><span>${ar?"الوقت":"Time"} ${esc(myTag())}</span><input name="time" type="time" required value="${String(times[0].getHours()).padStart(2,"0")}:${String(times[0].getMinutes()).padStart(2,"0")}"></label>
+        <div class="wide" data-preview></div>
+        <div class="wide"><button class="btn gold">${ar?"حفظ":"Save"}</button></div></form></div>`; }).join("");
+    sec.innerHTML=reqHtml+`<details style="margin-bottom:14px"><summary>${ar?"➕ إضافة حصة بنفسك":"➕ Add a lesson yourself"}</summary><form id="teacherScheduleForm" class="card form" style="margin-top:10px">
       <label><span>${ar?"الطالب":"Student"}</span><select name="student_id" required><option value="">${ar?"اختر الطالب":"Choose a student"}</option>${visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("")}</select></label>
       <label><span>${ar?"موعد الحصة":"Lesson date and time"}</span><input name="starts_at" type="datetime-local" required></label>
       <label><span>${ar?"مدة الحصة (بالدقائق)":"Duration (minutes)"}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option>${m}</option>`).join("")}</select></label>
-      <div class="wide row"><button class="btn gold">${ar?"إضافة إلى الجدول":"Add to the schedule"}</button><span class="error" id="teacherScheduleError"></span></div></form>
+      <div class="wide" id="teacherSchedulePreview"></div>
+      <div class="wide row"><button class="btn gold">${ar?"إضافة إلى الجدول":"Add to the schedule"}</button><span class="error" id="teacherScheduleError"></span></div></form></details>
       <h3>${ar?"جدول الحصص القادمة":"Upcoming lessons"} (${booked.length})</h3>
       ${booked.length?booked.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(name(l.student_id))}</h3>
-        <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes}</p>
+        ${dual(l.starts_at,stu(l.student_id))}<p class="muted">${esc(l.duration_minutes||45)} ${t().minutes}</p>
         <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-unschedule="${esc(l.id)}">🗑 ${t().deleteBtn}</button></div>`).join("")
         :`<p class="muted">${ar?"لا توجد حصص مجدولة.":"No lessons scheduled."}</p>`}`;
     const form=$("#teacherScheduleForm"), err=$("#teacherScheduleError");
+    form.oninput=()=>{ const f=new FormData(form), at=new Date(f.get("starts_at")), st=stu(f.get("student_id")); $("#teacherSchedulePreview").innerHTML=st&&!isNaN(at)?dual(at,st):""; };
+    const takenOf=id=>new Set(booked.filter(l=>l.student_id===id).map(l=>new Date(l.starts_at).getTime()));
+    const lessonRows=(st,list,minutes)=>list.map(at=>({student_id:st.id,teacher_id:me.id,title:t().lessonDefault,starts_at:at.toISOString(),duration_minutes:minutes,meet_url:null,contact_method:methodOf(st.contact_method)||null,status:"scheduled"}));
+    sec.querySelectorAll("[data-req-accept]").forEach(b=>b.onclick=async()=>{ const r=pending.find(x=>x.id===b.dataset.reqAccept), st=stu(r.student_id); b.disabled=true;
+      /* a late answer moves the whole pattern forward a week at a time, so no lesson lands in the past */
+      let list=(r.times||[]).map(x=>new Date(x));
+      while(list.length&&list[0]<=Date.now()) list=list.map(x=>new Date(x.getTime()+7*864e5));
+      const taken=takenOf(st.id);
+      try{ await addLessonRows(lessonRows(st,list.filter(x=>!taken.has(x.getTime())),Number(r.duration_minutes)||30));
+        await saveRequest(r.id,{status:"accepted",answered_at:new Date().toISOString()}); await renderPortal(); }catch(ex){ b.disabled=false; alert(ex.message||ex); } });
+    sec.querySelectorAll("[data-req-form]").forEach(f=>{ const r=pending.find(x=>x.id===f.dataset.reqForm), st=stu(r.student_id);
+      const slots=()=>{ const data=new FormData(f); return weeklySlots(data.getAll("day").map(Number),data.get("time"),localDay(),(r.times||[]).length,takenOf(st.id)); };
+      const preview=()=>{ f.querySelector("[data-preview]").innerHTML=weeklyDual(slots(),st); };
+      f.oninput=preview;
+      sec.querySelector(`[data-req-edit="${r.id}"]`).onclick=()=>{ f.classList.toggle("hidden"); preview(); };
+      f.onsubmit=async e=>{ e.preventDefault(); const list=slots(); if(!list.length) return; const btn=f.querySelector("button"); btn.disabled=true;
+        try{ await addLessonRows(lessonRows(st,list,Number(r.duration_minutes)||30)); await saveRequest(r.id,{status:"changed",answered_at:new Date().toISOString()}); await renderPortal(); }catch(ex){ btn.disabled=false; alert(ex.message||ex); } }; });
     form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form), st=visible.find(s=>s.id===f.get("student_id")), at=new Date(f.get("starts_at"));
       if(!st) return;
       if(!(at>Date.now())){ err.textContent=ar?"اختر موعدًا لم يمضِ وقته.":"Choose a time in the future."; return; }
@@ -1264,11 +1350,22 @@ async function renderPortal(){
   async function wireTeacherPortal(){
     const sec=$("#teacherSection"); if(!sec) return;
     wireLessonClock();
+    /* only the pressed button's content stays on screen */
+    { const open=!!teacherSection, child=teacherSection==="trial"||teacherSection==="current";
+      document.querySelectorAll("[data-teacher-home]").forEach(x=>x.classList.toggle("hidden",open));
+      $("#lessonClock")?.classList.toggle("hidden",open);
+      $("#teacherStudentTabs")?.classList.toggle("hidden",teacherSection!=="mine");
+      const back=$("#teacherBack"); if(back){ back.classList.toggle("hidden",!open);
+        back.onclick=()=>{ teacherSection=child?"mine":null; selectedStudent=null; $("#studentDetail").innerHTML=""; wireTeacherPortal(); }; } }
     document.querySelectorAll("[data-teacher-section]").forEach(b=>b.onclick=()=>{
       teacherSection=b.dataset.teacherSection;
-      document.querySelectorAll("[data-teacher-section]").forEach(x=>x.classList.toggle("gold",x===b));
+      const mine=["mine","trial","current"].includes(teacherSection);
+      document.querySelectorAll("[data-teacher-section]").forEach(x=>{ const k=x.dataset.teacherSection;
+        if(x.classList.contains("adm-main")) x.classList.toggle("active",mine?k==="mine":k===teacherSection);
+        else x.classList.toggle("gold",k===teacherSection); });
       $("#studentDetail").innerHTML=""; wireTeacherPortal(); });
     const delBtn=(attr,id)=>`<button type="button" class="btn small" style="background:#B3261E;color:#fff" ${attr}="${esc(id)}">🗑 ${t().deleteBtn}</button>`;
+    if(!teacherSection||teacherSection==="mine"){ sec.innerHTML=""; return; }
     if(teacherSection==="trial"||teacherSection==="current"){
       const list=teacherSection==="trial"?trialSt:mainSt;
       sec.innerHTML=list.length?`<div class="grid3">${list.map(teacherCardHtml).join("")}</div>`
@@ -1482,13 +1579,13 @@ function studentCards(list,nameOf){
     const next=(ALL_LESSONS_CACHE||[]).filter(l=>l.student_id===s.id&&l.status==="scheduled"&&new Date(l.starts_at)>new Date()).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
     const admin=me&&me.role==="admin", sr=admin?subOf(s):null;
     return `<div class="card"><h3>${s.student_no?`<span class="chip">${lang==="ar"?"رقم":"No."} ${esc(s.student_no)}</span> `:""}${esc(s.full_name)}</h3>
-    ${admin&&onTrial(s)?`<div style="margin:10px 0">${s.non_subscription_reason?`<p class="muted">${lang==="ar"?"سبب عدم الاشتراك":"Why not subscribed"}: ${esc(s.non_subscription_reason)}</p>`:""}<button type="button" class="btn small gold" data-activate-student="${s.id}" ${sr&&!sr.paid_at?`data-sub-id="${esc(sr.id)}"`:""}>${sr?(lang==="ar"?"✅ قبول الطالب":"✅ Accept student"):(lang==="ar"?"اشترك، انقله إلى المشتركين":"Subscribed, move to subscribers")}</button></div>`:""}
+    ${admin&&onTrial(s)?`<div style="margin:10px 0">${s.non_subscription_reason?`<p class="muted">${lang==="ar"?"سبب عدم الاشتراك":"Why not subscribed"}: ${esc(s.non_subscription_reason)}</p>`:""}<button type="button" class="btn small gold" data-activate-student="${s.id}" ${sr?`data-sub-id="${esc(sr.id)}"`:""}>${sr?(lang==="ar"?"✅ قبول الطالب":"✅ Accept student"):(lang==="ar"?"اشترك، انقله إلى المشتركين":"Subscribed, move to subscribers")}</button></div>`:""}
     ${sr&&!onTrial(s)?`${acceptHtml(sr,ALL_USERS_CACHE,[s],u=>ADMIN_PW[String(u.username||"").toLowerCase()]||"")}<p class="muted">${esc(String(sr.plan||"").replace(/ \| receipt:[^ ]+/,""))}</p>${receiptButtons(sr)}`:""}
     ${sr&&onTrial(s)?`<p class="muted">${esc(String(sr.plan||"").replace(/ \| receipt:[^ ]+/,""))}</p>${receiptButtons(sr)}`:""}
     <p><span class="chip">${esc(s.age_group||"—")}</span> <span class="chip">${esc(s.course||"")}</span></p>
     <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(arv(s.status||"active"))}</p>
     <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
-    ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(new Date(next.starts_at).toLocaleString())} · ${esc(next.title||"")}</p>`:""}
+    ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(fmtDT(next.starts_at))} · ${esc(next.title||"")}</p>`:""}
     <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
     ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}
     ${me&&(me.role==="teacher"||me.role==="admin")?`<button class="btn small gold" data-start-lesson="${s.id}">${t().startLessonBtn}</button>`:""}
@@ -1496,11 +1593,59 @@ function studentCards(list,nameOf){
     ${me&&me.role==="teacher"?`<p class="muted small">${t().joinEarly}</p>`:""}
     <div id="linkBox-${s.id}"></div></div>`;}).join("")}</div>`;
 }
+/* the student picks the weekly times; the teacher accepts or changes them */
+function studentScheduleHtml(s,d){ const ar=lang==="ar", days=WEEKDAYS();
+  const head=`<div class="card" id="scheduleCard" style="margin-top:14px;border:2px solid #E39A2D"><h3>📅 ${ar?"مواعيد حصصي":"My lesson times"}</h3>`;
+  if(!s.teacher_id) return head+`<p class="muted">${ar?"ستتمكن من اختيار المواعيد بعد تعيين المعلم.":"You can pick times once a teacher is assigned."}</p></div>`;
+  const mine=ALL_REQUESTS.filter(r=>r.student_id===s.id), pend=mine.find(r=>r.status==="pending"), last=mine.filter(r=>r.status!=="pending").pop();
+  const up=upcomingOf(d.lessons,s.id).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+  const list=up.length?`<p style="margin-top:10px"><strong>${ar?"حصصك القادمة":"Your coming lessons"} (${up.length})</strong></p>${weeklyDual(up.map(l=>new Date(l.starts_at)),s)}<p class="muted">${ar?"أقرب حصة":"Next one"}: ${esc(fmtIn(up[0].starts_at,MYTZ,{weekday:"long",day:"numeric",month:"long"}))}</p>`:"";
+  if(pend){ const times=(pend.times||[]).map(x=>new Date(x));
+    return head+`<p>⏳ <strong>${ar?"أرسلنا مواعيدك للمعلم، وفي انتظار موافقته.":"Your times were sent to your teacher. Waiting for approval."}</strong></p>${weeklyDual(times,s)}<p class="muted">${times.length} ${ar?"حصص، أولها":"lessons, first on"} ${esc(fmtIn(times[0],MYTZ,{day:"numeric",month:"long"}))}</p>
+      <button type="button" class="btn small outline" id="cancelRequest">${ar?"تغيير المواعيد":"Change my times"}</button></div>`; }
+  const note=last&&up.length?`<p>${last.status==="accepted"?(ar?"✅ وافق المعلم على مواعيدك.":"✅ Your teacher accepted your times."):(ar?"✏️ عدّل المعلم المواعيد، وهذه هي المواعيد الجديدة.":"✏️ Your teacher changed the times. These are the new ones.")}</p>`:"";
+  const left=quotaOf(s)-up.length;
+  if(left<=0) return head+note+`<p class="muted">${ar?`كل حصص باقتك (${quotaOf(s)}) مجدولة.`:`All ${quotaOf(s)} lessons of your package are scheduled.`}</p>${list}</div>`;
+  return head+note+`<p class="muted">${ar?`باقتك ${quotaOf(s)} حصة في الشهر، وبقي لك ${left} لتحديد مواعيدها.`:`Your package has ${quotaOf(s)} lessons a month; ${left} still to schedule.`}</p>
+    <form id="studentScheduleForm" class="form">
+      <fieldset class="wide" style="border:0;padding:0;margin:0"><legend>${ar?`اختر الأيام (${Math.ceil(quotaOf(s)/4)} كحد أقصى في الأسبوع)`:`Pick days (up to ${Math.ceil(quotaOf(s)/4)} a week)`}</legend><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px">${days.map((x,i)=>`<label class="chip" style="display:inline-flex;flex-direction:row;gap:6px;align-items:center;margin:0"><input type="checkbox" name="day" value="${i}" style="width:auto">${x}</label>`).join("")}</div></fieldset>
+      <label><span>${ar?"الوقت":"Time"} ${esc(myTag())}</span><input name="time" type="time" required></label>
+      <div class="wide" id="studentScheduleSum"></div>
+      <div class="wide row"><button class="btn gold">${ar?"تأكيد":"Confirm"}</button><span class="error" id="studentScheduleError"></span></div></form>${list}</div>`; }
+function wireStudentSchedule(s,d,nameOf){ const ar=lang==="ar";
+  const redraw=()=>renderPortal();
+  const cancel=$("#cancelRequest"); if(cancel) cancel.onclick=async()=>{ const r=ALL_REQUESTS.find(x=>x.student_id===s.id&&x.status==="pending"); cancel.disabled=true;
+    try{ if(DEMO){ const dd=demoDb(); dd.requests=(dd.requests||[]).filter(x=>x.id!==r.id); demoSave(dd); }
+      else{ const {error}=await sb.from("schedule_requests").delete().eq("id",r.id); if(error) throw error; } await redraw(); }catch(ex){ cancel.disabled=false; alert(ex.message||ex); } };
+  const form=$("#studentScheduleForm"); if(!form) return;
+  const err=$("#studentScheduleError"), sum=$("#studentScheduleSum"), maxDays=Math.ceil(quotaOf(s)/4);
+  const up=upcomingOf(d.lessons,s.id), taken=new Set(up.map(l=>new Date(l.starts_at).getTime()));
+  const slots=()=>{ const f=new FormData(form); return weeklySlots(f.getAll("day").map(Number),f.get("time"),localDay(),quotaOf(s)-up.length,taken); };
+  form.oninput=e=>{ err.textContent="";
+    if(e&&e.target.name==="day"&&form.querySelectorAll("[name=day]:checked").length>maxDays){ e.target.checked=false; err.textContent=ar?`باقتك تسمح بـ ${maxDays} أيام في الأسبوع.`:`Your package allows ${maxDays} days a week.`; }
+    const list=slots(); sum.innerHTML=list.length?weeklyDual(list,s)+esc(ar?`${list.length} حصص، أولها ${fmtIn(list[0],MYTZ,{day:"numeric",month:"long"})}.`:`${list.length} lessons, first on ${fmtIn(list[0],MYTZ,{day:"numeric",month:"long"})}.`):""; };
+  form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form), list=slots();
+    if(!f.getAll("day").length){ err.textContent=ar?"اختر يومًا واحدًا على الأقل.":"Choose at least one day."; return; }
+    if(!list.length) return; const btn=form.querySelector("button"); btn.disabled=true;
+    const row={student_id:s.id,times:list.map(x=>x.toISOString()),duration_minutes:30,status:"pending"};
+    try{ if(DEMO){ const dd=demoDb(); dd.requests=dd.requests||[]; dd.requests.push({id:"r"+Date.now(),created_at:new Date().toISOString(),...row}); demoSave(dd); }
+      else{ const {error}=await sb.from("schedule_requests").insert(row); if(error) throw error; } await redraw(); }catch(ex){ btn.disabled=false; err.textContent=ex.message||ex; } }; }
+let homeShownFor=null;
+function learnerNav(tabs){ const L=(a,e)=>lang==="ar"?a:e;
+  const main=[["home","follow",L("حصتي","My lesson")],["homework","tpl",L("واجباتي","Homework")],["materials","books",L("المواد","Materials")],["board","guide",L("السبورة","Board")]];
+  const rest=tabs.filter(([k])=>!main.some(m=>m[0]===k)).map(([k,label])=>[k,k==="overview"?L("ملفي","My profile"):label]);
+  if(me.role==="student") rest.push(["contact",t().contactAdmin]);
+  if(currentTab!=="none") return `<div style="margin-bottom:12px"><button type="button" class="btn small outline" data-tab="none">${L("→ رجوع","← Back")}</button></div>`;
+  return `<div class="card adm" style="margin-bottom:16px"><div class="adm-grid">${main.map(([k,icon,label])=>`<button type="button" class="btn adm-main ${currentTab===k?"active":""}" data-tab="${k}"><span class="i">${ADMIN_ICONS[icon]}</span><span class="l">${label}</span></button>`).join("")}</div>
+    <details style="margin-top:12px" ${rest.some(([k])=>k===currentTab)?"open":""}><summary>${L("المزيد","More")}</summary><div class="tabs" style="margin-top:8px">${rest.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div></details></div>`; }
 async function renderStudentDetail(s,nameOf){
   const box=$("#studentDetail"); if(!s){box.innerHTML="";return;}
   /* v97: a stale reports tab from another role/session must never
      render for student/parent. */
   if(currentTab==="reports"&&me.role!=="admin"&&me.role!=="teacher") currentTab="overview";
+  const learner=me.role==="student"||me.role==="parent";
+  if(learner&&homeShownFor!==me.id){ homeShownFor=me.id; currentTab="none"; }
+  if(!learner&&currentTab==="home") currentTab="overview";
   const d=await fetchStudentDetail(s.id);
   const done=d.curriculum.filter(c=>c.status==="completed").length;
   const pct=d.curriculum.length?Math.round(done/d.curriculum.length*100):0;
@@ -1657,11 +1802,11 @@ async function renderStudentDetail(s,nameOf){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     body=(canEdit&&me.role!=="teacher"?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
       <label><span>${t().lessonTitle}</span><input name="title" value="${esc(t().lessonDefault)}"></label>
-      <label><span>${t().lessonTime}</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${t().lessonTime} (${esc(myTag())})</span><input name="starts_at" type="datetime-local" required></label>
       <label><span>${t().duration}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option ${m===45?"selected":""}>${m}</option>`).join("")}</select></label>
       <div class="wide"><button class="btn gold small">${t().scheduleLesson}</button></div></form>`:"")
     +(rows.length?rows.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(l.title||t().lessonDefault)}</h3>
-      <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
+      ${dual(l.starts_at,s)}<p>${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
       <div class="row">
       ${(l.status==="live"||l.status==="scheduled")?joinBtnHtml(s,l,"small"):""}
       ${canEdit&&me.role!=="teacher"&&l.status==="scheduled"?`<button class="btn small outline" data-cancel-lesson="${l.id}">${t().cancelLesson}</button>`:""}
@@ -1713,11 +1858,11 @@ async function renderStudentDetail(s,nameOf){
      failures silently (see handlers below). */
   const reviews=me.role==="teacher"?(d.lessons||[]).filter(isUnsent).map(reviewHtml).join(""):"";
   const lessonCard=reviews+`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#E39A2D)">
-    ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:liveLesson.started_at?"🔴 "+t().lessonLive:"🔗 "+(lang==="ar"?"رابط الحصة جاهز":"The class link is ready")}</h3><p>${esc(liveLesson.title||t().lessonDefault)} · ${fmtDT(liveLesson.starts_at)}</p>
+    ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:liveLesson.started_at?"🔴 "+t().lessonLive:"🔗 "+(lang==="ar"?"رابط الحصة جاهز":"The class link is ready")}</h3><p>${esc(liveLesson.title||t().lessonDefault)}</p>${dual(liveLesson.starts_at,s)}
       ${isTimed(liveLesson)?`<p class="lesson-timer" dir="ltr" data-lesson-timer>${fmtClock(elapsedSeconds(liveLesson))}</p>`:""}
       <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
       ${!liveLesson.started_at&&liveLesson.status==="live"?`${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${liveLesson.id}">▶ ${t().startLesson}</button>`:""}`:""}${canEdit&&liveLesson.status==="live"&&liveLesson.started_at?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit&&isTimed(liveLesson)?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">⏹ ${t().endLesson}</button>`:""}</div>`
-    :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${fmtDT(nextLesson.starts_at)} · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>
+    :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>${dual(nextLesson.starts_at,s)}
       ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
       <div class="row">${joinBtnHtml(s,nextLesson,"")}
       ${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${nextLesson.id}">▶ ${t().startLesson}</button>`:""}
@@ -1755,10 +1900,13 @@ async function renderStudentDetail(s,nameOf){
       <div class="wide row"><button class="btn gold">Send / إرسال</button><span class="muted" id="noSubNote"></span></div>
     </form>`:""}
     </div>`;
+  const schedCard=(me.role==="student"||me.role==="parent")?studentScheduleHtml(s,d):"";
   box.innerHTML=me.role==="teacher"
     ?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${(currentTab==="board"||currentTab==="reports")?body:lessonCard+body}`
+    :learner?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${learnerNav(tabs)}${currentTab==="home"?schedCard+lessonCard:currentTab==="none"?"":currentTab==="contact"?adminContactHtml():body}`
     :`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
     <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
+  wireStudentSchedule(s,d,nameOf);
   const nb=$("#notifyBtn"); if(nb) nb.onclick=async()=>{ await Notification.requestPermission(); renderStudentDetail(s,nameOf); };
   box.querySelectorAll("[data-save-method]").forEach(b=>b.onclick=async()=>{
     const sel=b.parentElement.querySelector("[data-method-select]"); const m=methodOf(sel&&sel.value); if(!m) return;
@@ -2295,8 +2443,8 @@ function acceptHtml(r,users,students,savedPw){
   }
   const acc=users.find(u=>u.id===st.profile_id), tc=users.find(u=>u.id===st.teacher_id), pw=acc?savedPw(acc):"";
   const wa=(num,text)=>`https://wa.me/${String(num||"").replace(/[^0-9]/g,"")}?text=${encMsg(text)}`;
-  const toStudent="السلام عليكم، تم قبولك في أكاديمية رتل القرآن ✅\n\n"+msgBlock("بيانات دخولك",[["اسم المستخدم",acc?.username],["الرقم السري",pw],["المعلم",tc?.full_name],["الموقع","https://rattilquranacademy.pages.dev/"]]);
-  const toTeacher="السلام عليكم، أُسند إليك طالب جديد ✅\n\n"+msgBlock("أكاديمية رتل القرآن",[["الطالب",st.full_name],["الموقع","https://rattilquranacademy.pages.dev/"]])+"\n\nأضف مواعيده من «جدولة الحصص».";
+  const toStudent="السلام عليكم، تم قبولك في أكاديمية رتل القرآن ✅\n\n"+"📋 بيانات دخولك\n▪️ اسم المستخدم:\n"+(acc?.username||"")+"\n▪️ الرقم السري:\n"+(pw||"")+(tc?.full_name?"\n▪️ المعلم: "+tc.full_name:"")+"\n▪️ الموقع: https://rattilquranacademy.pages.dev/";
+  const toTeacher="السلام عليكم، أُسند إليك طالب جديد ✅\n\n"+msgBlock("أكاديمية رتل القرآن",[["الطالب",st.full_name],["الموقع","https://rattilquranacademy.pages.dev/"]])+"\n\nسيختار مواعيده، وتصلك في «المواعيد» للقبول أو التعديل.";
   return `<div style="margin:10px 0"><p><strong>${ar?"تم القبول":"Accepted"} · ${ar?"المعلم":"Teacher"}: ${esc(tc?.full_name||"—")}</strong></p><div class="row">
     <a class="btn small gold" target="_blank" rel="noopener" href="${esc(wa(st.contact_phone||r.whatsapp,toStudent))}">${ar?"إرسال البيانات للطالب":"Send login to student"}</a>
     ${tc?`<a class="btn small outline" target="_blank" rel="noopener" href="${esc(wa(tc.phone,toTeacher))}">${ar?"إبلاغ المعلم":"Tell the teacher"}</a>`:""}</div></div>`;
@@ -2314,7 +2462,7 @@ function wireAccept(users){
     const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
     const password=Array.from(crypto.getRandomValues(new Uint32Array(10)),n=>chars[n%chars.length]).join("");
     let username; do{ username="student"+(100+Math.floor(Math.random()*900)); }while(users.some(u=>u.username===username));
-    const link={status:"active",teacher_id:teacher,contact_method:r.contact_method||null,contact_email:r.email||null,contact_phone:r.whatsapp||null};
+    const link={lessons_per_month:Number((String(r.plan||"").match(/(\d+)\s*(?:حصة|حصص|classes|lessons)/i)||[])[1])||null,status:"active",teacher_id:teacher,contact_method:r.contact_method||null,contact_email:r.email||null,contact_phone:r.whatsapp||null};
     let created=false;
     try{
       const acc=await createAccount({role:"student",full_name:r.name,username,password,age,country:r.country||null,course:r.course||null,parent_id:null,email:r.email||null,phone:r.whatsapp||null,...link});
@@ -2415,12 +2563,12 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const main=(g,icon,label)=>`<button type="button" class="btn admin-nav-btn adm-main" data-admin-group="${g}"><span class="i">${ADMIN_ICONS[icon]}</span><span class="l">${label}</span></button>`;
   const tab=(id,label)=>`<button type="button" class="btn small outline" data-admin-nav="${id}">${label}</button>`;
   const group=(g,items)=>`<div class="row hidden" data-admin-tabs="${g}" style="flex-wrap:wrap;gap:8px;margin-top:12px">${items}</div>`;
-  return `<div class="card adm" style="margin-bottom:16px"><h3>${L("الإدارة","Administration")}</h3>
-  <div class="adm-grid">${main("students","trials",L("الطلاب","Students"))}${main("teachers","teacherstudents",L("المعلمون","Teachers"))}${main("accounts","accounts",L("الحسابات","Accounts"))}${main("books","books",L("المواد التعليمية","Materials"))}</div>
+  return `<div class="card adm" style="margin-bottom:16px"><h3 data-admin-home>${L("الإدارة","Administration")}</h3><button type="button" class="btn small outline hidden" data-admin-back>${L("→ رجوع","← Back")}</button>
+  <div class="adm-grid" data-admin-home>${main("students","trials",L("الطلاب","Students"))}${main("teachers","teacherstudents",L("المعلمون","Teachers"))}${main("accounts","accounts",L("الحسابات","Accounts"))}${main("books","books",L("المواد التعليمية","Materials"))}</div>
   ${group("students",tab("trials",L("طلاب تجريبي","Trial students"))+tab("subs",L("طلاب مشتركين","Subscribed students")))}
   ${group("teachers",tab("teacherstudents",L("طلاب المعلمين","Their students"))+tab("pay",L("الحساب المالي","Pay"))+tab("ratings",L("التقييمات","Ratings"))+tab("tform",L("استمارة المعلم","Teacher form")))}
   ${group("accounts",tab("accounts",L("كل الحسابات","All accounts"))+tab("create",L("إنشاء حساب","New account")))}
-  <details style="margin-top:12px"><summary>${L("المزيد","More")}</summary><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${tab("settings",L("إعدادات الموقع","Site settings"))+tab("tpl",L("رسائل جاهزة","Ready messages"))}</div></details>
+  <details data-admin-home style="margin-top:12px"><summary>${L("المزيد","More")}</summary><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${tab("settings",L("إعدادات الموقع","Site settings"))+tab("tpl",L("رسائل جاهزة","Ready messages"))}</div></details>
   </div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم ووظيفته</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
@@ -2475,7 +2623,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     </div>
     <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||"",timezone:trialMeta(r).timezone,site_language:trialMeta(r).siteLang,study_language:trialMeta(r).studyLang,message:r.message||"",contact_method:trialMeta(r).contactMethod||""}))}' style="margin-top:10px">
       <label><span>${t().chooseTeacher}</span><select name="teacher_id" required><option value="">—</option>${opts("teacher")}</select></label>
-      <label><span>${t().chooseTime}</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${t().chooseTime} (${esc(myTag())})</span><input name="starts_at" type="datetime-local" required></label>
       <label><span>${lang==="ar"?"وسيلة التواصل (اختيار الطالب)":"Contact method (student's choice)"}</span><select name="contact_method" required><option value="meet" ${trialMeta(r).contactMethod==="zoom"?"":"selected"}>Google Meet</option><option value="zoom" ${trialMeta(r).contactMethod==="zoom"?"selected":""}>Zoom</option></select></label>
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
       <div class="wide assign-result"></div>
@@ -2949,12 +3097,14 @@ function wireAdmin(users=[]){
         if(!verifyLesson||verifyLesson.student_id!==studentId||verifyLesson.teacher_id!==teacherId||verifyLesson.status!=="scheduled"||methodOf(verifyLesson.contact_method)!==contactMethod||new Date(verifyLesson.starts_at).getTime()!==startsAt.getTime())
           throw new Error("لم تتأكد حصة الطالب عند المعلم في قاعدة البيانات — لم يُعرض تأكيد نجاح");
       }
-      const when=startsAt.toLocaleString();
+      const when=fmtDT(startsAt);
       const teacherName2=form.querySelector('select[name="teacher_id"] option:checked')?.textContent?.trim()||"";
-      const conf=assignmentConfirmMsg(r,when,username,password,"",teacherName2,contactMethod);
+      /* the student reads one clock only; the trial student has never logged in, so the sender's city is named */
+      const studentWhen=msgWhen(startsAt,null,null), teacherWhen=msgWhen(startsAt,tzOf(teacherId),MYTZ);
+      const conf=assignmentConfirmMsg(r,studentWhen,username,password,"",teacherName2,contactMethod);
       const msg=conf.text;
       const tc=await resolveTeacherContact(teacherId,teacherName2);
-      const tconf=teacherAssignMsg(r,when,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:tc.password});
+      const tconf=teacherAssignMsg(r,teacherWhen,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:tc.password});
       const ar=lang==="ar";
       /* v77 (Abu Aisha, 2026-12-28): after assigning a student to a
          teacher, Abu Aisha himself sends the data with one of two big
@@ -2980,7 +3130,7 @@ function wireAdmin(users=[]){
           <div class="row">${r.whatsapp?waBtn(r.whatsapp,msg,ar?"إرسال تأكيد واتساب للطالب":"Send WhatsApp confirmation to student"):""}${r.email?mailBtn(r.email,conf.subject,msg,ar?"إرسال التأكيد للطالب بالبريد":"Send email confirmation to student"):""}</div>
         </div>`;
       const passInput=out.querySelector(".teacher-pass-input"), teacherMail=out.querySelector(".teacher-mail-btn");
-      if(passInput&&teacherMail){ const syncTeacherMail=()=>{ const m=teacherAssignMsg(r,when,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:passInput.value});
+      if(passInput&&teacherMail){ const syncTeacherMail=()=>{ const m=teacherAssignMsg(r,teacherWhen,"",tc.name||teacherName2,contactMethod,{username:tc.username,password:passInput.value});
           teacherMail.href=`mailto:${tc.email}?subject=${encodeURIComponent(m.subject)}&body=${encMsg(m.emailText)}`; };
         passInput.addEventListener("input",syncTeacherMail);
         teacherMail.addEventListener("click",()=>setTimeout(()=>{ passInput.value=""; syncTeacherMail(); },0)); }
@@ -3406,6 +3556,7 @@ document.addEventListener("click",async e=>{
   if(tf){ teacherFormAction(tf.dataset.tform); return; }
   const fl=e.target.closest&&e.target.closest("[data-tfile]");
   if(fl){ openTeacherFile(fl.dataset.tfile); return; }
+  if(e.target.closest&&e.target.closest("[data-admin-back]")){ adminBack(); return; }
   const grp=e.target.closest&&e.target.closest("[data-admin-group]");
   if(grp){ const g=grp.dataset.adminGroup;
     showAdmin(g==="books"?"books":"g:"+g); return; }
