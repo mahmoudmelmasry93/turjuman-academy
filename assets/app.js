@@ -82,7 +82,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
    RFC 6068 line breaks are CRLF, so every mailto/wa.me body now goes
    through encMsg (%0D%0A) and every message is built as a titled,
    separated block with one «label: value» per line. */
-const encMsg = text => encodeURIComponent(String(text??"").replace(/\r?\n/g,"\r\n"));
+const encMsg = text => encodeURIComponent(brandText(text).replace(/\r?\n/g,"\r\n"));
 /* short and tidy: a title, then one line per item */
 function msgBlock(title,rows){ return ["📋 "+title,...rows.filter(r=>r&&r[1]!=null&&String(r[1])!=="").map(([k,v])=>`▪️ ${k}: ${v}`)].join("\n"); }
 const ageGroupOf = age => age<=6?"4-6":age<=9?"7-9":age<=12?"10-12":age<=17?"13-17":"18+";
@@ -585,6 +585,30 @@ function renderPlans(){ const plans=planList();
   const sel=$("#subPlan"); if(sel) sel.innerHTML=paidPlans().map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
   syncReceipt();
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
+/* the academy name follows «إعدادات الموقع»; the logo image keeps its own lettering */
+function brandPairs(){ try{ return [["brand_ar","أكاديمية رتل القرآن"],["brand_en","Rattil Quran Academy"]].map(([k,def])=>[def,String(SITE_SETTINGS[k]||"").trim()]).filter(([def,v])=>v&&v!==def); }catch{ return []; } }
+function brandText(text){ let s=String(text??"");
+  for(const [def,v] of brandPairs()) s=s.split(v).map(p=>p.replace(new RegExp(def,"gi"),m=>/[a-z]/i.test(m)&&m===m.toUpperCase()?v.toUpperCase():v)).join(v);
+  return s; }
+function brandHref(href){ let s=String(href??"");
+  for(const [def,v] of brandPairs()){ const a=encodeURIComponent(def), b=encodeURIComponent(v); s=s.split(b).map(p=>p.split(a).join(b)).join(b); }
+  return s; }
+let brandWatch=null;
+function applyBrand(){
+  if(brandWatch||!brandPairs().length) return;
+  const attrs=["alt","title","aria-label","content","href"];
+  const fixText=n=>{ if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode?.nodeName)) return; const v=brandText(n.data); if(v!==n.data) n.data=v; };
+  const fixEl=el=>attrs.forEach(a=>{ const old=el.getAttribute(a); if(old===null) return;
+    const v=a==="href"?(/^(mailto:|https:\/\/wa\.me\/)/.test(old)?brandHref(old):old):brandText(old); if(v!==old) el.setAttribute(a,v); });
+  /* the header lettering wraps part of the name in its own span, so rewrite the whole line */
+  const fixSplit=el=>{ if(!el||!el.querySelector(":scope > .rw")) return; const v=brandText(el.textContent); if(v!==el.textContent) el.textContent=v; };
+  const walk=node=>{ if(node.nodeType===3) return fixText(node); if(node.nodeType!==1) return;
+    fixSplit(node.classList.contains("rw")?node.parentElement:node); fixEl(node); node.childNodes.forEach(walk); };
+  walk(document.documentElement);
+  brandWatch=new MutationObserver(list=>list.forEach(m=>{ if(m.type==="characterData") fixText(m.target); else if(m.type==="attributes") fixEl(m.target); else m.addedNodes.forEach(walk); }));
+  brandWatch.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
+  if(navigator.clipboard){ const write=navigator.clipboard.writeText.bind(navigator.clipboard); navigator.clipboard.writeText=t=>write(brandText(t)); }
+}
 async function loadSettings(){
   if(DEMO) return;
   try{ const {data}=await sb.from("site_settings").select("*");
@@ -609,6 +633,7 @@ async function loadSettings(){
     if(SITE_SETTINGS.announcement){ const bar=document.createElement("div"); bar.id="announceBar";
       bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
       bar.textContent=SITE_SETTINGS.announcement; document.body.prepend(bar); }
+    applyBrand();
   }catch{}
 }
 async function fetchAll(){
@@ -2018,7 +2043,7 @@ async function renderStudentDetail(s,nameOf){
     const dt=iso=>new Date(iso).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
     const end=new Date(new Date(l.starts_at).getTime()+(l.duration_minutes||45)*60000).toISOString();
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rattil Quran Academy//EN","BEGIN:VEVENT",`UID:${l.id}@turjuman-academy`,`DTSTAMP:${dt(new Date().toISOString())}`,`DTSTART:${dt(l.starts_at)}`,`DTEND:${dt(end)}`,`SUMMARY:${l.title||t().lessonDefault} — Rattil Quran Academy`,"BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY",`DESCRIPTION:${t().reminderSoon}`,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
-    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"})); a.download="rattil-lesson.ics"; a.click(); });
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([brandText(ics)],{type:"text/calendar"})); a.download="rattil-lesson.ics"; a.click(); });
   const sf=$("#scheduleForm");
   if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
     try{ await addRow("lessons",{student_id:s.id,teacher_id:s.teacher_id||me.id,title:f.get("title")||t().lessonDefault,
@@ -2374,7 +2399,7 @@ async function teacherFormAction(kind){
   const inp=document.getElementById("tformEmail"), note=document.getElementById("tformNote"), ar=lang==="ar";
   const email=inp.value.trim();
   if(!email||!inp.checkValidity()){ note.textContent=ar?"اكتب بريد المعلم بشكل صحيح.":"Enter a valid email."; inp.focus(); return; }
-  if(kind==="send"){ location.href=`mailto:${encodeURIComponent(email).replace(/%40/g,"@")}?subject=${encodeURIComponent("استمارة المعلم - أكاديمية رتل القرآن")}&body=${encodeURIComponent(teacherFormMsg(email))}`; return; }
+  if(kind==="send"){ location.href=brandHref(`mailto:${encodeURIComponent(email).replace(/%40/g,"@")}?subject=${encodeURIComponent("استمارة المعلم - أكاديمية رتل القرآن")}&body=${encodeURIComponent(teacherFormMsg(email))}`); return; }
   try{ await navigator.clipboard.writeText(teacherFormMsg(email)); note.textContent=ar?"تم النسخ ✓":"Copied ✓"; }
   catch(_){ note.textContent=teacherFormMsg(email); }
 }
@@ -2994,7 +3019,8 @@ function wireAdmin(users=[]){
     const rows=["whatsapp","email","brand_en","brand_ar","announcement","payment_link","bank_details","plans"].map(k=>({key:k,value:String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
     const {error}=await sb.from("site_settings").upsert(rows,{onConflict:"key"});
     $("#settingsNote").textContent=error?error.message:t().settingsSaved;
-    if(!error){ rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); await loadSettings(); } };
+    if(!error){ const renamed=rows.some(r=>r.key.startsWith("brand_")&&r.value!==String(SITE_SETTINGS[r.key]||""));
+      rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); if(renamed){ setTimeout(()=>location.reload(),900); return; } await loadSettings(); } };
   document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=async()=>{
     const {data,error}=await sb.storage.from("teacher-cvs").createSignedUrl(b.dataset.cv,3600);
     if(error){ alert(error.message); return; } window.open(data.signedUrl,"_blank"); });
@@ -3334,7 +3360,7 @@ $("#trialEmail").onclick=async()=>{ const rc=$("#trialForm").querySelector('[nam
   const badWa=[...$("#trialForm").querySelectorAll('[name$="whatsapp"]')].find(i=>i.value&&!i.checkValidity()); if(badWa){ badWa.focus(); badWa.reportValidity(); return; }
   if(!requireContactMethod($("#trialForm"),$("#trialNote"))) return;
   let saved=true; try{ await saveTrial(); }catch(err){ saved=false; console.warn(err); }
-  location.href=`mailto:${CFG.EMAIL}?subject=${encodeURIComponent(lang==="ar"?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")}&body=${encMsg(trialText())}`;
+  location.href=brandHref(`mailto:${CFG.EMAIL}?subject=${encodeURIComponent(lang==="ar"?"طلب حصة تجريبية مجانية — أكاديمية رتل القرآن":"Free trial class — Rattil Quran Academy")}&body=${encMsg(trialText())}`);
   if(saved) clearSentForm($("#trialForm")); };
 
 $("#subscribeForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.target);
