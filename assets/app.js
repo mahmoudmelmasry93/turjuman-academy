@@ -320,7 +320,7 @@ async function login(username,password){
   if(!profile||!profile.active){ await sb.auth.signOut(); throw new Error(t().badLogin); }
   me=profile; cacheProfile(profile);
 }
-async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; stayPublic=false; sessionStorage.removeItem("turjuman-view"); dropPhotoCache(); showPublic(); }
+async function logout(){ if(!DEMO) await sb.auth.signOut(); sessionStorage.removeItem("turjuman-demo-user"); localStorage.removeItem("turjuman-profile"); me=null; adminNavKey=null; stayPublic=false; sessionStorage.removeItem("turjuman-view"); dropPhotoCache(); showPublic(); }
 /* Profile fetch with retries: a single transient failure (network/RLS
    timing right after reload) must not look like a forced logout. */
 async function fetchProfile(userId){
@@ -989,7 +989,7 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
   catch(err){ $("#loginError").textContent=err.message; } };
 
 let adminNavKey=null;
-const ADMIN_GROUP={subs:"students",trials:"students",current:"students",notsub:"students",teacherstudents:"teachers",pay:"teachers",ratings:"teachers",tform:"teachers",accounts:"accounts",create:"accounts",books:"books"};
+const ADMIN_GROUP={subs:"students",trials:"students",current:"students",notsub:"students",teacherstudents:"teachers",pay:"teachers",ratings:"teachers",tform:"teachers",accounts:"accounts",create:"accounts",books:"books","g:students":"students","g:teachers":"teachers","g:accounts":"accounts"};
 /* the students area has two tabs and every student is in exactly one: trial (requests and students
    who have not subscribed) or subscribed (sent the subscription form, or already active) */
 const ADMIN_SECS={trials:["trials","current"],subs:["subs","current"]};
@@ -2411,9 +2411,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const main=(g,icon,label)=>`<button type="button" class="btn admin-nav-btn adm-main" data-admin-group="${g}"><span class="i">${ADMIN_ICONS[icon]}</span><span class="l">${label}</span></button>`;
   const tab=(id,label)=>`<button type="button" class="btn small outline" data-admin-nav="${id}">${label}</button>`;
   const group=(g,items)=>`<div class="row hidden" data-admin-tabs="${g}" style="flex-wrap:wrap;gap:8px;margin-top:12px">${items}</div>`;
-  const newTrials=trials.filter(r=>!r.status||r.status==="new").length, noTeacher=students.filter(x=>!x.teacher_id).length;
   return `<div class="card adm" style="margin-bottom:16px"><h3>${L("الإدارة","Administration")}</h3>
-  <p class="muted">${L("المعلمون","Teachers")}: ${users.filter(u=>u.role==="teacher").length} · ${L("الطلاب","Students")}: ${students.length} · ${L("بلا معلم","Without a teacher")}: ${noTeacher} · ${L("طلبات تجريبية","Trial requests")}: ${newTrials}</p>
   <div class="adm-grid">${main("students","trials",L("الطلاب","Students"))}${main("teachers","teacherstudents",L("المعلمون","Teachers"))}${main("accounts","accounts",L("الحسابات","Accounts"))}${main("books","books",L("المواد التعليمية","Materials"))}</div>
   ${group("students",tab("trials",L("طلاب تجريبي","Trial students"))+tab("subs",L("طلاب مشتركين","Subscribed students")))}
   ${group("teachers",tab("teacherstudents",L("طلاب المعلمين","Their students"))+tab("pay",L("الحساب المالي","Pay"))+tab("ratings",L("التقييمات","Ratings"))+tab("tform",L("استمارة المعلم","Teacher form")))}
@@ -3463,8 +3461,8 @@ document.addEventListener("click",async e=>{
   const fl=e.target.closest&&e.target.closest("[data-tfile]");
   if(fl){ openTeacherFile(fl.dataset.tfile); return; }
   const grp=e.target.closest&&e.target.closest("[data-admin-group]");
-  if(grp){ const g=grp.dataset.adminGroup, first={students:"trials",teachers:"teacherstudents",accounts:"accounts",books:"books"}[g];
-    showAdmin(first); return; }
+  if(grp){ const g=grp.dataset.adminGroup;
+    showAdmin(g==="books"?"books":"g:"+g); return; }
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
   if(nav){ const k=nav.dataset.adminNav; adminNavKey=k; markAdmin(k);
     ["templatesCard","recordsCard","guideCard"].forEach(id=>document.getElementById(id)?.classList.add("hidden"));
