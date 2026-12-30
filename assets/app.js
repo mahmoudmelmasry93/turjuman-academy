@@ -1017,6 +1017,7 @@ async function renderPortal(){
     html+=`<div id="lessonClock"></div><div class="card" style="margin-bottom:16px"><div class="row" style="flex-wrap:wrap;gap:8px">
       ${secBtn("trial",`${t().trialClassStudents} (${trialSt.length})`)}
       ${secBtn("current",`${t().currentStudents} (${mainSt.length})`)}
+      ${secBtn("schedule",lang==="ar"?"📅 جدولة الحصص":"📅 Schedule lessons")}
       ${secBtn("materials",t().addMaterial)}
       ${secBtn("board",t().board)}
       ${secBtn("finance",lang==="ar"?"💰 حسابي":"💰 My pay")}
@@ -1048,7 +1049,7 @@ async function renderPortal(){
   function teacherLinkLesson(s){
     const ls=(allLessons||[]).filter(l=>l.student_id===s.id);
     return ls.find(isTimed)||ls.find(isLiveNow)
-      ||ls.filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0]
+      ||ls.filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000*6&&new Date(l.starts_at)<Date.now()+3600000*12).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0]
       ||null;
   }
   async function deleteOwnStudent(sid){
@@ -1190,6 +1191,36 @@ async function renderPortal(){
       if(selectedStudent===b.dataset.deleteOwnStudent) selectedStudent=null;
       alert(ar?"تم حذف الطالب ✅":"Student deleted ✅"); renderPortal(); }));
   }
+  /* the teacher books lesson times for his own students */
+  function wireTeacherSchedule(sec){
+    const ar=lang==="ar";
+    if(!visible.length){ sec.innerHTML=`<p class="muted">${ar?"لم يُسند إليك طلاب بعد.":"No students are assigned to you yet."}</p>`; return; }
+    const booked=(allLessons||[]).filter(l=>l.status==="scheduled"&&new Date(l.starts_at)>Date.now()-3600000&&visible.some(s=>s.id===l.student_id))
+      .sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
+    const name=id=>visible.find(s=>s.id===id)?.full_name||"";
+    sec.innerHTML=`<form id="teacherScheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"جدولة حصة جديدة":"Schedule a new lesson"}</h3>
+      <label><span>${ar?"الطالب":"Student"}</span><select name="student_id" required><option value="">${ar?"اختر الطالب":"Choose a student"}</option>${visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("")}</select></label>
+      <label><span>${ar?"موعد الحصة":"Lesson date and time"}</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${ar?"مدة الحصة (بالدقائق)":"Duration (minutes)"}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option>${m}</option>`).join("")}</select></label>
+      <div class="wide row"><button class="btn gold">${ar?"إضافة إلى الجدول":"Add to the schedule"}</button><span class="error" id="teacherScheduleError"></span></div></form>
+      <h3>${ar?"جدول الحصص القادمة":"Upcoming lessons"} (${booked.length})</h3>
+      ${booked.length?booked.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(name(l.student_id))}</h3>
+        <p>${fmtDT(l.starts_at)} · ${esc(l.duration_minutes||45)} ${t().minutes}</p>
+        <button type="button" class="btn small" style="background:#B3261E;color:#fff" data-unschedule="${esc(l.id)}">🗑 ${t().deleteBtn}</button></div>`).join("")
+        :`<p class="muted">${ar?"لا توجد حصص مجدولة.":"No lessons scheduled."}</p>`}`;
+    const form=$("#teacherScheduleForm"), err=$("#teacherScheduleError");
+    form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form), st=visible.find(s=>s.id===f.get("student_id")), at=new Date(f.get("starts_at"));
+      if(!st) return;
+      if(!(at>Date.now())){ err.textContent=ar?"اختر موعدًا لم يمضِ وقته.":"Choose a time in the future."; return; }
+      if(booked.some(l=>l.student_id===st.id&&new Date(l.starts_at).getTime()===at.getTime())){ err.textContent=ar?"هذا الموعد مضاف من قبل لهذا الطالب.":"This time is already booked for this student."; return; }
+      const btn=form.querySelector("button"); btn.disabled=true;
+      try{ await addRow("lessons",{student_id:st.id,teacher_id:me.id,title:t().lessonDefault,starts_at:at.toISOString(),duration_minutes:Number(f.get("duration_minutes"))||30,meet_url:null,contact_method:methodOf(st.contact_method)||null,status:"scheduled"});
+        await renderPortal(); }catch(ex){ btn.disabled=false; err.textContent=ex.message||ex; } };
+    sec.querySelectorAll("[data-unschedule]").forEach(b=>armDeleteBtn(b,async()=>{ const id=b.dataset.unschedule;
+      if(DEMO){ const d=demoDb(); d.lessons=(d.lessons||[]).filter(x=>x.id!==id); demoSave(d); }
+      else{ const {data,error}=await sb.from("lessons").delete().eq("id",id).select("id"); if(error) throw error; if(!data||!data.length) throw new Error(ar?"تعذّر حذف الحصة.":"The lesson could not be deleted."); }
+      await renderPortal(); }));
+  }
   async function wireTeacherPortal(){
     const sec=$("#teacherSection"); if(!sec) return;
     wireLessonClock();
@@ -1205,6 +1236,7 @@ async function renderPortal(){
       wireTeacherCards(sec);
       return;
     }
+    if(teacherSection==="schedule"){ wireTeacherSchedule(sec); return; }
     if(teacherSection==="finance"){
       const row={id:me.id,name:me.full_name,minutes:teacherMinutes(me.id,allLessons||[],students),rate:hourlyRateOf(me.id,paySettings)};
       sec.innerHTML=`<h3>${lang==="ar"?"حسابي":"My pay"}</h3>${teacherPayHtml([row],false,allLessons,students)}`;
