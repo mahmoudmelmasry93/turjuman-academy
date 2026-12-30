@@ -528,6 +528,12 @@ async function removeReceiptFile(path){
   if(error) throw error;
   if(!data||!data.length) throw new Error(lang==="ar"?"لم يُحذف الملف":"The file was not deleted");
 }
+document.addEventListener("click",async e=>{ const b=e.target.closest&&e.target.closest("[data-activate-student]"); if(!b) return; b.disabled=true;
+  const id=b.dataset.activateStudent, subId=b.dataset.subId, paid_at=new Date().toISOString();
+  try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===id); if(st) st.status="active"; const r=(d.subs||[]).find(x=>String(x.id)===subId); if(r) r.paid_at=paid_at; demoSave(d); }
+    else { const {error}=await sb.from("students").update({status:"active"}).eq("id",id); if(error) throw error;
+      if(subId){ const {error:pe}=await sb.from("subscription_requests").update({paid_at}).eq("id",subId); if(pe) throw pe; } }
+    adminNavKey="subs"; await renderPortal(); }catch(err){ alert(err.message); b.disabled=false; } });
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-receipt-get]"); if(b) downloadReceipt(b.dataset.receiptGet,b.dataset.name); });
 document.addEventListener("change",e=>{ if(e.target&&e.target.id==="subPlan") renderPayBox(); });
 /* "fill in your details" turns the page into the form alone; the back button brings the plans back */
@@ -984,9 +990,9 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
 
 let adminNavKey=null;
 const ADMIN_GROUP={subs:"students",trials:"students",current:"students",notsub:"students",teacherstudents:"teachers",pay:"teachers",ratings:"teachers",tform:"teachers",accounts:"accounts",create:"accounts",books:"books"};
-/* the students area has two tabs: trial (requests, trial students, those who did not subscribe)
-   and subscribed (waiting for acceptance, then active students) */
-const ADMIN_SECS={trials:["trials","current","notsub"],subs:["subs","current"]};
+/* the students area has two tabs and every student is in exactly one: trial (requests and students
+   who have not subscribed) or subscribed (sent the subscription form, or already active) */
+const ADMIN_SECS={trials:["trials","current"],subs:["subs","current"]};
 const secsOf=k=>ADMIN_SECS[k]||[k];
 let ADMIN_STUDENT_LIST=null;
 function markAdmin(k){ const g=ADMIN_GROUP[k]||"";
@@ -1066,7 +1072,7 @@ async function renderPortal(){
   if(me.role!=="teacher") wireStudentCards();
   if(me.role==="admin"){
     ADMIN_STUDENT_LIST=k=>{ if(!ADMIN_SECS[k]) return; const trial=k==="trials";
-      const tabList=()=>visible.filter(s=>trial?s.status==="trial":s.status!=="trial"&&s.status!=="trial_done");
+      const tabList=()=>visible.filter(s=>inTrial(s)===trial);
       const draw=()=>{ const af=$("#ageFilter"), list=tabList().filter(s=>!af||!af.value||s.age_group===af.value);
         $("#studentList").innerHTML=studentCards(list,nameOf); wireStudentCards(); };
       const head=$("#studentsToggle"); if(head) head.innerHTML=`👥 ${trial?(lang==="ar"?"في الحصة التجريبية":"In trial"):(lang==="ar"?"الطلاب المشتركون":"Subscribed students")} (${tabList().length}) <span id="studentsArrow">▴</span>`;
@@ -1468,13 +1474,18 @@ async function renderPortal(){
     }); }
 }
 let ALL_TEACHERS=[],ALL_LESSONS_CACHE=[],ALL_USERS_CACHE=[],ADMIN_PW={};
+const subOf=s=>(window.ADMIN_SUBS||[]).find(r=>acceptedStudent(r,[s]));
+const onTrial=s=>s.status==="trial"||s.status==="trial_done";
+const inTrial=s=>onTrial(s)&&!subOf(s);
 function studentCards(list,nameOf){
   if(!list.length) return `<p class="muted">${t().noData}</p>`;
   return `<div class="grid3">${list.map(s=>{
     const next=(ALL_LESSONS_CACHE||[]).filter(l=>l.student_id===s.id&&l.status==="scheduled"&&new Date(l.starts_at)>new Date()).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
-    const sr=me&&me.role==="admin"?(window.ADMIN_SUBS||[]).find(r=>acceptedStudent(r,[s])):null;
+    const admin=me&&me.role==="admin", sr=admin?subOf(s):null;
     return `<div class="card"><h3>${s.student_no?`<span class="chip">${lang==="ar"?"رقم":"No."} ${esc(s.student_no)}</span> `:""}${esc(s.full_name)}</h3>
-    ${sr?`${acceptHtml(sr,ALL_USERS_CACHE,[s],u=>ADMIN_PW[String(u.username||"").toLowerCase()]||"")}<p class="muted">${esc(String(sr.plan||"").replace(/ \| receipt:[^ ]+/,""))}</p>${receiptButtons(sr)}`:""}
+    ${admin&&onTrial(s)?`<div style="margin:10px 0">${s.non_subscription_reason?`<p class="muted">${lang==="ar"?"سبب عدم الاشتراك":"Why not subscribed"}: ${esc(s.non_subscription_reason)}</p>`:""}<button type="button" class="btn small gold" data-activate-student="${s.id}" ${sr&&!sr.paid_at?`data-sub-id="${esc(sr.id)}"`:""}>${sr?(lang==="ar"?"✅ قبول الطالب":"✅ Accept student"):(lang==="ar"?"اشترك، انقله إلى المشتركين":"Subscribed, move to subscribers")}</button></div>`:""}
+    ${sr&&!onTrial(s)?`${acceptHtml(sr,ALL_USERS_CACHE,[s],u=>ADMIN_PW[String(u.username||"").toLowerCase()]||"")}<p class="muted">${esc(String(sr.plan||"").replace(/ \| receipt:[^ ]+/,""))}</p>${receiptButtons(sr)}`:""}
+    ${sr&&onTrial(s)?`<p class="muted">${esc(String(sr.plan||"").replace(/ \| receipt:[^ ]+/,""))}</p>${receiptButtons(sr)}`:""}
     <p><span class="chip">${esc(s.age_group||"—")}</span> <span class="chip">${esc(s.course||"")}</span></p>
     <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(arv(s.status||"active"))}</p>
     <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
@@ -2467,16 +2478,6 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
       <div class="wide assign-result"></div>
     </form></div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
-  </div><div class="hidden" data-admin-sec="notsub"><h3 id="notsubCount" style="margin-top:26px">${lang==="ar"?"طلاب تم إحالتهم ولم يشتركوا":"Referred students who did not subscribe"} (${students.filter(x=>x.status==="trial_done").length})</h3>
-  <p class="muted">${lang==="ar"?"ينتقل الطالب إلى هنا تلقائيًا بعد حضوره الحصة التجريبية مع المعلم وانتهائها، ويُزال من «طلاب تجريبي» عند المعلم. إذا اشترك ففعّله من الزر ليصبح طالبًا أساسيًا ويُزال من هنا.":"A student moves here automatically after attending the trial class with the teacher; he is removed from the teacher's trial students. If he subscribes, activate him with the button to become a regular student and leave this list."}</p>
-  <p class="muted" id="notsubNote"></p>
-  ${students.filter(x=>x.status==="trial_done").length?`<div class="grid3">${students.filter(x=>x.status==="trial_done").map(x=>{const tr=trials.find(r=>r.name===x.full_name);const rec=(an.records||[]).find(r=>r.full_name===x.full_name);const phone=x.contact_phone||tr?.whatsapp||rec?.phone||"";const email=x.contact_email||tr?.email||"";return `<div class="card"><strong>${esc(x.full_name)}</strong>
-    <p class="muted">${esc(x.course||"")} · ${esc(x.country||"")} · ${lang==="ar"?"المعلم":"Teacher"}: ${esc(nameOf(x.teacher_id))}${x.trial_attended_at?" · "+(lang==="ar"?"حضر التجريبية":"Trial attended")+": "+esc(String(x.trial_attended_at).slice(0,10)):""}</p>
-    ${phone?`<p dir="ltr">📱 ${esc(phone)}</p>`:`<p class="muted">📱 ${lang==="ar"?"لا رقم مسجل":"No phone recorded"}</p>`}
-    ${email?`<p dir="ltr">✉️ ${esc(email)}</p>`:`<p class="muted">✉️ ${lang==="ar"?"لا يوجد بريد مسجل":"No email recorded"}</p>`}
-    <p><strong>${lang==="ar"?"لماذا لم يشترك؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لم يكتب السبب بعد":"No reason written yet"}</span>`}</p>
-    <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
-  </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
   </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"بانتظار القبول":"Waiting for acceptance"} (${(an.subs||[]).filter(r=>!acceptedStudent(r,students)).length})</span></h3>
   <p class="muted">${lang==="ar"?"يظهر هنا تلقائيًا كل طالب يرسل نموذج الاشتراك. اضغط «قبول الطالب» بعد وصول التحويل، أو احذف من لم يدفع.":"Every student who sends the subscription form appears here. Press “Accept student” once the transfer arrives, or delete those who did not pay."}</p>
   <p class="muted" id="subsNote"></p>
@@ -2905,10 +2906,6 @@ function wireAdmin(users=[]){
     }catch(err){ b.disabled=false; b.textContent="🗑 "+(ar?"حذف":"Delete");
       if(note) note.textContent=(ar?"تعذّر حذف الطالب: ":"Could not delete student: ")+err.message; else alert(err.message); }
   });
-  document.querySelectorAll("[data-activate-student]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
-    try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===b.dataset.activateStudent); if(st) st.status="active"; demoSave(d); }
-      else { const {error}=await sb.from("students").update({status:"active"}).eq("id",b.dataset.activateStudent); if(error) throw error; }
-      renderPortal(); }catch(err){ alert(err.message); b.disabled=false; } });
   document.querySelectorAll(".assign-form").forEach(form=>form.onsubmit=async e=>{ e.preventDefault();
     const r=JSON.parse(form.dataset.trial); const f=new FormData(form); const out=form.querySelector(".assign-result");
     const submitBtn=form.querySelector('button[type="submit"],button:not([type])');
