@@ -395,3 +395,10 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 .plan-lit::before{left:14%}
 .plan-lit::after{right:14%}
 .plan-lit:has(.plan-btn[hidden])::before,.plan-lit:has(.plan-btn[hidden])::after{display:none}
+
+/* admin: four main buttons */
+.adm .adm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.adm .adm-main{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:18px 8px!important;margin:0!important;background:#fff!important;color:#5E1A2C!important;border:1px solid #E4DCCB!important;border-radius:18px!important;box-shadow:none!important}
+.adm .adm-main .i{width:30px;height:30px}
+.adm .adm-main svg{width:100%;height:100%;stroke-width:1.8}
+.adm .adm-main.active{background:#5E1A2C!important;color:#F8F3E8!important}

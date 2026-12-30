@@ -605,7 +605,7 @@ async function loadSettings(){
   }catch{}
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
+  if(DEMO){ const d=demoDb(); d.students.forEach((x,i)=>{ if(!x.student_no) x.student_no=i+1; }); return {users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
   const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
@@ -982,6 +982,27 @@ $("#loginForm").onsubmit=async e=>{ e.preventDefault(); const f=new FormData(e.t
     $("#loginDialog").close(); showApp(); renderPortal(); }
   catch(err){ $("#loginError").textContent=err.message; } };
 
+let adminNavKey=null;
+const ADMIN_GROUP={subs:"students",trials:"students",current:"students",notsub:"students",teacherstudents:"teachers",pay:"teachers",ratings:"teachers",tform:"teachers",accounts:"accounts",create:"accounts",books:"books"};
+/* the students area has two tabs: trial (requests, trial students, those who did not subscribe)
+   and subscribed (waiting for acceptance, then active students) */
+const ADMIN_SECS={trials:["trials","current","notsub"],subs:["subs","current"]};
+const secsOf=k=>ADMIN_SECS[k]||[k];
+let ADMIN_STUDENT_LIST=null;
+function markAdmin(k){ const g=ADMIN_GROUP[k]||"";
+  document.querySelectorAll("[data-admin-group]").forEach(x=>x.classList.toggle("active",x.dataset.adminGroup===g));
+  document.querySelectorAll("[data-admin-tabs]").forEach(x=>x.classList.toggle("hidden",x.dataset.adminTabs!==g));
+  document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("gold",x.dataset.adminNav===k));
+  document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); }
+/* the books section has no tab of its own, so it is shown directly */
+function showAdmin(k){ const btn=document.querySelector(`[data-admin-nav="${k}"]`); if(btn){ btn.click(); return; }
+  adminNavKey=k; markAdmin(k); selectedStudent=null; const det=document.getElementById("studentDetail"); if(det) det.innerHTML="";
+  ["templatesCard","recordsCard","guideCard"].forEach(id=>document.getElementById(id)?.classList.add("hidden"));
+  document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k)); }
+/* keep the open section after the page redraws itself */
+function restoreAdmin(){ const k=adminNavKey; if(!k||k==="tpl") return; markAdmin(k);
+  document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",!secsOf(k).includes(el.dataset.adminSec)));
+  if(ADMIN_STUDENT_LIST) ADMIN_STUDENT_LIST(k); }
 let currentTab="overview", selectedStudent=null, teacherSection="trial", pendingReportLessonId=null, openedLive=false;
 const AR_VALUES={active:"نشط",trial:"تجريبي",trial_done:"أنهى التجربة",pending:"لم يبدأ",in_progress:"جارٍ",completed:"مكتمل",
   Beginner:"مبتدئ",Elementary:"أساسي",Intermediate:"متوسط","Upper-intermediate":"فوق المتوسط",Advanced:"متقدم",
@@ -992,7 +1013,7 @@ const isRunning=l=>l.status==="live"||l.status==="break";
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
   const {users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
-  ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); window.ADMIN_SUBS=subs; ALL_LESSONS_CACHE=allLessons||[];
+  ALL_USERS_CACHE=users; ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); window.ADMIN_SUBS=subs; ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
   let visible=students;
   if(me.role==="teacher") visible=students.filter(s=>s.teacher_id===me.id);
@@ -1026,20 +1047,34 @@ async function renderPortal(){
   } else {
     if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings});
     const listTitle = me.role==="parent"?t().myChildren:t().students;
+    if(me.role==="admin") html+=`<div class="hidden" data-admin-sec="current">`;
     if(me.role!=="student"){
       html+=`<button type="button" id="studentsToggle" class="btn" style="width:100%;padding:16px;font-size:1.15rem;margin:14px 0;background:linear-gradient(135deg,#5E1A2C,#5E1A2C);color:#F8F3E8;border:2px solid #E39A2D;border-radius:16px">👥 ${listTitle} (${visible.length}) <span id="studentsArrow">▾</span></button>
-        <div id="studentsPanel" class="hidden"><div class="row" style="margin-bottom:12px">
+        <div id="studentsPanel" class="${me.role==="admin"?"":"hidden"}"><div class="row" style="margin-bottom:12px">
         <select id="ageFilter" style="max-width:220px"><option value="">${t().allAges}</option>${["4-6","7-9","10-12","13-17","18+"].map(g=>`<option>${g}</option>`).join("")}</select></div>
         <div id="studentList">${studentCards(visible,nameOf)}</div></div>`;
     }
   }
   html+=`<div id="studentDetail"></div>`;
+  if(me.role==="admin") html+=`</div>`;
   if(me.role==="student") html+=adminContactHtml();
   box.innerHTML=html;
+  ADMIN_STUDENT_LIST=null;
   if(me.role==="admin") wireAdmin(users);
   if(me.role==="admin"&&lang==="en") translateHardcoded();
   const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
   if(me.role!=="teacher") wireStudentCards();
+  if(me.role==="admin"){
+    ADMIN_STUDENT_LIST=k=>{ if(!ADMIN_SECS[k]) return; const trial=k==="trials";
+      const tabList=()=>visible.filter(s=>trial?s.status==="trial":s.status!=="trial"&&s.status!=="trial_done");
+      const draw=()=>{ const af=$("#ageFilter"), list=tabList().filter(s=>!af||!af.value||s.age_group===af.value);
+        $("#studentList").innerHTML=studentCards(list,nameOf); wireStudentCards(); };
+      const head=$("#studentsToggle"); if(head) head.innerHTML=`👥 ${trial?(lang==="ar"?"في الحصة التجريبية":"In trial"):(lang==="ar"?"الطلاب المشتركون":"Subscribed students")} (${tabList().length}) <span id="studentsArrow">▴</span>`;
+      const pn=$("#studentsPanel"); if(pn) pn.classList.remove("hidden");
+      const af=$("#ageFilter"); if(af) af.onchange=draw;
+      draw(); };
+    restoreAdmin();
+  }
   const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴";
     if(me.role==="admin"&&pn.classList.contains("hidden")){ selectedStudent=null; $("#studentDetail").innerHTML=""; } };
   if(me.role==="teacher") wireTeacherPortal();
@@ -1432,13 +1467,15 @@ async function renderPortal(){
       });
     }); }
 }
-let ALL_TEACHERS=[],ALL_LESSONS_CACHE=[];
+let ALL_TEACHERS=[],ALL_LESSONS_CACHE=[],ALL_USERS_CACHE=[],ADMIN_PW={};
 function studentCards(list,nameOf){
   if(!list.length) return `<p class="muted">${t().noData}</p>`;
   return `<div class="grid3">${list.map(s=>{
     const next=(ALL_LESSONS_CACHE||[]).filter(l=>l.student_id===s.id&&l.status==="scheduled"&&new Date(l.starts_at)>new Date()).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at))[0];
-    return `<div class="card"><h3>${esc(s.full_name)}</h3>
-    <p><span class="chip">${esc(s.age_group)}</span> <span class="chip">${esc(s.course||"")}</span></p>
+    const sr=me&&me.role==="admin"?(window.ADMIN_SUBS||[]).find(r=>acceptedStudent(r,[s])):null;
+    return `<div class="card"><h3>${s.student_no?`<span class="chip">${lang==="ar"?"رقم":"No."} ${esc(s.student_no)}</span> `:""}${esc(s.full_name)}</h3>
+    ${sr?`${acceptHtml(sr,ALL_USERS_CACHE,[s],u=>ADMIN_PW[String(u.username||"").toLowerCase()]||"")}<p class="muted">${esc(String(sr.plan||"").replace(/ \| receipt:[^ ]+/,""))}</p>${receiptButtons(sr)}`:""}
+    <p><span class="chip">${esc(s.age_group||"—")}</span> <span class="chip">${esc(s.course||"")}</span></p>
     <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(arv(s.status||"active"))}</p>
     <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
     ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(new Date(next.starts_at).toLocaleString())} · ${esc(next.title||"")}</p>`:""}
@@ -2226,6 +2263,62 @@ function recountAccounts(){ const list=document.querySelector(".accounts-list");
   const cnt=document.getElementById("accountsCount"); if(cnt) cnt.textContent=`${t().users} (${list.querySelectorAll(".account-card").length})`; }
 function accountsHead(u,prev,list){ if(prev&&accRank(prev)===accRank(u)) return ""; const g=ACC_GROUPS[accRank(u)];
   return `<h4 class="acc-group" data-keep-en data-acc-role="${g[0]}">${accTitle(g,list.filter(x=>accRank(x)===accRank(u)).length)}</h4>`; }
+/* one-button acceptance: the card shows "accept" until a student with this name and email exists */
+function acceptedStudent(r,students){ const mail=String(r.email||"").toLowerCase();
+  return students.find(s=>s.full_name===r.name&&String(s.contact_email||"").toLowerCase()===mail&&s.profile_id); }
+function acceptHtml(r,users,students,savedPw){
+  const ar=lang==="ar", st=acceptedStudent(r,students);
+  if(!st){
+    const g=r.teacher_gender==="female"?(ar?"معلمة":"a female teacher"):r.teacher_gender==="male"?(ar?"معلمًا":"a male teacher"):"";
+    return `<div style="margin:10px 0"><button type="button" class="btn gold" data-accept="${esc(r.id)}">✅ ${ar?"قبول الطالب":"Accept student"}</button>
+      <div class="hidden" data-accept-box="${esc(r.id)}" style="margin-top:10px">
+        ${g?`<p class="muted">${ar?"طلب الطالب":"The student asked for"} ${g}.</p>`:""}
+        <label><span>${ar?"المعلم":"Teacher"}</span><select data-accept-teacher><option value="">${ar?"اختر المعلم":"Choose a teacher"}</option>${users.filter(u=>u.role==="teacher"&&u.active!==false).map(u=>`<option value="${esc(u.id)}">${esc(u.full_name)}</option>`).join("")}</select></label>
+        <label><span>${ar?"عمر الطالب":"Student's age"}</span><input type="number" min="3" max="99" data-accept-age></label>
+        <p class="muted">${ar?"سيُؤكَّد الدفع، ويُنشأ الحساب، ويُربط الطالب بالمعلم.":"This confirms payment, creates the account and links the teacher."}</p>
+        <button type="button" class="btn gold small" data-accept-go="${esc(r.id)}">${ar?"تأكيد القبول":"Confirm acceptance"}</button><p class="error" data-accept-error></p>
+      </div></div>`;
+  }
+  const acc=users.find(u=>u.id===st.profile_id), tc=users.find(u=>u.id===st.teacher_id), pw=acc?savedPw(acc):"";
+  const wa=(num,text)=>`https://wa.me/${String(num||"").replace(/[^0-9]/g,"")}?text=${encMsg(text)}`;
+  const toStudent="أكاديمية رتل القرآن\n\n"+msgBlock("بيانات الحساب",[["اسم الطالب",st.full_name],["اسم المستخدم",acc?.username],["الرقم السري",pw],["المعلم",tc?.full_name],["رابط الأكاديمية","https://rattilquranacademy.pages.dev/"]]);
+  const toTeacher="السلام عليكم، أُسند إليك طالب جديد في أكاديمية رتل القرآن: "+st.full_name+"\nالرجاء تسجيل الدخول وجدولة حصصه من زر «جدولة الحصص».\nhttps://rattilquranacademy.pages.dev/";
+  return `<div style="margin:10px 0"><p><strong>${ar?"تم القبول":"Accepted"} · ${ar?"المعلم":"Teacher"}: ${esc(tc?.full_name||"—")}</strong></p><div class="row">
+    <a class="btn small gold" target="_blank" rel="noopener" href="${esc(wa(st.contact_phone||r.whatsapp,toStudent))}">${ar?"إرسال البيانات للطالب":"Send login to student"}</a>
+    ${tc?`<a class="btn small outline" target="_blank" rel="noopener" href="${esc(wa(tc.phone,toTeacher))}">${ar?"إبلاغ المعلم":"Tell the teacher"}</a>`:""}</div></div>`;
+}
+function wireAccept(users){
+  const ar=lang==="ar";
+  document.querySelectorAll("[data-accept]").forEach(b=>b.onclick=()=>document.querySelector(`[data-accept-box="${b.dataset.accept}"]`).classList.toggle("hidden"));
+  document.querySelectorAll("[data-accept-go]").forEach(b=>b.onclick=async()=>{
+    const r=(ADMIN_SUBS||[]).find(x=>String(x.id)===b.dataset.acceptGo), box=b.closest("[data-accept-box]"), err=box.querySelector("[data-accept-error]");
+    const teacher=box.querySelector("[data-accept-teacher]").value, age=Number(box.querySelector("[data-accept-age]").value)||null;
+    if(!r) return;
+    if(!teacher){ err.textContent=ar?"اختر المعلم أولًا.":"Choose a teacher first."; return; }
+    if(age!==null&&(age<3||age>99)){ err.textContent=ar?"العمر بين 3 و99.":"Age must be 3 to 99."; return; }
+    b.disabled=true; b.textContent=ar?"جارٍ القبول…":"Working…";
+    const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    const password=Array.from(crypto.getRandomValues(new Uint32Array(10)),n=>chars[n%chars.length]).join("");
+    let username; do{ username="student"+(100+Math.floor(Math.random()*900)); }while(users.some(u=>u.username===username));
+    const link={status:"active",teacher_id:teacher,contact_method:r.contact_method||null,contact_email:r.email||null,contact_phone:r.whatsapp||null};
+    let created=false;
+    try{
+      const acc=await createAccount({role:"student",full_name:r.name,username,password,age,country:r.country||null,course:r.course||null,parent_id:null,email:r.email||null,phone:r.whatsapp||null,...link});
+      created=true;
+      if(DEMO){ const d=demoDb(); const st=d.students[d.students.length-1]; Object.assign(st,link); const x=(d.subs||[]).find(x=>String(x.id)===String(r.id)); if(x&&!x.paid_at) x.paid_at=new Date().toISOString(); demoSave(d); }
+      else{
+        if(!acc?.student_id){ const {data:pr,error:pe}=await sb.from("profiles").select("id").eq("username",username).single(); if(pe) throw pe;
+          const {data:up,error}=await sb.from("students").update(link).eq("profile_id",pr.id).select("id"); if(error) throw error; if(!up?.length) throw new Error("student row missing"); }
+        else{ const {error}=await sb.from("students").update(link).eq("id",acc.student_id); if(error) throw error; }
+        try{ await sb.from("account_records").insert({full_name:r.name,username,password,phone:r.whatsapp||null,role:"student"}); }catch(_){}
+        try{ await sb.from("profiles").update({phone:r.whatsapp||null,email:r.email||null}).eq("username",username); }catch(_){}
+        if(!r.paid_at){ const {error}=await sb.from("subscription_requests").update({paid_at:new Date().toISOString()}).eq("id",r.id); if(error) throw error; }
+      }
+      adminNavKey="subs"; await renderPortal();
+    }catch(e){ b.disabled=false; b.textContent=ar?"تأكيد القبول":"Confirm acceptance";
+      err.textContent=(created?(ar?`أُنشئ الحساب (${username} / ${password}) ولم يكتمل القبول: `:`Account created (${username} / ${password}) but not finished: `):"")+(e.message||e); }
+  });
+}
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const finTeachers=users.filter(u=>u.role==="teacher");
   const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
@@ -2270,6 +2363,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
      «نسخ بيانات» text. Never rendered in teacher/student portals. */
   const pwByUsername={}; recs.forEach(r=>{ const k=String(r.username||"").toLowerCase();
     if(k&&r.password&&!(k in pwByUsername)) pwByUsername[k]=r.password; });
+  ADMIN_PW=pwByUsername;
   const savedPw=u=>pwByUsername[String(u.username||"").toLowerCase()]||"";
   const recordsHtml=`<div class="card hidden" id="recordsCard" style="margin-top:26px"><h3><span id="recordsCount">${t().recordsTitle} (${recs.length})</span></h3><p class="muted" id="recordsNote"></p>
     ${recs.length?recs.map(r=>`<p data-record-row><strong>${esc(r.full_name)}</strong> <span class="muted">(${esc(t().roles[r.role]||r.role)})</span><br>
@@ -2302,14 +2396,19 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <button type="button" class="btn small outline" data-copy-tpl="${i}">${t().copy}</button>`).join("<hr>")}
   </div>`;
   window._templates=TEMPLATES;
-  const ab=(a,id,c)=>`<button type="button" class="btn admin-nav-btn ${c}" data-admin-nav="${id}"><span class="i">${ADMIN_ICONS[id]}</span><span class="l">${a.replace(/^[^\u0600-\u06FFA-Za-z]+/,"")}</span>${id==="create"?"":`<span class="c">${ADMIN_ICONS.chev}</span>`}</button>`;
-  return `<div class="card adm" style="margin-bottom:16px"><h3>الإدارة — اختر القسم</h3>
-  ${ab("👤 إنشاء حسابات","create","admin-wide")}
-  <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
-  ${ab("👨‍🏫 قاعدة بيانات المعلمين والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("💰 حساب المعلمين","pay","admin-green")}${ab("📊 الإحصائيات","stats","admin-green")}${ab(lang==="ar"?"📝 استمارة المعلم":"📝 Teacher form","tform","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
-  </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
-  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 الطلاب المشتركون":"💳 Subscribed students","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
-  </div></div></div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم ووظيفته</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  const L=(ar,en)=>lang==="ar"?ar:en;
+  const main=(g,icon,label)=>`<button type="button" class="btn admin-nav-btn adm-main" data-admin-group="${g}"><span class="i">${ADMIN_ICONS[icon]}</span><span class="l">${label}</span></button>`;
+  const tab=(id,label)=>`<button type="button" class="btn small outline" data-admin-nav="${id}">${label}</button>`;
+  const group=(g,items)=>`<div class="row hidden" data-admin-tabs="${g}" style="flex-wrap:wrap;gap:8px;margin-top:12px">${items}</div>`;
+  const newTrials=trials.filter(r=>!r.status||r.status==="new").length, noTeacher=students.filter(x=>!x.teacher_id).length;
+  return `<div class="card adm" style="margin-bottom:16px"><h3>${L("الإدارة","Administration")}</h3>
+  <p class="muted">${L("المعلمون","Teachers")}: ${users.filter(u=>u.role==="teacher").length} · ${L("الطلاب","Students")}: ${students.length} · ${L("بلا معلم","Without a teacher")}: ${noTeacher} · ${L("طلبات تجريبية","Trial requests")}: ${newTrials}</p>
+  <div class="adm-grid">${main("students","trials",L("الطلاب","Students"))}${main("teachers","teacherstudents",L("المعلمون","Teachers"))}${main("accounts","accounts",L("الحسابات","Accounts"))}${main("books","books",L("المواد التعليمية","Materials"))}</div>
+  ${group("students",tab("trials",L("طلاب تجريبي","Trial students"))+tab("subs",L("طلاب مشتركين","Subscribed students")))}
+  ${group("teachers",tab("teacherstudents",L("طلاب المعلمين","Their students"))+tab("pay",L("الحساب المالي","Pay"))+tab("ratings",L("التقييمات","Ratings"))+tab("tform",L("استمارة المعلم","Teacher form")))}
+  ${group("accounts",tab("accounts",L("كل الحسابات","All accounts"))+tab("create",L("إنشاء حساب","New account")))}
+  <details style="margin-top:12px"><summary>${L("المزيد","More")}</summary><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${tab("settings",L("إعدادات الموقع","Site settings"))+tab("tpl",L("رسائل جاهزة","Ready messages"))}</div></details>
+  </div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم ووظيفته</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
   <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
@@ -2346,7 +2445,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="hidden" data-admin-sec="ratings">${ratingsHtml(users,students,an)}</div>
   <div class="hidden" data-admin-sec="accounts"><h3 style="margin-top:26px"><span id="accountsCount">${t().users} (${users.length})</span></h3>
   <p class="muted" id="accountsNote"></p>
-  <div class="accounts-list">${accountsByRole(users).map((u,i,list)=>accountsHead(u,list[i-1],list)+`<div class="account-card"><div class="acc-head"><span class="acc-name">${esc(u.full_name)}</span><span class="muted">${esc(t().roles[u.role]||u.role)} · ${u.active?t().active:t().inactive}</span></div><div class="acc-meta"><span>${t().username}: <b dir="ltr">${esc(u.username)}</b></span><span>${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr" data-pw-display>${esc(savedPw(u))}</b>`:`<span class="muted" data-pw-display>${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</span></div><div class="acc-actions">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ":"Copy"}</button><button type="button" class="btn small outline" style="white-space:nowrap;min-height:40px" data-reset-pw-toggle="${esc(u.id)}">🔑 ${lang==="ar"?"تغيير الرقم السري":"Change password"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</div>${(u.role==="teacher"||u.role==="student")?`<div class="hidden" data-reset-pw-panel="${esc(u.id)}" style="margin-top:10px"><div class="row" style="flex-wrap:wrap;gap:8px"><input type="text" dir="ltr" autocomplete="off" minlength="8" data-reset-pw-input placeholder="${lang==="ar"?"الرقم السري الجديد (8 خانات على الأقل)":"New password (at least 8 characters)"}" style="flex:1;min-width:180px;min-height:40px"><button type="button" class="btn small outline" data-reset-pw-gen>${t().genPass}</button><button type="button" class="btn small gold" data-reset-pw-save="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-phone="${esc(u.phone||u.whatsapp||"")}">${lang==="ar"?"حفظ الرقم الجديد":"Save new password"}</button></div><p class="muted" data-reset-pw-note style="margin:6px 0 0"></p></div>`:""}</div>`).join("")}</div>
+  <div class="accounts-list">${accountsByRole(users).map((u,i,list)=>accountsHead(u,list[i-1],list)+`<div class="account-card"><div class="acc-head"><span class="acc-name">${esc(u.full_name)}</span><span class="muted">${esc(t().roles[u.role]||u.role)} · ${u.active?t().active:t().inactive}</span></div><div class="acc-meta">${(u.phone||(an.records||[]).find(r=>r.username===u.username)?.phone)?`<span>${t().phone}: <b dir="ltr">${esc(u.phone||(an.records||[]).find(r=>r.username===u.username).phone)}</b></span>`:""}<span>${t().username}: <b dir="ltr">${esc(u.username)}</b></span><span>${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr" data-pw-display>${esc(savedPw(u))}</b>`:`<span class="muted" data-pw-display>${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}</span></div><div class="acc-actions">${(u.role==="teacher"||u.role==="student")?`<button type="button" class="btn small gold" style="white-space:nowrap" data-copy-teacher="${esc(encodeURIComponent(JSON.stringify({role:u.role,name:u.full_name||"",username:u.username||"",password:savedPw(u),email:u.email||u.contact_email||"",phone:u.phone||u.whatsapp||""})))}">📋 ${lang==="ar"?"نسخ":"Copy"}</button><button type="button" class="btn small outline" style="white-space:nowrap;min-height:40px" data-reset-pw-toggle="${esc(u.id)}">🔑 ${lang==="ar"?"تغيير الرقم السري":"Change password"}</button>`:""}${(u.role==="admin"||(me&&u.id===me.id))?`<span class="muted" title="${lang==="ar"?"حساب الإدارة محمي من الحذف":"Admin account is protected"}">🔒</span>`:`<button type="button" class="btn small" style="background:#B3261E;color:#fff;white-space:nowrap;min-height:40px" data-delete-account="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-linked-students="${students.filter(x=>x.teacher_id===u.id||x.parent_id===u.id).length}" data-linked-lessons="${(an.allLessons||[]).filter(x=>x.teacher_id===u.id).length}">🗑 ${lang==="ar"?"حذف":"Delete"}</button>`}</div>${(u.role==="teacher"||u.role==="student")?`<div class="hidden" data-reset-pw-panel="${esc(u.id)}" style="margin-top:10px"><div class="row" style="flex-wrap:wrap;gap:8px"><input type="text" dir="ltr" autocomplete="off" minlength="8" data-reset-pw-input placeholder="${lang==="ar"?"الرقم السري الجديد (8 خانات على الأقل)":"New password (at least 8 characters)"}" style="flex:1;min-width:180px;min-height:40px"><button type="button" class="btn small outline" data-reset-pw-gen>${t().genPass}</button><button type="button" class="btn small gold" data-reset-pw-save="${esc(u.id)}" data-username="${esc(u.username)}" data-full-name="${esc(u.full_name||"")}" data-role="${esc(u.role||"")}" data-phone="${esc(u.phone||u.whatsapp||"")}">${lang==="ar"?"حفظ الرقم الجديد":"Save new password"}</button></div><p class="muted" data-reset-pw-note style="margin:6px 0 0"></p></div>`:""}</div>`).join("")}</div>
   </div><div class="hidden" data-admin-sec="trials"><h3 style="margin-top:26px"><span id="trialsCount">${t().newStudents} (${trials.filter(r=>!r.status||r.status==="new").length})</span></h3>
   <p class="muted" id="trialsNote"></p>
   ${trials.filter(r=>!r.status||r.status==="new").length?`<div class="grid3">${trials.filter(r=>!r.status||r.status==="new").map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
@@ -2378,14 +2477,14 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <p><strong>${lang==="ar"?"لماذا لم يشترك؟":"Why didn't he subscribe?"}</strong> ${x.non_subscription_reason?esc(x.non_subscription_reason):`<span class="muted">${lang==="ar"?"لم يكتب السبب بعد":"No reason written yet"}</span>`}</p>
     <div class="row">${phone?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(phone).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${email?`<a class="btn small outline" href="mailto:${esc(email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" data-activate-student="${x.id}">${lang==="ar"?"اشترك — تفعيل كطالب أساسي":"Subscribed — activate as regular student"}</button><button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-notsub="${x.id}" data-student-name="${esc(x.full_name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button></div>
   </div>`}).join("")}</div>`:`<p class="muted">${lang==="ar"?"لا يوجد طلاب حضروا التجريبية ولم يشتركوا بعد.":"No students have attended a trial without subscribing yet."}</p>`}
-  </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"الطلاب المشتركون":"Subscribed students"} (${(an.subs||[]).length})</span></h3>
-  <p class="muted">${lang==="ar"?"يظهر هنا تلقائيًا كل طالب يرسل نموذج الاشتراك. أكّد الدفع بعد وصول التحويل، أو احذف من لم يدفع.":"Every student who sends the subscription form appears here automatically. Confirm payment once the transfer arrives, or delete those who did not pay."}</p>
+  </div><div class="hidden" data-admin-sec="subs"><h3 style="margin-top:26px"><span id="subsCount">${lang==="ar"?"بانتظار القبول":"Waiting for acceptance"} (${(an.subs||[]).filter(r=>!acceptedStudent(r,students)).length})</span></h3>
+  <p class="muted">${lang==="ar"?"يظهر هنا تلقائيًا كل طالب يرسل نموذج الاشتراك. اضغط «قبول الطالب» بعد وصول التحويل، أو احذف من لم يدفع.":"Every student who sends the subscription form appears here. Press “Accept student” once the transfer arrives, or delete those who did not pay."}</p>
   <p class="muted" id="subsNote"></p>
-  ${(an.subs||[]).length?`<div class="grid3">${(an.subs||[]).map(r=>`<div class="card"><strong>${esc(r.name)}</strong>
+  ${(an.subs||[]).some(r=>!acceptedStudent(r,students))?`<div class="grid3">${(an.subs||[]).filter(r=>!acceptedStudent(r,students)).map(r=>`<div class="card"><strong>${esc(r.name)}</strong>${acceptHtml(r,users,students,savedPw)}
     <p><span class="sub-state${r.paid_at?" paid":""}">${r.paid_at?(lang==="ar"?"✅ تم الدفع":"✅ Paid"):(lang==="ar"?"⏳ لم يُؤكَّد الدفع":"⏳ Payment not confirmed")}</span></p>
     <p class="muted">${esc(String(r.plan||"").replace(/ \| receipt:[^ ]+/,""))} · ${esc(r.course||"")} · ${esc(r.country||"")} · ${esc(localDay(r.created_at))}</p>
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
-    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button><button type="button" class="btn small outline" data-sub-paid="${esc(r.id)}">${r.paid_at?(lang==="ar"?"إلغاء تأكيد الدفع":"Undo payment"):(lang==="ar"?"تأكيد الدفع":"Confirm payment")}</button><button type="button" class="btn small outline" data-sub-account="${esc(r.id)}">${lang==="ar"?"إنشاء حساب دخول":"Create login"}</button>${receiptButtons(r)}</div>
+    <div class="row">${r.whatsapp?`<a class="btn small gold" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}">${lang==="ar"?"واتساب":"WhatsApp"}</a>`:""}${r.email?`<a class="btn small outline" href="mailto:${esc(r.email)}">${lang==="ar"?"البريد":"Email"}</a>`:""}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-sub="${esc(r.id)}" data-sub-name="${esc(r.name)}">🗑 ${lang==="ar"?"حذف":"Delete"}</button><button type="button" class="btn small outline" data-sub-paid="${esc(r.id)}">${r.paid_at?(lang==="ar"?"إلغاء تأكيد الدفع":"Undo payment"):(lang==="ar"?"تأكيد الدفع":"Confirm payment")}</button>${receiptButtons(r)}</div>
   </div>`).join("")}</div>`:`<p class="muted">${t().noData}</p>`}
   </div><div class="hidden" data-admin-sec="teacherstudents"><h3 style="margin-top:26px">${lang==="ar"?"طلاب المعلمين":"Teachers' students"} (${finTeachers.length})</h3>
   ${teacherStudentsTableHtml(users,students)}
@@ -2612,6 +2711,7 @@ function wireAdmin(users=[]){
       st.classList.toggle("paid",!!paid_at); st.textContent=paid_at?(ar?"✅ تم الدفع":"✅ Paid"):(ar?"⏳ لم يُؤكَّد الدفع":"⏳ Payment not confirmed");
       b.textContent=paid_at?(ar?"إلغاء تأكيد الدفع":"Undo payment"):(ar?"تأكيد الدفع":"Confirm payment");
     }catch(err){ alert(err.message); } b.disabled=false; });
+  wireAccept(users);
   /* a login needs a password only the administration can set: open the account form already filled */
   document.querySelectorAll("[data-sub-account]").forEach(b=>b.onclick=()=>{
     const r=(ADMIN_SUBS||[]).find(x=>String(x.id)===b.dataset.subAccount), form=$("#createForm"); if(!r||!form) return;
@@ -3356,10 +3456,15 @@ document.addEventListener("click",async e=>{
   if(tf){ teacherFormAction(tf.dataset.tform); return; }
   const fl=e.target.closest&&e.target.closest("[data-tfile]");
   if(fl){ openTeacherFile(fl.dataset.tfile); return; }
+  const grp=e.target.closest&&e.target.closest("[data-admin-group]");
+  if(grp){ const g=grp.dataset.adminGroup, first={students:"trials",teachers:"teacherstudents",accounts:"accounts",books:"books"}[g];
+    showAdmin(first); return; }
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
-  if(nav){ const k=nav.dataset.adminNav;
+  if(nav){ const k=nav.dataset.adminNav; adminNavKey=k; markAdmin(k);
+    ["templatesCard","recordsCard","guideCard"].forEach(id=>document.getElementById(id)?.classList.add("hidden"));
     selectedStudent=null; const det=document.getElementById("studentDetail"); if(det) det.innerHTML="";
-    document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
+    document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",!secsOf(k).includes(el.dataset.adminSec)));
+    if(ADMIN_STUDENT_LIST) ADMIN_STUDENT_LIST(k);
     if(k==="data"){const b=document.getElementById("dataBtn"); if(b) b.click();}
     if(k==="tpl"){const b=document.getElementById("tplBtn"); if(b) b.click();}
     if(k==="guide"){const b=document.getElementById("guideBtn"); if(b) b.click();}
