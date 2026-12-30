@@ -605,7 +605,8 @@ async function loadSettings(){
       const q=a.getAttribute("href").includes("?")?"?"+a.getAttribute("href").split("?").slice(1).join("?"):"";
       a.href="mailto:"+CFG.EMAIL+q;
       if(a.textContent.includes("@")) (a.querySelector("span")||a).textContent=CFG.EMAIL; });
-    if(SITE_SETTINGS.announcement){ const bar=document.createElement("div");
+    document.getElementById("announceBar")?.remove();
+    if(SITE_SETTINGS.announcement){ const bar=document.createElement("div"); bar.id="announceBar";
       bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
       bar.textContent=SITE_SETTINGS.announcement; document.body.prepend(bar); }
   }catch{}
