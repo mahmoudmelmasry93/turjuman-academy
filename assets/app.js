@@ -494,12 +494,13 @@ document.addEventListener("click",async e=>{ const b=e.target.closest("[data-cop
   if(await copyText(b.dataset.copy,b.parentNode)){ b.textContent=lang==="ar"?"✓ تم":"✓"; b.classList.add("done");
     clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent=lang==="ar"?"نسخ":"Copy"; b.classList.remove("done"); },1800); } });
 /* a package button opens one page: the bank details for that package, then the form */
+const paidPlans=()=>planList().filter(([,pr])=>/\d/.test(pr)); /* the form lists paid plans only */
 function openPlan(card,[name,price],i){
   if(!/\d/.test(price)){ location.hash="#trial"; return; }
-  const sel=$("#subPlan"); if(sel) sel.selectedIndex=i; syncReceipt(); renderPayBox();
+  const sel=$("#subPlan"); if(sel) sel.selectedIndex=planList().slice(0,i).filter(([,pr])=>/\d/.test(pr)).length; syncReceipt(); renderPayBox();
   $("#subNote").innerHTML=""; subFormOnly(true); $("#subscribe").scrollIntoView({behavior:"smooth",block:"start"});
 }
-function renderPayBox(){ const box=$("#subPayBox"), plan=planList()[$("#subPlan").selectedIndex]; if(!box||!plan) return;
+function renderPayBox(){ const box=$("#subPayBox"), plan=paidPlans()[$("#subPlan").selectedIndex]; if(!box||!plan) return;
   const [name,price]=plan, paid=/\d/.test(price); box.dataset.paid=paid?"1":"";
   if(!paid){ box.innerHTML=""; return; }
   let link=SITE_SETTINGS.payment_link; const bank=bankText(); const amt=(price.match(/\$(\d+(?:\.\d+)?)/)||[])[1];
@@ -575,7 +576,7 @@ function planTableHtml(n,pr){ const ar=lang==="ar";
 function renderPlans(){ const plans=planList();
   const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>!/\d/.test(pr)?"":`<div class="card plan-card" data-plan="${i}">${planTableHtml(n,pr)}<span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="18"')}</span><div class="plan-pay" hidden></div></div>`).join("");
     g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=e=>{ if(e.target.closest(".plan-pay")) return; openPlan(c,plans[+c.dataset.plan],+c.dataset.plan); }); }
-  const sel=$("#subPlan"); if(sel) sel.innerHTML=plans.map(([n,pr])=>`<option${/\d/.test(pr)?"":" disabled hidden"}>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
+  const sel=$("#subPlan"); if(sel) sel.innerHTML=paidPlans().map(([n,pr])=>`<option>${esc(n)}${pr?" — "+esc(pr):""}</option>`).join("");
   syncReceipt();
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
 async function loadSettings(){
