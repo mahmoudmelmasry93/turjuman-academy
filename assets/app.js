@@ -1822,7 +1822,7 @@ async function renderStudentDetail(s,nameOf){
     const today=localDay();
     body=`<h3>📋 ${ar?"تقارير الحصص":"Lesson reports"} — ${esc(s.full_name)} (${rows.length})</h3>`
     +(d.reportsError?`<p class="error">${ar?"تعذّر تحميل التقارير (يلزم تشغيل SQL التقارير مرة واحدة قبل النشر): ":"Could not load reports (the reports SQL must run once before publishing): "}${esc(d.reportsError.message||d.reportsError)}</p>`:"")
-    +(me.role==="teacher"?`<form id="reportForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"تقرير حصة جديد":"New lesson report"}</h3>
+    +(me.role==="teacher"&&ended.some(l=>l.id===pendingReportLessonId)?`<form id="reportForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${ar?"تقرير حصة جديد":"New lesson report"}</h3>
       <label><span>${ar?"الحصة":"Lesson"}</span><select name="lesson_id" id="reportLessonSel">
         <option value="">${ar?"بدون حصة محددة":"No specific lesson"}</option>
         ${ended.map(l=>`<option value="${esc(l.id)}" data-date="${esc(l.starts_at?localDay(l.starts_at):"")}" ${pend&&l.id===pend.id?"selected":""}>${esc(fmtDT(l.starts_at))} · ${esc(l.title||t().lessonDefault)}</option>`).join("")}
