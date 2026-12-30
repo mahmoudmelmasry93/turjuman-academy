@@ -814,8 +814,10 @@ const fmtClock=sec=>{ const x=Math.floor(sec), h=Math.floor(x/3600), m=Math.floo
 const startPatch=()=>({status:"live",started_at:new Date().toISOString(),paused_at:null,paused_seconds:0});
 const pausePatch=()=>({status:"break",paused_at:new Date().toISOString()});
 const resumePatch=l=>({status:"live",paused_at:null,paused_seconds:Math.round(Number(l.paused_seconds||0)+secondsSince(l.paused_at))});
-function endPatch(l){ return {status:"ended",ended_at:new Date().toISOString(),paused_at:null,
-  paused_seconds:Math.round(Number(l.paused_seconds||0)+(l.status==="break"?secondsSince(l.paused_at):0))}; }
+function endPatch(l){ const patch={status:"ended",ended_at:new Date().toISOString(),paused_at:null,
+  paused_seconds:Math.round(Number(l.paused_seconds||0)+(l.status==="break"?secondsSince(l.paused_at):0))};
+  const sec=elapsedSeconds(l), mins=Math.max(1,Math.round(sec/60)); if(sec>=60&&mins<=240) patch.taught_minutes=mins;
+  return patch; }
 /* what the timer measured; the teacher reviews it and sends the duration to the administration, only sent minutes are paid */
 const timedMinutes=l=>l&&l.started_at&&l.ended_at?Math.max(1,Math.round(((new Date(l.ended_at)-new Date(l.started_at))/1000-Number(l.paused_seconds||0))/60)):null;
 const isUnsent=l=>l.status==="ended"&&!l.taught_minutes&&!!l.started_at&&!!l.ended_at;
@@ -1129,7 +1131,7 @@ async function renderPortal(){
     const mine=["mine","trial","current"].includes(teacherSection);
     const main=(k,icon,label,on)=>`<button type="button" class="btn adm-main ${on?"active":""}" data-teacher-section="${k}"><span class="i">${ADMIN_ICONS[icon]}</span><span class="l">${label}</span></button>`;
     html+=`<div class="card adm" style="margin-bottom:16px"><button type="button" class="btn small outline hidden" id="teacherBack">${L("→ رجوع","← Back")}</button><div class="adm-grid" data-teacher-home>
-      ${main("mine","teacherstudents",L("طلابي","My students"),mine)}
+      ${main("mine","teacherstudents",L("طلابي","My students")+(running(visible)?` <span class="live-now"><i></i>${L("الحصة جارية","In progress")}</span>`:""),mine)}
       ${main("schedule","follow",L("المواعيد","Schedule")+(waiting?` <span class="chip" style="background:#B3261E;color:#fff">${waiting}</span>`:""),teacherSection==="schedule")}
       ${main("materials","books",L("المواد التعليمية","Materials"),teacherSection==="materials")}
       ${main("board","guide",L("السبورة","Board"),teacherSection==="board")}</div>
@@ -1262,10 +1264,13 @@ async function renderPortal(){
         <div class="tc-link"><input type="url" dir="ltr" data-tc-url value="${esc(url)}" aria-label="${methodName(m)}"><button type="button" class="btn" data-tc="save">${ar?"حفظ":"Save"}</button></div>
         <p class="error" data-tc-error></p>
         ${sendRow}`;
-    return `<div class="card tcard" data-tcard="${esc(s.id)}"><h3>${esc(s.full_name)}</h3>${clock}${reviews}${work}
+    return `<div class="card tcard" data-tcard="${esc(s.id)}"><h3>${esc(s.full_name)}</h3>${run?`<p class="live-now" role="status"><i></i>${ar?"الحصة جارية":"Lesson in progress"}</p>`:""}${clock}${reviews}${work}
       <button type="button" class="btn small outline" data-teacher-reports="${esc(s.id)}">📋 ${ar?"تقارير":"Reports"}</button>
       <details><summary>${ar?"بيانات الطالب":"Student details"}</summary>${studentDetailsTableHtml(s,l)}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-own-student="${esc(s.id)}">🗑 ${t().deleteBtn}</button></details></div>`;
   }
+  async function markTrialDone(s){ if(s.status!=="trial") return;
+    try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
+      else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } }catch(err){ alert("تم إرسال المدة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
   function wireTeacherCards(sec){
     const ar=lang==="ar";
     const redraw=async()=>{ const y=scrollY; await renderPortal(); scrollTo(0,y); };
@@ -1290,7 +1295,8 @@ async function renderPortal(){
         clock:async b=>{ b.disabled=true;
           const run=(allLessons||[]).find(x=>x.student_id===s.id&&isTimed(x));
           if(!run&&url) window.open(url,"_blank","noopener"); /* must open inside the touch itself */
-          try{ if(run) await updateLesson(run.id,endPatch(run));
+          try{ if(run){ const patch=endPatch(run); await updateLesson(run.id,patch);
+              if(patch.taught_minutes){ await markTrialDone(s); await redraw(); openReports(s.id,run.id); return; } }
             else { const patch={...startPatch(),...(url?{meet_url:url}:{}),contact_method:m||null};
               if(open) await updateLesson(open.id,patch); else await newLesson(patch); }
             await redraw(); }catch(err){ fail(b,err); } }
@@ -1303,8 +1309,7 @@ async function renderPortal(){
         if(!(mins>=1&&mins<=240)){ inp.focus(); alert(ar?"اكتب دقائق الحصة (من 1 إلى 240)":"Enter the lesson minutes (1 to 240)"); return; }
         b.disabled=true;
         try{ await updateLesson(id,{taught_minutes:mins});
-          if(s.status==="trial"){ try{ if(DEMO){ const d=demoDb(); const st=d.students.find(x=>x.id===s.id); if(st){st.status="trial_done";st.trial_attended_at=new Date().toISOString();} demoSave(d); }
-            else { const {error}=await sb.rpc("mark_trial_attended",{sid:s.id}); if(error) throw error; } }catch(err){ alert("تم إرسال المدة لكن تعذّر نقل الطالب من التجريبي: "+err.message); } }
+          await markTrialDone(s);
           alert(ar?`تم الإرسال للإدارة: ${mins} دقيقة`:`Sent to administration: ${mins} minutes`);
           await redraw(); openReports(s.id,id);
         }catch(err){ fail(b,err); } });
@@ -1606,6 +1611,12 @@ let ALL_TEACHERS=[],ALL_LESSONS_CACHE=[],ALL_USERS_CACHE=[],ADMIN_PW={};
 const subOf=s=>(window.ADMIN_SUBS||[]).find(r=>acceptedStudent(r,[s]));
 const onTrial=s=>s.status==="trial"||s.status==="trial_done";
 const inTrial=s=>onTrial(s)&&!subOf(s);
+function lessonUseHtml(s,sr){ const ar=lang==="ar";
+  const done=(ALL_LESSONS_CACHE||[]).filter(l=>l.student_id===s.id&&lessonMinutes(l)).sort((a,b)=>new Date(b.started_at||b.starts_at)-new Date(a.started_at||a.starts_at));
+  if(!done.length) return "";
+  const now=new Date(), used=done.filter(l=>{ const d=new Date(l.started_at||l.starts_at); return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear(); }).reduce((n,l)=>n+lessonMinutes(l),0);
+  const count=Number(s.lessons_per_month)||Number((String(sr?.plan||"").match(/(\d+)\s*(?:حصص|حصة|classes)/)||[])[1])||0, total=count*30, min=ar?"دقيقة":"min";
+  return `<p class="lesson-use"><strong>${ar?"آخر حصة":"Last lesson"}:</strong> <bdi>${lessonMinutes(done[0])} ${min}</bdi><br><strong>${ar?"المستخدم هذا الشهر":"Used this month"}:</strong> <bdi>${used}${total?(ar?" من ":" of ")+total:""} ${min}</bdi></p>`; }
 function studentCards(list,nameOf){
   if(!list.length) return `<p class="muted">${t().noData}</p>`;
   return `<div class="grid3">${list.map(s=>{
@@ -1618,6 +1629,7 @@ function studentCards(list,nameOf){
     <p><span class="chip">${esc(s.age_group||"—")}</span> <span class="chip">${esc(s.course||"")}</span></p>
     <p class="muted">${t().age}: ${esc(s.age??"—")} · ${esc(s.country||"")} · ${t().status}: ${esc(arv(s.status||"active"))}</p>
     <p class="muted">${t().teacher}: ${esc(nameOf(s.teacher_id))}</p>
+    ${admin?lessonUseHtml(s,sr):""}
     ${next?`<p><strong>${t().nextLessonAt}:</strong> ${esc(fmtDT(next.starts_at))} · ${esc(next.title||"")}</p>`:""}
     <div class="row"><button class="btn small gold" data-student="${s.id}">${t().overview}</button>
     ${me&&me.role==="admin"?`<button class="btn small" data-link-teacher="${s.id}">${t().linkTeacher}</button>`:""}

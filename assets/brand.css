@@ -415,3 +415,9 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 .send-ic .si svg{display:block;width:46px;height:46px}
 .send-ic small{font-size:12.5px;font-weight:700;line-height:1.3}
 .send-ic:disabled{opacity:.35;cursor:default}
+
+/* a lesson in progress */
+.live-now{display:inline-flex;align-items:center;gap:8px;color:#B3261E;font-weight:800;margin:4px 0}
+.live-now i{width:14px;height:14px;border-radius:50%;background:#D7261E;animation:live-blink 1.2s ease-in-out infinite}
+@keyframes live-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live-now i{animation:none}}
