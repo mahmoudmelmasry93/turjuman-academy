@@ -477,11 +477,27 @@ function startBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
   if(!m) return `<span class="muted">${lang==="ar"?"وسيلة التواصل غير مختارة بعد — حدّدها من اختيار الطالب:":"Contact method not chosen yet — set it from the student's choice:"}</span><select data-method-select style="width:auto"><option value="meet">Google Meet</option><option value="zoom">Zoom</option></select><button type="button" class="btn small outline" data-save-method="${esc(s.id)}">${lang==="ar"?"حفظ الوسيلة":"Save method"}</button>`;
   const existing=l&&validMethodUrl(l.meet_url,m)?normalizeMeetUrl(l.meet_url):"";
   return `<button type="button" class="btn gold ${cls||""}" data-get-class-link="${l?esc(l.id):""}" data-platform="${m}" data-existing-url="${esc(existing)}" data-starts-at="${l&&l.starts_at?esc(l.starts_at):""}">${m==="zoom"?t().startZoom:t().startMeet}</button>`; }
-function planList(){ const raw=SITE_SETTINGS.plans||"";
+/* the packages the administration types in the settings table; these are the starting values */
+const BASE_PLANS=[
+  {ar:"باقة المبتدئين",en:"Starter Plan",lessons:8,minutes:30,price:10,note:"Arabic letters, vowels & basic spelling"},
+  {ar:"باقة التأسيس",en:"Foundation Plan",lessons:12,minutes:30,price:15,note:"Smooth Mushaf reading",top:true},
+  {ar:"باقة التجويد والطلاقة",en:"Tajweed & Fluency Plan",lessons:12,minutes:30,price:15,note:"Articulation, Madd, Ghunnah, stopping rules"},
+  {ar:"باقة الحفظ والمراجعة",en:"Memorization & Revision Plan",lessons:16,minutes:30,price:20,note:"Structured Hifz & daily revision"}];
+function planRows(){ try{ const x=JSON.parse(SITE_SETTINGS.plans||""); if(Array.isArray(x)&&x.length) return x; }catch{} return BASE_PLANS; }
+function planLines(ar){ return planRows().map(p=>{ const week=Math.max(1,Math.round(p.lessons/4));
+  return ar?[`${p.ar}${p.top?" ★ الأكثر شيوعًا":""} — ${p.lessons} ${p.lessons>10?"حصة":"حصص"} شهريًا (${week===1?"حصة":week===2?"حصتان":week+" حصص"} أسبوعيًا × ${p.minutes} دقيقة)`,`$${p.price} / شهر`]
+    :[`${p.en}${p.top?" ★ Most Popular":""} — ${p.lessons} classes/month (${week}/week × ${p.minutes} min)${p.note?" · "+p.note:""}`,`$${p.price} / month`]; }); }
+function plansEditorHtml(){ const ar=lang==="ar";
+  const num=(k,v,label)=>`<input type="number" inputmode="numeric" dir="ltr" min="1" step="1" data-plan-k="${k}" value="${esc(v)}" aria-label="${label}">`;
+  return `<div class="wide plan-edit"><h4>${ar?"الباقات":"Packages"}</h4>
+  <table><thead><tr><th>${ar?"الباقة":"Package"}</th><th>${ar?"الحصص في الشهر":"Lessons a month"}</th><th>${ar?"السعر ($)":"Price ($)"}</th></tr></thead><tbody>${planRows().map((p,i)=>`<tr data-plan-row="${i}"><th scope="row">${esc(ar?p.ar:p.en)}</th><td>${num("lessons",p.lessons,ar?"الحصص في الشهر":"Lessons a month")}</td><td>${num("price",p.price,ar?"السعر":"Price")}</td></tr>`).join("")}</tbody></table>
+  <input type="hidden" name="plans" value="${esc(SITE_SETTINGS.plans||"")}"></div>`; }
+function wirePlansEditor(form){ const box=form&&form.querySelector(".plan-edit"); if(!box) return;
+  box.oninput=()=>{ const base=planRows(); form.elements.plans.value=JSON.stringify([...box.querySelectorAll("[data-plan-row]")].map((tr,i)=>{ const row={...base[i]};
+    tr.querySelectorAll("[data-plan-k]").forEach(inp=>{ const k=inp.dataset.planK; row[k]=inp.type==="number"?Math.max(1,Math.round(Number(inp.value))||base[i][k]):(inp.value.trim()||base[i][k]); }); return row; })); }; }
+function planList(){ const raw=/^\s*\[/.test(SITE_SETTINGS.plans||"")?"":SITE_SETTINGS.plans||"";
   const list=raw.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const [n,pr]=l.split("|").map(x=>(x||"").trim());return [n,pr||""];});
-  return list.length?list:(lang==="ar"
-    ?[["حصة تجريبية","مجانية"],["باقة المبتدئين — 8 حصص شهريًا (حصتان أسبوعيًا × 30 دقيقة)","$10 / شهر"],["باقة التأسيس ★ الأكثر شيوعًا — 12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$15 / شهر"],["باقة التجويد والطلاقة — 12 حصة شهريًا (3 حصص أسبوعيًا × 30 دقيقة)","$15 / شهر"],["باقة الحفظ والمراجعة — 16 حصة شهريًا (4 حصص أسبوعيًا × 30 دقيقة)","$20 / شهر"]]
-    :[["Free Trial Class","Free"],["Starter Plan — 8 classes/month (2/week × 30 min) · Arabic letters, vowels & basic spelling","$10 / month"],["Foundation Plan ★ Most Popular — 12 classes/month (3/week × 30 min) · Smooth Mushaf reading","$15 / month"],["Tajweed & Fluency Plan — 12 classes/month (3/week × 30 min) · Articulation, Madd, Ghunnah, stopping rules","$15 / month"],["Memorization & Revision Plan — 16 classes/month (4/week × 30 min) · Structured Hifz & daily revision","$20 / month"]]); }
+  return list.length?list:[lang==="ar"?["حصة تجريبية","مجانية"]:["Free Trial Class","Free"],...planLines(lang==="ar")]; }
 const BANK={holder:"Mahmoud Mohamed Elmasry",iban:"SA3530100974016877752008",swift:"ARNBSARI"};
 function bankText(){ return SITE_SETTINGS.bank_details||[BANK.holder,lang==="ar"?"البنك العربي الوطني":"Arab National Bank","IBAN: "+BANK.iban,"SWIFT: "+BANK.swift].filter(Boolean).join("\n"); }
 /* bank details as one row per item, each with its own copy button (copies the value without the "IBAN:" label) */
@@ -2613,7 +2629,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label class="wide"><span>${t().setAnnouncement}</span><input name="announcement" value="${esc(SITE_SETTINGS.announcement||"")}"></label>
     <label class="wide"><span>${t().setPayLink}</span><input name="payment_link" dir="ltr" placeholder="https://…" value="${esc(SITE_SETTINGS.payment_link||"")}"></label>
     <label class="wide"><span>${t().setBank}</span><textarea name="bank_details" rows="3" style="width:100%">${esc(SITE_SETTINGS.bank_details||"")}</textarea></label>
-    <label class="wide"><span>${t().setPlans}</span><textarea name="plans" rows="4" style="width:100%" placeholder="Starter Plan — 8 classes/month | $10 / month">${esc(SITE_SETTINGS.plans||"")}</textarea></label>
+    ${plansEditorHtml()}
     <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
   </form></div>
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
@@ -3032,13 +3048,13 @@ function wireAdmin(users=[]){
   roleSel.onchange=sync; sync();
   $("#genPass").onclick=()=>{ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
     $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
-  const sf=$("#settingsForm");
+  const sf=$("#settingsForm"); wirePlansEditor(sf);
   if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
     const rows=["whatsapp","email","brand_en","brand_ar","announcement","payment_link","bank_details","plans"].map(k=>({key:k,value:String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
     const {error}=await sb.from("site_settings").upsert(rows,{onConflict:"key"});
     $("#settingsNote").textContent=error?error.message:t().settingsSaved;
     if(!error){ const renamed=rows.some(r=>r.key.startsWith("brand_")&&r.value!==String(SITE_SETTINGS[r.key]||""));
-      rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); if(renamed){ setTimeout(()=>location.reload(),900); return; } await loadSettings(); } };
+      rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); if(renamed){ setTimeout(()=>location.reload(),900); return; } await loadSettings(); renderPlans(); } };
   document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=async()=>{
     const {data,error}=await sb.storage.from("teacher-cvs").createSignedUrl(b.dataset.cv,3600);
     if(error){ alert(error.message); return; } window.open(data.signedUrl,"_blank"); });

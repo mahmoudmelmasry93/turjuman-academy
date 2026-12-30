@@ -421,3 +421,10 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 .live-now i{width:14px;height:14px;border-radius:50%;background:#D7261E;animation:live-blink 1.2s ease-in-out infinite}
 @keyframes live-blink{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.live-now i{animation:none}}
+
+/* packages table in the settings */
+.plan-edit table{width:100%;border-collapse:collapse;table-layout:fixed}
+.plan-edit thead th{font-size:13px;padding:6px 4px;text-align:center;color:var(--deep)}
+.plan-edit thead th:first-child,.plan-edit tbody th{width:44%;text-align:start}
+.plan-edit tbody th,.plan-edit td{padding:8px 4px;border-top:1px solid var(--line);font-size:15px}
+.plan-edit input{width:100%;min-width:0;padding:9px 4px;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700}
