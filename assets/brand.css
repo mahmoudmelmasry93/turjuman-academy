@@ -446,3 +446,7 @@ html[lang="ar"] .verse-play .b-en,html:not([lang="ar"]) .verse-play .b-ar{displa
 
 /* logo tagline follows the page language */
 html[lang="ar"] .hero-card .hero-tag-en,html:not([lang="ar"]) .hero-card .hero-tag-ar{display:none!important}
+
+/* the trial button in About: same as the home screen */
+.about-cta{max-width:420px;margin:22px auto 4px;text-align:center}
+.about-cta .btn.book-btn{padding-inline:20px}
