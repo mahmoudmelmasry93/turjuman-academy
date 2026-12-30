@@ -999,7 +999,8 @@ async function renderPortal(){
   const trialSt=visible.filter(s=>s.status==="trial"), mainSt=visible.filter(s=>s.status==="active");
   if(me.role==="parent") visible=students.filter(s=>s.parent_id===me.id);
   if(me.role==="student") visible=students.filter(s=>s.profile_id===me.id);
-  if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=visible[0]?.id||null;
+  /* admin: no student is opened until one is picked, so no student's page follows every admin section */
+  if(!selectedStudent || !visible.some(s=>s.id===selectedStudent)) selectedStudent=me.role==="admin"?null:(visible[0]?.id||null);
   /* Teacher portal (Abu Aisha 2026-12-28): ONLY these main sections —
      trial class students, current students, add educational materials,
      interactive whiteboard, contact the administration. All uploaded
@@ -1038,10 +1039,11 @@ async function renderPortal(){
   if(me.role==="admin"&&lang==="en") translateHardcoded();
   const af=$("#ageFilter"); if(af) af.onchange=()=>{ $("#studentList").innerHTML=studentCards(visible.filter(s=>!af.value||s.age_group===af.value),nameOf); wireStudentCards(); };
   if(me.role!=="teacher") wireStudentCards();
-  const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴"; };
+  const st=$("#studentsToggle"); if(st) st.onclick=()=>{ const pn=$("#studentsPanel"); pn.classList.toggle("hidden"); $("#studentsArrow").textContent=pn.classList.contains("hidden")?"▾":"▴";
+    if(me.role==="admin"&&pn.classList.contains("hidden")){ selectedStudent=null; $("#studentDetail").innerHTML=""; } };
   if(me.role==="teacher") wireTeacherPortal();
   else if(selectedStudent) renderStudentDetail(visible.find(s=>s.id===selectedStudent),nameOf);
-  else $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
+  else if(me.role!=="admin") $("#studentDetail").innerHTML=`<p class="muted">${t().noData}</p>`;
 
   function teacherLinkLesson(s){
     const ls=(allLessons||[]).filter(l=>l.student_id===s.id);
@@ -2001,7 +2003,6 @@ const SITE_GUIDE=[
  ["زر بيانات","سجل بجميع الحسابات التي أنشأتها: الاسم واسم المستخدم وكلمة السر والهاتف، مع البحث والنسخ وروابط واتساب والاتصال. متزامن بين الموقع واختصار الإدارة في Muse."],
  ["أزرار الحذف في الإدارة","في كل قسم من الإدارة زر «🗑 حذف» بجانب كل شخص أو طلب: طلاب جدد، طلبات الاشتراك، طلاب تمت إحالتهم ولم يشتركوا، قاعدة بيانات المعلمين والطلاب (كل الحسابات)، بيانات، الطلاب، وسجل المالية. الحذف بضغطتين: الأولى للتأكيد والثانية للحذف النهائي، ويُحذف السجل المقصود وحده وينقص العدد دون الخروج من الإدارة. حساب الإدارة نفسه محمي ولا يمكن حذفه."],
  ["زر رسائل جاهزة","قوالب جاهزة للنسخ: قبول وموعد التجريبية، تذكير قبل الحصة، ترحيب طالب، متابعة بعد التجريبية، تأكيد اشتراك ودفع، تفعيل حساب معلم وطالب، تأكيد وإسناد الحصة التجريبية، متابعة أولى وثانية، تنبيه تأخر طالب أو معلم، تأخر تجديد ومبلغ متبقي، واعتذار وتأجيل."],
- ["قسم المتابعة","كل معلم وطلابه والحصص المكتملة والملغية ونسبة الالتزام وإنجاز الواجبات ومتوسط تقدم الطلاب وتقييم الطلاب له وآخر تعليقاتهم."],
  ["تعديل إعدادات الموقع","من الإدارة تغيّر بنفسك: رقم واتساب والبريد الإلكتروني واسم الأكاديمية وشريط الإعلان ورابط الدفع وبيانات البنك والباقات وأسعارها."],
  ["لوحة المعلم","أزراره فقط: طلاب الحصص التجريبية، الطلاب الحاليين، إضافة مواد تعليمية (كتب PDF وصور وفيديوهات لأحد طلابه، وبجانب كل مادة زر حذف)، السبورة التفاعلية، حسابي، والتواصل مع الإدارة. في بطاقة كل طالب: زر «ابدأ الحصة» (عدّاد الوقت)، وإنشاء رابط Google Meet أو Zoom ولصقه وحفظه، وإرسال رابط الحصة للطالب عبر واتساب أو البريد الإلكتروني. وفي أعلى الصفحة «عداد الحصص»."],
  ["لوحة الطالب وولي الأمر","الحصص والجدول وزر دخول الحصة وتذكير قبل 15 دقيقة وإضافة إلى التقويم، الواجبات وتعليم المنجز، المستوى والتقدم والمنهج الحالي، السبورة والفيديوهات والمواد، وتقييم المعلم بالنجوم بعد الحصة. يرى ولي الأمر أولاده للاطلاع فقط."],
@@ -2275,7 +2276,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   <div class="admin-cols"><div class="admin-col"><p class="admin-col-title">قسم المعلمين والإدارة</p>
   ${ab("👨‍🏫 قاعدة بيانات المعلمين والطلاب","accounts","admin-green")}${ab("👨‍🎓 طلاب المعلمين","teacherstudents","admin-green")}${ab(lang==="ar"?"📚 المواد التعليمية":"📚 Educational Materials","books","admin-green")}${ab("💰 حساب المعلمين","pay","admin-green")}${ab("📊 الإحصائيات","stats","admin-green")}${ab(lang==="ar"?"📝 استمارة المعلم":"📝 Teacher form","tform","admin-green")}${ab("⚙️ إعدادات الموقع","settings","admin-green")}
   </div><div class="admin-col"><p class="admin-col-title">الطلاب والمتابعة</p>
-  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 الطلاب المشتركون":"💳 Subscribed students","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab("📈 المتابعة","follow","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
+  ${ab("🎓 طلاب جدد","trials","admin-navy")}${ab(lang==="ar"?"💳 الطلاب المشتركون":"💳 Subscribed students","subs","admin-navy")}${ab("🚫 طلاب تم إحالتهم ولم يشتركوا","notsub","admin-navy")}${ab(lang==="ar"?"⭐ تقييمات الطلاب للمعلمين":"⭐ Student ratings for teachers","ratings","admin-navy")}${ab("🗂️ بيانات","data","admin-navy")}${ab("✉️ رسائل جاهزة","tpl","admin-navy")}${ab("🌐 موقعي","guide","admin-navy")}
   </div></div></div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn" id="tplBtn">${t().templates}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>موقعي — شرح كل قسم ووظيفته</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
   ${templatesHtml}
   ${recordsHtml}
@@ -3325,6 +3326,7 @@ document.addEventListener("click",async e=>{
   if(fl){ openTeacherFile(fl.dataset.tfile); return; }
   const nav=e.target.closest&&e.target.closest("[data-admin-nav]");
   if(nav){ const k=nav.dataset.adminNav;
+    selectedStudent=null; const det=document.getElementById("studentDetail"); if(det) det.innerHTML="";
     document.querySelectorAll("[data-admin-nav]").forEach(x=>x.classList.toggle("active",x.dataset.adminNav===k)); document.querySelectorAll("[data-admin-sec]").forEach(el=>el.classList.toggle("hidden",el.dataset.adminSec!==k));
     if(k==="data"){const b=document.getElementById("dataBtn"); if(b) b.click();}
     if(k==="tpl"){const b=document.getElementById("tplBtn"); if(b) b.click();}
