@@ -478,14 +478,15 @@ function startBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
   return `<button type="button" class="btn gold ${cls||""}" data-get-class-link="${l?esc(l.id):""}" data-platform="${m}" data-existing-url="${esc(existing)}" data-starts-at="${l&&l.starts_at?esc(l.starts_at):""}">${m==="zoom"?t().startZoom:t().startMeet}</button>`; }
 /* the packages the administration types in the settings table; these are the starting values */
 const BASE_PLANS=[
-  {ar:"باقة المبتدئين",en:"Starter Plan",lessons:8,minutes:30,price:10,note:"Arabic letters, vowels & basic spelling"},
-  {ar:"باقة التأسيس",en:"Foundation Plan",lessons:12,minutes:30,price:15,note:"Smooth Mushaf reading",top:true},
-  {ar:"باقة التجويد والطلاقة",en:"Tajweed & Fluency Plan",lessons:12,minutes:30,price:15,note:"Articulation, Madd, Ghunnah, stopping rules"},
-  {ar:"باقة الحفظ والمراجعة",en:"Memorization & Revision Plan",lessons:16,minutes:30,price:20,note:"Structured Hifz & daily revision"}];
-function planRows(){ try{ const x=JSON.parse(SITE_SETTINGS.plans||""); if(Array.isArray(x)&&x.length) return x; }catch{} return BASE_PLANS; }
+  {lessons:8,minutes:30,price:10},
+  {lessons:12,minutes:30,price:15,top:true},
+  {lessons:16,minutes:30,price:20}];
+/* a package is named by its number of lessons */
+const countName=p=>({ar:`${p.lessons} ${p.lessons>10?"حصة":"حصص"}`,en:`${p.lessons} Classes`});
+function planRows(){ let x=null; try{ x=JSON.parse(SITE_SETTINGS.plans||""); }catch{} return (Array.isArray(x)&&x.length?x:BASE_PLANS).map(p=>({...p,...countName(p)})); }
 function planLines(ar){ return planRows().map(p=>{ const week=Math.max(1,Math.round(p.lessons/4));
-  return ar?[`${p.ar}${p.top?" ★ الأكثر شيوعًا":""} — ${p.lessons} ${p.lessons>10?"حصة":"حصص"} شهريًا (${week===1?"حصة":week===2?"حصتان":week+" حصص"} أسبوعيًا × ${p.minutes} دقيقة)`,`$${p.price} / شهر`]
-    :[`${p.en}${p.top?" ★ Most Popular":""} — ${p.lessons} classes/month (${week}/week × ${p.minutes} min)${p.note?" · "+p.note:""}`,`$${p.price} / month`]; }); }
+  return ar?[`${p.ar}${p.top?" ★ الأكثر اختيارًا":""} — ${p.lessons} ${p.lessons>10?"حصة":"حصص"} شهريًا (${week===1?"حصة":week===2?"حصتان":week+" حصص"} أسبوعيًا × ${p.minutes} دقيقة)`,`$${p.price} / شهر`]
+    :[`${p.en}${p.top?" ★ Most Chosen":""} — ${p.lessons} classes/month (${week}/week × ${p.minutes} min)${p.note?" · "+p.note:""}`,`$${p.price} / month`]; }); }
 function plansEditorHtml(){ const ar=lang==="ar";
   const num=(k,v,label)=>`<input type="number" inputmode="numeric" dir="ltr" min="1" step="1" data-plan-k="${k}" value="${esc(v)}" aria-label="${label}">`;
   return `<div class="wide plan-edit"><h4>${ar?"الباقات":"Packages"}</h4>
@@ -584,14 +585,18 @@ async function openReceipt(path){
 }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-receipt]"); if(b) openReceipt(b.dataset.receipt); });
 /* each package as a small table; a plan typed in another shape keeps its text in one row */
+/* the weekly pace, shown under the package name */
+function planDesc(name){ const p=planRows().find(x=>x.ar===name||x.en===name); if(!p) return ""; const w=Math.max(1,Math.round(p.lessons/4));
+  return lang==="ar"?`${w===1?"حصة":w===2?"حصتان":w+" حصص"} أسبوعيًا`:`${w} ${w===1?"class":"classes"} a week`; }
 function planTableHtml(n,pr){ const ar=lang==="ar";
   const cut=n.indexOf(" — "), title=cut<0?n:n.slice(0,cut), detail=cut<0?"":n.slice(cut+3);
   const m=detail.match(/^(\d+)\s*(?:حصص|حصة|classes\/month)[^()]*\(\s*(\d+|حصتان)[^×)]*×\s*(\d+)\s*(?:دقيقة|min)\)\s*(?:·\s*(.*))?$/);
-  const rows=m?[[ar?"الحصص في الشهر":"Classes per month",m[1]],[ar?"الحصص في الأسبوع":"Classes per week",m[2]==="حصتان"?"2":m[2]],[ar?"مدة الحصة":"Class length",m[3]+(ar?" دقيقة":" min")],...(m[4]?[[ar?"المحتوى":"Covers",m[4]]]:[])]
+  const counted=!!planDesc(title.split("★")[0].trim());
+  const rows=m?[...(counted?[]:[[ar?"الحصص في الشهر":"Classes per month",m[1]],[ar?"الحصص في الأسبوع":"Classes per week",m[2]==="حصتان"?"2":m[2]]]),[ar?"مدة الحصة":"Class length",m[3]+(ar?" دقيقة":" min")],...(m[4]&&!counted?[[ar?"المحتوى":"Covers",m[4]]]:[])]
     :detail?[[ar?"التفاصيل":"Details",detail]]:[];
   if(pr) rows.push([ar?"السعر":"Price",pr]);
   const star=title.includes("★"), name=title.split("★")[0].trim(), tag=star?title.split("★")[1].trim():"";
-  return `<table class="plan-table"><thead><tr><th colspan="2">${esc(name)}${tag?`<span>★ ${esc(tag)}</span>`:""}</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td><bdi>${esc(v)}</bdi></td></tr>`).join("")}</tbody></table>`; }
+  return `<table class="plan-table"><thead><tr><th colspan="2">${esc(name)}${tag?`<span class="plan-ribbon">${esc(tag)}</span>`:""}${planDesc(name)?`<small class="plan-desc">${esc(planDesc(name))}</small>`:""}</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td><bdi>${esc(v)}</bdi></td></tr>`).join("")}</tbody></table>`; }
 function renderPlans(){ const plans=planList();
   const g=$("#planGrid"); if(g){ g.innerHTML=plans.map(([n,pr],i)=>!/\d/.test(pr)?"":`<div class="card plan-card" data-plan="${i}">${planTableHtml(n,pr)}<span class="plan-lit"><button type="button" class="btn gold plan-btn">${/\d/.test(pr)?t().planBtn:t().planTrialBtn}</button>${cardLight().replace(/rx="17"/g,'rx="18"')}</span><div class="plan-pay" hidden></div></div>`).join("");
     g.querySelectorAll("[data-plan]").forEach(c=>c.onclick=e=>{ if(e.target.closest(".plan-pay")) return; openPlan(c,plans[+c.dataset.plan],+c.dataset.plan); }); }
@@ -3563,6 +3568,8 @@ document.addEventListener("DOMContentLoaded",()=>{
       else el.classList.toggle("page-off",!!id); });
     back.classList.toggle("hidden",!id);
     document.querySelectorAll("[data-home-nav]").forEach(x=>x.classList.remove("active","pressed"));
+    /* the sign-in page shows the two fields straight away */
+    if(id==="login"&&!me&&!$("#loginDialog").open) openLogin();
     if(id) window.scrollTo(0,0);
     else if(was) document.getElementById("homeNav").scrollIntoView({block:"start"}); };
   const open=hash=>{ if(panelOf(hash)===current) return window.scrollTo(0,0);
