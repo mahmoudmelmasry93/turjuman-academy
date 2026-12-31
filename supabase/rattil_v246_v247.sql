@@ -66,3 +66,7 @@ create policy ready_lessons_own on public.ready_lessons
   with check (teacher_id = auth.uid() or public.is_admin());
 
 create index if not exists ready_lessons_teacher_idx on public.ready_lessons(teacher_id, created_at desc);
+
+-- v247b: الصلاحيات — إنشاء الجدول في SQL Editor لا يمنحها تلقائيًا
+grant select, insert, update, delete on public.ready_lessons to authenticated;
+grant select on public.ready_lessons to anon;
