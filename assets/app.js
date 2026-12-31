@@ -2237,14 +2237,6 @@ function followUpHtml(users,students,an){
     ${unassigned.length?`<p class="muted">${t().noTeacher}: ${unassigned.map(x=>esc(x.full_name)).join("، ")}</p>`:""}`;
 }
 
-const SITE_GUIDE=[
- ["رابط الموقع","https://rattilquranacademy.pages.dev/ بالعربية والإنجليزية."],
- ["للزائر","حصة تجريبية مجانية، والباقات والاشتراك، والدورات، وقارئ القرآن، ومن نحن، واستمارة المعلمين."],
- ["الاشتراك والدفع","يختار الطالب الباقة، ويحوّل على الحساب البنكي، ويرسل الإيصال على واتساب."],
- ["الإدارة","الطلاب، والمعلمون، والحسابات، والمواد التعليمية. وتحت «المزيد»: إعدادات الموقع ودليل الموقع."],
- ["المعلم","طلابه، وحصصه ومواعيده، والمواد، والسبورة، ومستحقاته."],
- ["الطالب وولي الأمر","الحصص ودخولها، والواجبات، والتقدم، والمواد."]
-];
 
 function teacherAppMeta(a){
   /* New 6-field applications pack certificates/age/qualification into
@@ -2549,8 +2541,8 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   ${group("students",tab("subs",L("طلاب مشتركين","Subscribed students"))+tab("trials",L("طلاب تجريبي","Trial students")))}
   ${group("teachers",tab("teacherstudents",L("طلاب المعلمين","Their students"))+tab("pay",L("الحساب المالي","Pay"))+tab("tform",L("استمارة المعلم","Teacher form")))}
   ${group("accounts",tab("accounts",L("كل الحسابات","All accounts"))+tab("create",L("إنشاء حساب","New account")))}
-  <details data-admin-home style="margin-top:12px"><summary>${L("المزيد","More")}</summary><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${tab("settings",L("إعدادات الموقع","Site settings"))+tab("guide",L("دليل الموقع","Site guide"))}</div></details>
-  </div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button><button type="button" class="btn gold" id="guideBtn">موقعي</button></div><div class="card hidden" id="guideCard" style="margin-top:16px"><h3>دليل الموقع</h3>${SITE_GUIDE.map(([a,b])=>`<p><strong>${esc(a)}</strong><br><span class="muted">${esc(b)}</span></p>`).join("<hr>")}</div>
+  <details data-admin-home style="margin-top:12px"><summary>${L("المزيد","More")}</summary><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${tab("settings",L("إعدادات الموقع","Site settings"))}</div></details>
+  </div>`+teacherFormHtml(teacherApps)+statsHtml+`<div class="row hidden" style="margin-bottom:14px"><button type="button" class="btn gold" id="dataBtn">${t().dataBtn}</button></div>
   ${recordsHtml}
   <div class="card hidden" data-admin-sec="create"><h3>${t().createAccount}</h3>
   <form id="createForm" class="form">
@@ -3116,7 +3108,6 @@ function wireAdmin(users=[]){
         teacherMail.addEventListener("click",()=>setTimeout(()=>{ passInput.value=""; syncTeacherMail(); },0)); }
     }catch(err){ if(submitBtn) submitBtn.disabled=false;
       out.innerHTML=`<p class="error">⚠️ ${lang==="ar"?"لم يكتمل تحويل الطالب للمعلم: ":"The student was not assigned to the teacher: "}${esc(err.message)}</p>`; } });
-  const gb=$("#guideBtn"); if(gb) gb.onclick=()=>{ const c=$("#guideCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   const db=$("#dataBtn"); if(db) db.onclick=()=>{ const c=$("#recordsCard"); c.classList.toggle("hidden"); if(!c.classList.contains("hidden")) c.scrollIntoView({behavior:"smooth"}); };
   document.querySelectorAll("[data-copy-rec]").forEach(b=>b.onclick=async()=>{ const [n,u,pw,ph]=b.dataset.copyRec.split("|");
     await navigator.clipboard.writeText(`${t().brand}\n${location.href}\n${t().fullName}: ${n}\n${t().username}: ${u}\n${t().password}: ${u.role==="admin"?`<span class="muted">—</span>`:savedPw(u)?`<b dir="ltr">${esc(savedPw(u))}</b>`:`<span class="muted">${lang==="ar"?"غير محفوظ":"Not saved"}</span>`}\n${t().phone}: ${ph}`); b.textContent=t().copied; });
