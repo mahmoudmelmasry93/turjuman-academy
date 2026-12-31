@@ -161,7 +161,7 @@
       <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
       </fieldset>
       <fieldset class="wide tfiles"><legend data-i18n="gClass">Class</legend>
-      <label><span data-i18n="fTimes">Class appointment (day &amp; time)</span><input name="times" type="datetime-local" step="900"></label>
+      <div class="wide" data-appointment><span data-i18n="fTimes">Class appointment (day &amp; time)</span><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><label style="flex:1;min-width:92px"><span data-i18n="apDay">Day</span><input name="ap_day" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="DD" dir="ltr"></label><label style="flex:1;min-width:92px"><span data-i18n="apMonth">Month</span><input name="ap_month" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="MM" dir="ltr"></label><label style="flex:1;min-width:110px"><span data-i18n="apYear">Year</span><input name="ap_year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="YYYY" dir="ltr"></label></div><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><label style="flex:1;min-width:88px"><span data-i18n="apHour">Hour</span><input name="ap_hour" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="7" dir="ltr"></label><label style="flex:1;min-width:88px"><span data-i18n="apMinute">Minute</span><input name="ap_minute" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="00" dir="ltr"></label><label style="flex:1;min-width:104px"><span data-i18n="apAmPm">AM / PM</span><select name="ap_ampm"><option value="pm" data-i18n="apPm">PM</option><option value="am" data-i18n="apAm">AM</option></select></label></div><input type="hidden" name="times"><small class="muted" data-ap-preview style="display:block;margin-top:6px"></small><small class="error" data-ap-error style="display:block;margin-top:4px"></small></div>
       <label><span data-i18n="fContactMethod">Class contact method</span><select name="contact_method" required>
         <option value="" selected data-i18n="fContactChoose">Choose Google Meet or Zoom</option>
         <option value="meet">Google Meet</option>
@@ -358,6 +358,6 @@
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-263.js?v=263"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-264.js?v=264"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
