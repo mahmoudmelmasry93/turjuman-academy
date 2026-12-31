@@ -86,7 +86,7 @@
 @media (max-width:520px){#adhkarBox{bottom:14px;inset-inline-end:14px;padding:10px 18px 8px}#adhkarBox .adhkar-main{font-size:18px}}
 @media (prefers-reduced-motion: reduce){#adhkarBox{transition:none}}
 </style>
-<link rel="stylesheet" href="assets/brand-198.css?v=204">
+<link rel="stylesheet" href="assets/brand-199.css?v=205">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="assets/logo-app-2.png?v=195"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#5E1A2C"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mirza:wght@700&display=swap">
@@ -252,6 +252,16 @@
   <section class="section hidden" id="subscribe" data-panel="subscribe">
     <h2 data-i18n="subscribeTitle">Subscribe &amp; pay</h2>
     <p class="muted" data-i18n="subscribeLead">Choose your plan to see the bank transfer details, then fill in your details and attach the transfer receipt so we can activate your classes.</p>
+    <div class="free-follow-card" id="freeFollowCard">
+      <h3>متابعة مجانية لفترة محدودة</h3>
+      <p>سجّل اسمك ورقم واتساب وسنتواصل معك لبدء المتابعة المجانية.</p>
+      <form id="freeFollowForm">
+        <label><span>الاسم</span><input name="name" required autocomplete="name"></label>
+        <label><span>واتساب</span><input name="whatsapp" required dir="ltr" inputmode="tel" placeholder="5xxxxxxxx"></label>
+        <label><span>البريد الإلكتروني (اختياري)</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn gold" type="submit">سجّل في المتابعة المجانية</button><span class="muted" id="ffNote" role="status"></span></div>
+      </form>
+    </div>
     <div class="grid3" id="planGrid" style="margin-bottom:14px"></div>
     <button type="button" class="btn small outline" id="subBack">Back to the plans</button>
     <div id="subPayBox" class="card plan-pay hidden"></div>
@@ -346,6 +356,6 @@
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-206.js?v=204"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-207.js?v=205"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
