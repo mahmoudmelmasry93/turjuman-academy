@@ -526,3 +526,16 @@ html.no-trial a[href="#trial"],html.no-trial .about-cta,html.no-trial .light-wra
 html.no-subs [data-i18n="subscribeLead"]{display:none}
 #trialForm #trialNote a.btn{color:#F8F3E8;border:2px solid #E39A2D;margin-top:8px}
 [data-admin-sec="teacherstudents"] th:nth-child(2),[data-admin-sec="teacherstudents"] td:nth-child(2){text-align:center}
+
+/* v193: the small play button that opens a section's explainer video in place.
+   Styled like the YouTube play badge: a red rounded rectangle with a white triangle. */
+.tut-wrap{margin:8px 0 10px}
+.tut-btn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:0;color:#5E1A2C;font-weight:800;font-family:inherit;border-radius:14px;padding:5px 12px 5px 6px;font-size:.9rem;line-height:1;cursor:pointer;min-height:38px;box-shadow:0 1px 4px rgba(94,26,44,.18)}
+html[dir="rtl"] .tut-btn,html[lang="ar"] .tut-btn{padding:5px 6px 5px 12px}
+.tut-btn .tut-tri{display:grid;place-items:center;width:36px;height:25px;border-radius:7px;background:#FF0000;color:#fff;padding-left:1px;box-sizing:border-box;flex:0 0 auto;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tut-btn:hover{box-shadow:0 2px 8px rgba(94,26,44,.28)}
+.tut-btn.on{background:#5E1A2C;color:#F8F3E8}
+.tut-box{margin:2px 0 12px;display:flex;justify-content:center}
+.tut-box video{height:46vh;width:auto;max-width:100%;display:block;border-radius:14px;background:#000;border:2px solid #E39A2D}
+html[lang="ar"] .tut-en,html:not([lang="ar"]) .tut-ar{display:none}
+.no-tutorials .tut-wrap{display:none!important}

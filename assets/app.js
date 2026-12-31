@@ -398,12 +398,36 @@ function joinBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
     return `<a class="btn gold ${cls||""}" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${joinLabel(l.meet_url)}</a>`;
   return waitingLinkHtml(s,l); }
 /* the subscribed student's join button: grey until the teacher saves the class link, then green */
+/* v193: every screen that has an explainer video carries a small play
+   button next to it. Tapping it opens that video right there, in place;
+   tapping again closes it. Videos are hosted with the site in
+   assets/videos. Each button is placed only on the screen it explains,
+   so the teacher sees the teacher's videos and a student the student's. */
+const TUTORIALS={
+ "video-1-trial":"trial", "video-4-subscribe":"subscribe", "video-5-schedule":"schedule", "video-6-join":"join",
+ "video-3-teacher":"start", "video-2-accept":"accept", "video-7-pay":"pay"};
+/* admin videos are Arabic for everyone; student and teacher videos follow the
+   language the visitor chose (Arabic site -> Arabic video, English site -> English video) */
+const TUT_AR_ONLY=["video-2-accept","video-7-pay"];
+const TARLANG=id=>TUT_AR_ONLY.includes(id)?"ar":(lang==="ar"?"ar":"en");
+const tutSrc=id=>`assets/${id}-${TARLANG(id)}.mp4`;
+function tutBtn(id){ if(!TUTORIALS[id]||SITE_SETTINGS.show_tutorials==="off") return "";
+  return `<div class="tut-wrap"><button type="button" class="tut-btn" data-tut="${esc(id)}" aria-label="${esc(lang==="ar"?"شاهد الشرح":"Watch the tutorial")}"><span class="tut-tri"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><span class="tut-lbl">${lang==="ar"?"شرح":"Watch"}</span></button></div>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest(".tut-btn"); if(!b) return;
+  const wrap=b.closest(".tut-wrap"), next=wrap&&wrap.nextElementSibling;
+  if(next&&next.classList.contains("tut-box")){ next.remove(); b.classList.remove("on"); return; }
+  document.querySelectorAll(".tut-box").forEach(x=>x.remove()); document.querySelectorAll(".tut-btn.on").forEach(x=>x.classList.remove("on"));
+  if(!wrap) return;
+  const box=document.createElement("div"); box.className="tut-box";
+  box.innerHTML=`<video src="${tutSrc(b.dataset.tut)}" controls autoplay playsinline preload="metadata"></video>`;
+  wrap.after(box); b.classList.add("on"); const v=box.querySelector("video"); v.play().catch(()=>{}); });
 function learnerJoinHtml(s,d){ const ar=lang==="ar";
   const l=(d.lessons||[]).find(l=>{ const u=urlMethod(l.meet_url), m=lessonMethod(s,l); return l.status==="live"&&isLiveNow(l)&&u&&(!m||u===m); });
   const done=!l&&(d.lessons||[]).some(x=>x.status==="ended"&&x.ended_at&&Date.now()-new Date(x.ended_at).getTime()<3600000);
-  if(done) return `<div class="join-wrap"><button type="button" class="join-big done" disabled>${ar?"انتهت الحصة":"Lesson ended"}</button></div>`;
-  return l?`<div class="join-wrap"><a class="join-big on" href="${esc(l.meet_url)}" target="_blank" rel="noopener">▶\uFE0E ${ar?"دخول الحصة الآن":"Join the lesson now"}</a></div>`
-    :`<div class="join-wrap"><button type="button" class="join-big" disabled>${t().joinLesson}</button><p class="muted">${ar?"يتفعّل الزر عندما يرسل المعلم رابط الحصة.":"The button turns on when your teacher sends the class link."}</p></div>`; }
+  const tip=tutBtn("video-6-join");
+  if(done) return `<div class="join-wrap"><button type="button" class="join-big done" disabled>${ar?"انتهت الحصة":"Lesson ended"}</button></div>${tip}`;
+  return (l?`<div class="join-wrap"><a class="join-big on" href="${esc(l.meet_url)}" target="_blank" rel="noopener">▶\uFE0E ${ar?"دخول الحصة الآن":"Join the lesson now"}</a></div>`
+    :`<div class="join-wrap"><button type="button" class="join-big" disabled>${t().joinLesson}</button><p class="muted">${ar?"يتفعّل الزر عندما يرسل المعلم رابط الحصة.":"The button turns on when your teacher sends the class link."}</p></div>`)+tip; }
 /* the student's page looks for a new link every few seconds, and at once when the phone returns to it */
 const linkSig=rows=>JSON.stringify((rows||[]).map(l=>[l.id,l.status,l.meet_url||""]).sort());
 function watchLessonLink(s,d,redraw){ clearInterval(window._joinPoll); let seen=linkSig(d.lessons), busy=false;
@@ -666,6 +690,7 @@ function applyExtras(){
   const root=document.documentElement;
   root.classList.toggle("no-subs",SITE_SETTINGS.accept_subs==="off");
   root.classList.toggle("no-trial",SITE_SETTINGS.show_trial==="off");
+  root.classList.toggle("no-tutorials",SITE_SETTINGS.show_tutorials==="off");
   closedNote("subClosed","#subscribe","استقبال الاشتراكات متوقف حاليًا.","Subscriptions are closed at the moment.");
   closedNote("trialClosed","#trial","الحصة التجريبية غير متاحة حاليًا.","The trial class is not available at the moment.");
   const row=document.querySelector(".ce-row"); if(!row) return;
@@ -677,6 +702,7 @@ function applyExtras(){
 function extrasEditorHtml(){ const ar=lang==="ar";
   const sw=(k,label)=>`<label class="wide switch-row"><span>${label}</span><input type="checkbox" role="switch" class="switch" name="${k}" ${SITE_SETTINGS[k]==="off"?"":"checked"}></label>`;
   return `<h3 class="wide">${ar?"إعدادات إضافية":"Extra settings"}</h3>
+    ${sw("show_tutorials",ar?"إظهار أيقونات الشرح (الفيديوهات)":"Show the tutorial buttons (videos)")}
     ${sw("accept_subs",ar?"استقبال الاشتراكات":"Accept subscriptions")}
     ${sw("show_trial",ar?"إظهار زر الحصة التجريبية":"Show the trial class button")}
     <label class="wide"><span>${ar?"مدة الحصة (دقيقة)":"Lesson length (minutes)"}</span><input name="lesson_minutes" type="number" min="15" max="180" step="5" dir="ltr" value="${lessonLen()}"></label>
@@ -1333,7 +1359,7 @@ async function renderPortal(){
         <div class="tc-link"><input type="url" dir="ltr" data-tc-url value="${esc(url)}" aria-label="${methodName(m)}"><button type="button" class="btn" data-tc="save">${ar?"حفظ":"Save"}</button></div>
         <p class="error" data-tc-error></p>
         ${sendRow}`;
-    return `<div class="card tcard" data-tcard="${esc(s.id)}"><h3>${esc(s.full_name)}</h3>${run?`<p class="live-now" role="status"><i></i>${ar?"الحصة جارية":"Lesson in progress"}</p>`:""}${clock}${reviews}${work}
+    return `<div class="card tcard" data-tcard="${esc(s.id)}"><h3>${esc(s.full_name)}</h3>${tutBtn("video-3-teacher")}${run?`<p class="live-now" role="status"><i></i>${ar?"الحصة جارية":"Lesson in progress"}</p>`:""}${clock}${reviews}${work}
       <button type="button" class="btn small outline" data-teacher-reports="${esc(s.id)}">📋 ${ar?"تقارير":"Reports"}</button>
       <details><summary>${ar?"بيانات الطالب":"Student details"}</summary>${studentDetailsTableHtml(s,l)}<button type="button" class="btn small" style="background:#B3261E;color:#fff" data-delete-own-student="${esc(s.id)}">🗑 ${t().deleteBtn}</button></details></div>`;
   }
@@ -1709,7 +1735,7 @@ function studentCards(list,nameOf){
 }
 /* the student picks the weekly times; the teacher accepts or changes them */
 function studentScheduleHtml(s,d){ const ar=lang==="ar", days=WEEKDAYS();
-  const head=`<div class="card" id="scheduleCard" style="margin-top:14px;border:2px solid #E39A2D"><h3>📅 ${ar?"مواعيد حصصي":"My lesson times"}</h3>`;
+  const head=`<div class="card" id="scheduleCard" style="margin-top:14px;border:2px solid #E39A2D"><h3>📅 ${ar?"مواعيد حصصي":"My lesson times"}</h3>${tutBtn("video-5-schedule")}`;
   if(!s.teacher_id) return head+`<p class="muted">${ar?"ستتمكن من اختيار المواعيد بعد تعيين المعلم.":"You can pick times once a teacher is assigned."}</p></div>`;
   const mine=ALL_REQUESTS.filter(r=>r.student_id===s.id), pend=mine.find(r=>r.status==="pending"), last=mine.filter(r=>r.status!=="pending").pop();
   const up=upcomingOf(d.lessons,s.id).sort((a,b)=>new Date(a.starts_at)-new Date(b.starts_at));
@@ -2512,7 +2538,7 @@ function acceptHtml(r,users,students,savedPw){
   if(!st){
     const g=r.teacher_gender==="female"?(ar?"معلمة":"a female teacher"):r.teacher_gender==="male"?(ar?"معلمًا":"a male teacher"):"";
     return `<div style="margin:10px 0"><button type="button" class="btn gold" data-accept="${esc(r.id)}">✅ ${ar?"قبول الطالب":"Accept student"}</button>
-      <div class="hidden" data-accept-box="${esc(r.id)}" style="margin-top:10px">
+      <div class="hidden" data-accept-box="${esc(r.id)}" style="margin-top:10px">${tutBtn("video-2-accept")}
         ${g?`<p class="muted">${ar?"طلب الطالب":"The student asked for"} ${g}.</p>`:""}
         <label><span>${ar?"المعلم":"Teacher"}</span><select data-accept-teacher><option value="">${ar?"اختر المعلم":"Choose a teacher"}</option>${users.filter(u=>u.role==="teacher"&&u.active!==false).map(u=>`<option value="${esc(u.id)}">${esc(u.full_name)}</option>`).join("")}</select></label>
         <label><span>${ar?"عمر الطالب":"Student's age"}</span><input type="number" min="3" max="99" data-accept-age></label>
@@ -2567,7 +2593,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات":"Statistics"}</h3>
   <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.filter(r=>!r.status||r.status==="new").length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
   </div>`
-  +`<div class="card hidden" data-admin-sec="pay" style="margin-bottom:16px"><h3>${lang==="ar"?"حساب المعلمين":"Teacher pay"}</h3>
+  +`<div class="card hidden" data-admin-sec="pay" style="margin-bottom:16px"><h3>${lang==="ar"?"حساب المعلمين":"Teacher pay"}</h3>${tutBtn("video-7-pay")}
   ${teacherPayHtml(finRows,true)}
   </div>`;
   setTimeout(()=>wireTeacherPay(finRows),50);
@@ -3048,8 +3074,8 @@ function wireAdmin(users=[]){
     $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
   const sf=$("#settingsForm"); wirePlansEditor(sf);
   if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
-    const rows=["whatsapp","email","brand_en","brand_ar","announcement","bank_details","plans","accept_subs","show_trial","lesson_minutes","social_facebook","social_instagram","social_youtube","social_tiktok"].map(k=>({key:k,value:k==="bank_details"&&String(f.get(k)||"").replace(/\r/g,"").trim()===(SITE_SETTINGS.bank_details?null:bankText())?"":String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
-    rows.forEach(r=>{ if(r.key==="accept_subs"||r.key==="show_trial") r.value=f.get(r.key)?"on":"off"; });
+    const rows=["whatsapp","email","brand_en","brand_ar","announcement","bank_details","plans","accept_subs","show_trial","show_tutorials","lesson_minutes","social_facebook","social_instagram","social_youtube","social_tiktok"].map(k=>({key:k,value:k==="bank_details"&&String(f.get(k)||"").replace(/\r/g,"").trim()===(SITE_SETTINGS.bank_details?null:bankText())?"":String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
+    rows.forEach(r=>{ if(r.key==="accept_subs"||r.key==="show_trial"||r.key==="show_tutorials") r.value=f.get(r.key)?"on":"off"; });
     const oldLen=lessonLen();
     const {error}=await sb.from("site_settings").upsert(rows,{onConflict:"key"});
     $("#settingsNote").textContent=error?error.message:t().settingsSaved;
