@@ -467,3 +467,27 @@ html[lang="ar"] .hero-card .hero-tag-en,html:not([lang="ar"]) .hero-card .hero-t
 @keyframes ribbon-glow{0%,100%{box-shadow:inset 0 0 4px 0 rgba(255,245,200,.3);filter:brightness(1)}50%{box-shadow:inset 0 0 16px 4px rgba(255,250,220,.85);filter:brightness(1.1)}}
 @keyframes ribbon-sweep{0%,15%{top:-70%}70%,100%{top:140%}}
 @media (prefers-reduced-motion:reduce){.plan-table thead th span.plan-ribbon,.plan-ribbon::after{animation:none}.plan-ribbon::after{display:none}}
+.foot-links{display:flex;gap:18px;justify-content:center;margin-top:10px}
+.foot-links a{color:inherit;text-decoration:underline;font-size:15px}
+
+/* trial form: send icons centred, with «أو» between them */
+#trialForm .send-row{justify-content:center;align-items:center;gap:30px}
+#trialForm .send-or{font-size:18px;font-weight:700;color:#5E1A2C}
+/* trial form: teacher-form look, burgundy identity */
+#trialForm{border-top:8px solid #5E1A2C;gap:22px}
+#trialForm .tfiles{margin:0;padding:6px 14px 16px}
+#trialForm legend{font-size:17px;color:#5E1A2C}
+#trialForm label>span:first-child{color:#5E1A2C}
+#trialForm input,#trialForm select{border-radius:12px}
+#trialForm input:focus,#trialForm select:focus{border-color:#5E1A2C;outline:3px solid rgba(94,26,44,.18)}
+#trialForm .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+/* trial form: burgundy background, cream text, gold accents */
+#trialForm.card{background:#5E1A2C;border:1.5px solid #C8902F;border-top:8px solid #E39A2D;box-shadow:0 14px 34px rgba(94,26,44,.28)}
+#trialForm .tfiles{border:1.5px solid rgba(227,154,45,.75)}
+#trialForm legend{color:#E39A2D}
+#trialForm label>span:first-child{color:#F8F3E8}
+#trialForm input,#trialForm select,#trialForm select.country-code{background-color:#fff;color:#241a1d;border:1.5px solid #E8DCC0}
+#trialForm input:focus,#trialForm select:focus{border-color:#E39A2D;outline:3px solid rgba(227,154,45,.5)}
+#trialForm .send-row{background:#F8F3E8;border-radius:16px;padding:10px}
+#trialForm .muted{color:#F8F3E8}
+#trialForm #trialNote:empty{display:none}
