@@ -497,3 +497,8 @@ html[lang="ar"] .hero-card .hero-tag-en,html:not([lang="ar"]) .hero-card .hero-t
 .join-big.on{background:#1E8E3E;color:#fff!important;cursor:pointer;animation:join-on 1.6s ease-out infinite}
 @keyframes join-on{0%{box-shadow:0 0 0 0 rgba(30,142,62,.55)}100%{box-shadow:0 0 0 16px rgba(30,142,62,0)}}
 @media (prefers-reduced-motion:reduce){.join-big.on{animation:none}}
+.join-big.done{background:#B3261E;color:#fff}
+/* teacher: start is green, end is red */
+.lesson-clock{background:#1E8E3E;color:#fff;box-shadow:0 6px 0 #0f5a27}
+.lesson-clock:active{box-shadow:0 2px 0 #0f5a27}
+.lesson-clock.on{background:#B3261E;color:#fff;box-shadow:0 6px 0 #6f1510}

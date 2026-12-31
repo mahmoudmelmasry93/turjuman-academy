@@ -400,6 +400,8 @@ function joinBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
 /* the subscribed student's join button: grey until the teacher saves the class link, then green */
 function learnerJoinHtml(s,d){ const ar=lang==="ar";
   const l=(d.lessons||[]).find(l=>{ const u=urlMethod(l.meet_url), m=lessonMethod(s,l); return l.status==="live"&&isLiveNow(l)&&u&&(!m||u===m); });
+  const done=!l&&(d.lessons||[]).some(x=>x.status==="ended"&&x.ended_at&&Date.now()-new Date(x.ended_at).getTime()<3600000);
+  if(done) return `<div class="join-wrap"><button type="button" class="join-big done" disabled>${ar?"انتهت الحصة":"Lesson ended"}</button></div>`;
   return l?`<div class="join-wrap"><a class="join-big on" href="${esc(l.meet_url)}" target="_blank" rel="noopener">▶\uFE0E ${ar?"دخول الحصة الآن":"Join the lesson now"}</a></div>`
     :`<div class="join-wrap"><button type="button" class="join-big" disabled>${t().joinLesson}</button><p class="muted">${ar?"يتفعّل الزر عندما يرسل المعلم رابط الحصة.":"The button turns on when your teacher sends the class link."}</p></div>`; }
 /* the student's page looks for a new link every few seconds, and at once when the phone returns to it */
