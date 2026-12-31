@@ -434,13 +434,17 @@ html[dir=rtl] .lesson-review h2,html[dir=rtl] .lesson-review h3,html[dir=rtl] .l
 .verse-wrap{position:relative;width:min(760px,100%);margin:0 auto}
 .verse-wrap img{width:100%!important}
 .verse-play{position:absolute;top:93%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;direction:ltr;padding:4px;border-radius:999px;background:#5E1A2C;color:#F8F3E8!important;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap;text-decoration:none;border:2px solid #E39A2D;box-shadow:0 3px 10px rgba(94,26,44,.3)}
-.verse-play i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E39A2D;color:#fff;font-style:normal;font-size:14px;direction:ltr;padding-left:3px;box-sizing:border-box}
+.verse-play i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E39A2D;color:#fff;font-style:normal;font-size:14px;direction:ltr;padding-left:2px;box-sizing:border-box;position:relative;box-shadow:0 3px 0 #9A5F12;animation:vp-press 7s ease-in-out infinite}
+.verse-play i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #FFD27A;opacity:0;pointer-events:none;animation:vp-ripple 7s ease-out infinite}
 .vp-word{display:block;overflow:hidden;text-align:center;max-width:0;animation:vp-word 7s ease-in-out infinite}
 .vp-word>span{display:block;padding:0 14px}
 .verse-play::before{content:"";position:absolute;inset:-8px;border-radius:999px;padding:4px;background:conic-gradient(from var(--vp-a),transparent 0 45%,#F5A623 70%,#FF8A00 90%,#FFF0B0 97%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none;animation:vp-light 7s linear infinite}
-@keyframes vp-word{0%,10%{max-width:0}24%,78%{max-width:150px}92%,100%{max-width:0}}
-@keyframes vp-light{0%,24%{opacity:0;--vp-a:0deg}28%{opacity:1}72%{opacity:1}76%,100%{opacity:0;--vp-a:900deg}}
-@media (prefers-reduced-motion:reduce){.vp-word{animation:none;max-width:150px}.verse-play::before{animation:none}}
+/* the circle is pressed like a button, then the name comes out and the light circles */
+@keyframes vp-press{0%,6%{transform:scale(1);box-shadow:0 3px 0 #9A5F12;background:#E39A2D}11%,13%{transform:translateY(2px) scale(.82);box-shadow:inset 0 3px 7px rgba(70,35,0,.6);background:#C07D17}17%{transform:scale(1.08);box-shadow:0 3px 0 #9A5F12;background:#E39A2D}20%,100%{transform:scale(1);box-shadow:0 3px 0 #9A5F12;background:#E39A2D}}
+@keyframes vp-ripple{0%,13%{opacity:0;transform:scale(1)}14%{opacity:1}24%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes vp-word{0%,17%{max-width:0}31%,80%{max-width:150px}93%,100%{max-width:0}}
+@keyframes vp-light{0%,30%{opacity:0;--vp-a:0deg}34%{opacity:1}76%{opacity:1}80%,100%{opacity:0;--vp-a:900deg}}
+@media (prefers-reduced-motion:reduce){.vp-word{animation:none;max-width:150px}.verse-play i,.verse-play i::after{animation:none}.verse-play::before{animation:none}}
 html[lang="ar"] .verse-play .b-en,html:not([lang="ar"]) .verse-play .b-ar{display:none}
 .verse-strip.verse-banner{padding-bottom:22px!important}
 
