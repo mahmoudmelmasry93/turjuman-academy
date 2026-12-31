@@ -3692,3 +3692,5 @@ document.querySelectorAll(".light-wrap").forEach(w=>{ const b=w.querySelector(".
   const fit=()=>{ const W=b.offsetWidth-2, H=b.offsetHeight-2; if(W<=0||H<=0) return;
     w.querySelectorAll(".light-line rect").forEach(r=>{ r.setAttribute("width",W); r.setAttribute("height",H); r.setAttribute("rx",H/2); }); };
   fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(b); else addEventListener("resize",fit); });
+/* the sign-in window closes when the visitor moves to another page */
+window.addEventListener("hashchange",()=>{ const d=document.getElementById("loginDialog"); if(d&&d.open&&location.hash!=="#login") d.close(); });

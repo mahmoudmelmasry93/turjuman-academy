@@ -524,3 +524,5 @@ html.no-subs #subClosed,html.no-trial #trialClosed{display:block}
 html.no-subs #subscribeForm,html.no-subs #subPayBox{display:none!important}
 html.no-trial a[href="#trial"],html.no-trial .about-cta,html.no-trial .light-wrap,html.no-trial #trialForm{display:none!important}
 html.no-subs [data-i18n="subscribeLead"]{display:none}
+#trialForm #trialNote a.btn{color:#F8F3E8;border:2px solid #E39A2D;margin-top:8px}
+[data-admin-sec="teacherstudents"] th:nth-child(2),[data-admin-sec="teacherstudents"] td:nth-child(2){text-align:center}
