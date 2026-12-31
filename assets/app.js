@@ -397,6 +397,23 @@ function joinBtnHtml(s,l,cls){ const m=lessonMethod(s,l);
   if(l&&l.meet_url&&urlMethod(l.meet_url)&&(!m||urlMethod(l.meet_url)===m))
     return `<a class="btn gold ${cls||""}" href="${esc(l.meet_url)}" target="_blank" rel="noopener">${joinLabel(l.meet_url)}</a>`;
   return waitingLinkHtml(s,l); }
+/* the subscribed student's join button: grey until the teacher saves the class link, then green */
+function learnerJoinHtml(s,d){ const ar=lang==="ar";
+  const l=(d.lessons||[]).find(l=>{ const u=urlMethod(l.meet_url), m=lessonMethod(s,l); return l.status==="live"&&isLiveNow(l)&&u&&(!m||u===m); });
+  const done=!l&&(d.lessons||[]).some(x=>x.status==="ended"&&x.ended_at&&Date.now()-new Date(x.ended_at).getTime()<3600000);
+  if(done) return `<div class="join-wrap"><button type="button" class="join-big done" disabled>${ar?"انتهت الحصة":"Lesson ended"}</button></div>`;
+  return l?`<div class="join-wrap"><a class="join-big on" href="${esc(l.meet_url)}" target="_blank" rel="noopener">▶\uFE0E ${ar?"دخول الحصة الآن":"Join the lesson now"}</a></div>`
+    :`<div class="join-wrap"><button type="button" class="join-big" disabled>${t().joinLesson}</button><p class="muted">${ar?"يتفعّل الزر عندما يرسل المعلم رابط الحصة.":"The button turns on when your teacher sends the class link."}</p></div>`; }
+/* the student's page looks for a new link every few seconds, and at once when the phone returns to it */
+const linkSig=rows=>JSON.stringify((rows||[]).map(l=>[l.id,l.status,l.meet_url||""]).sort());
+function watchLessonLink(s,d,redraw){ clearInterval(window._joinPoll); let seen=linkSig(d.lessons), busy=false;
+  const check=window._joinCheck=async()=>{ if(busy||document.hidden||!me||selectedStudent!==s.id||$("#appView").classList.contains("hidden")) return; busy=true;
+    try{ let rows=null;
+      if(DEMO) rows=(demoDb().lessons||[]).filter(l=>l.student_id===s.id);
+      else{ const {data}=await sb.from("lessons").select("id,status,meet_url").eq("student_id",s.id); rows=data; }
+      if(rows&&linkSig(rows)!==seen){ seen=linkSig(rows); redraw(); } }catch(_){} busy=false; };
+  window._joinPoll=setInterval(check,5000); }
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden&&window._joinCheck) window._joinCheck(); });
 function normalizeMeetUrl(url){ url=String(url||"").trim();
   if(/^[a-z]{3}-[a-z]{4}-[a-z]{3}$/i.test(url)) return "https://meet.google.com/"+url.toLowerCase();
   if(url&&!/^https?:\/\//i.test(url)) url="https://"+url; return url; }
@@ -1923,11 +1940,11 @@ async function renderStudentDetail(s,nameOf){
   const lessonCard=reviews+`<div class="card" style="margin-top:18px;border:2px solid var(--gold,#E39A2D)">
     ${liveLesson?`<h3>${liveLesson.status==="break"?"☕ "+t().lessonBreak:liveLesson.started_at?"🔴 "+t().lessonLive:"🔗 "+(lang==="ar"?"رابط الحصة جاهز":"The class link is ready")}</h3><p>${esc(liveLesson.title||t().lessonDefault)}</p>${dual(liveLesson.starts_at,s)}
       ${isTimed(liveLesson)?`<p class="lesson-timer" dir="ltr" data-lesson-timer>${fmtClock(elapsedSeconds(liveLesson))}</p>`:""}
-      <div class="row">${liveLesson.status==="live"?joinBtnHtml(s,liveLesson,""):""}
+      <div class="row">${liveLesson.status==="live"&&!learner?joinBtnHtml(s,liveLesson,""):""}
       ${!liveLesson.started_at&&liveLesson.status==="live"?`${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${liveLesson.id}">▶ ${t().startLesson}</button>`:""}`:""}${canEdit&&liveLesson.status==="live"&&liveLesson.started_at?`<button type="button" class="btn" data-break-lesson="${liveLesson.id}">${t().breakBtn}</button>`:""}${canEdit&&liveLesson.status==="break"?`<button type="button" class="btn gold" data-resume-lesson="${liveLesson.id}" data-url="${esc(liveLesson.meet_url||"")}">${t().resumeBtn}</button>`:""}${canEdit&&isTimed(liveLesson)?`<button type="button" class="btn outline" data-end-lesson="${liveLesson.id}">⏹ ${t().endLesson}</button>`:""}</div>`
     :nextLesson?`<h3>${soon?"⏰ ":""}${t().nextLesson}</h3><p><strong>${esc(nextLesson.title||t().lessonDefault)}</strong> · ${esc(nextLesson.duration_minutes||45)} ${t().minutes}</p>${dual(nextLesson.starts_at,s)}
       ${soon?`<p><strong>${t().reminderSoon}</strong></p>`:""}
-      <div class="row">${joinBtnHtml(s,nextLesson,"")}
+      <div class="row">${learner?"":joinBtnHtml(s,nextLesson,"")}
       ${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${nextLesson.id}">▶ ${t().startLesson}</button>`:""}
       <button class="btn small outline" data-ics="${nextLesson.id}">${t().addCalendar}</button></div>`
     :`<h3>${t().lessons}</h3><p class="muted">${canEdit?t().noUpcoming:t().lessonWaiting}</p><div class="row">${me.role==="teacher"?`<button type="button" class="btn gold" data-begin-lesson="${""}">▶ ${t().startLesson}</button>`:""}</div>`}
@@ -1941,7 +1958,7 @@ async function renderStudentDetail(s,nameOf){
   const schedCard=(me.role==="student"||me.role==="parent")?studentScheduleHtml(s,d):"";
   box.innerHTML=me.role==="teacher"
     ?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${(currentTab==="board"||currentTab==="reports")?body:lessonCard+body}`
-    :learner?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${learnerNav(tabs)}${currentTab==="home"?schedCard+lessonCard:currentTab==="none"?"":currentTab==="contact"?adminContactHtml():body}`
+    :learner?`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${currentTab==="home"||currentTab==="none"?learnerJoinHtml(s,d):""}${learnerNav(tabs)}${currentTab==="home"?schedCard+lessonCard:currentTab==="none"?"":currentTab==="contact"?adminContactHtml():body}`
     :`<h3 style="margin-top:26px">${esc(s.full_name)}</h3>${lessonCard}
     <div class="tabs" style="margin-top:18px">${tabs.map(([k,label])=>`<button class="tab ${currentTab===k?"active":""}" data-tab="${k}">${label}</button>`).join("")}</div>${body}`;
   wireStudentSchedule(s,d,nameOf);
@@ -2019,7 +2036,7 @@ async function renderStudentDetail(s,nameOf){
         f2.contact_method.value=platform; f2.meet_url.value=url;
         const lbl2=$("#meetFormLabel"); if(lbl2) lbl2.textContent=methodName(platform);
         const wrap=$("#meetSendWrap");
-        if(wrap) wrap.innerHTML=`<span class="muted">${t().linkSaved}</span> ${sendLinkBtnsHtml(s,lesson||{meet_url:url,contact_method:platform},"")}`; }
+        if(wrap) wrap.innerHTML=`<span class="muted">${t().linkSaved} ${lang==="ar"?"وتفعّل زر الدخول عند الطالب ✓":"The student's join button is now on ✓"}</span> ${sendLinkBtnsHtml(s,lesson||{meet_url:url,contact_method:platform},"")}`; }
     }catch(err){ $("#meetError").textContent=err.message; } };
   /* v98: pause/end/resume share one guarded handler — every copy of
      the button for that lesson disables with visible progress, a
@@ -2206,6 +2223,7 @@ async function renderStudentDetail(s,nameOf){
       await addRow("curriculum_items",{student_id:s.id,title:l[0],status:"pending",sort:d.curriculum.length}); b.textContent=t().added; b.disabled=true; });
   }
   clearTimeout(window._lessonPoll);
+  if(learner) watchLessonLink(s,d,()=>renderStudentDetail(s,nameOf));
   if(me.role==="student"||me.role==="parent") window._lessonPoll=setTimeout(()=>{ if(me&&selectedStudent===s.id&&!$("#appView").classList.contains("hidden")) renderStudentDetail(s,nameOf); },20000);
   box.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{currentTab=b.dataset.tab;renderStudentDetail(s,nameOf);});
   const form=$("#addForm");
