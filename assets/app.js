@@ -612,7 +612,7 @@ function planTableHtml(n,pr){ const ar=lang==="ar";
   const cut=n.indexOf(" — "), title=cut<0?n:n.slice(0,cut), detail=cut<0?"":n.slice(cut+3);
   const m=detail.match(/^(\d+)\s*(?:حصص|حصة|classes\/month)[^()]*\(\s*(\d+|حصتان)[^×)]*×\s*(\d+)\s*(?:دقيقة|min)\)\s*(?:·\s*(.*))?$/);
   const counted=!!planDesc(title.split("★")[0].trim());
-  const rows=m?[...(counted?[]:[[ar?"الحصص في الشهر":"Classes per month",m[1]],[ar?"الحصص في الأسبوع":"Classes per week",m[2]==="حصتان"?"2":m[2]]]),[ar?"مدة الحصة":"Class length",m[3]+(ar?" دقيقة":" min")],...(m[4]&&!counted?[[ar?"المحتوى":"Covers",m[4]]]:[])]
+  const rows=m?[...(counted?[]:[[ar?"الحصص في الشهر":"Classes per month",m[1]],[ar?"الحصص في الأسبوع":"Classes per week",m[2]==="حصتان"?"2":m[2]]]),[ar?"مدة الحصة":"Class length",(SITE_SETTINGS.lesson_minutes?lessonLen():m[3])+(ar?" دقيقة":" min")],...(m[4]&&!counted?[[ar?"المحتوى":"Covers",m[4]]]:[])]
     :detail?[[ar?"التفاصيل":"Details",detail]]:[];
   if(pr) rows.push([ar?"السعر":"Price",pr]);
   const star=title.includes("★"), name=title.split("★")[0].trim(), tag=star?title.split("★")[1].trim():"";
@@ -624,7 +624,8 @@ function renderPlans(){ const plans=planList();
   syncReceipt();
   const c=$("#subCourse"); if(c) c.innerHTML=t().courseList.map(([x])=>`<option>${esc(x)}</option>`).join(""); }
 /* the academy name follows «إعدادات الموقع»; the logo image keeps its own lettering */
-function brandPairs(){ try{ return [["brand_ar","أكاديمية رتل القرآن"],["brand_en","Rattil Quran Academy"]].map(([k,def])=>[def,String(SITE_SETTINGS[k]||"").trim()]).filter(([def,v])=>v&&v!==def); }catch{ return []; } }
+function brandPairs(){ try{ const n=lessonLen(); const mins=n===30?[]:[["30-minute",n+"-minute"],["30 minutes unless",n+" minutes unless"],["٣٠ دقيقة",n+" دقيقة"]];
+  return [["brand_ar","أكاديمية رتل القرآن"],["brand_en","Rattil Quran Academy"]].map(([k,def])=>[def,String(SITE_SETTINGS[k]||"").trim()]).filter(([def,v])=>v&&v!==def).concat(mins); }catch{ return []; } }
 function brandText(text){ let s=String(text??"");
   for(const [def,v] of brandPairs()) s=s.split(v).map(p=>p.replace(new RegExp(def,"gi"),m=>/[a-z]/i.test(m)&&m===m.toUpperCase()?v.toUpperCase():v)).join(v);
   return s; }
@@ -652,6 +653,35 @@ let sendIcN=0;
 function sendIc(kind,cap){ const svg=(document.querySelector(`a.ce[href*="${kind==="wa"?"wa.me":"mailto:"}"] svg`)?.outerHTML||"").replace(/wag/g,"wag-s"+(++sendIcN));
   return `<span class="si">${svg}</span>${cap?`<small>${cap}</small>`:""}`; }
 const capOf=label=>/معلم|teacher/i.test(label)?(lang==="ar"?"المعلم":"Teacher"):(lang==="ar"?"الطالب":"Student");
+/* «إعدادات إضافية»: open/close subscriptions, the trial buttons, lesson length and social links */
+const SOCIAL=[["facebook","فيسبوك","Facebook",'<rect width="48" height="48" rx="11" fill="#1877F2"/><path fill="#fff" d="M26.5 48V31h5.7l1-7h-6.7v-4.4c0-2 .9-3.8 3.9-3.8h3.1v-6s-2.8-.5-5.4-.5c-5.5 0-9 3.3-9 9.3V24H13v7h6.1v17z"/>'],
+  ["instagram","إنستغرام","Instagram",'<defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".65" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="48" height="48" rx="11" fill="url(#igg)"/><g fill="none" stroke="#fff" stroke-width="3.5"><rect x="11" y="11" width="26" height="26" rx="8"/><circle cx="24" cy="24" r="6.5"/></g><circle cx="32" cy="16" r="2.4" fill="#fff"/>'],
+  ["youtube","يوتيوب","YouTube",'<rect width="48" height="48" rx="11" fill="#FF0000"/><path fill="#fff" d="M19 15l15 9-15 9z"/>'],
+  ["tiktok","تيك توك","TikTok",'<rect width="48" height="48" rx="11" fill="#010101"/><path fill="#fff" d="M27 9h5.2c.5 4.3 3 6.900 7.300 7.200v5.300c-2.700.100-5-.700-7.200-2.100v10.800c0 6.1-4.500 9.800-9.700 9.800-5.300 0-9.300-4-9.300-9.100 0-5.700 5-9.900 10.900-8.900v5.500c-2.600-.800-5.4.8-5.4 3.500 0 2.100 1.700 3.700 3.800 3.700 2.400 0 4.400-1.700 4.400-4.700z"/>']];
+const lessonLen=()=>{ const n=Math.round(Number(SITE_SETTINGS.lesson_minutes)); return n>=15&&n<=180?n:30; };
+const socialUrl=v=>{ v=String(v||"").trim(); if(!v) return ""; if(!/^https?:\/\//i.test(v)) v="https://"+v.replace(/^[a-z]+:\/*/i,""); return v; };
+function closedNote(id,where,ar,en){ const host=document.querySelector(where); if(!host||document.getElementById(id)) return;
+  const p=document.createElement("p"); p.id=id; p.className="card closed-note"; p.innerHTML=`<span class="b-ar">${ar}</span><span class="b-en">${en}</span>`; host.querySelector("h2")?.after(p); }
+function applyExtras(){
+  const root=document.documentElement;
+  root.classList.toggle("no-subs",SITE_SETTINGS.accept_subs==="off");
+  root.classList.toggle("no-trial",SITE_SETTINGS.show_trial==="off");
+  closedNote("subClosed","#subscribe","استقبال الاشتراكات متوقف حاليًا.","Subscriptions are closed at the moment.");
+  closedNote("trialClosed","#trial","الحصة التجريبية غير متاحة حاليًا.","The trial class is not available at the moment.");
+  const row=document.querySelector(".ce-row"); if(!row) return;
+  row.querySelectorAll(".ce-social").forEach(a=>a.remove());
+  SOCIAL.forEach(([k,ar,en,svg])=>{ const url=socialUrl(SITE_SETTINGS["social_"+k]); if(!url) return;
+    const a=document.createElement("a"); a.className="ce ce-social"; a.href=url; a.target="_blank"; a.rel="noopener"; a.setAttribute("aria-label",en); a.title=en;
+    a.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true">${svg}</svg>`; row.appendChild(a); });
+}
+function extrasEditorHtml(){ const ar=lang==="ar";
+  const sw=(k,label)=>`<label class="wide switch-row"><span>${label}</span><input type="checkbox" role="switch" class="switch" name="${k}" ${SITE_SETTINGS[k]==="off"?"":"checked"}></label>`;
+  return `<h3 class="wide">${ar?"إعدادات إضافية":"Extra settings"}</h3>
+    ${sw("accept_subs",ar?"استقبال الاشتراكات":"Accept subscriptions")}
+    ${sw("show_trial",ar?"إظهار زر الحصة التجريبية":"Show the trial class button")}
+    <label class="wide"><span>${ar?"مدة الحصة (دقيقة)":"Lesson length (minutes)"}</span><input name="lesson_minutes" type="number" min="15" max="180" step="5" dir="ltr" value="${lessonLen()}"></label>
+    ${SOCIAL.map(([k,a,e])=>`<label class="wide"><span>${ar?"رابط "+a:e+" link"}</span><input name="social_${k}" dir="ltr" inputmode="url" placeholder="https://" value="${esc(SITE_SETTINGS["social_"+k]||"")}"></label>`).join("")}
+    <p class="muted wide">${ar?"تظهر أيقونة كل رابط أسفل الموقع عند كتابته فقط.":"Each icon appears at the bottom of the site only when its link is filled."}</p>`; }
 async function loadSettings(){
   if(DEMO) return;
   try{ const {data}=await sb.from("site_settings").select("*");
@@ -676,6 +706,7 @@ async function loadSettings(){
     if(SITE_SETTINGS.announcement){ const bar=document.createElement("div"); bar.id="announceBar";
       bar.style.cssText="background:var(--emerald);color:#fff;text-align:center;padding:10px 16px;font-weight:600";
       bar.textContent=SITE_SETTINGS.announcement; document.body.prepend(bar); }
+    applyExtras();
     applyBrand();
   }catch{}
 }
@@ -1319,7 +1350,7 @@ async function renderPortal(){
       const s=visible.find(x=>x.id===card.dataset.tcard), {l,m,url}=teacherCardData(s);
       const field=card.querySelector("[data-tc-url]"), errBox=card.querySelector("[data-tc-error]");
       const fail=(b,err)=>{ if(b) b.disabled=false; alert((ar?"لم يتم التنفيذ: ":"Not done: ")+(err.message||err)); };
-      const newLesson=extra=>addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,contact_method:m,...extra});
+      const newLesson=extra=>addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:lessonLen(),contact_method:m,...extra});
       /* a lesson row that has not started yet can take the link; an ended one never does */
       const open=l&&l.status!=="ended"?l:null;
       const act={
@@ -1385,7 +1416,7 @@ async function renderPortal(){
     sec.innerHTML=reqHtml+`<details style="margin-bottom:14px"><summary>${ar?"➕ إضافة حصة بنفسك":"➕ Add a lesson yourself"}</summary><form id="teacherScheduleForm" class="card form" style="margin-top:10px">
       <label><span>${ar?"الطالب":"Student"}</span><select name="student_id" required><option value="">${ar?"اختر الطالب":"Choose a student"}</option>${visible.map(s=>`<option value="${esc(s.id)}">${esc(s.full_name)}</option>`).join("")}</select></label>
       <label><span>${ar?"موعد الحصة":"Lesson date and time"}</span><input name="starts_at" type="datetime-local" required></label>
-      <label><span>${ar?"مدة الحصة (بالدقائق)":"Duration (minutes)"}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option>${m}</option>`).join("")}</select></label>
+      <label><span>${ar?"مدة الحصة (بالدقائق)":"Duration (minutes)"}</span><select name="duration_minutes">${[...new Set([30,45,60,90,lessonLen()])].sort((a,b)=>a-b).map(m=>`<option ${m===lessonLen()?"selected":""}>${m}</option>`).join("")}</select></label>
       <div class="wide" id="teacherSchedulePreview"></div>
       <div class="wide row"><button class="btn gold">${ar?"إضافة إلى الجدول":"Add to the schedule"}</button><span class="error" id="teacherScheduleError"></span></div></form></details>
       <h3>${ar?"جدول الحصص القادمة":"Upcoming lessons"} (${booked.length})</h3>
@@ -1710,7 +1741,7 @@ function wireStudentSchedule(s,d,nameOf){ const ar=lang==="ar";
   form.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(form), list=slots();
     if(!f.getAll("day").length){ err.textContent=ar?"اختر يومًا واحدًا على الأقل.":"Choose at least one day."; return; }
     if(!list.length) return; const btn=form.querySelector("button"); btn.disabled=true;
-    const row={student_id:s.id,times:list.map(x=>x.toISOString()),duration_minutes:30,status:"pending"};
+    const row={student_id:s.id,times:list.map(x=>x.toISOString()),duration_minutes:lessonLen(),status:"pending"};
     try{ if(DEMO){ const dd=demoDb(); dd.requests=dd.requests||[]; dd.requests.push({id:"r"+Date.now(),created_at:new Date().toISOString(),...row}); demoSave(dd); }
       else{ const {error}=await sb.from("schedule_requests").insert(row); if(error) throw error; } await redraw(); }catch(ex){ btn.disabled=false; err.textContent=ex.message||ex; } }; }
 let homeShownFor=null;
@@ -1884,7 +1915,7 @@ async function renderStudentDetail(s,nameOf){
     body=(canEdit&&me.role!=="teacher"?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
       <label><span>${t().lessonTitle}</span><input name="title" placeholder="${esc(t().lessonDefault)}"></label>
       <label><span>${t().lessonTime} (${esc(myTag())})</span><input name="starts_at" type="datetime-local" required></label>
-      <label><span>${t().duration}</span><select name="duration_minutes">${[30,45,60,90].map(m=>`<option ${m===45?"selected":""}>${m}</option>`).join("")}</select></label>
+      <label><span>${t().duration}</span><select name="duration_minutes">${[...new Set([30,45,60,90,lessonLen()])].sort((a,b)=>a-b).map(m=>`<option ${m===lessonLen()?"selected":""}>${m}</option>`).join("")}</select></label>
       <div class="wide"><button class="btn gold small">${t().scheduleLesson}</button></div></form>`:"")
     +(rows.length?rows.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(l.title||t().lessonDefault)}</h3>
       ${dual(l.starts_at,s)}<p>${esc(l.duration_minutes||45)} ${t().minutes} · <span class="chip">${esc(t()[l.status]||l.status)}</span></p>
@@ -2028,7 +2059,7 @@ async function renderStudentDetail(s,nameOf){
     try{
       let lesson=(d.lessons||[]).find(l=>l.id===f.get("lesson_id"))||null;
       if(f.get("lesson_id")) await updateLesson(f.get("lesson_id"),{meet_url:url,contact_method:platform,...(lesson&&lesson.status==="break"?{}:{status:"live"})});
-      else { const row=await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,meet_url:url,contact_method:platform,status:"live"});
+      else { const row=await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:lessonLen(),meet_url:url,contact_method:platform,status:"live"});
         lesson=row&&row.id?row:{student_id:s.id,starts_at:new Date().toISOString(),meet_url:url,contact_method:platform}; }
       if(lesson){ lesson.meet_url=url; lesson.contact_method=platform; lesson.status="live"; }
       await renderStudentDetail(s,nameOf);
@@ -2058,7 +2089,7 @@ async function renderStudentDetail(s,nameOf){
     }catch(err){ b.disabled=false; alert((lang==="ar"?"لم يتم الإرسال: ":"Not sent: ")+(err.message||err)); } });
   box.querySelectorAll("[data-begin-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.beginLesson; b.disabled=true;
     try{ if(id) await updateLesson(id,startPatch());
-      else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:45,contact_method:methodOf(s.contact_method)||null,...startPatch()});
+      else await addRow("lessons",{student_id:s.id,teacher_id:me.id,title:t().lessonDefault,starts_at:new Date().toISOString(),duration_minutes:lessonLen(),contact_method:methodOf(s.contact_method)||null,...startPatch()});
       renderStudentDetail(s,nameOf); }
     catch(err){ b.disabled=false; alert((lang==="ar"?"تعذّر بدء الحصة: ":"Could not start the lesson: ")+(err.message||err)); } });
   box.querySelectorAll("[data-end-lesson]").forEach(b=>b.onclick=async()=>{ const id=b.dataset.endLesson, old=b.textContent;
@@ -2596,6 +2627,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <label class="wide"><span>${t().setAnnouncement}</span><input name="announcement" value="${esc(SITE_SETTINGS.announcement||"")}"></label>
     <label class="wide"><span>${t().setBank}</span><textarea name="bank_details" rows="5" dir="auto" style="width:100%">${esc(bankText())}</textarea></label>
     ${plansEditorHtml()}
+    ${extrasEditorHtml()}
     <div class="wide row"><button class="btn gold">${t().saveSettings}</button><span class="muted" id="settingsNote"></span></div>
   </form></div>
   <div class="hidden" data-admin-sec="follow">${followUpHtml(users,students,an)}</div>
@@ -3016,11 +3048,13 @@ function wireAdmin(users=[]){
     $("#passInput").value=Array.from({length:12},()=>chars[Math.floor(Math.random()*chars.length)]).join(""); };
   const sf=$("#settingsForm"); wirePlansEditor(sf);
   if(sf) sf.onsubmit=async e=>{ e.preventDefault(); const f=new FormData(sf);
-    const rows=["whatsapp","email","brand_en","brand_ar","announcement","bank_details","plans"].map(k=>({key:k,value:k==="bank_details"&&String(f.get(k)||"").replace(/\r/g,"").trim()===(SITE_SETTINGS.bank_details?null:bankText())?"":String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
+    const rows=["whatsapp","email","brand_en","brand_ar","announcement","bank_details","plans","accept_subs","show_trial","lesson_minutes","social_facebook","social_instagram","social_youtube","social_tiktok"].map(k=>({key:k,value:k==="bank_details"&&String(f.get(k)||"").replace(/\r/g,"").trim()===(SITE_SETTINGS.bank_details?null:bankText())?"":String(f.get(k)||"").trim(),updated_at:new Date().toISOString()}));
+    rows.forEach(r=>{ if(r.key==="accept_subs"||r.key==="show_trial") r.value=f.get(r.key)?"on":"off"; });
+    const oldLen=lessonLen();
     const {error}=await sb.from("site_settings").upsert(rows,{onConflict:"key"});
     $("#settingsNote").textContent=error?error.message:t().settingsSaved;
     if(!error){ const renamed=rows.some(r=>r.key.startsWith("brand_")&&r.value!==String(SITE_SETTINGS[r.key]||""));
-      rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); if(renamed){ setTimeout(()=>location.reload(),900); return; } await loadSettings(); renderPlans(); } };
+      rows.forEach(r=>SITE_SETTINGS[r.key]=r.value); if(renamed||lessonLen()!==oldLen){ setTimeout(()=>location.reload(),900); return; } await loadSettings(); renderPlans(); } };
   document.querySelectorAll("[data-cv]").forEach(b=>b.onclick=async()=>{
     const {data,error}=await sb.storage.from("teacher-cvs").createSignedUrl(b.dataset.cv,3600);
     if(error){ alert(error.message); return; } window.open(data.signedUrl,"_blank"); });
@@ -3077,7 +3111,7 @@ function wireAdmin(users=[]){
         if(linkErr) throw new Error("تعذّرت إحالة الطالب للمعلم: "+linkErr.message);
         if(!linked||linked.teacher_id!==teacherId||linked.status!=="trial") throw new Error("لم تتأكد إحالة الطالب للمعلم في قاعدة البيانات");
         window.__trialRoom="";
-        const {data:lesson,error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:startsAt.toISOString(),duration_minutes:30,meet_url:null,contact_method:contactMethod,status:"scheduled"}).select("id,student_id,teacher_id,starts_at,contact_method,status").single();
+        const {data:lesson,error:lessonErr}=await sb.from("lessons").insert({student_id:studentId,teacher_id:teacherId,title:t().lessonDefault,starts_at:startsAt.toISOString(),duration_minutes:lessonLen(),meet_url:null,contact_method:contactMethod,status:"scheduled"}).select("id,student_id,teacher_id,starts_at,contact_method,status").single();
         if(lessonErr) throw new Error("تم ربط الطالب بالمعلم، لكن تعذّرت جدولة الحصة فلم يكتمل التحويل: "+lessonErr.message);
         if(r.id){ const {data:trialUpd,error:trialErr}=await sb.from("trial_requests").update({status:"assigned"}).eq("id",r.id).select("id,status").maybeSingle();
           if(trialErr) throw new Error("تم ربط الطالب والحصة بالمعلم، لكن تعذّر تحديث طلب الحجز فلم يكتمل التحويل: "+trialErr.message);
