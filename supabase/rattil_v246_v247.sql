@@ -70,3 +70,9 @@ create index if not exists ready_lessons_teacher_idx on public.ready_lessons(tea
 -- v247b: الصلاحيات — إنشاء الجدول في SQL Editor لا يمنحها تلقائيًا
 grant select, insert, update, delete on public.ready_lessons to authenticated;
 grant select on public.ready_lessons to anon;
+
+-- v247c: ملفات دروس المعلم داخل مساحة materials — كل معلم في مجلده own uid فقط
+drop policy if exists materials_teacher_ready on storage.objects;
+create policy materials_teacher_ready on storage.objects for all to authenticated
+  using (bucket_id='materials' and (storage.foldername(name))[1]=auth.uid()::text and name like '%/%-ready-%')
+  with check (bucket_id='materials' and (storage.foldername(name))[1]=auth.uid()::text and name like '%/%-ready-%');
