@@ -680,8 +680,8 @@ async function loadSettings(){
   }catch{}
 }
 async function fetchAll(){
-  if(DEMO){ const d=demoDb(); d.students.forEach((x,i)=>{ if(!x.student_no) x.student_no=i+1; }); return {requests:d.requests||[],users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],subs:d.subs||[],records:d.records||[]}; }
-  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings]=await Promise.all([
+  if(DEMO){ const d=demoDb(); d.students.forEach((x,i)=>{ if(!x.student_no) x.student_no=i+1; }); return {requests:d.requests||[],users:d.users,students:d.students,trials:d.trials,teacherApps:d.teacherApps||[],allLessons:d.lessons||[],allHw:d.homework||[],allCurr:d.curriculum||[],allRatings:me.role==="admin"?(d.ratings||[]):[],ratingsError:null,paySettings:d.paySettings||[],payouts:d.payouts||[],subs:d.subs||[],records:d.records||[]}; }
+  const [users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,records,subs,paySettings,payouts]=await Promise.all([
     sb.from("profiles").select("*").order("created_at"),
     sb.from("students").select("*").order("created_at"),
     me.role==="admin"?sb.from("trial_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
@@ -693,7 +693,8 @@ async function fetchAll(){
     me.role==="admin"?sb.from("teacher_ratings").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[],error:null}),
     me.role==="admin"?sb.from("account_records").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
     me.role==="admin"?sb.from("subscription_requests").select("*").order("created_at",{ascending:false}):Promise.resolve({data:[]}),
-    (me.role==="admin"||me.role==="teacher")?sb.from("teacher_pay_settings").select("*"):Promise.resolve({data:[]})]);
+    (me.role==="admin"||me.role==="teacher")?sb.from("teacher_pay_settings").select("*"):Promise.resolve({data:[]}),
+    (me.role==="admin"||me.role==="teacher")?sb.from("teacher_payouts").select("*").order("paid_at",{ascending:false}):Promise.resolve({data:[]})]);
   /* v78: existing student records created before the contact_email fix
      may have it empty while the student's own profile holds the email/
      phone entered at creation. Fill the gaps in memory only (no data
@@ -713,7 +714,7 @@ async function fetchAll(){
       notes:s.notes||s.note||(tr?trialMeta(tr).notes:"")||null}; });
   const reqs=await sb.from("schedule_requests").select("*").order("created_at");
   return {requests:reqs.data||[],users:users.data||[],students:enrichedStudents,trials:trials.data||[],teacherApps:teacherApps.data||[],
-    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],ratingsError:allRatings.error||null,records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[]};
+    allLessons:allLessons.data||[],allHw:allHw.data||[],allCurr:allCurr.data||[],allRatings:allRatings.data||[],ratingsError:allRatings.error||null,records:records.data||[],subs:subs.data||[],paySettings:(paySettings&&paySettings.data)||[],payouts:(payouts&&payouts.data)||[]};
 }
 async function fetchStudentDetail(studentId){
   if(DEMO){ const d=demoDb(); const f=k=>(d[k]||[]).filter(x=>x.student_id===studentId);
@@ -1140,7 +1141,7 @@ const isRunning=l=>l.status==="live"||l.status==="break";
 let ALL_REQUESTS=[];
 async function renderPortal(){
   const box=$("#portalContent"); box.innerHTML=`<p class="muted">…</p>`;
-  const {requests,users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings}=await fetchAll();
+  const {requests,users,students,trials,teacherApps,allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings,payouts}=await fetchAll();
   ALL_USERS_CACHE=users; ALL_REQUESTS=requests||[]; rememberZone(users);
   ALL_USERS_CACHE=users; ALL_TEACHERS=users.filter(u=>u.role==="teacher"&&u.active!==false); window.ADMIN_SUBS=subs; ALL_LESSONS_CACHE=allLessons||[];
   const nameOf=id=>users.find(u=>u.id===id)?.full_name||"—";
@@ -1178,7 +1179,7 @@ async function renderPortal(){
         ${secBtn("finance",L("حسابي","My pay"))}${secBtn("contact",t().contactAdmin)}</div></details>
     </div><div id="teacherSection"></div><div id="lessonClock"></div>`;
   } else {
-    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings});
+    if(me.role==="admin") html+=adminHtml(users,students,trials,nameOf,teacherApps,{allLessons,allHw,allCurr,allRatings,ratingsError,records,subs,paySettings,payouts});
     const listTitle = me.role==="parent"?t().myChildren:t().students;
     if(me.role==="admin") html+=`<div class="hidden" data-admin-sec="current">`;
     if(me.role!=="student"){
@@ -1450,8 +1451,8 @@ async function renderPortal(){
     }
     if(teacherSection==="schedule"){ wireTeacherSchedule(sec); return; }
     if(teacherSection==="finance"){
-      const row={id:me.id,name:me.full_name,minutes:teacherMinutes(me.id,allLessons||[],students),rate:hourlyRateOf(me.id,paySettings)};
-      sec.innerHTML=`<h3>${lang==="ar"?"حسابي":"My pay"}</h3>${teacherPayHtml([row],false,allLessons,students)}`;
+      const row=payRow(me,allLessons,students,paySettings,payouts);
+      sec.innerHTML=`<h3>${lang==="ar"?"حسابي":"My pay"}</h3>${teacherPayHtml([row],false)}`;
       return;
     }
     if(teacherSection==="contact"){
@@ -2300,28 +2301,51 @@ function hourlyRateOf(teacherId,paySettings){
   const local=hourlyRatesLocal()[teacherId];
   return local===undefined||local===null||local===""?null:Number(local);
 }
-/* teacher pay: one card per teacher, rate × hours = amount due, with the counted lessons underneath */
-function teacherPayHtml(rows,editable,lessons,students){
+/* teacher pay: hours gather from finished lessons until «تم القبض»; the admin types the rate and may correct the hours */
+function payRow(u,lessons,students,paySettings,payouts){
+  const unpaid=teacherEndedLessons(u.id,lessons||[],students).filter(l=>!l.payout_id&&lessonMinutes(l));
+  const set=(paySettings||[]).find(x=>x.teacher_id===u.id), rate=hourlyRateOf(u.id,paySettings);
+  const auto=unpaid.reduce((n,l)=>n+lessonMinutes(l),0), adjust=Number(set&&set.adjust_minutes)||0;
+  return {id:u.id,name:u.full_name,ids:unpaid.map(l=>l.id),auto,adjust,rate:rate>0?rate:null,paid:(payouts||[]).filter(x=>x.teacher_id===u.id).sort((a,b)=>String(b.paid_at).localeCompare(String(a.paid_at)))}; }
+const dueMinutes=r=>Math.max(0,r.auto+r.adjust);
+const hoursText=min=>String(Math.round(min/60*100)/100);
+const money=(min,rate)=>rate?"$"+(Math.round(min/60*rate*100)/100):"—";
+function teacherPayHtml(rows,editable){
   const ar=lang==="ar";
   if(!rows.length) return `<p class="muted">${ar?"لا معلمين بعد":"No teachers yet"}</p>`;
-  const nameOf=id=>(students||[]).find(x=>x.id===id)?.full_name||"—";
-  return rows.map(r=>{ const total=r.rate===null?null:(r.minutes/60)*r.rate; const own=teacherEndedLessons(r.id,lessons,students).sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
-    return `<div class="card pay-card">${editable?`<h4>${esc(r.name)}</h4>`:""}
-    <div class="pay-eq">
-      <div class="pay-box"><span>${ar?"سعر الساعة ($)":"Hourly rate ($)"}</span>${editable
-        ?`<input type="number" min="0" step="0.01" inputmode="decimal" dir="ltr" data-hourly-rate="${esc(r.id)}" data-minutes="${r.minutes}" value="${r.rate===null?"":r.rate}" placeholder="0.00" aria-label="${ar?"سعر الساعة":"Hourly rate"}">`
-        :`<strong>${r.rate===null?(ar?"لم يُحدَّد":"Not set"):"$"+r.rate.toFixed(2)}</strong>`}</div>
-      <b>×</b>
-      <div class="pay-box"><span>${ar?"ساعات العمل":"Hours worked"}</span><strong data-fin-hours="${esc(r.id)}">${fmtHours(r.minutes)}</strong></div>
-      <b>=</b>
-      <div class="pay-box pay-total"><span>${ar?"المستحق":"Amount due"}</span><strong data-fin-total="${esc(r.id)}">${total===null?"—":"$"+total.toFixed(2)}</strong></div>
-    </div>
-    ${editable?`<span class="muted" data-rate-saved="${esc(r.id)}"></span>`:""}
-    <details><summary>${ar?"الحصص المحسوبة":"Counted lessons"} (${own.length})</summary>${own.length?own.map(l=>`<p><bdi>${esc(fmtDT(l.started_at||l.starts_at))}</bdi> · <bdi>${esc(nameOf(l.student_id))}</bdi> · ${isTimed(l)?`<bdi>${ar?"ما زالت جارية":"still running"}</bdi>`:""} ${editable
-      ?`<input type="number" min="1" max="240" step="1" inputmode="numeric" dir="ltr" class="pay-mins" data-lesson-minutes="${esc(l.id)}" data-teacher="${esc(r.id)}" value="${l.taught_minutes||""}" placeholder="—" aria-label="${ar?"دقايق الحصة":"Lesson minutes"}"> <span>${ar?"دقيقة":"min"}</span> <span class="muted" data-mins-saved="${esc(l.id)}"></span>${timedMinutes(l)?` <span class="muted">${ar?"العدّاد":"timer"}: <bdi>${timedMinutes(l)}</bdi></span>`:""}${isUnsent(l)?` <span class="muted">· ${ar?"لم يرسلها المعلم بعد":"not sent by the teacher yet"}</span>`:""}`
-      :`<bdi>${lessonMinutes(l)?lessonMinutes(l)+(ar?" دقيقة":" min"):(isTimed(l)?"":isUnsent(l)?(ar?"لم تُرسل بعد":"not sent yet"):(ar?"الدقائق غير مسجلة":"minutes not recorded"))}</bdi>`}</p>`).join(""):`<p class="muted">${ar?"لا توجد حصص منتهية بعد":"No ended lessons yet"}</p>`}</details>
-    </div>`;}).join("")
-  +`<p class="muted">${ar?"تُحسب الساعات من مدة كل حصة يرسلها المعلم بعد انتهاء العدّاد.":"Hours come from the lesson durations the teacher sends after the timer."}</p>`;
+  return rows.map(r=>{ const min=dueMinutes(r);
+    const box=(label,value,attr,step)=>`<label><span>${label}</span>${editable?`<input type="number" min="0" step="${step}" inputmode="decimal" dir="ltr" ${attr}="${esc(r.id)}" value="${value}">`:`<strong>${value===""?"—":value}</strong>`}</label>`;
+    return `<div class="card pay-card" data-pay="${esc(r.id)}">${editable?`<h4>${esc(r.name)}</h4>`:""}
+    <div class="pay-two">${box(ar?"سعر الساعة ($)":"Hourly rate ($)",r.rate===null?"":r.rate,"data-pay-rate","0.5")}${box(ar?"عدد الساعات":"Hours",hoursText(min),"data-pay-hours","0.25")}</div>
+    <p class="pay-due"><span>${ar?"الإجمالي المستحق":"Total due"}</span><b data-pay-total>${money(min,r.rate)}</b></p>
+    ${editable?`<button type="button" class="btn gold" data-pay-done="${esc(r.id)}" ${min&&r.rate?"":"disabled"}>${ar?"تم القبض":"Paid"}</button><p class="muted" data-pay-note role="status"></p>`:""}
+    ${r.paid.length?`<details><summary>${ar?"المدفوعات السابقة":"Past payments"} (${r.paid.length})</summary>${r.paid.map(x=>`<p><bdi>${esc(fmtDT(x.paid_at))}</bdi> · <bdi>${hoursText(x.minutes)} ${ar?"ساعة":"h"}</bdi> · <bdi>$${Number(x.amount)}</bdi></p>`).join("")}</details>`:""}
+    </div>`; }).join("");
+}
+function wireTeacherPay(rows){
+  const ar=lang==="ar";
+  document.querySelectorAll("[data-pay]").forEach(card=>{ const r=rows.find(x=>x.id===card.dataset.pay); if(!r) return;
+    const rate=card.querySelector("[data-pay-rate]"), hours=card.querySelector("[data-pay-hours]"), done=card.querySelector("[data-pay-done]"), note=card.querySelector("[data-pay-note]"); if(!done) return;
+    const show=()=>{ card.querySelector("[data-pay-total]").textContent=money(dueMinutes(r),r.rate); done.disabled=!(dueMinutes(r)&&r.rate); delete done.dataset.armed; done.textContent=ar?"تم القبض":"Paid"; };
+    let queue=Promise.resolve();
+    const save=()=>{ queue=queue.then(async()=>{ const row={teacher_id:r.id,pay_type:"hourly",pay_value:r.rate||0,adjust_minutes:r.adjust,updated_at:new Date().toISOString()};
+      try{ if(DEMO){ const d=demoDb(); d.paySettings=(d.paySettings||[]).filter(x=>x.teacher_id!==r.id); d.paySettings.push(row); demoSave(d); }
+        else { const {error}=await sb.from("teacher_pay_settings").upsert(row,{onConflict:"teacher_id"}); if(error) throw error; }
+        note.textContent=ar?"تم الحفظ ✓":"Saved ✓"; }
+      catch(e){ note.textContent=(ar?"لم يتم الحفظ: ":"Not saved: ")+e.message; } }); };
+    rate.oninput=()=>{ const v=Number(rate.value); r.rate=v>0?v:null; show(); };
+    hours.oninput=()=>{ const v=Number(hours.value); if(hours.value!==""&&v>=0){ r.adjust=Math.round(v*60)-r.auto; show(); } };
+    rate.onchange=save; hours.onchange=save;
+    done.onclick=async()=>{ const min=dueMinutes(r); if(!min||!r.rate) return;
+      if(!done.dataset.armed){ done.dataset.armed="1"; done.textContent=(ar?"تأكيد: ":"Confirm: ")+money(min,r.rate); return; }
+      done.disabled=true;
+      try{ await queue;
+        if(DEMO){ const d=demoDb(); const id="p"+Date.now(); d.payouts=d.payouts||[]; d.payouts.push({id,teacher_id:r.id,minutes:min,rate:r.rate,amount:Math.round(min/60*r.rate*100)/100,paid_at:new Date().toISOString()});
+          (d.lessons||[]).forEach(l=>{ if(r.ids.includes(l.id)) l.payout_id=id; }); (d.paySettings||[]).forEach(x=>{ if(x.teacher_id===r.id) x.adjust_minutes=0; }); demoSave(d); }
+        else { const {error}=await sb.rpc("pay_teacher",{p_teacher:r.id,p_lessons:r.ids,p_minutes:min,p_rate:r.rate}); if(error) throw error; }
+        const y=scrollY; await renderPortal(); scrollTo(0,y); }
+      catch(e){ done.disabled=false; note.textContent=(ar?"لم يتم التسجيل: ":"Not recorded: ")+e.message; } };
+  });
 }
 
 /* v86 (Abu Aisha, 2026-12-28): «حط لي زر طلاب المعلمين بدل زر
@@ -2508,39 +2532,14 @@ function wireAccept(users){
 function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
   trials=trials.filter(r=>!(an.subs||[]).some(x=>samePerson(x,r)));
   const finTeachers=users.filter(u=>u.role==="teacher");
-  const finRows=finTeachers.map(u=>({id:u.id,name:u.full_name,minutes:teacherMinutes(u.id,an.allLessons||[],students),rate:hourlyRateOf(u.id,an.paySettings)}));
+  const finRows=finTeachers.map(u=>payRow(u,an.allLessons,students,an.paySettings,an.payouts));
   const statsHtml=`<div class="card hidden" data-admin-sec="stats" style="margin-bottom:16px"><h3>${lang==="ar"?"الإحصائيات":"Statistics"}</h3>
   <p>${lang==="ar"?"المعلمون":"Teachers"}: <strong>${finTeachers.length}</strong> · ${lang==="ar"?"الطلاب":"Students"}: <strong>${students.length}</strong> · ${lang==="ar"?"طلبات تجريبية تنتظر معلمًا":"Free trial requests waiting for a teacher"}: <span class="chip" style="font-size:16px">${trials.filter(r=>!r.status||r.status==="new").length}</span> · ${lang==="ar"?"طلاب بلا معلم":"Students with no teacher"}: <strong>${students.filter(x=>!x.teacher_id).length}</strong> · ${lang==="ar"?"حصص مجدولة":"Lessons scheduled"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="scheduled").length}</strong> · ${lang==="ar"?"حصص منتهية":"Lessons completed"}: <strong>${(an.allLessons||[]).filter(l=>l.status==="ended").length}</strong></p>
   </div>`
   +`<div class="card hidden" data-admin-sec="pay" style="margin-bottom:16px"><h3>${lang==="ar"?"حساب المعلمين":"Teacher pay"}</h3>
-  ${teacherPayHtml(finRows,true,an.allLessons||[],students)}
+  ${teacherPayHtml(finRows,true)}
   </div>`;
-  setTimeout(()=>{ document.querySelectorAll("[data-lesson-minutes]").forEach(inp=>{ inp.onchange=async()=>{
-      const id=inp.dataset.lessonMinutes, l=(an.allLessons||[]).find(x=>x.id===id), mins=Math.round(Number(inp.value)), note=document.querySelector(`[data-mins-saved="${id}"]`), ar=lang==="ar";
-      if(!l||!(mins>=1&&mins<=240)){ inp.value=l&&l.taught_minutes||""; return; }
-      const patch={taught_minutes:mins,status:"ended",ended_at:l.ended_at||new Date().toISOString(),paused_at:null};
-      try{ await updateLesson(id,patch); Object.assign(l,patch); inp.value=mins; if(note) note.textContent=ar?"تم الحفظ ✓":"Saved ✓";
-        const total=teacherMinutes(inp.dataset.teacher,an.allLessons,students), rate=document.querySelector(`[data-hourly-rate="${inp.dataset.teacher}"]`);
-        document.querySelector(`[data-fin-hours="${inp.dataset.teacher}"]`).textContent=fmtHours(total);
-        if(rate){ rate.dataset.minutes=total; rate.dispatchEvent(new Event("input")); } }
-      catch(err){ if(note) note.textContent=ar?"لم يتم الحفظ":"Not saved"; } }; });
-    document.querySelectorAll("[data-hourly-rate]").forEach(inp=>{
-    const update=()=>{ const mins=Number(inp.dataset.minutes||0), rate=inp.value===""?null:Number(inp.value);
-      const cell=document.querySelector(`[data-fin-total="${inp.dataset.hourlyRate}"]`);
-      if(cell) cell.textContent=rate===null||isNaN(rate)?"—":"$"+((mins/60)*rate).toFixed(2);
-      const local=hourlyRatesLocal(); if(rate===null||isNaN(rate)) delete local[inp.dataset.hourlyRate]; else local[inp.dataset.hourlyRate]=rate;
-      try{localStorage.setItem(HOURLY_KEY,JSON.stringify(local));}catch(_){} };
-    inp.oninput=update;
-    inp.onchange=async()=>{ update(); const note=document.querySelector(`[data-rate-saved="${inp.dataset.hourlyRate}"]`);
-      const rate=inp.value===""?null:Number(inp.value);
-      if(DEMO){ const d=demoDb(); d.paySettings=(d.paySettings||[]).filter(x=>!(x.teacher_id===inp.dataset.hourlyRate&&x.pay_type==="hourly"));
-        if(rate!==null&&!isNaN(rate)) d.paySettings.push({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate}); demoSave(d);
-        if(note) note.textContent=lang==="ar"?"تم الحفظ ✓":"Saved ✓"; return; }
-      if(!sb||isNaN(rate)) return;
-      if(rate===null){ const {error}=await sb.from("teacher_pay_settings").delete().eq("teacher_id",inp.dataset.hourlyRate).eq("pay_type","hourly"); if(note) note.textContent=error?(lang==="ar"?"لم يتم المسح":"Not removed"):(lang==="ar"?"تم المسح ✓":"Removed ✓"); return; }
-      const {error}=await sb.from("teacher_pay_settings").upsert({teacher_id:inp.dataset.hourlyRate,pay_type:"hourly",pay_value:rate,updated_at:new Date().toISOString()},{onConflict:"teacher_id"});
-      if(note) note.textContent=error?(lang==="ar"?"تم الحفظ على الجهاز فقط":"Saved on this device only"):(lang==="ar"?"تم الحفظ ✓":"Saved ✓"); };
-  }); },50);
+  setTimeout(()=>wireTeacherPay(finRows),50);
   const opts=role=>users.filter(u=>u.role===role).map(u=>`<option value="${u.id}">${esc(u.full_name)}</option>`).join("");
   const recs=an.records||[];
   /* v85 (Abu Aisha, 2026-12-28): «عاوز لما انسخ البيانات انسخ الرقم

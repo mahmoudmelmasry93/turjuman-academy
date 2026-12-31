@@ -502,3 +502,12 @@ html[lang="ar"] .hero-card .hero-tag-en,html:not([lang="ar"]) .hero-card .hero-t
 .lesson-clock{background:#1E8E3E;color:#fff;box-shadow:0 6px 0 #0f5a27}
 .lesson-clock:active{box-shadow:0 2px 0 #0f5a27}
 .lesson-clock.on{background:#B3261E;color:#fff;box-shadow:0 6px 0 #6f1510}
+/* teacher pay */
+.pay-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-two label span{display:block;font-weight:700;margin-bottom:4px}
+.pay-two input{width:100%;box-sizing:border-box;text-align:center;font-size:18px;font-weight:700}
+.pay-two strong{display:block;font-size:22px}
+.pay-due{display:flex;justify-content:space-between;align-items:center;margin:12px 0;font-size:18px;font-weight:800}
+.pay-due b{font-size:30px;color:var(--deep)}
+.pay-card>.btn{width:100%}
+.pay-card>.btn:disabled{opacity:.4;cursor:default}
