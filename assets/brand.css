@@ -454,3 +454,16 @@ html[lang="ar"] .hero-card .hero-tag-en,html:not([lang="ar"]) .hero-card .hero-t
 /* the trial button in About: same as the home screen */
 .about-cta{max-width:420px;margin:22px auto 4px;text-align:center}
 .about-cta .btn.book-btn{padding-inline:20px}
+
+/* short package description under its name */
+.plan-table thead .plan-desc{display:block;margin-top:6px;font-size:13.5px;font-weight:400;line-height:1.6;opacity:.92}
+
+/* «الأكثر اختيارًا»: a gold award ribbon hanging from the card's corner */
+.plan-table thead th{position:relative}
+.plan-table thead th span.plan-ribbon{position:absolute;top:0;inset-inline-start:12px;margin:0;width:32px;padding:6px 0 17px;background:linear-gradient(#F7D27E,#C8902F);color:#3B0F1C;font-size:8.5px;font-weight:700;line-height:1.5;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 87%,0 100%)}
+/* the ribbon glows from inside and a light passes through it */
+.plan-table thead th span.plan-ribbon{overflow:hidden;animation:ribbon-glow 3s ease-in-out infinite}
+.plan-ribbon::after{content:"";position:absolute;left:-20%;right:-20%;top:-60%;height:55%;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.7),transparent);transform:skewY(-20deg);pointer-events:none;animation:ribbon-sweep 3s ease-in-out infinite}
+@keyframes ribbon-glow{0%,100%{box-shadow:inset 0 0 4px 0 rgba(255,245,200,.3);filter:brightness(1)}50%{box-shadow:inset 0 0 16px 4px rgba(255,250,220,.85);filter:brightness(1.1)}}
+@keyframes ribbon-sweep{0%,15%{top:-70%}70%,100%{top:140%}}
+@media (prefers-reduced-motion:reduce){.plan-table thead th span.plan-ribbon,.plan-ribbon::after{animation:none}.plan-ribbon::after{display:none}}
