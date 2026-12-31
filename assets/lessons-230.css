@@ -1,0 +1,42 @@
+/* v230: the ready-lesson card — site identity (burgundy #5E1A2C, gold #C8902F, cream #F8F3E8),
+   one clear section per part of the lesson instead of a block of text */
+.rl-card{background:#fff;border:1px solid #EADFC8;border-radius:18px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(94,26,44,.08);margin:0 0 18px}
+.rl-head{background:#5E1A2C;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.rl-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#C8902F;color:#5E1A2C;
+  font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 3px rgba(200,144,47,.22)}
+.rl-title{font-weight:800;font-size:1.02em;line-height:1.6;color:#fff}
+.rl-meta{padding:10px 16px 0}
+.rl-chip{display:inline-block;background:#F8F3E8;border:1px solid #EADFC8;color:#5E1A2C;
+  border-radius:999px;padding:4px 12px;font-size:.78em;font-weight:700}
+.rl-body{padding:4px 16px 6px}
+.rl-sec{margin-top:16px}
+.rl-sec-h{display:flex;align-items:center;gap:8px;color:#5E1A2C;font-weight:800;font-size:.9em;margin-bottom:8px}
+.rl-sec-h svg{width:17px;height:17px;flex:0 0 auto;color:#C8902F}
+.rl-obj{background:#F8F3E8;border-radius:12px;padding:11px 13px;line-height:1.85;font-size:.95em;color:#3B2029;
+  border-inline-start:3px solid #C8902F}
+.rl-plan{position:relative;padding-inline-start:20px}
+.rl-plan::before{content:"";position:absolute;inset-inline-start:6px;top:8px;bottom:10px;width:2px;
+  background:linear-gradient(#C8902F,#EADFC8)}
+.rl-step{position:relative;display:flex;gap:10px;align-items:flex-start;padding-bottom:12px}
+.rl-step:last-child{padding-bottom:0}
+.rl-step::before{content:"";position:absolute;inset-inline-start:-19px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:#C8902F;box-shadow:0 0 0 3px #fff,0 0 0 4px #EADFC8}
+.rl-min{flex:0 0 auto;background:#5E1A2C;color:#F8F3E8;border-radius:8px;padding:2px 9px;font-size:.76em;
+  font-weight:800;white-space:nowrap;line-height:1.7}
+.rl-step p{margin:0;line-height:1.8;font-size:.93em;color:#3B2029}
+.rl-ex{background:#F8F3E8;border:1px dashed #C8902F;border-radius:12px;padding:12px 10px;text-align:center;
+  font-size:1.12em;line-height:2.1;color:#5E1A2C;letter-spacing:.5px}
+.rl-hw{background:#FFFBF2;border:1px solid #F0E2C6;border-inline-start:3px solid #C8902F;
+  border-radius:10px;padding:11px 13px;font-size:.93em;line-height:1.8;color:#3B2029}
+.rl-src{display:flex;gap:8px;align-items:flex-start;color:#7C6A5C;font-size:.8em;line-height:1.7;
+  margin-top:14px;border-top:1px solid #EFE4CE;padding-top:10px}
+.rl-src svg{width:15px;height:15px;flex:0 0 auto;color:#C8902F;margin-top:2px}
+.rl-foot{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 16px}
+@media(max-width:520px){
+  .rl-head{padding:12px 14px;gap:10px}
+  .rl-title{font-size:.96em}
+  .rl-body{padding:2px 14px 4px}
+  .rl-ex{font-size:1.02em;line-height:2}
+}
