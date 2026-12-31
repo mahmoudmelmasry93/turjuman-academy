@@ -1914,7 +1914,7 @@ async function renderStudentDetail(s,nameOf){
     const rows=[...(d.lessons||[])].sort((a,b)=>new Date(b.starts_at)-new Date(a.starts_at));
     body=(canEdit&&me.role!=="teacher"?`<form id="scheduleForm" class="card form" style="margin-bottom:14px"><h3 class="wide">${t().scheduleLesson}</h3>
       <label><span>${t().lessonTitle}</span><input name="title" placeholder="${esc(t().lessonDefault)}"></label>
-      <label><span>${t().lessonTime} (${esc(myTag())})</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${t().lessonTime} ${lang==="ar"?"،":","} ${esc(myTag())}</span><input name="starts_at" type="datetime-local" required></label>
       <label><span>${t().duration}</span><select name="duration_minutes">${[...new Set([30,45,60,90,lessonLen()])].sort((a,b)=>a-b).map(m=>`<option ${m===lessonLen()?"selected":""}>${m}</option>`).join("")}</select></label>
       <div class="wide"><button class="btn gold small">${t().scheduleLesson}</button></div></form>`:"")
     +(rows.length?rows.map(l=>`<div class="card" style="margin-bottom:10px"><h3>${esc(l.title||t().lessonDefault)}</h3>
@@ -2642,7 +2642,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     ${r.email?`<p dir="ltr">${esc(r.email)}</p>`:""}${r.whatsapp?`<p dir="ltr">${esc(r.whatsapp)}</p>`:""}
     ${(()=>{const mt=trialMeta(r);const nm=v=>v==="ar"?(lang==="ar"?"عربي":"Arabic"):(lang==="ar"?"إنجليزي":"English");return `<p>🌐 ${lang==="ar"?"لغة الموقع":"Site language"}: ${nm(mt.siteLang)}${mt.contactMethod?`<br>📹 ${lang==="ar"?"وسيلة التواصل التي اختارها الطالب":"Student's chosen contact method"}: <strong>${methodName(mt.contactMethod)}</strong>`:""}</p>`;})()}
     ${(()=>{const nt=trialMeta(r).notes;return nt?`<p>📝 ${lang==="ar"?"ملاحظات":"Notes"}: ${esc(nt)}</p>`:"";})()}
-    ${r.message?`<p>${esc(String(r.message).replace(/\nNotes:[\s\S]*$/,""))}</p>`:""}
+    ${trialMsgHtml(r.message)}
     <div class="row">
       ${r.whatsapp?`<a class="send-ic" aria-label="${lang==="ar"?"واتساب: تأكيد الحجز":"WhatsApp: booking confirmation"}" target="_blank" rel="noopener" href="https://wa.me/${String(r.whatsapp).replace(/[^0-9]/g,"")}?text=${encMsg(bookingConfirmMsg(r).text)}">${sendIc("wa",lang==="ar"?"تأكيد":"Confirm")}</a>`:""}
       ${(()=>{const m=String(r.message||"").match(/Parent WhatsApp:\s*(\+[0-9]+)/);return m?`<a class="btn small outline" target="_blank" rel="noopener" href="https://wa.me/${m[1].replace(/[^0-9]/g,"")}?text=${encMsg(bookingConfirmMsg(r).text)}">${lang==="ar"?"واتساب ولي الأمر":"Parent WhatsApp"} ${esc(m[1])}</a>`:"";})()}
@@ -2651,7 +2651,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     </div>
     <form class="form assign-form" data-trial='${esc(JSON.stringify({id:r.id,name:r.name,age:r.age,country:r.country,course:r.course,email:r.email||"",whatsapp:r.whatsapp||"",timezone:trialMeta(r).timezone,site_language:trialMeta(r).siteLang,study_language:trialMeta(r).studyLang,message:r.message||"",contact_method:trialMeta(r).contactMethod||""}))}' style="margin-top:10px">
       <label><span>${t().chooseTeacher}</span><select name="teacher_id" required><option value="">—</option>${opts("teacher")}</select></label>
-      <label><span>${t().chooseTime} (${esc(myTag())})</span><input name="starts_at" type="datetime-local" required></label>
+      <label><span>${t().chooseTime} ${lang==="ar"?"،":","} ${esc(myTag())}</span><input name="starts_at" type="datetime-local" required></label>
       <label><span>${lang==="ar"?"وسيلة التواصل (اختيار الطالب)":"Contact method (student's choice)"}</span><select name="contact_method" required><option value="meet" ${trialMeta(r).contactMethod==="zoom"?"":"selected"}>Google Meet</option><option value="zoom" ${trialMeta(r).contactMethod==="zoom"?"selected":""}>Zoom</option></select></label>
       <div class="wide"><button class="btn gold small">${t().assignSend}</button></div>
       <div class="wide assign-result"></div>
@@ -3143,7 +3143,7 @@ function wireAdmin(users=[]){
       const waBtn=(num,text,label,big)=>num?`<a class="send-ic" aria-label="${label}" target="_blank" rel="noopener" href="https://wa.me/${String(num).replace(/[^0-9]/g,"")}?text=${encMsg(text)}">${sendIc("wa",capOf(label))}</a>`:`<span><button type="button" class="send-ic" aria-label="${label}" disabled>${sendIc("wa",capOf(label))}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد رقم واتساب مسجل لهذا المعلم":"⚠️ No WhatsApp number registered for this teacher"}</span></span>`;
       const mailBtn=(addr,subject,text,label,cls="",big)=>addr?`<a class="send-ic ${cls}" aria-label="${label}" href="mailto:${esc(addr)}?subject=${encodeURIComponent(subject)}&body=${encMsg(text)}">${sendIc("mail",capOf(label))}</a>`:`<span><button type="button" class="send-ic" aria-label="${label}" disabled>${sendIc("mail",capOf(label))}</button><span class="muted" style="display:block">${ar?"⚠️ لا يوجد بريد إلكتروني مسجل لهذا المعلم":"⚠️ No email registered for this teacher"}</span></span>`;
       out.innerHTML=`<p><strong>✅ ${ar?`تم تحويل الطالب ${esc(r.name)} إلى حساب المعلم ${esc(tc.name||teacherName2)} على موقع الأكاديمية، وسيظهر عنده مباشرة في «طلاب الحصص التجريبية» بحصته وموعدها ووسيلتها.`:`Student ${esc(r.name)} has been assigned to teacher ${esc(tc.name||teacherName2)}'s account on the academy website and will appear directly under “Trial class students” with the class, its time and contact method.`} ${t().confirmReady}</strong></p>
-        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل التي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «الحصول على رابط للحصة» ويرسله للطالب بالبريد الإلكتروني أو واتساب)</p>
+        <p>موعد الحصة: <strong>${esc(when)}</strong> · وسيلة التواصل التي اختارها الطالب: <strong>${methodName(contactMethod)}</strong> · بانتظار رابط ${methodName(contactMethod)} (المعلم يضيفه من زر «إنشاء رابط» ويرسله للطالب بالبريد الإلكتروني أو واتساب)</p>
         <div class="card" style="margin-top:10px"><strong>${ar?"📤 إرسال البيانات للمعلم":"📤 Send the data to the teacher"}: ${esc(tc.name||teacherName2)}</strong>
           <p class="muted">${ar?"اختر البريد الإلكتروني أو واتساب واضغط بنفسك لإرسال بيانات الطالب والحصة إلى المعلم.":"Choose email or WhatsApp and press it yourself to send the student and class data to the teacher."}</p>
           <div class="teacher-data-wrap"><table class="teacher-data-table"><tbody>${tconf.rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div>
@@ -3349,6 +3349,12 @@ function requireContactMethod(form,noteEl){ const sel=form.querySelector('select
   return m; }
 
 /* ---------- trial form ---------- */
+/* the request details on the administration card, in the page language, without repeating what the card already shows */
+function trialMsgHtml(msg){ const ar=lang==="ar";
+  const names={"Student gender":ar?"الجنس":"Gender","Class appointment":ar?"الموعد المطلوب":"Preferred time","Country of origin":ar?"بلد الأصل":"Country of origin"};
+  const lines=String(msg||"").replace(/\nNotes:[\s\S]*$/,"").split("\n").filter(l=>!/^(Country of residence|Contact method|Site language):/.test(l))
+    .map(l=>{ const m=l.match(/^([^:]+):\s*(.*)$/); if(!m||!names[m[1]]) return esc(l); const v=!ar&&m[1]==="Student gender"?(m[2]==="أنثى"?"Female":"Male"):m[2]; return `${names[m[1]]}: <bdi>${esc(v)}</bdi>`; }).filter(Boolean);
+  return lines.length?`<p>${lines.join("<br>")}</p>`:""; }
 function trialDetails(f,form){ const notes=String(f.get("notes")||"").trim();
   return [`Country of residence: ${f.get("residence_country")||"-"}`,
  `Student gender: ${f.get("student_gender")==="female"?"أنثى":"ذكر"}`,
