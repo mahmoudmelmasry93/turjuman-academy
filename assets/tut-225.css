@@ -1,0 +1,30 @@
+/* v225: every «للشرح» button - a white rectangle the same size as the red play mark slides out of its tip side, then stretches and the word appears */
+.tut-btn{position:relative;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:25px;
+  gap:0!important;flex-direction:row;overflow:visible;isolation:isolate}
+.tut-btn:hover{box-shadow:none!important}
+html[dir="rtl"] .tut-btn,html[lang="ar"] .tut-btn{flex-direction:row-reverse}
+.tut-btn .tut-tri{position:relative;z-index:2;flex:0 0 auto;
+  animation:tutPress 5.4s ease-in-out infinite;animation-delay:var(--d,0s);animation-play-state:var(--ps,running)}
+.tut-btn .tut-lbl{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
+  inline-size:96px;block-size:25px;flex:0 0 96px;font-size:0!important;line-height:1;overflow:visible;
+  animation:none!important;transform:none!important}
+.tut-btn .tut-lbl>*{display:none!important}
+.tut-btn .tut-lbl::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:0;
+  background:#fff;border-radius:7px;box-shadow:0 1px 4px rgba(94,26,44,.18);
+  animation:tutPill 5.4s cubic-bezier(.2,.7,.3,1) infinite;animation-delay:var(--d,0s);animation-play-state:var(--ps,running)}
+html[dir="rtl"] .tut-btn .tut-lbl::before{inset-inline-start:auto;inset-inline-end:0}
+.tut-btn .tut-lbl::after{content:"للشرح";position:relative;z-index:1;font-size:14px;font-weight:800;color:#5E1A2C;
+  font-family:inherit;white-space:nowrap;opacity:0;
+  animation:tutWord2 5.4s ease-in-out infinite;animation-delay:var(--d,0s);animation-play-state:var(--ps,running)}
+html:not([lang="ar"]) .tut-btn .tut-lbl::after{content:"Watch"}
+.tut-btn.on{background:transparent!important}
+.tut-btn.on .tut-lbl::before{inline-size:96px;animation:none;background:#5E1A2C}
+.tut-btn.on .tut-lbl::after{opacity:1;animation:none;color:#F8F3E8}
+@keyframes tutPress{0%,8%{transform:scale(1)}11%{transform:scale(.86)}15%,100%{transform:scale(1)}}
+@keyframes tutPill{0%,13%{inline-size:0}24%{inline-size:36px}30%{inline-size:36px}42%,80%{inline-size:96px}90%{inline-size:36px}96%,100%{inline-size:0}}
+@keyframes tutWord2{0%,44%{opacity:0}54%,78%{opacity:1}86%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .tut-btn .tut-tri,.tut-btn .tut-lbl::before,.tut-btn .tut-lbl::after{animation:none}
+  .tut-btn .tut-lbl::before{inline-size:96px}
+  .tut-btn .tut-lbl::after{opacity:1}
+}
