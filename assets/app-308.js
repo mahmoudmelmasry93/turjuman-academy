@@ -496,6 +496,38 @@ function videosHubHtml(){ const ar=lang==="ar";
       <strong style="display:block;margin-bottom:2px">${num}. ${esc(ar?arT:enT)}</strong>${lines}</div>`;}).join("");
   return `<div class="card" style="margin-top:16px"><h3>🎬 ${ar?"فيديوهات الشرح":"Explainer videos"}</h3>
    <p class="muted">${ar?"كل فيديو يشرح خطوة واحدة. زر «مشاركة» يرسل الفيديو لمن لم يفهم الخطوة.":"Each video explains one step. Share sends it to whoever needs it."}</p>${rows}</div>`; }
+function libAdminPage(){ const host=document.getElementById("libAdminHost"); if(!host) return;
+  host.innerHTML=libAdminHtml();
+  const wire=()=>{
+    host.querySelectorAll("[data-lib-edit]").forEach(b=>b.onclick=()=>{
+      const r=LIB_EXTRA.find(x=>String(x.id)===String(b.dataset.libEdit)); if(!r) return; LIB_EDIT=r.id;
+      const set=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||""; };
+      set("libSection",r.section); set("libTitle",r.title); set("libDesc",r.description); set("libUrl",r.url);
+      const t=document.getElementById("libTitle"); if(t) t.scrollIntoView({behavior:"smooth",block:"center"}); });
+    host.querySelectorAll("[data-lib-del]").forEach(b=>b.onclick=async()=>{
+      if(!confirm(lang==="ar"?"حذف هذا الكتاب من المكتبة؟":"Delete this book from the library?")) return;
+      try{ await sb.from("library_books").delete().eq("id",b.dataset.libDel); await loadLibraryBooks(); libAdminPage(); }
+      catch(e){ alert(e.message||e); } });
+    const lcancel=document.getElementById("libCancel");
+    if(lcancel) lcancel.onclick=()=>{ LIB_EDIT=null; ["libSection","libTitle","libDesc","libUrl"].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+      const n=document.getElementById("libNote"); if(n) n.textContent=""; };
+    const lsave=document.getElementById("libSave");
+    if(lsave) lsave.onclick=async()=>{
+      const g=id=>{ const el=document.getElementById(id); return el?el.value.trim():""; };
+      const sec=g("libSection"), ti=g("libTitle"), de=g("libDesc"), u=g("libUrl");
+      const note=document.getElementById("libNote");
+      if(!ti||!u){ if(note) note.textContent=lang==="ar"?"اسم الكتاب والرابط مطلوبان.":"Book name and link are required."; return; }
+      lsave.disabled=true;
+      try{
+        const row={section:sec||null,title:ti,description:de||null,url:u};
+        if(LIB_EDIT){ const {error}=await sb.from("library_books").update(row).eq("id",LIB_EDIT); if(error) throw error; }
+        else { const {error}=await sb.from("library_books").insert(row); if(error) throw error; }
+        LIB_EDIT=null; await loadLibraryBooks(); libAdminPage();
+      }catch(e){ if(note) note.textContent=e.message||String(e); lsave.disabled=false; } };
+  };
+  if(!LIB_LOADED){ LIB_LOADED=true; loadLibraryBooks().then(()=>{ host.innerHTML=libAdminHtml(); wire(); }).catch(()=>wire()); }
+  else wire();
+}
 async function shareTut(id,lg){ const l=lg||TARLANG(id); const url=new URL(tutFile(id,l),location.href).href;
   const meta=TUT_META.find(x=>x[0]===id); const title=meta?(lang==="ar"?meta[1]:meta[2]):"Rattil";
   try{ if(navigator.share){ await navigator.share({title:title,text:title,url:url}); return; } }catch(e){ if(e&&e.name==="AbortError") return; }
@@ -1952,7 +1984,7 @@ function scGo(act){
     if(act==="schedule"){ openAdmin("schedule"); return; }
     if(act==="pay"){ openAdmin("pay"); return; }
     if(act==="create"){ openAdmin("create"); return; }
-    if(act==="library"){ openAdmin("teacherLibrary"); loadLibraryBooks().then(()=>{ if(currentTab==="teacherLibrary") renderPortal(); }); return; }
+    if(act==="library"){ try{ showAdmin("teacherLibrary"); }catch(_){ openAdmin("teacherLibrary"); } libAdminPage(); scScroll('[data-admin-sec="teacherLibrary"]'); setTimeout(libAdminPage,1200); return; }
     if(act==="settings"){ openAdmin("settings"); return; }     if(act==="tutvideos"){ openAdmin("tutvideos"); return; }
   }
   if(me.role==="teacher"){
@@ -4185,6 +4217,7 @@ function adminHtml(users,students,trials,nameOf,teacherApps=[],an={}){
     <div class="wide row"><button class="btn gold">${t().createAccount}</button><span class="error" id="createError"></span></div>
     <div class="wide hidden" id="loginCard"></div>
   </form></div>
+  <div class="hidden" data-admin-sec="teacherLibrary"><div id="libAdminHost"></div></div>
   <div class="hidden" data-admin-sec="tutvideos">${videosHubHtml()}</div>
   <div class="card hidden" data-admin-sec="settings" style="margin-top:26px"><h3>${t().siteSettings}</h3>
   <form id="settingsForm" class="form">
