@@ -127,6 +127,18 @@
 #portalContent .btn.small:not(.outline):not(.gold),#portalContent .btn:not(.small):not(.outline):not(.gold):not(.admin-nav-btn):not(.book-btn){min-height:44px!important;padding:10px 18px!important;border-radius:12px!important;font-weight:800!important;font-size:14px!important;background:#FFFDF7!important;color:#5E1A2C!important;border:2px solid #C8902F!important;box-shadow:0 6px 14px rgba(94,26,44,.13),inset 0 0 0 2px rgba(200,144,47,.20)!important}
 #portalContent .btn.small:not(.outline):not(.gold):hover,#portalContent .btn:not(.small):not(.outline):not(.gold):not(.admin-nav-btn):not(.book-btn):hover{background:#FFF7E6!important}
 #portalContent .btn.small[data-delete-record]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-account]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-student]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-admin-book]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-lesson]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-report]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-material]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-video]:not(.outline):not(.gold){min-height:44px!important;padding:10px 18px!important;border-radius:12px!important;font-weight:800!important;font-size:14px!important;background:#B3261E!important;color:#FFFDF7!important;border:2px solid #7E1A14!important;box-shadow:0 6px 14px rgba(179,38,30,.22),inset 0 0 0 2px rgba(255,255,255,.16)!important}
+
+/* v285 (2027-01-01): the logo fixed at the top-left, letters shimmering, a line of light around it */
+.topbar .brand{order:99!important;margin-inline-start:auto!important}
+html[dir=ltr] .topbar .brand{order:-1!important;margin-inline-end:auto!important;margin-inline-start:0!important}
+.topbar .brand{position:relative!important;display:flex!important;align-items:center!important;gap:9px!important;padding:7px 11px!important;border-radius:14px!important;border:1.5px solid rgba(200,144,47,.60)!important;background:rgba(255,253,247,.55)!important;box-shadow:0 0 14px rgba(255,214,120,.55),inset 0 0 12px rgba(255,214,120,.30)!important;animation:v285Glow 3.2s ease-in-out infinite}
+.topbar .brand .brand-mark{filter:drop-shadow(0 0 4px rgba(255,214,120,.65))}
+strong.shine{background:linear-gradient(100deg,#5E1A2C 0%,#5E1A2C 28%,#C8902F 42%,#FFF3D2 50%,#C8902F 58%,#5E1A2C 72%,#5E1A2C 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;animation:v285Shine 4.6s linear infinite}
+@keyframes v285Glow{0%,100%{border-color:rgba(200,144,47,.55);box-shadow:0 0 10px rgba(255,214,120,.40),inset 0 0 8px rgba(255,214,120,.22)}50%{border-color:rgba(255,226,150,.95);box-shadow:0 0 20px rgba(255,224,150,.90),inset 0 0 16px rgba(255,224,150,.45)}}
+@keyframes v285Shine{0%{background-position:200% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.topbar .brand,strong.shine{animation:none}}
+/* v285: the small copy button beside an email, a phone number or a link */
+.cp-mini{min-height:30px!important;padding:3px 9px!important;border-radius:9px!important;font-size:13px!important;line-height:1!important;margin-inline-start:6px!important;vertical-align:middle}
 </style>
 <link rel="stylesheet" href="assets/brand-207.css?v=223">
 <link rel="stylesheet" href="assets/tut-225.css?v=225">
@@ -402,6 +414,6 @@
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-283.js?v=284"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-284.js?v=285"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
