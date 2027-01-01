@@ -13,6 +13,6 @@ window.TURJUMAN_CONFIG = {
   // Username logins are mapped to synthetic emails: username@this-domain.
   // It does not need to be a real mailbox; accounts are created by admin.
   USERNAME_DOMAIN: "turjuman.local",
-  WHATSAPP: "966548797417",
+  WHATSAPP: "966581022650",
   EMAIL: "Mahmoudm.Elmasry93@gmail.com"
 };
