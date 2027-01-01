@@ -152,6 +152,26 @@
 .ce-row.ce-suprow a.ce-bare svg{width:26px;height:26px;display:block}
 .ce-row.ce-suprow .ce-lbl{font-size:.72rem}
 html[lang="ar"] .ce-h .l-en,html:not([lang="ar"]) .ce-h .l-ar{display:none}
+
+/* v300: currency bar and picker */
+.cur-bar{display:flex;justify-content:center;margin:0 0 18px}
+.cur-btn{display:inline-flex!important;align-items:center;gap:8px;padding:10px 16px!important;border-radius:999px!important}
+.cur-chip{display:inline-flex;align-items:center;background:#5E1A2C;color:#F8F3E8;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+.cur-sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9999}
+.cur-sheet.open{display:flex}
+.cur-panel{background:#F8F3E8;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:82vh;overflow:auto}
+.cur-panel h3{margin:0 0 12px;color:#5E1A2C;font-size:17px;text-align:center}
+.cur-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cur-opt{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;text-align:start}
+.cur-opt .cur-sym{min-width:32px;color:#5E1A2C;font-size:15px;font-weight:800}
+.cur-opt .cur-nm{font-size:12.5px;line-height:1.25}
+.per-lesson{margin:6px 0 0;font-size:12px;color:#5E1A2C;opacity:.85;text-align:center}
+/* v300: the tutorial button label was collapsing to zero width, leaving an empty pill */
+.tut-btn{font-size:14px!important;gap:8px!important}
+.tut-btn .tut-lbl{font-size:14px!important;display:inline-flex!important;align-items:center;gap:4px!important;width:auto!important;min-width:0!important}
+.tut-btn .tut-lbl .tut-ar,.tut-btn .tut-lbl .tut-en{font-size:14px!important;display:inline!important;line-height:1.1!important}
+html[lang="ar"] .tut-btn .tut-lbl .tut-en{display:none!important}
+html:not([lang="ar"]) .tut-btn .tut-lbl .tut-ar{display:none!important}
 </style>
 <link rel="stylesheet" href="assets/brand-207.css?v=223">
 <link rel="stylesheet" href="assets/tut-225.css?v=225">
@@ -429,6 +449,6 @@ html[lang="ar"] .ce-h .l-en,html:not([lang="ar"]) .ce-h .l-ar{display:none}
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-290.js?v=299"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-293.js?v=300"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
