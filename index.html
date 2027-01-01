@@ -181,6 +181,10 @@ html[lang="ar"] .tut-btn .tut-lbl > .tut-en{display:none!important}
 html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
 .tut-btn.on .tut-lbl{background:#5E1A2C!important}
 .tut-btn.on .tut-lbl > span{color:#F8F3E8!important}
+/* v308: no sign-in/sign-out button in the header (it lives in the side menu); the name is a little bigger */
+.topbar .login-bar{display:none}
+@media (max-width:700px){.topbar .brand strong{font-size:15.5px}}
+@media (min-width:701px){.topbar .brand strong{font-size:20px}}
 </style>
 <link rel="stylesheet" href="assets/brand-207.css?v=223">
 <link rel="stylesheet" href="assets/tut-225.css?v=225">
@@ -458,6 +462,6 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-301.js?v=307"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-302.js?v=308"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
