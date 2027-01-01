@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://rattilquranacademy.pages.dev/sitemap.xml
+Sitemap: https://rattilquranacademy.pages.dev/sitemap-1.xml
