@@ -163,6 +163,9 @@ html[lang="ar"] .ce-h .l-en,html:not([lang="ar"]) .ce-h .l-ar{display:none}
 #curBtn::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 12%,#12A3A8 30%,#7FF3EE 50%,#12A3A8 70%,transparent 88%);background-size:300% 300%;animation:curGlow 3.4s linear infinite;filter:blur(.3px)}
 @keyframes curGlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
 @media (prefers-reduced-motion:reduce){#curBtn::after{animation:none;background:linear-gradient(115deg,#12A3A8,#7FF3EE,#12A3A8)}}
+/* v309: the currency button answers a press */
+#curBtn{transition:transform .09s cubic-bezier(.4,0,.2,1),box-shadow .09s,filter .09s}
+#curBtn:active{transform:translateY(4px) scale(.94);box-shadow:0 0 0 2px rgba(18,163,168,.9),0 2px 5px rgba(94,26,44,.5),inset 0 6px 14px rgba(0,0,0,.3);filter:brightness(.9)}
 .cur-sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9999}
 .cur-sheet.open{display:flex}
 .cur-panel{background:#F8F3E8;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:82vh;overflow:auto}
@@ -181,10 +184,6 @@ html[lang="ar"] .tut-btn .tut-lbl > .tut-en{display:none!important}
 html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
 .tut-btn.on .tut-lbl{background:#5E1A2C!important}
 .tut-btn.on .tut-lbl > span{color:#F8F3E8!important}
-/* v308: no sign-in/sign-out button in the header (it lives in the side menu); the name is a little bigger */
-.topbar .login-bar{display:none}
-@media (max-width:700px){.topbar .brand strong{font-size:15.5px}}
-@media (min-width:701px){.topbar .brand strong{font-size:20px}}
 </style>
 <link rel="stylesheet" href="assets/brand-207.css?v=223">
 <link rel="stylesheet" href="assets/tut-225.css?v=225">
@@ -462,6 +461,6 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-302.js?v=308"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-303.js?v=309"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
