@@ -14,5 +14,5 @@ window.TURJUMAN_CONFIG = {
   // It does not need to be a real mailbox; accounts are created by admin.
   USERNAME_DOMAIN: "turjuman.local",
   WHATSAPP: "966581022650",
-  EMAIL: "Mahmoudm.Elmasry93@gmail.com"
+  EMAIL: "rattilquranacademy93@gmail.com"
 };
