@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rattilquranacademy.pages.dev/sitemap.xml
