@@ -132,9 +132,11 @@
 .cp-mini{min-height:30px!important;padding:3px 9px!important;border-radius:9px!important;font-size:13px!important;line-height:1!important;margin-inline-start:6px!important;vertical-align:middle}
 
 /* v292: only the letters of the brand shimmer */
-strong.shine{background:linear-gradient(100deg,#5E1A2C 0%,#5E1A2C 28%,#C8902F 42%,#FFF3D2 50%,#C8902F 58%,#5E1A2C 72%,#5E1A2C 100%);background-size:320% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;animation:v293Shine 12s ease-in-out infinite}
-@keyframes v293Shine{0%{background-position:200% 0}50%{background-position:0% 0}100%{background-position:-100% 0}}
-@media (prefers-reduced-motion:reduce){strong.shine{animation:none}}
+/* v294: only the letters inside the logo image shimmer */
+.brand-mark-wrap{position:relative;display:inline-grid;place-items:center;line-height:0}
+.brand-shimmer{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 36%,rgba(255,240,205,.92) 50%,rgba(255,255,255,0) 64%,rgba(255,255,255,0) 100%);background-size:300% 100%;background-repeat:no-repeat;-webkit-mask-image:url(assets/logo-shimmer-mask.png?v=1);mask-image:url(assets/logo-shimmer-mask.png?v=1);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:v294Logo 12s ease-in-out infinite}
+@keyframes v294Logo{0%{background-position:200% 0}50%{background-position:0% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.brand-shimmer{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/brand-207.css?v=223">
 <link rel="stylesheet" href="assets/tut-225.css?v=225">
@@ -145,7 +147,7 @@ strong.shine{background:linear-gradient(100deg,#5E1A2C 0%,#5E1A2C 28%,#C8902F 42
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#home"><img class="brand-mark" src="assets/logo-header-2.png?v=195" alt="Rattil Quran Academy logo"><span><strong class="shine" data-i18n="brand">Rattil Quran Academy</strong><small data-i18n="brandSub">Qur'an for Arabs & non-Arabs</small></span></a>
+  <a class="brand" href="#home"><span class="brand-mark-wrap"><img class="brand-mark" src="assets/logo-header-2.png?v=195" alt="Rattil Quran Academy logo"><span class="brand-shimmer" aria-hidden="true"></span></span><span><strong class="shine" data-i18n="brand">Rattil Quran Academy</strong><small data-i18n="brandSub">Qur'an for Arabs & non-Arabs</small></span></a>
   <nav class="nav">
     <a href="#trial" data-i18n="trial">Free trial</a>
     <a href="#subscribe" data-i18n="subscribe">Subscribe &amp; pay</a>
@@ -410,6 +412,6 @@ strong.shine{background:linear-gradient(100deg,#5E1A2C 0%,#5E1A2C 28%,#C8902F 42
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-289.js?v=293"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-289.js?v=294"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
