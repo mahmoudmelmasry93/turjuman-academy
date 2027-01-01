@@ -158,6 +158,11 @@ html[lang="ar"] .ce-h .l-en,html:not([lang="ar"]) .ce-h .l-ar{display:none}
 .tut-wrap{display:flex!important;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
 .cur-btn{display:inline-flex!important;align-items:center;gap:8px;padding:10px 16px!important;border-radius:999px!important}
 .cur-chip{display:inline-flex;align-items:center;background:#5E1A2C;color:#F8F3E8;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+/* v303: light line around the currency button (approved render) */
+#curBtn{position:relative;isolation:isolate;overflow:visible}
+#curBtn::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 12%,#12A3A8 30%,#7FF3EE 50%,#12A3A8 70%,transparent 88%);background-size:300% 300%;animation:curGlow 3.4s linear infinite;filter:blur(.3px)}
+@keyframes curGlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@media (prefers-reduced-motion:reduce){#curBtn::after{animation:none;background:linear-gradient(115deg,#12A3A8,#7FF3EE,#12A3A8)}}
 .cur-sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9999}
 .cur-sheet.open{display:flex}
 .cur-panel{background:#F8F3E8;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:82vh;overflow:auto}
@@ -453,6 +458,6 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-295.js?v=302"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-297.js?v=303"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
