@@ -166,12 +166,15 @@ html[lang="ar"] .ce-h .l-en,html:not([lang="ar"]) .ce-h .l-ar{display:none}
 .cur-opt .cur-sym{min-width:32px;color:#5E1A2C;font-size:15px;font-weight:800}
 .cur-opt .cur-nm{font-size:12.5px;line-height:1.25}
 .per-lesson{margin:6px 0 0;font-size:12px;color:#5E1A2C;opacity:.85;text-align:center}
-/* v300: the tutorial button label was collapsing to zero width, leaving an empty pill */
+/* v301: the tutorial pill keeps its label visible; its animated ::after left it empty most of the cycle */
 .tut-btn{font-size:14px!important;gap:8px!important}
-.tut-btn .tut-lbl{font-size:14px!important;display:inline-flex!important;align-items:center;gap:4px!important;width:auto!important;min-width:0!important}
-.tut-btn .tut-lbl .tut-ar,.tut-btn .tut-lbl .tut-en{font-size:14px!important;display:inline!important;line-height:1.1!important}
-html[lang="ar"] .tut-btn .tut-lbl .tut-en{display:none!important}
-html:not([lang="ar"]) .tut-btn .tut-lbl .tut-ar{display:none!important}
+.tut-btn .tut-lbl{inline-size:auto!important;block-size:auto!important;flex:0 0 auto!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0 10px!important;min-height:25px!important;background:#fff!important;border-radius:8px!important;box-shadow:0 1px 4px rgba(94,26,44,.18)!important;overflow:visible!important;animation:none!important}
+.tut-btn .tut-lbl > span{display:inline!important;font-size:14px!important;font-weight:800!important;color:#5E1A2C!important;line-height:1!important;opacity:1!important;animation:none!important}
+.tut-btn .tut-lbl::before,.tut-btn .tut-lbl::after{content:none!important;display:none!important;animation:none!important;inline-size:0!important}
+html[lang="ar"] .tut-btn .tut-lbl > .tut-en{display:none!important}
+html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
+.tut-btn.on .tut-lbl{background:#5E1A2C!important}
+.tut-btn.on .tut-lbl > span{color:#F8F3E8!important}
 </style>
 <link rel="stylesheet" href="assets/brand-207.css?v=223">
 <link rel="stylesheet" href="assets/tut-225.css?v=225">
@@ -449,6 +452,6 @@ html:not([lang="ar"]) .tut-btn .tut-lbl .tut-ar{display:none!important}
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-293.js?v=300"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-294.js?v=301"></script><script src="assets/name-dot.js?v=195"></script>
 </body>
 </html>
