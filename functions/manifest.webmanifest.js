@@ -12,7 +12,9 @@ export async function onRequest(context) {
   }
   const ar = lang !== "en";
   const body = {
-    name: ar ? "أكاديمية رتل القرآن" : "Rattil Quran Academy",
+    /* Only the short brand name: iOS prints the app name under every
+       notification, so it must not repeat «أكاديمية». */
+    name: ar ? "رتل" : "Rattil",
     short_name: ar ? "رتل" : "Rattil",
     start_url: "/",
     scope: "/",
