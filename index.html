@@ -519,6 +519,31 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   function supported() {
     return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   }
+  /* iPhone/iPad Safari only delivers push after the site is added to the Home
+     Screen; without that there is no Notification API at all, so show the
+     instruction instead of failing silently. */
+  function iosInstallOverlay() {
+    if (document.getElementById("rpushIos")) return;
+    var d = document.createElement("div");
+    d.id = "rpushIos";
+    style(d, { position: "fixed", inset: "0", zIndex: 100000, background: "rgba(94,26,44,.96)", display: "flex", alignItems: "center", justifyContent: "center", padding: "18px" });
+    var box = document.createElement("div");
+    style(box, { background: "#F8F3E8", border: "2px solid #C8902F", borderRadius: "20px", padding: "20px 18px", width: "100%", maxWidth: "400px", direction: lang() === "en" ? "ltr" : "rtl", textAlign: "center", fontFamily: "inherit" });
+    box.innerHTML = '<div style="font-weight:700;color:#5E1A2C;font-size:20px;margin-bottom:10px">'
+      + (lang() === "en" ? "Add the site to your Home Screen" : "أضف الموقع للشاشة الرئيسية")
+      + '</div><div style="color:#5E1A2C;opacity:.85;font-size:14px;line-height:1.8;margin-bottom:6px">'
+      + (lang() === "en"
+        ? "On iPhone, notifications work only after the site is on your Home Screen: tap the share button, choose “Add to Home Screen”, then open the site from its icon and turn notifications on."
+        : "الإشعارات على الآيفون تشتغل بعد ما تضيف الموقع للشاشة الرئيسية: دوس زر المشاركة، اختار «إضافة إلى الشاشة الرئيسية»، وبعدين افتح الموقع من الأيقونة وفعّل الإشعارات.")
+      + '</div>';
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.textContent = lang() === "en" ? "Got it" : "تمام";
+    style(btn, { background: "#5E1A2C", color: "#F8F3E8", border: "0", borderRadius: "12px", padding: "12px 24px", font: "700 16px inherit", fontFamily: "inherit", cursor: "pointer", marginTop: "12px" });
+    btn.addEventListener("click", function () { d.remove(); });
+    box.appendChild(btn);
+    d.appendChild(box);
+    document.body.appendChild(d);
+  }
   var card = null, shown = false;
   function hide() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; }
   function style(el, css) { for (var k in css) el.style[k] = css[k]; }
@@ -614,6 +639,112 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
       });
     });
   }
+
+  /* Admin: the notification message buttons live inside إعدادات الموقع.
+     Preview build only. */
+  function mountAdminBlock() {
+    var host = document.querySelector('[data-admin-sec="settings"]');
+    if (!host || document.getElementById("rpushMsgCard")) return;
+    var box = document.createElement("div");
+    box.id = "rpushMsgCard";
+    style(box, { margin: "14px 0", padding: "14px", background: "#F8F3E8", border: "1px solid #C8902F", borderRadius: "14px", direction: lang() === "en" ? "ltr" : "rtl", textAlign: lang() === "en" ? "left" : "right", fontFamily: "inherit" });
+    var h = document.createElement("div");
+    h.textContent = lang() === "en" ? "Notification message" : "رسالة إشعار";
+    style(h, { fontWeight: "700", color: "#5E1A2C", fontSize: "16px", marginBottom: "8px" });
+    var ta = document.createElement("textarea");
+    ta.id = "rpushTxt"; ta.rows = 3;
+    ta.placeholder = lang() === "en" ? "Write the message…" : "اكتب الرسالة…";
+    style(ta, { width: "100%", boxSizing: "border-box", border: "1px solid #C8902F", borderRadius: "10px", padding: "10px", font: "15px/1.6 inherit", fontFamily: "inherit", color: "#5E1A2C", background: "#fff" });
+    var row = document.createElement("div");
+    style(row, { display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "10px" });
+    function b2(label, bg, fg, fn) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = label;
+      style(x, { background: bg, color: fg, border: "0", borderRadius: "10px", padding: "9px 14px", font: "700 14px inherit", fontFamily: "inherit", cursor: "pointer" });
+      x.addEventListener("click", fn); return x;
+    }
+    var res = document.createElement("div");
+    res.id = "rpushRes";
+    style(res, { marginTop: "8px", fontSize: "13px", color: "#5E1A2C", minHeight: "16px" });
+    function send(aud) {
+      var text = (ta.value || "").trim();
+      if (text.length < 3) { res.textContent = lang() === "en" ? "Write the message first." : "اكتب الرسالة الأول."; return; }
+      res.textContent = lang() === "en" ? "Sending…" : "بيتبعت…";
+      var c = client();
+      c.auth.getSession().then(function (r) {
+        var tok = r && r.data && r.data.session && r.data.session.access_token;
+        if (!tok) { res.textContent = "—"; return; }
+        return fetch(CFG.SUPABASE_URL + "/functions/v1/push-dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
+          body: JSON.stringify({ action: "broadcast", audience: aud, text: text })
+        }).then(function (x) { return x.json(); }).then(function (j) {
+          res.textContent = (j && j.ok ? (lang() === "en" ? "Sent to " : "اتبعتت لـ ") + (j.sent || 0) : (j && j.error) || "—");
+        });
+      }).catch(function () { res.textContent = "—"; });
+    }
+    row.appendChild(b2(lang() === "en" ? "Everyone" : "رسالة عامة للجميع", "#5E1A2C", "#F8F3E8", function () { send("all"); }));
+    row.appendChild(b2(lang() === "en" ? "Teachers" : "رسالة للمعلمين", "#C8902F", "#3A0F1C", function () { send("teachers"); }));
+    row.appendChild(b2(lang() === "en" ? "Students" : "رسالة للطلاب", "#12A3A8", "#fff", function () { send("students"); }));
+    box.appendChild(h); box.appendChild(ta); box.appendChild(row); box.appendChild(res);
+    host.appendChild(box);
+  }
+  function watchAdmin() {
+    role().then(function (r) {
+      if (r !== "admin") return;
+      mountAdminBlock();
+      try {
+        new MutationObserver(function () { mountAdminBlock(); })
+          .observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
+      setInterval(mountAdminBlock, 1500);
+    });
+  }
+
+  /* Every new student or teacher must enable notifications before using the
+     portal. Admin accounts are not blocked (he must not lock himself out). */
+  var blocked = false;
+  function mandatoryOverlay(roleName, onGranted) {
+    if (document.getElementById("rpushGate")) return;
+    blocked = true;
+    var d = document.createElement("div");
+    d.id = "rpushGate";
+    style(d, { position: "fixed", inset: "0", zIndex: 100000, background: "rgba(94,26,44,.96)", display: "flex", alignItems: "center", justifyContent: "center", padding: "18px" });
+    var box = document.createElement("div");
+    style(box, { background: "#F8F3E8", border: "2px solid #C8902F", borderRadius: "20px", padding: "20px 18px", width: "100%", maxWidth: "400px", direction: lang() === "en" ? "ltr" : "rtl", textAlign: "center", fontFamily: "inherit" });
+    var h = document.createElement("div");
+    h.textContent = lang() === "en" ? "Turn on notifications" : "فعّل الإشعارات";
+    style(h, { fontWeight: "700", color: "#5E1A2C", fontSize: "20px", marginBottom: "8px" });
+    var p1 = document.createElement("div");
+    p1.textContent = lang() === "en" ? "You need notifications to continue: they carry your class reminders and the academy's messages." : "محتاجينك تفعّل الإشعارات عشان تكمل: منها تذكير الحصص ورسائل الأكاديمية.";
+    style(p1, { color: "#5E1A2C", opacity: ".85", fontSize: "14px", lineHeight: "1.7", marginBottom: "14px" });
+    var msg = document.createElement("div");
+    msg.id = "rpushGateMsg";
+    style(msg, { color: "#5E1A2C", fontSize: "13px", lineHeight: "1.7", marginTop: "10px", display: "none" });
+    function b2(label, bg, fg, fn) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = label;
+      style(x, { background: bg, color: fg, border: "0", borderRadius: "12px", padding: "12px 22px", font: "700 16px inherit", fontFamily: "inherit", cursor: "pointer" });
+      x.addEventListener("click", fn); return x;
+    }
+    var act = b2(lang() === "en" ? "Turn on" : "تفعيل", "#5E1A2C", "#F8F3E8", function () {
+      Notification.requestPermission().then(function (p) {
+        if (p === "granted") {
+          subscribe().then(function (sub) { return store(sub, roleName); }).then(function () {
+            d.remove(); blocked = false; if (onGranted) onGranted();
+          }).catch(function () { d.remove(); blocked = false; });
+        } else {
+          msg.style.display = "block";
+          msg.textContent = lang() === "en"
+            ? "Notifications are blocked. Open your browser settings for this site, allow notifications, then press try again."
+            : "الإشعارات موقوفة من المتصفح. افتح إعدادات الموقع في المتصفح، اسمح بالإشعارات، وبعدين دوس حاول تاني.";
+          act.textContent = lang() === "en" ? "Try again" : "حاول تاني";
+        }
+      });
+    });
+    box.appendChild(h); box.appendChild(p1); box.appendChild(act); box.appendChild(msg);
+    d.appendChild(box);
+    document.body.appendChild(d);
+  }
+
   function keepLang() {
     var c = client();
     if (!c) return;
@@ -629,16 +760,27 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
     }).catch(function () {});
   }
   function start() {
-    if (!supported() || shown || card) return;
-    if (localStorage.getItem("turjuman-push-off") === "1") return;
+    if (shown || card) return;
+    if (IS_IOS && !STANDALONE) {
+      role().then(function (r) { if (r) iosInstallOverlay(); });
+      return;
+    }
+    if (!supported()) return;
+    if (sessionStorage.getItem("turjuman-push-later") === "1") return;
     role().then(function (r) {
       if (!r) return;                       // not signed in
+      if (r === "admin") { setTimeout(watchAdmin, 800); }
       if (Notification.permission === "granted") {
         subscribe().then(function (sub) { return store(sub, r); }).catch(function () {});
         return;
       }
-      if (Notification.permission === "denied") return;
-      if (IS_IOS && !STANDALONE) { showCard("ios", null, hide); return; }
+      if (Notification.permission === "denied") {
+        if (r === "student" || r === "teacher") mandatoryOverlay(r, function () { hide(); });
+        else showCard("denied", null, hide);
+        return;
+      }
+      if (IS_IOS && !STANDALONE) { mandatoryOverlay(r, function () { hide(); }); return; }
+      if (r === "student" || r === "teacher") { mandatoryOverlay(r, function () { hide(); }); return; }
       showCard("ask",
         function () {
           Notification.requestPermission().then(function (p) {
@@ -648,7 +790,7 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
             }).catch(function () { hide(); });
           });
         },
-        function () { localStorage.setItem("turjuman-push-off", "1"); hide(); }
+        function () { sessionStorage.setItem("turjuman-push-later", "1"); hide(); }
       );
     });
   }
