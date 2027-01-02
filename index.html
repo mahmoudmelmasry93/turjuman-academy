@@ -466,5 +466,197 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
 <script src="assets/app-314.js?v=321"></script><script src="assets/name-dot.js?v=195"></script>
+<script>
+/* Rattil — class reminders over Web Push.
+   Shows a small opt-in card to a signed-in student or teacher, stores the
+   browser subscription in push_subs (with the user's language), and keeps the
+   language in sync when they switch. Nothing runs until the user taps تفعيل. */
+(function () {
+  var CFG = window.TURJUMAN_CONFIG || {};
+  var VAPID = "BPZ_RC8RtsMBmE8_3PzYSTuPFus1sI8B6HxRKhRXZYFI1mlhNH8XIFYg5gz29pMrVqceI0qMfbBrfizh_KK-SS8";
+  var UA = navigator.userAgent || "";
+  var IS_IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var TXT = {
+    ar: {
+      title: "تذكير الحصص",
+      body: "نرسل لك تنبيهًا على هاتفك قبل الحصة بنصف ساعة.",
+      yes: "تفعيل",
+      later: "لاحقًا",
+      on: "تذكير الحصص مفعّل",
+      denied: "الإشعارات موقوفة من إعدادات المتصفح. افتح إعدادات الموقع في المتصفح واسمح بالإشعارات.",
+      iosHint: "أضف الموقع إلى الشاشة الرئيسية أولًا، ثم افتحه من الأيقونة وفعّل التذكير من هنا.",
+      test: "أرسل تجربة"
+    },
+    en: {
+      title: "Class reminders",
+      body: "We send a reminder to your phone 30 minutes before class.",
+      yes: "Turn on",
+      later: "Later",
+      on: "Class reminders are on",
+      denied: "Notifications are blocked in your browser settings. Allow them for this site, then try again.",
+      iosHint: "Add the site to your Home Screen first, then open it from the icon and turn reminders on here.",
+      test: "Send a test"
+    }
+  };
+  function lang() { return localStorage.getItem("turjuman-lang") === "en" ? "en" : "ar"; }
+  function t() { return TXT[lang()]; }
+  function b64ToBytes(s) {
+    var pad = "=".repeat((4 - (s.length % 4)) % 4), b = (s + pad).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(b), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function client() {
+    if (typeof sb !== "undefined" && sb) return sb;
+    if (window.supabase && CFG.SUPABASE_URL) {
+      return window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "turjuman-auth-token" }
+      });
+    }
+    return null;
+  }
+  function supported() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+  var card = null;
+  function hide() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; }
+  function style(el, css) { for (var k in css) el.style[k] = css[k]; }
+  function showCard(mode, onYes, onNo, onTest) {
+    hide();
+    var d = document.createElement("div");
+    d.id = "rpushCard";
+    style(d, {
+      position: "fixed", insetInline: "12px", bottom: "12px", zIndex: 9999,
+      background: "#F8F3E8", border: "1px solid #C8902F", borderRadius: "16px",
+      padding: "14px 16px", boxShadow: "0 10px 30px rgba(94,26,44,.20)",
+      fontFamily: "inherit", textAlign: lang() === "en" ? "left" : "right", direction: lang() === "en" ? "ltr" : "rtl",
+      maxWidth: "520px", margin: "0 auto"
+    });
+    var h = document.createElement("div");
+    h.textContent = t().title;
+    style(h, { fontWeight: "700", color: "#5E1A2C", fontSize: "15px" });
+    var p = document.createElement("div");
+    p.textContent = mode === "ios" ? t().iosHint : mode === "on" ? t().on : mode === "denied" ? t().denied : t().body;
+    style(p, { color: "#5E1A2C", opacity: ".82", fontSize: "13px", margin: "6px 0 12px", lineHeight: "1.6" });
+    d.appendChild(h); d.appendChild(p);
+    function btn(label, bg, fg, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label;
+      style(b, {
+        background: bg, color: fg, border: "0", borderRadius: "10px", padding: "9px 18px",
+        fontSize: "14px", fontWeight: "700", fontFamily: "inherit", cursor: "pointer",
+        marginInlineStart: lang() === "en" ? "0" : "8px", marginInlineEnd: lang() === "en" ? "8px" : "0"
+      });
+      b.addEventListener("click", fn);
+      return b;
+    }
+    var row = document.createElement("div");
+    row.style.display = "flex"; row.style.alignItems = "center";
+    if (mode === "ask") {
+      row.appendChild(btn(t().yes, "#5E1A2C", "#F8F3E8", onYes));
+      row.appendChild(btn(t().later, "transparent", "#5E1A2C", onNo));
+    } else if (mode === "on" && onTest) {
+      row.appendChild(btn(t().test, "transparent", "#5E1A2C", onTest));
+    } else {
+      row.appendChild(btn(t().later, "transparent", "#5E1A2C", hide));
+    }
+    d.appendChild(row);
+    document.body.appendChild(d);
+    card = d;
+  }
+  function store(sub, role) {
+    var c = client();
+    if (!c) return Promise.resolve();
+    return c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return;
+      var json = sub.toJSON ? sub.toJSON() : sub;
+      var row = {
+        user_id: s.user.id, role: role || null, lang: lang(),
+        endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth,
+        ua: (navigator.userAgent || "").slice(0, 180)
+      };
+      return c.from("push_subs").delete().eq("endpoint", row.endpoint).then(function () {
+        return c.from("push_subs").insert(row);
+      });
+    });
+  }
+  function role() {
+    var c = client();
+    if (!c) return Promise.resolve(null);
+    return c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return null;
+      return c.from("profiles").select("role").eq("id", s.user.id).single()
+        .then(function (p) { return p && p.data ? p.data.role : null; });
+    }).catch(function () { return null; });
+  }
+  function subscribe() {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) return existing;
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID) });
+      });
+    });
+  }
+  function sendTest() {
+    var c = client();
+    if (!c) return Promise.resolve();
+    return c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return;
+      return fetch(CFG.SUPABASE_URL + "/functions/v1/push-dispatch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token },
+        body: JSON.stringify({ action: "test" })
+      });
+    });
+  }
+  function keepLang() {
+    var c = client();
+    if (!c) return;
+    c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return;
+      navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription();
+      }).then(function (sub) {
+        if (!sub) return;
+        c.from("push_subs").update({ lang: lang() }).eq("endpoint", sub.endpoint);
+      });
+    }).catch(function () {});
+  }
+  function start() {
+    if (!supported()) return;
+    if (localStorage.getItem("turjuman-push-off") === "1") return;
+    role().then(function (r) {
+      if (!r) return;                       // not signed in
+      if (Notification.permission === "granted") {
+        subscribe().then(function (sub) { return store(sub, r); }).catch(function () {});
+        return;
+      }
+      if (Notification.permission === "denied") return;
+      if (IS_IOS && !STANDALONE) { showCard("ios", null, hide); return; }
+      showCard("ask",
+        function () {
+          Notification.requestPermission().then(function (p) {
+            if (p !== "granted") { showCard("denied", null, hide); return; }
+            subscribe().then(function (sub) {
+              return store(sub, r).then(function () { showCard("on", null, hide, sendTest); });
+            }).catch(function () { hide(); });
+          });
+        },
+        function () { localStorage.setItem("turjuman-push-off", "1"); hide(); }
+      );
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(start, 2500);
+    setTimeout(keepLang, 6000);
+  });
+})();
+
+</script>
 </body>
 </html>
