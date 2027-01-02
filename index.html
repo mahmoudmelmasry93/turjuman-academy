@@ -519,10 +519,11 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   function supported() {
     return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
   }
-  var card = null;
+  var card = null, shown = false;
   function hide() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; }
   function style(el, css) { for (var k in css) el.style[k] = css[k]; }
   function showCard(mode, onYes, onNo, onTest) {
+    shown = true;
     hide();
     var d = document.createElement("div");
     d.id = "rpushCard";
@@ -628,7 +629,7 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
     }).catch(function () {});
   }
   function start() {
-    if (!supported()) return;
+    if (!supported() || shown || card) return;
     if (localStorage.getItem("turjuman-push-off") === "1") return;
     role().then(function (r) {
       if (!r) return;                       // not signed in
@@ -654,6 +655,20 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   document.addEventListener("DOMContentLoaded", function () {
     setTimeout(start, 2500);
     setTimeout(keepLang, 6000);
+    // signing in happens later on the page, so keep checking until the card is
+    // shown or the visitor has been offered it once
+    try {
+      var c = client();
+      if (c && c.auth && c.auth.onAuthStateChange) {
+        c.auth.onAuthStateChange(function () { shown = false; setTimeout(start, 1500); });
+      }
+    } catch (e) {}
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (shown || tries > 15) { clearInterval(iv); return; }
+      start();
+    }, 8000);
   });
 })();
 
