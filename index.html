@@ -524,6 +524,8 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
      instruction instead of failing silently. */
   function iosInstallOverlay() {
     if (document.getElementById("rpushIos")) return;
+    /* once per device: the hint is not repeated on every visit */
+    try { if (localStorage.getItem("turjuman-ios-hint") === "1") return; } catch (e) {}
     var d = document.createElement("div");
     d.id = "rpushIos";
     style(d, { position: "fixed", inset: "0", zIndex: 100000, background: "rgba(94,26,44,.96)", display: "flex", alignItems: "center", justifyContent: "center", padding: "18px" });
@@ -539,7 +541,7 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
     var btn = document.createElement("button");
     btn.type = "button"; btn.textContent = lang() === "en" ? "Got it" : "تمام";
     style(btn, { background: "#5E1A2C", color: "#F8F3E8", border: "0", borderRadius: "12px", padding: "12px 24px", font: "700 16px inherit", fontFamily: "inherit", cursor: "pointer", marginTop: "12px" });
-    btn.addEventListener("click", function () { d.remove(); });
+    btn.addEventListener("click", function () { try { localStorage.setItem("turjuman-ios-hint", "1"); } catch (e) {} d.remove(); });
     box.appendChild(btn);
     d.appendChild(box);
     document.body.appendChild(d);
@@ -786,6 +788,10 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   }
   function start() {
     if (shown || card) return;
+    if ("Notification" in window && Notification.permission === "granted") {
+      /* already enabled on this device: nothing to ask for */
+      hide();
+    }
     if (IS_IOS && !STANDALONE) {
       role().then(function (r) { if (r) iosInstallOverlay(); });
       return;
