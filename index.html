@@ -618,7 +618,9 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
         endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth,
         ua: (navigator.userAgent || "").slice(0, 180)
       };
-      return c.from("push_subs").delete().eq("endpoint", row.endpoint).then(function () {
+      return c.from("push_subs").delete().eq("user_id", row.user_id).eq("ua", row.ua).then(function () {
+        return c.from("push_subs").delete().eq("endpoint", row.endpoint);
+      }).then(function () {
         return c.from("push_subs").insert(row);
       });
     });
@@ -762,6 +764,12 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
     document.body.appendChild(d);
   }
 
+  function syncManifest() {
+    try {
+      var l = document.querySelector('link[rel="manifest"]');
+      if (l) l.setAttribute("href", "/manifest.webmanifest?lang=" + lang());
+    } catch (e) {}
+  }
   function keepLang() {
     var c = client();
     if (!c) return;
@@ -812,6 +820,7 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
     });
   }
   document.addEventListener("DOMContentLoaded", function () {
+    syncManifest();
     setTimeout(start, 2500);
     setTimeout(keepLang, 6000);
     // signing in happens later on the page, so keep checking until the card is
