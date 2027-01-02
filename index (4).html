@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<script>if(location.hostname==="turjuman-academy.pages.dev")location.replace("https://rattilquranacademy.pages.dev"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="42022FD9B3D70B8522389DC50D45D13B" />
+<title>Rattil Quran Academy — Online Qur'an Classes for Arabs and Non-Arabs</title>
+<meta name="description" content="Rattil Quran Academy: one-to-one online Qur'an classes for Arabs and non-Arabs. Noorani Qaida, Tajweed, memorization and Qur'anic Arabic for children and adults. Book a free trial class. أكاديمية رتل القرآن لتعليم القرآن للعرب والعجم.">
+<meta name="keywords" content="online Quran classes, learn Quran online, Noorani Qaida, Tajweed classes, Quran for kids, Quran for new Muslims, أكاديمية رتل القرآن">
+<meta property="og:title" content="Rattil Quran Academy">
+<meta property="og:description" content="Online Qur'an classes for Arabs and non-Arabs — children and adults. Free trial class.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/logo-favicon.png?v=195">
+<meta property="og:image" content="https://rattilquranacademy.pages.dev/assets/logo-square-2.png?v=195">
+<link rel="canonical" href="https://rattilquranacademy.pages.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:url" content="https://rattilquranacademy.pages.dev/">
+<meta property="og:site_name" content="Rattil Quran Academy">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rattil Quran Academy">
+<meta name="twitter:description" content="Online Qur'an classes for Arabs and non-Arabs, children and adults. Free trial class.">
+<meta name="twitter:image" content="https://rattilquranacademy.pages.dev/assets/logo-square-2.png?v=195">
+<link rel="alternate" hreflang="x-default" href="https://rattilquranacademy.pages.dev/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Rattil Quran Academy","alternateName":"أكاديمية رتل القرآن","url":"https://rattilquranacademy.pages.dev/","logo":"https://rattilquranacademy.pages.dev/assets/logo-square-2.png","image":"https://rattilquranacademy.pages.dev/assets/logo-square-2.png","description":"One-to-one online Qur'an classes for Arabs and non-Arabs: Noorani Qaida, Tajweed, memorization and Qur'anic Arabic for children and adults.","areaServed":"Worldwide","availableLanguage":["Arabic","English"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;700&family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css?v=195">
+<style>
+/* v65: login buttons centered in the public view (RTL/LTR, mobile/desktop) */
+.topbar .login-bar{flex:1 1 100%;display:flex;justify-content:center}
+.nav{justify-content:center}
+.hero-login-cta{justify-content:center}
+#login .login-center{display:flex;justify-content:center}
+#loginDialog .row{justify-content:center}
+.section{scroll-margin-top:170px}
+/* v67: verse centered at the top of the hero, buttons below it */
+.hero .verse{grid-column:1/-1;text-align:center;margin:0}
+.hero .hero-cta{justify-content:center}
+/* v68: booking button in a distinct color (deep navy, ivory text, gold frame) */
+.btn.book-btn{background:linear-gradient(180deg,#7A2A3E,#43101E);border:2px solid var(--gold);color:#fffdf7;box-shadow:0 10px 24px #43101E55}
+.btn.book-btn:hover{filter:brightness(1.12)}
+/* v69: logo centered at the very top of the hero, verse and buttons below it */
+.hero .hero-card{grid-column:1/-1;justify-self:center;width:min(320px,82vw);text-align:center}
+.hero .hero-text{grid-column:1/-1;text-align:center}
+.hero .hero-text .lead{margin-inline:auto}
+/* v77: designed data table in the send-to-teacher card */
+.teacher-data-wrap{overflow-x:auto;border:2px solid var(--gold);border-radius:14px;margin:12px 0;background:var(--cream)}
+.teacher-data-table{width:100%;border-collapse:collapse;font-size:15px;min-width:280px}
+.teacher-data-table th,.teacher-data-table td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.teacher-data-table tr:last-child th,.teacher-data-table tr:last-child td{border-bottom:0}
+.teacher-data-table th{width:38%;background:linear-gradient(180deg,var(--emerald),var(--deep));color:#fffdf7;font-weight:800}
+.teacher-data-table td{background:#fffdf7;color:var(--ink);font-weight:600}
+.teacher-data-table tr:nth-child(even) td{background:#f3edda}
+@media (max-width:520px){.teacher-data-table{font-size:14px}.teacher-data-table th,.teacher-data-table td{padding:8px 9px}.teacher-data-table th{width:42%}}
+/* v82 fix: finance table has 4 columns, so it must not inherit the
+   2-column key/value th width (38% each squeezed the last header
+   letter-over-letter). Fixed column widths + horizontal scroll. */
+.finance-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.finance-table{width:100%;min-width:600px;table-layout:fixed}
+.finance-table th,.finance-table td{overflow-wrap:normal;word-break:normal}
+.finance-table thead th{width:auto;white-space:nowrap}
+.finance-table col.fin-col-name{width:27%}
+.finance-table col.fin-col-hours{width:25%}
+.finance-table col.fin-col-rate{width:23%}
+.finance-table col.fin-col-total{width:25%}
+.finance-table td strong{white-space:nowrap}
+@media (max-width:520px){.finance-table{min-width:560px}.finance-table thead th{width:auto}}
+/* v86: «طلاب المعلمين» table (teacher | student count | names) */
+.ts-table col.ts-col-name{width:28%}
+.ts-table col.ts-col-count{width:18%}
+.ts-table col.ts-col-names{width:54%}
+.ts-table td{overflow-wrap:anywhere}
+
+/* v87: accounts fit the phone — compact cards, copy/delete always visible,
+   no hidden horizontal scroll (Abu Aisha: «فين زر النسخ؟») */
+.accounts-list{display:grid;gap:10px;margin:12px 0}
+.account-card{border:2px solid var(--gold);border-radius:14px;background:#fffdf7;padding:12px 14px;box-sizing:border-box;max-width:100%}
+.account-card .acc-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+.account-card .acc-name{font-weight:800;font-size:17px;overflow-wrap:anywhere}
+.account-card .acc-meta{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0;font-size:15px;overflow-wrap:anywhere}
+.account-card .acc-meta b{overflow-wrap:anywhere}
+.account-card .acc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.account-card .acc-actions .btn{flex:1 1 120px;min-height:44px;white-space:nowrap}
+@media (max-width:520px){
+ .finance-table{min-width:0;font-size:13px}
+ .finance-table thead th{white-space:normal}
+ .finance-table th,.finance-table td{padding:7px 6px;overflow-wrap:anywhere}
+ .teacher-data-table{min-width:0}
+}
+/* v78: rotating adhkar pill, same fixed spot as the old share button */
+#adhkarBox{position:fixed;bottom:18px;inset-inline-end:18px;z-index:999;pointer-events:none;text-align:center;padding:12px 22px 10px;border-radius:999px;border:2px solid #E39A2D;background:linear-gradient(135deg,#5E1A2C,#5E1A2C);color:#F8F3E8;box-shadow:0 8px 20px rgba(94,26,44,.35);transition:opacity .45s ease;max-width:min(78vw,340px)}
+#adhkarBox .adhkar-main{font-size:20px;font-weight:800;line-height:1.35}
+#adhkarBox .adhkar-sub{font-size:12.5px;opacity:.88;line-height:1.3}
+#adhkarBox .adhkar-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
+#adhkarBox .adhkar-dot{width:6px;height:6px;border-radius:50%;background:rgba(248,243,231,.35)}
+#adhkarBox .adhkar-dot.on{background:#E39A2D}
+@media (max-width:520px){#adhkarBox{bottom:14px;inset-inline-end:14px;padding:10px 18px 8px}#adhkarBox .adhkar-main{font-size:18px}}
+@media (prefers-reduced-motion: reduce){#adhkarBox{transition:none}}
+
+/* v282 (2027-01-01): portal pill buttons — cream body with a gold frame, and a burgundy Back button that stands apart */
+#portalContent .btn.small.outline{min-height:44px!important;padding:10px 18px!important;border-radius:12px!important;font-weight:800!important;font-size:14.5px!important;background:#FFFDF7!important;color:#5E1A2C!important;border:2px solid #C8902F!important;box-shadow:0 6px 14px rgba(94,26,44,.13),inset 0 0 0 2px rgba(200,144,47,.20)!important}
+#portalContent .btn.small.outline:hover{background:#FFF7E6!important}
+#portalContent .btn.small.outline[data-admin-back],#portalContent #teacherBack.btn.small.outline{min-height:44px!important;padding:10px 18px!important;border-radius:12px!important;font-weight:800!important;background:linear-gradient(180deg,#7A2A3E,#43101E)!important;color:#FFFDF7!important;border:2px solid #43101E!important;box-shadow:0 6px 14px rgba(67,16,30,.24),inset 0 0 0 2px rgba(200,144,47,.30)!important}
+#portalContent .btn.small.outline[data-admin-back]:hover,#portalContent #teacherBack.btn.small.outline:hover{background:linear-gradient(180deg,#8A3247,#4E1424)!important}
+#portalContent .pill-c{display:flex;justify-content:center;width:100%}
+#portalContent .pill-s{display:flex;justify-content:space-between;width:100%;gap:8px}
+/* v283 (2027-01-01): the nearest scheduled class on the admin home */
+.nl-card{margin:0 0 14px;padding:12px 14px;border:1px solid #E6D6B8;border-inline-start:4px solid #C8902F;border-radius:12px;background:#FFFDF7}
+.nl-card .nl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nl-card .nl-head h3{margin:0;font-size:17px;color:#5E1A2C}
+.nl-chip{background:#5E1A2C;color:#FFFDF7;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.nl-chip.late{background:#B4451F}
+.nl-card .nltz{display:flex;flex-direction:column;gap:8px}
+.nl-card .nlbox{background:#F8F3E8;border:1px solid #E6D6B8;border-radius:10px;padding:9px 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.nl-card .nlbox small{font-size:11.5px;color:#8A6B52;font-weight:700}
+.nl-card .nlbox b{font-size:14.5px;color:#5E1A2C;font-weight:800;margin-inline-start:auto}
+.nl-card .nlrow{display:flex;gap:8px;align-items:baseline;margin-top:8px}
+.nl-card .nlrow small{color:#8A6B52;min-width:48px;font-size:12.5px}
+.nl-card .nlrow b{color:#43101E;font-size:14px;font-weight:700}
+.nl-card .nl-foot{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.nl-card .nl-more{font-size:12.5px;color:#8A6B52;font-weight:700}
+/* v284 (2027-01-01): one button language across the portal — gold primary, cream secondary, red destructive */
+#portalContent .btn.gold,#portalContent .btn.small.gold{min-height:46px!important;padding:10px 20px!important;border-radius:12px!important;font-weight:800!important;font-size:14.5px!important;background:linear-gradient(180deg,#E8A63A,#C8902F)!important;color:#43101E!important;border:1px solid #A9761F!important;box-shadow:0 7px 16px rgba(200,144,47,.30),inset 0 0 0 2px rgba(94,26,44,.28)!important}
+#portalContent .btn.gold:hover,#portalContent .btn.small.gold:hover{background:linear-gradient(180deg,#F0B24A,#CE9733)!important}
+#portalContent .btn.small:not(.outline):not(.gold),#portalContent .btn:not(.small):not(.outline):not(.gold):not(.admin-nav-btn):not(.book-btn){min-height:44px!important;padding:10px 18px!important;border-radius:12px!important;font-weight:800!important;font-size:14px!important;background:#FFFDF7!important;color:#5E1A2C!important;border:2px solid #C8902F!important;box-shadow:0 6px 14px rgba(94,26,44,.13),inset 0 0 0 2px rgba(200,144,47,.20)!important}
+#portalContent .btn.small:not(.outline):not(.gold):hover,#portalContent .btn:not(.small):not(.outline):not(.gold):not(.admin-nav-btn):not(.book-btn):hover{background:#FFF7E6!important}
+#portalContent .btn.small[data-delete-record]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-account]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-student]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-admin-book]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-lesson]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-report]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-material]:not(.outline):not(.gold),#portalContent .btn.small[data-delete-video]:not(.outline):not(.gold){min-height:44px!important;padding:10px 18px!important;border-radius:12px!important;font-weight:800!important;font-size:14px!important;background:#B3261E!important;color:#FFFDF7!important;border:2px solid #7E1A14!important;box-shadow:0 6px 14px rgba(179,38,30,.22),inset 0 0 0 2px rgba(255,255,255,.16)!important}
+
+/* v285: the small copy button beside an email, a phone number or a link */
+.cp-mini{min-height:30px!important;padding:3px 9px!important;border-radius:9px!important;font-size:13px!important;line-height:1!important;margin-inline-start:6px!important;vertical-align:middle}
+
+/* v292: only the letters of the brand shimmer */
+/* v294: only the letters inside the logo image shimmer */
+.brand-mark-wrap{position:relative;display:inline-grid;place-items:center;line-height:0}
+.brand-shimmer{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 36%,rgba(255,240,205,.92) 50%,rgba(255,255,255,0) 64%,rgba(255,255,255,0) 100%);background-size:300% 100%;background-repeat:no-repeat;-webkit-mask-image:url(assets/logo-shimmer-mask.png?v=1);mask-image:url(assets/logo-shimmer-mask.png?v=1);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:v294Logo 12s ease-in-out infinite}
+@keyframes v294Logo{0%{background-position:200% 0}50%{background-position:0% 0}100%{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.brand-shimmer{animation:none}}
+
+/* v298: «تابعنا» bare brand icons, direct support smaller underneath */
+.ce-h{margin-top:18px}
+.ce-row.ce-social{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px;margin:6px 0 14px}
+.ce-row.ce-social a.ce-bare,.ce-row.ce-suprow a.ce-bare{background:none;border:0;box-shadow:none;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:0}
+.ce-row.ce-social a.ce-bare{width:32px;height:32px}
+.ce-row.ce-social a.ce-bare svg{width:30px;height:30px;display:block}
+.contact-end h2[data-i18n="contactTitle"]{font-size:1.05rem;margin:26px 0 6px}
+.contact-end h2[data-i18n="contactTitle"],.contact-end h2[data-i18n="contactTitle"] span,.contact-end h2[data-i18n="contactTitle"] *{color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;background:none!important;text-shadow:none!important}
+.ce-row.ce-suprow{display:flex;justify-content:center;align-items:flex-start;gap:26px;margin:2px 0 6px}
+.ce-row.ce-suprow .ce-item{width:auto;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ce-row.ce-suprow a.ce-bare{width:26px;height:26px}
+.ce-row.ce-suprow a.ce-bare svg{width:26px;height:26px;display:block}
+.ce-row.ce-suprow .ce-lbl{font-size:.72rem}
+html[lang="ar"] .ce-h .l-en,html:not([lang="ar"]) .ce-h .l-ar{display:none}
+
+/* v300: currency bar and picker */
+.cur-bar{display:flex;justify-content:center;margin:0}
+.tut-wrap{display:flex!important;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.cur-btn{display:inline-flex!important;align-items:center;gap:8px;padding:10px 16px!important;border-radius:999px!important}
+.cur-chip{display:inline-flex;align-items:center;background:#5E1A2C;color:#F8F3E8;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+/* v303: light line around the currency button (approved render) */
+#curBtn{position:relative;isolation:isolate;overflow:visible}
+#curBtn::after{content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;z-index:-1;background:linear-gradient(115deg,transparent 12%,#12A3A8 30%,#7FF3EE 50%,#12A3A8 70%,transparent 88%);background-size:300% 300%;animation:curGlow 3.4s linear infinite;filter:blur(.3px)}
+@keyframes curGlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@media (prefers-reduced-motion:reduce){#curBtn::after{animation:none;background:linear-gradient(115deg,#12A3A8,#7FF3EE,#12A3A8)}}
+/* v309: the currency button answers a press */
+#curBtn{transition:transform .09s cubic-bezier(.4,0,.2,1),box-shadow .09s,filter .09s}
+#curBtn:active{transform:translateY(4px) scale(.94);box-shadow:0 0 0 2px rgba(18,163,168,.9),0 2px 5px rgba(94,26,44,.5),inset 0 6px 14px rgba(0,0,0,.3);filter:brightness(.9)}
+.cur-sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9999}
+.cur-sheet.open{display:flex}
+.cur-panel{background:#F8F3E8;width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px;max-height:82vh;overflow:auto}
+.cur-panel h3{margin:0 0 12px;color:#5E1A2C;font-size:17px;text-align:center}
+.cur-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.cur-opt{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;text-align:start}
+.cur-opt .cur-sym{min-width:32px;color:#5E1A2C;font-size:15px;font-weight:800}
+.cur-opt .cur-nm{font-size:12.5px;line-height:1.25}
+.per-lesson{margin:6px 0 0;font-size:12px;color:#5E1A2C;opacity:.85;text-align:center}
+/* v301: the tutorial pill keeps its label visible; its animated ::after left it empty most of the cycle */
+.tut-btn{font-size:14px!important;gap:8px!important}
+.tut-btn .tut-lbl{inline-size:auto!important;block-size:auto!important;flex:0 0 auto!important;font-size:14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:0 10px!important;min-height:25px!important;background:#fff!important;border-radius:8px!important;box-shadow:0 1px 4px rgba(94,26,44,.18)!important;overflow:visible!important;animation:none!important}
+.tut-btn .tut-lbl > span{display:inline!important;font-size:14px!important;font-weight:800!important;color:#5E1A2C!important;line-height:1!important;opacity:1!important;animation:none!important}
+.tut-btn .tut-lbl::before,.tut-btn .tut-lbl::after{content:none!important;display:none!important;animation:none!important;inline-size:0!important}
+html[lang="ar"] .tut-btn .tut-lbl > .tut-en{display:none!important}
+html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
+.tut-btn.on .tut-lbl{background:#5E1A2C!important}
+.tut-btn.on .tut-lbl > span{color:#F8F3E8!important}
+/* v308: no sign-in/sign-out button in the header (it lives in the side menu); the name is a little bigger */
+.topbar .login-bar{display:none}
+@media (max-width:700px){.topbar .brand strong{font-size:15.5px!important}}
+@media (min-width:701px){.topbar .brand strong{font-size:20px!important}}
+</style>
+<link rel="stylesheet" href="assets/brand-207.css?v=223">
+<link rel="stylesheet" href="assets/tut-225.css?v=225">
+<link rel="stylesheet" href="assets/lessons-230.css?v=230">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<link rel="apple-touch-icon" href="assets/logo-app-2.png?v=195"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#5E1A2C"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mirza:wght@700&display=swap">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-mark-wrap"><img class="brand-mark" src="assets/logo-header-2.png?v=195" alt="Rattil Quran Academy logo" width="74" height="30" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/logo-header-2.png?v=295';"><span class="brand-shimmer" aria-hidden="true"></span></span><span><strong class="shine" data-i18n="brand">Rattil Quran Academy</strong><small data-i18n="brandSub">Qur'an for Arabs & non-Arabs</small></span></a>
+  <nav class="nav">
+    <a href="#trial" data-i18n="trial">Free trial</a>
+    <a href="#subscribe" data-i18n="subscribe">Subscribe &amp; pay</a>
+    <a href="#courses" data-i18n="courses">Courses</a>
+    <a href="#vision" data-i18n="vision">About us</a>
+    <a href="#contact" data-i18n="contact">Contact</a>
+    <a href="#apply-teacher" data-i18n="applyTeacher">Apply as a teacher</a>
+    <a href="#login" id="navLogin" data-i18n="login">Sign in</a>
+  </nav>
+  <div class="top-actions">
+    <button id="langBtn" class="btn ghost" type="button">English</button>
+    <button id="menuBtn" class="menu-btn" type="button" aria-label="Menu" aria-haspopup="dialog"><span></span><span></span><span></span></button>
+  </div>
+  <div class="login-bar">
+    <button id="loginBtn" class="btn gold" type="button" data-i18n="login">Sign in</button>
+    <button id="logoutBtn" class="btn ghost hidden" type="button" data-i18n="logout">Sign out</button>
+  </div>
+</header>
+
+<dialog id="sideMenu" class="side-menu">
+  <div class="side-top">
+    <button id="menuClose" class="side-close" type="button" aria-label="Close">✕</button>
+    <button id="menuRefresh" class="side-refresh" type="button" aria-label="تحديث" title="تحديث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4.5V10h-5.4"/></svg></button>
+  </div>
+  <label class="side-avatar" id="menuPhotoBtn" hidden><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.5-4.4 4-6.8 8.2-6.8s7.7 2.4 8.2 6.8z"/></svg><img id="menuPhoto" alt="" hidden><span class="side-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h3l2-2.5h8L18 8h3v11H3z"/><circle cx="12" cy="13" r="3.4"/></svg></span><input id="menuPhotoFile" type="file" accept="image/*" hidden></label>
+  
+  <strong id="menuName"></strong>
+  <div id="menuSc" class="side-sc"></div>
+  <button id="menuProfile" class="btn gold" type="button"></button>
+  <p id="menuHint" class="muted"></p>
+  <div id="menuPeople" class="side-people"></div>
+</dialog>
+
+<main id="publicView">
+
+  <section class="hero" id="home">
+    <div class="hero-card" style="text-align:center"><img class="hero-tag-ar" src="assets/logo-hero-tag-3-ar.webp?v=195" alt="أكاديمية رتل القرآن، تعليم القرآن للعرب والعجم"><img class="hero-tag-en" src="assets/logo-hero-tag-3-en.webp?v=195" alt="Rattil Quran Academy, Quran Education for Arabs and Non-Arabs"><h2 lang="en" dir="ltr" style="margin:14px 0 4px">Rattil Quran Academy</h2><p class="muted" lang="en" dir="ltr" style="margin:0">Teaching the Qur'an to Arabs and Non-Arabs</p></div>
+    <div class="hero-text">
+      <p class="eyebrow" data-i18n="eyebrow">One-to-one online lessons · Children &amp; adults</p>
+      <h1 data-i18n="heroTitle">Learn to read the Qur'an, step by step, from zero.</h1>
+      <p class="lead" data-i18n="heroLead">A personal teacher, a clear curriculum, and follow-up for the whole family.</p>
+      <div class="hero-cta">
+        <span class="light-wrap"><a class="btn book-btn big" href="#trial" data-i18n="bookTrial">Book a free trial class</a><svg class="light-line" aria-hidden="true"><rect class="ll-tail" x="1" y="1" pathLength="100"/><rect class="ll-mid" x="1" y="1" pathLength="100"/><rect class="ll-head" x="1" y="1" pathLength="100"/></svg></span>
+      </div>
+      <div class="hero-cta hero-login-cta">
+        <button class="btn gold big" type="button" id="heroLoginBtn" data-i18n="login">Sign in</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="verse-strip verse-banner"><div class="verse-wrap"><img src="assets/verse-banner.webp?v=195" width="1200" height="675" alt="وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا — And recite the Quran properly in a measured way. Surah Al-Muzzammil 73:4"><a class="verse-play" href="#reader" aria-label="قارئ القرآن · Qur'an reader"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></i><span class="vp-word"><span class="b-ar">قارئ القرآن</span><span class="b-en">Qur'an reader</span></span></a></div></div>
+
+  <section class="section" id="homeNav"><div class="wrap"><div class="grid3" id="homeNavGrid"></div></div></section>
+
+  <section class="section hidden" id="trial" data-panel="trial">
+    <h2 data-i18n="trialTitle">Book your free trial class</h2>
+    <form id="trialForm" class="card form">
+      <fieldset class="wide tfiles"><legend data-i18n="gStudent">Student</legend>
+      <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
+      <div class="pair"><label><span data-i18n="fGender">Gender</span><select name="student_gender" required><option value="" data-i18n="fGenderPick">Choose</option><option value="male" data-i18n="fGenderMale">Male</option><option value="female" data-i18n="fGenderFemale">Female</option></select></label>
+      <label><span data-i18n="fAge">Student age</span><input name="age" type="number" min="3" max="99" required></label></div>
+      <label><span data-i18n="fResidence">Country of residence</span><select name="residence_country" data-country-list required></select></label>
+      </fieldset>
+      <fieldset class="wide tfiles"><legend data-i18n="gContact">Contact</legend>
+      <label><span data-i18n="fWhatsappOne">WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="whatsapp_country" data-country-code aria-label="Country code"></select><input name="whatsapp" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+      <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      </fieldset>
+      <fieldset class="wide tfiles"><legend data-i18n="gClass">Class</legend>
+      <label><span data-i18n="fTimes">Class appointment (day &amp; time)</span><input name="times" type="datetime-local"></label>
+      <label><span data-i18n="fContactMethod">Class contact method</span><select name="contact_method" required>
+        <option value="" selected data-i18n="fContactChoose">Choose Google Meet or Zoom</option>
+        <option value="meet">Google Meet</option>
+        <option value="zoom">Zoom</option>
+      </select></label>
+      <p class="muted wide hidden" data-contact-note role="status"></p>
+      <label><span data-i18n="fTeacherPick">Teacher</span><select name="teacher_gender"><option value="any" data-i18n="fTeacherAny">No preference</option><option value="male" data-i18n="fTeacherMale">Male teacher</option><option value="female" data-i18n="fTeacherFemale">Female teacher</option></select></label>
+      </fieldset>
+      <div class="wide row send-row">
+        <button class="send-ic" type="submit" data-send="wa"></button>
+        <span class="send-or" data-i18n="orWord">or</span>
+        <button class="send-ic" type="button" id="trialEmail" data-send="mail"></button>
+      </div>
+      <p class="muted wide" id="trialNote"></p>
+    </form>
+  </section>
+
+
+  <section class="section alt hidden" id="courses" data-panel="courses">
+    <h2 data-i18n="coursesTitle">Our courses</h2>
+    <div class="grid3" id="courseGrid"></div>
+  </section>
+
+  
+
+  <section class="section hidden" id="teachers" data-panel="teachers">
+    <h2 data-i18n="teachersTitle">Our teachers</h2>
+    <p class="muted" data-i18n="teachersLead">Qualified male and female Qur'an teachers for children and adults. Choose a male or female teacher in your free trial form, and we assign the right teacher for your level and timezone.</p>
+    <div class="grid3">
+      <div class="card"><h3 data-i18n="teacherMale">Male teachers</h3><p data-i18n="teacherMaleText">For boys and adult men: Noorani Qaida, Tajweed and memorization.</p></div>
+      <div class="card"><h3 data-i18n="teacherFemale">Female teachers</h3><p data-i18n="teacherFemaleText">For girls and women: gentle one-to-one classes at times that suit your family.</p></div>
+      <div class="card"><h3 data-i18n="teacherJoin">Teach with us</h3><p data-i18n="teacherJoinText">Are you a qualified Qur'an teacher?</p><a class="btn gold small" href="#apply-teacher" data-i18n="applyTeacher">Apply as a teacher</a></div>
+    </div>
+    <div class="about-cta"><span class="light-wrap"><a class="btn book-btn big" href="#trial" data-i18n="bookTrial">Book a free trial class</a><svg class="light-line" aria-hidden="true"><rect class="ll-tail" x="1" y="1" pathLength="100"/><rect class="ll-mid" x="1" y="1" pathLength="100"/><rect class="ll-head" x="1" y="1" pathLength="100"/></svg></span></div>
+  </section>
+
+
+
+  <section class="section hidden" id="vision" data-panel="vision">
+    <h2 data-i18n="visionTitle">About us</h2>
+    <p class="lead" data-i18n="visionText">We teach the Qur'an to Arabs and non-Arabs in live one-to-one online classes.</p>
+    <div class="grid3" id="whyGrid"></div>
+    <p class="muted" data-i18n="valuesLine">Our values: mastery, gentleness, honesty and consistency.</p>
+    <div class="about-cta"><span class="light-wrap"><a class="btn book-btn big" href="#trial" data-i18n="bookTrial">Book a free trial class</a><svg class="light-line" aria-hidden="true"><rect class="ll-tail" x="1" y="1" pathLength="100"/><rect class="ll-mid" x="1" y="1" pathLength="100"/><rect class="ll-head" x="1" y="1" pathLength="100"/></svg></span></div>
+  </section>
+  <section class="section hidden" id="faq" data-panel="faq">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <div class="grid2">
+      <div class="card"><h3 data-i18n="faq1q">How does the free trial work?</h3><p data-i18n="faq1a">Fill in the trial form. We contact you on WhatsApp or email, assign a teacher, and schedule your free 30-minute class on Zoom or Google Meet.</p></div>
+      <div class="card"><h3 data-i18n="faq2q">Can I choose a male or female teacher?</h3><p data-i18n="faq2a">Yes. Tell us your preference in the form and we assign accordingly.</p></div>
+      <div class="card"><h3 data-i18n="faq3q">What ages do you teach?</h3><p data-i18n="faq3a">Children from age 4, teenagers, adults and new Muslims, each with an age-appropriate curriculum.</p></div>
+      <div class="card"><h3 data-i18n="faq4q">How do I pay?</h3><p data-i18n="faq4a">Monthly plans, paid by bank transfer. Choose a plan to see the bank details, fill in the form below them, attach the transfer receipt and tap the WhatsApp icon. Your classes are activated once we confirm the payment.</p></div>
+      <div class="card"><h3 data-i18n="faq5q">Can I reschedule a class?</h3><p data-i18n="faq5a">Yes, contact us on WhatsApp before your class and we reschedule according to the academy policy.</p></div>
+      <div class="card"><h3 data-i18n="faq6q">Which timezones do you cover?</h3><p data-i18n="faq6a">Europe, the Americas and worldwide. Tell us your city and preferred times in the form.</p></div>
+    </div>
+
+
+      <details class="card"><summary><strong>Do I need to know Arabic before the free trial?</strong></summary><p>No. We start from the basics if you are a beginner, or tailor your plan if you already read and want to improve pronunciation and Tajweed.</p></details>
+      <details class="card"><summary><strong>How do I see class times in my local time zone?</strong></summary><p>Your dashboard and reminder messages automatically show times in your local time zone.</p></details>
+      <details class="card"><summary><strong>How do I join a class? Do I need software?</strong></summary><p>Log in 3 minutes early and click Join Class — your class meets on the method you chose in the form — Google Meet or Zoom only — and the class link is sent to your email.</p></details>
+  
+      <details class="card"><summary><strong>Class attendance &amp; make-up policy</strong></summary>
+      <p>The teacher waits 10 minutes after the scheduled start. If you join within 10 minutes, the class runs for the remaining time. If you are more than 10 minutes late or absent without at least 4 hours' advance notice, the session counts as used. With at least 4 hours' notice, a make-up session is scheduled. If the teacher is more than 10 minutes late or unavailable, you receive a full make-up class free. Technical issues on the platform or teacher side are made up.</p></details>
+  </section>
+
+
+  <section class="section alt hidden" id="reader" data-panel="reader">
+    <h2 data-i18n="readerTitle">Read, listen &amp; repeat — Qur'an reader</h2>
+    <p class="lead" data-i18n="readerLead">Clear Qur'anic text with English meaning and transliteration for beginners. Listen, repeat each verse, and gradually read the Arabic letters themselves.</p>
+    <div class="row" style="margin:14px 0">
+      <label><span data-i18n="surahLabel">Surah</span> <select id="readerSurah"><option value="fatiha">Al-Fatiha (1)</option><option value="ikhlas">Al-Ikhlas (112)</option><option value="falaq">Al-Falaq (113)</option><option value="nas">An-Nas (114)</option></select></label>
+      <button class="btn small" id="toggleTrans" type="button" data-i18n="toggleTrans">Show / hide translation</button>
+      <button class="btn small" id="toggleTranslit" type="button" data-i18n="toggleTranslit">Show / hide transliteration</button>
+      <button class="btn small" id="fontMinus" type="button">A-</button>
+      <button class="btn small" id="fontPlus" type="button">A+</button>
+      <label><span data-i18n="speedLabel">Speed</span> <select id="readerSpeed"><option value="0.6" data-i18n="slowSpeed">Slow 0.6x</option><option value="0.8">0.8x</option><option value="1" selected data-i18n="normalSpeed">Normal</option></select></label>
+      <label><span data-i18n="repeatLabel">Repeat verse</span> <select id="repeatCount"><option>1</option><option>3</option><option>5</option><option>10</option></select></label>
+    </div>
+    <div id="readerVerses"></div>
+    <audio id="readerAudio" controls style="width:100%;margin-top:12px"></audio>
+  </section>
+
+
+  <section class="section alt hidden" id="login" data-panel="login">
+    <h2 data-i18n="loginTitle">Sign in</h2>
+    <p class="muted" data-i18n="loginLead">One sign-in for everyone: enter your username and password and you will go straight to your section.</p>
+    <div class="login-center"><button class="btn gold big" type="button" data-login-open data-i18n="login">Sign in</button></div>
+  </section>
+
+  <section class="section hidden" id="subscribe" data-panel="subscribe">
+    <h2 data-i18n="subscribeTitle">Subscribe &amp; pay</h2>
+    <p class="muted" data-i18n="subscribeLead">Choose your plan to see the bank transfer details, then fill in your details and attach the transfer receipt so we can activate your classes.</p>
+    <div class="free-follow-card" id="freeFollowCard">
+      <h3><span class="ff-ar">متابعة مجانية لفترة محدودة</span><span class="ff-en">Free follow-up for a limited time</span></h3>
+      <p><span class="ff-ar">سجّل اسمك ورقم واتساب وسنتواصل معك لبدء المتابعة المجانية.</span><span class="ff-en">Leave your name and WhatsApp number and we will contact you to start the free follow-up.</span></p>
+      <form id="freeFollowForm">
+        <label><span class="ff-ar">الاسم</span><span class="ff-en">Name</span><input name="name" required autocomplete="name"></label>
+        <label><span class="ff-ar">واتساب</span><span class="ff-en">WhatsApp</span><input name="whatsapp" required dir="ltr" inputmode="tel" placeholder="5xxxxxxxx"></label>
+        <label><span class="ff-ar">البريد الإلكتروني (اختياري)</span><span class="ff-en">Email (optional)</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>
+        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn gold" type="submit"><span class="ff-ar">سجّل في المتابعة المجانية</span><span class="ff-en">Register for the free follow-up</span></button><span class="muted" id="ffNote" role="status"></span></div>
+      </form>
+    </div>
+    <div class="grid3" id="planGrid" style="margin-bottom:14px"></div>
+    <button type="button" class="btn small outline" id="subBack">Back to the plans</button>
+    <div id="subPayBox" class="card plan-pay hidden"></div>
+    <form id="subscribeForm" class="card form hidden">
+      <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="fCountry">Country</span><input name="country" required autocomplete="country-name"></label>
+      <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label><span data-i18n="fStudentWhatsapp">Student WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="whatsapp_country" data-country-code aria-label="Country code"></select><input name="whatsapp" required autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+            <label><span data-i18n="fParentWhatsapp">Parent / guardian WhatsApp number</span><span class="phone-row" dir="ltr"><select class="country-code" name="parent_whatsapp_country" data-country-code aria-label="Country code"></select><input name="parent_whatsapp" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="5xxxxxxxx"></span></label>
+<label><span data-i18n="fCourse">Course</span><select name="course" id="subCourse"></select></label>
+      <label><span data-i18n="plan">Plan</span><select name="plan" id="subPlan"></select></label>
+      <label><span data-i18n="fTeacherPref">I prefer to study with</span><select name="teacher_gender">
+        <option value="any" data-i18n="prefAny">No preference</option>
+        <option value="male" data-i18n="prefMale">Male teacher</option>
+        <option value="female" data-i18n="prefFemale">Female teacher</option>
+      </select></label>
+      <label><span data-i18n="fContactMethod">Class contact method</span><select name="contact_method" required>
+        <option value="" selected data-i18n="fContactChoose">Choose Google Meet or Zoom</option>
+        <option value="meet">Google Meet</option>
+        <option value="zoom">Zoom</option>
+      </select></label>
+      <p class="muted wide hidden" data-contact-note role="status"></p>
+      <label class="wide" id="subReceipt" hidden><span data-i18n="fReceipt">Transfer receipt: photo or PDF (required)</span><input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"></label>
+      <div class="wide row"><button class="send-ic" type="submit" data-send="wa"></button>
+      <span class="error" id="subError"></span></div>
+      <div class="wide" id="subNote"></div>
+    </form>
+  </section>
+
+  <section class="section alt hidden" id="policies" data-panel="policies"><h2>Policies</h2>
+  <details class="card"><summary><strong>Privacy Policy</strong></summary><p>We collect only the contact and learning information needed to run classes. Children's data is handled through parents/guardians. We do not sell personal data. Contact us on WhatsApp to access or delete your data.</p></details>
+  <details class="card"><summary><strong>Terms &amp; Conditions</strong></summary><p>Classes are one-to-one online, 30 minutes unless stated otherwise. Attendance and make-up rules follow the policy in the FAQ. Communication with teachers stays through official academy channels.</p></details>
+  <details class="card"><summary><strong>Refund Policy</strong></summary><p>Unused paid classes may be refunded or credited by contacting the academy on WhatsApp; completed classes are non-refundable. Quarterly, half-yearly and yearly plans are available on request with the same monthly class structure.</p></details></section>
+
+  <section class="section alt hidden" id="apply-teacher" data-panel="apply-teacher">
+    <h2 data-i18n="applyTeacherTitle">Apply as a teacher</h2>
+    <p class="muted" data-i18n="applyTeacherLead">Are you a Qur'an teacher? Fill in your details and our administration will contact you.</p>
+    <form id="teacherForm" class="card form">
+      <label><span data-i18n="fName">Full name</span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+      <label><span data-i18n="fWhatsapp">WhatsApp number</span><input name="whatsapp" required autocomplete="tel" dir="ltr" placeholder="+1…"></label>
+      <label class="wide"><span data-i18n="tCertificates">Certificates &amp; courses</span><textarea name="certificates" rows="3" required></textarea></label>
+      <label><span data-i18n="tAge">Age</span><input name="age" type="number" min="16" max="99" required></label>
+      <label class="wide"><span data-i18n="tQualification">Qualification</span><textarea name="qualification" rows="2" required></textarea></label>
+      <label><span data-i18n="tIjazah">Do you hold an Ijazah?</span><select name="has_ijazah" required><option value="" data-i18n="tIjPick">Choose</option><option value="Yes" data-i18n="tIjYes">Yes</option><option value="No" data-i18n="tIjNo">No</option></select></label>
+      <fieldset class="wide tfiles"><legend data-i18n="tAttach">Required attachments</legend>
+        <label><span data-i18n="tFileCerts">Photos of certificates</span><input name="certs" type="file" accept="image/*,application/pdf" multiple required></label>
+        <label><span data-i18n="tFileCv">CV</span><input name="cv" type="file" accept="image/*,application/pdf,.doc,.docx" required></label>
+        <p class="muted" data-i18n="tFileHint">Up to 10 MB per file.</p>
+      </fieldset>
+      <div class="wide row"><button class="btn gold" type="submit" data-i18n="tSubmit">Submit application</button>
+      <span class="error" id="teacherError"></span></div>
+      <p class="muted wide" id="teacherNote"></p>
+    </form>
+  </section>
+
+
+  <section class="contact-end" id="contact">
+    <svg class="ce-orn" viewBox="0 0 60 16" fill="none" aria-hidden="true"><path d="M2 8h14M44 8h14" stroke="#E39A2D" stroke-width="1.5" stroke-linecap="round"/><circle cx="21" cy="8" r="1.7" fill="#E39A2D"/><circle cx="39" cy="8" r="1.7" fill="#E39A2D"/><path d="M30 3.2l1.9 3.4 3.4 1.4-3.4 1.4L30 12.8l-1.9-3.4L24.7 8l3.4-1.4z" fill="#E39A2D"/></svg>
+        <h2 class="ce-h"><span class="l-ar">تابعنا</span><span class="l-en">Follow us</span></h2>
+    <div class="ce-row ce-social" id="socialRow"></div>
+<h2 data-i18n="contactTitle">Live support</h2>
+    <div class="ce-row ce-suprow">
+      <div class="ce-item ce-sup"><a class="ce ce-bare" href="https://wa.me/966581022650" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#25D366" transform="translate(8 8) scale(1.3333)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a><span class="ce-lbl"><span class="l-ar">واتساب</span><span class="l-en">WhatsApp</span></span></div>
+      <div class="ce-item ce-sup"><a class="ce ce-bare" href="mailto:rattilquranacademy93@gmail.com" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#fff"/><g transform="translate(8 11.7) scale(0.6154)"><path fill="#4285F4" d="M3.6 40h7.6V19.6L0 11.2v25.2C0 38.4 1.6 40 3.6 40z"/><path fill="#34A853" d="M40.8 40h7.6c2 0 3.6-1.6 3.6-3.6V11.2l-11.2 8.4z"/><path fill="#FBBC04" d="M40.8 3.6v16L52 11.2V5.6c0-4.4-5-6.9-8.5-4.3z"/><path fill="#EA4335" d="M11.2 19.6v-16L26 14.4 40.8 3.6v16L26 30z"/><path fill="#C5221F" d="M0 5.6v5.6l11.2 8.4v-16L7.7 1.3C4.2-1.3 0 1.2 0 5.6z"/></g></svg></a><span class="ce-lbl"><span class="l-ar">البريد</span><span class="l-en">Email</span></span></div>
+    </div>
+  </section>
+</main>
+
+<main id="appView" class="hidden">
+  <section class="section app-head">
+    <div><p class="eyebrow" id="roleLabel"></p><h2 id="welcomeTitle"></h2><p class="muted" id="modeNote"></p></div>
+  </section>
+  <section class="section" id="portalContent"></section>
+</main>
+
+<dialog id="loginDialog">
+  <form id="loginForm" class="form">
+    <h3 id="loginTitle" data-i18n="loginTitle">Sign in</h3>
+    <p class="muted small" data-i18n="loginHint">Enter your username or email and you will go straight to your section.</p>
+    <label><span data-i18n="username">Username</span><input id="loginUsername" name="username" required autocomplete="username" dir="ltr"></label>
+    <label><span data-i18n="password">Password</span><input id="loginPassword" name="password" type="password" required autocomplete="current-password"></label>
+    <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" name="remember" checked style="width:auto"> <span data-i18n="rememberMe">Remember me — stay signed in on this device</span></label>
+    <p class="error" id="loginError"></p>
+    <div class="row"><button class="btn gold" type="submit" data-i18n="login">Sign in</button>
+    <button class="btn ghost" type="button" id="loginCancel" data-i18n="cancel">Cancel</button></div>
+    <p class="muted small" id="demoHint"></p>
+  </form>
+</dialog>
+
+<footer>
+  <strong class="shine" data-i18n="brand">Rattil Quran Academy</strong>
+  <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
+  <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
+</footer>
+<script src="assets/app-314.js?v=321"></script><script src="assets/name-dot.js?v=195"></script>
+<script>
+/* Rattil — class reminders over Web Push.
+   Shows a small opt-in card to a signed-in student or teacher, stores the
+   browser subscription in push_subs (with the user's language), and keeps the
+   language in sync when they switch. Nothing runs until the user taps تفعيل. */
+(function () {
+  var CFG = window.TURJUMAN_CONFIG || {};
+  var VAPID = "BPZ_RC8RtsMBmE8_3PzYSTuPFus1sI8B6HxRKhRXZYFI1mlhNH8XIFYg5gz29pMrVqceI0qMfbBrfizh_KK-SS8";
+  var UA = navigator.userAgent || "";
+  var IS_IOS = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  var TXT = {
+    ar: {
+      title: "تذكير الحصص",
+      body: "نرسل لك تنبيهًا على هاتفك قبل الحصة بنصف ساعة.",
+      yes: "تفعيل",
+      later: "لاحقًا",
+      on: "تذكير الحصص مفعّل",
+      denied: "الإشعارات موقوفة من إعدادات المتصفح. افتح إعدادات الموقع في المتصفح واسمح بالإشعارات.",
+      iosHint: "أضف الموقع إلى الشاشة الرئيسية أولًا، ثم افتحه من الأيقونة وفعّل التذكير من هنا.",
+      test: "أرسل تجربة"
+    },
+    en: {
+      title: "Class reminders",
+      body: "We send a reminder to your phone 30 minutes before class.",
+      yes: "Turn on",
+      later: "Later",
+      on: "Class reminders are on",
+      denied: "Notifications are blocked in your browser settings. Allow them for this site, then try again.",
+      iosHint: "Add the site to your Home Screen first, then open it from the icon and turn reminders on here.",
+      test: "Send a test"
+    }
+  };
+  function lang() { return localStorage.getItem("turjuman-lang") === "en" ? "en" : "ar"; }
+  function t() { return TXT[lang()]; }
+  function b64ToBytes(s) {
+    var pad = "=".repeat((4 - (s.length % 4)) % 4), b = (s + pad).replace(/-/g, "+").replace(/_/g, "/");
+    var raw = atob(b), out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function client() {
+    if (typeof sb !== "undefined" && sb) return sb;
+    if (window.supabase && CFG.SUPABASE_URL) {
+      return window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "turjuman-auth-token" }
+      });
+    }
+    return null;
+  }
+  function supported() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+  }
+  var card = null, shown = false;
+  function hide() { if (card && card.parentNode) card.parentNode.removeChild(card); card = null; }
+  function style(el, css) { for (var k in css) el.style[k] = css[k]; }
+  function showCard(mode, onYes, onNo, onTest) {
+    shown = true;
+    hide();
+    var d = document.createElement("div");
+    d.id = "rpushCard";
+    style(d, {
+      position: "fixed", insetInline: "12px", bottom: "12px", zIndex: 9999,
+      background: "#F8F3E8", border: "1px solid #C8902F", borderRadius: "16px",
+      padding: "14px 16px", boxShadow: "0 10px 30px rgba(94,26,44,.20)",
+      fontFamily: "inherit", textAlign: lang() === "en" ? "left" : "right", direction: lang() === "en" ? "ltr" : "rtl",
+      maxWidth: "520px", margin: "0 auto"
+    });
+    var h = document.createElement("div");
+    h.textContent = t().title;
+    style(h, { fontWeight: "700", color: "#5E1A2C", fontSize: "15px" });
+    var p = document.createElement("div");
+    p.textContent = mode === "ios" ? t().iosHint : mode === "on" ? t().on : mode === "denied" ? t().denied : t().body;
+    style(p, { color: "#5E1A2C", opacity: ".82", fontSize: "13px", margin: "6px 0 12px", lineHeight: "1.6" });
+    d.appendChild(h); d.appendChild(p);
+    function btn(label, bg, fg, fn) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label;
+      style(b, {
+        background: bg, color: fg, border: "0", borderRadius: "10px", padding: "9px 18px",
+        fontSize: "14px", fontWeight: "700", fontFamily: "inherit", cursor: "pointer",
+        marginInlineStart: lang() === "en" ? "0" : "8px", marginInlineEnd: lang() === "en" ? "8px" : "0"
+      });
+      b.addEventListener("click", fn);
+      return b;
+    }
+    var row = document.createElement("div");
+    row.style.display = "flex"; row.style.alignItems = "center";
+    if (mode === "ask") {
+      row.appendChild(btn(t().yes, "#5E1A2C", "#F8F3E8", onYes));
+      row.appendChild(btn(t().later, "transparent", "#5E1A2C", onNo));
+    } else if (mode === "on" && onTest) {
+      row.appendChild(btn(t().test, "transparent", "#5E1A2C", onTest));
+    } else {
+      row.appendChild(btn(t().later, "transparent", "#5E1A2C", hide));
+    }
+    d.appendChild(row);
+    document.body.appendChild(d);
+    card = d;
+  }
+  function store(sub, role) {
+    var c = client();
+    if (!c) return Promise.resolve();
+    return c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return;
+      var json = sub.toJSON ? sub.toJSON() : sub;
+      var row = {
+        user_id: s.user.id, role: role || null, lang: lang(),
+        endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth,
+        ua: (navigator.userAgent || "").slice(0, 180)
+      };
+      return c.from("push_subs").delete().eq("endpoint", row.endpoint).then(function () {
+        return c.from("push_subs").insert(row);
+      });
+    });
+  }
+  function role() {
+    var c = client();
+    if (!c) return Promise.resolve(null);
+    return c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return null;
+      return c.from("profiles").select("role").eq("id", s.user.id).single()
+        .then(function (p) { return p && p.data ? p.data.role : null; });
+    }).catch(function () { return null; });
+  }
+  function subscribe() {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) return existing;
+        return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID) });
+      });
+    });
+  }
+  function sendTest() {
+    var c = client();
+    if (!c) return Promise.resolve();
+    return c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return;
+      return fetch(CFG.SUPABASE_URL + "/functions/v1/push-dispatch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + s.access_token },
+        body: JSON.stringify({ action: "test" })
+      });
+    });
+  }
+
+  /* Admin: the notification message buttons live inside إعدادات الموقع.
+     Preview build only. */
+  function mountAdminBlock() {
+    var host = document.querySelector('[data-admin-sec="settings"]');
+    if (!host || document.getElementById("rpushMsgCard")) return;
+    var box = document.createElement("div");
+    box.id = "rpushMsgCard";
+    style(box, { margin: "14px 0", padding: "14px", background: "#F8F3E8", border: "1px solid #C8902F", borderRadius: "14px", direction: lang() === "en" ? "ltr" : "rtl", textAlign: lang() === "en" ? "left" : "right", fontFamily: "inherit" });
+    var h = document.createElement("div");
+    h.textContent = lang() === "en" ? "Notification message" : "رسالة إشعار";
+    style(h, { fontWeight: "700", color: "#5E1A2C", fontSize: "16px", marginBottom: "8px" });
+    var ta = document.createElement("textarea");
+    ta.id = "rpushTxt"; ta.rows = 3;
+    ta.placeholder = lang() === "en" ? "Write the message…" : "اكتب الرسالة…";
+    style(ta, { width: "100%", boxSizing: "border-box", border: "1px solid #C8902F", borderRadius: "10px", padding: "10px", font: "15px/1.6 inherit", fontFamily: "inherit", color: "#5E1A2C", background: "#fff" });
+    var row = document.createElement("div");
+    style(row, { display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "10px" });
+    function b2(label, bg, fg, fn) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = label;
+      style(x, { background: bg, color: fg, border: "0", borderRadius: "10px", padding: "9px 14px", font: "700 14px inherit", fontFamily: "inherit", cursor: "pointer" });
+      x.addEventListener("click", fn); return x;
+    }
+    var res = document.createElement("div");
+    res.id = "rpushRes";
+    style(res, { marginTop: "8px", fontSize: "13px", color: "#5E1A2C", minHeight: "16px" });
+    function send(aud) {
+      var text = (ta.value || "").trim();
+      if (text.length < 3) { res.textContent = lang() === "en" ? "Write the message first." : "اكتب الرسالة الأول."; return; }
+      res.textContent = lang() === "en" ? "Sending…" : "بيتبعت…";
+      var c = client();
+      c.auth.getSession().then(function (r) {
+        var tok = r && r.data && r.data.session && r.data.session.access_token;
+        if (!tok) { res.textContent = "—"; return; }
+        return fetch(CFG.SUPABASE_URL + "/functions/v1/push-dispatch", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok },
+          body: JSON.stringify({ action: "broadcast", audience: aud, text: text })
+        }).then(function (x) { return x.json(); }).then(function (j) {
+          res.textContent = (j && j.ok ? (lang() === "en" ? "Sent to " : "اتبعتت لـ ") + (j.sent || 0) : (j && j.error) || "—");
+        });
+      }).catch(function () { res.textContent = "—"; });
+    }
+    row.appendChild(b2(lang() === "en" ? "Everyone" : "رسالة عامة للجميع", "#5E1A2C", "#F8F3E8", function () { send("all"); }));
+    row.appendChild(b2(lang() === "en" ? "Teachers" : "رسالة للمعلمين", "#C8902F", "#3A0F1C", function () { send("teachers"); }));
+    row.appendChild(b2(lang() === "en" ? "Students" : "رسالة للطلاب", "#12A3A8", "#fff", function () { send("students"); }));
+    box.appendChild(h); box.appendChild(ta); box.appendChild(row); box.appendChild(res);
+    host.appendChild(box);
+  }
+  function watchAdmin() {
+    role().then(function (r) {
+      if (r !== "admin") return;
+      mountAdminBlock();
+      try {
+        new MutationObserver(function () { mountAdminBlock(); })
+          .observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
+      setInterval(mountAdminBlock, 1500);
+    });
+  }
+
+  /* Every new student or teacher must enable notifications before using the
+     portal. Admin accounts are not blocked (he must not lock himself out). */
+  var blocked = false;
+  function mandatoryOverlay(roleName, onGranted) {
+    if (document.getElementById("rpushGate")) return;
+    blocked = true;
+    var d = document.createElement("div");
+    d.id = "rpushGate";
+    style(d, { position: "fixed", inset: "0", zIndex: 100000, background: "rgba(94,26,44,.96)", display: "flex", alignItems: "center", justifyContent: "center", padding: "18px" });
+    var box = document.createElement("div");
+    style(box, { background: "#F8F3E8", border: "2px solid #C8902F", borderRadius: "20px", padding: "20px 18px", width: "100%", maxWidth: "400px", direction: lang() === "en" ? "ltr" : "rtl", textAlign: "center", fontFamily: "inherit" });
+    var h = document.createElement("div");
+    h.textContent = lang() === "en" ? "Turn on notifications" : "فعّل الإشعارات";
+    style(h, { fontWeight: "700", color: "#5E1A2C", fontSize: "20px", marginBottom: "8px" });
+    var p1 = document.createElement("div");
+    p1.textContent = lang() === "en" ? "You need notifications to continue: they carry your class reminders and the academy's messages." : "محتاجينك تفعّل الإشعارات عشان تكمل: منها تذكير الحصص ورسائل الأكاديمية.";
+    style(p1, { color: "#5E1A2C", opacity: ".85", fontSize: "14px", lineHeight: "1.7", marginBottom: "14px" });
+    var msg = document.createElement("div");
+    msg.id = "rpushGateMsg";
+    style(msg, { color: "#5E1A2C", fontSize: "13px", lineHeight: "1.7", marginTop: "10px", display: "none" });
+    function b2(label, bg, fg, fn) {
+      var x = document.createElement("button"); x.type = "button"; x.textContent = label;
+      style(x, { background: bg, color: fg, border: "0", borderRadius: "12px", padding: "12px 22px", font: "700 16px inherit", fontFamily: "inherit", cursor: "pointer" });
+      x.addEventListener("click", fn); return x;
+    }
+    var act = b2(lang() === "en" ? "Turn on" : "تفعيل", "#5E1A2C", "#F8F3E8", function () {
+      Notification.requestPermission().then(function (p) {
+        if (p === "granted") {
+          subscribe().then(function (sub) { return store(sub, roleName); }).then(function () {
+            d.remove(); blocked = false; if (onGranted) onGranted();
+          }).catch(function () { d.remove(); blocked = false; });
+        } else {
+          msg.style.display = "block";
+          msg.textContent = lang() === "en"
+            ? "Notifications are blocked. Open your browser settings for this site, allow notifications, then press try again."
+            : "الإشعارات موقوفة من المتصفح. افتح إعدادات الموقع في المتصفح، اسمح بالإشعارات، وبعدين دوس حاول تاني.";
+          act.textContent = lang() === "en" ? "Try again" : "حاول تاني";
+        }
+      });
+    });
+    box.appendChild(h); box.appendChild(p1); box.appendChild(act); box.appendChild(msg);
+    d.appendChild(box);
+    document.body.appendChild(d);
+  }
+
+  function keepLang() {
+    var c = client();
+    if (!c) return;
+    c.auth.getSession().then(function (r) {
+      var s = r && r.data && r.data.session;
+      if (!s) return;
+      navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription();
+      }).then(function (sub) {
+        if (!sub) return;
+        c.from("push_subs").update({ lang: lang() }).eq("endpoint", sub.endpoint);
+      });
+    }).catch(function () {});
+  }
+  function start() {
+    if (!supported() || shown || card) return;
+    if (sessionStorage.getItem("turjuman-push-later") === "1") return;
+    role().then(function (r) {
+      if (!r) return;                       // not signed in
+      if (r === "admin") { setTimeout(watchAdmin, 800); }
+      if (Notification.permission === "granted") {
+        subscribe().then(function (sub) { return store(sub, r); }).catch(function () {});
+        return;
+      }
+      if (Notification.permission === "denied") {
+        if (r === "student" || r === "teacher") mandatoryOverlay(r, function () { hide(); });
+        else showCard("denied", null, hide);
+        return;
+      }
+      if (IS_IOS && !STANDALONE) { mandatoryOverlay(r, function () { hide(); }); return; }
+      if (r === "student" || r === "teacher") { mandatoryOverlay(r, function () { hide(); }); return; }
+      showCard("ask",
+        function () {
+          Notification.requestPermission().then(function (p) {
+            if (p !== "granted") { showCard("denied", null, hide); return; }
+            subscribe().then(function (sub) {
+              return store(sub, r).then(function () { showCard("on", null, hide, sendTest); });
+            }).catch(function () { hide(); });
+          });
+        },
+        function () { sessionStorage.setItem("turjuman-push-later", "1"); hide(); }
+      );
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(start, 2500);
+    setTimeout(keepLang, 6000);
+    // signing in happens later on the page, so keep checking until the card is
+    // shown or the visitor has been offered it once
+    try {
+      var c = client();
+      if (c && c.auth && c.auth.onAuthStateChange) {
+        c.auth.onAuthStateChange(function () { shown = false; setTimeout(start, 1500); });
+      }
+    } catch (e) {}
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (shown || tries > 15) { clearInterval(iv); return; }
+      start();
+    }, 8000);
+  });
+})();
+
+</script>
+</body>
+</html>
