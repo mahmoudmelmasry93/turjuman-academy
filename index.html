@@ -365,7 +365,7 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
       <p><span class="ff-ar">سجّل اسمك ورقم واتساب وسنتواصل معك لبدء المتابعة المجانية.</span><span class="ff-en">Leave your name and WhatsApp number and we will contact you to start the free follow-up.</span></p>
       <form id="freeFollowForm">
         <label><span class="ff-ar">الاسم</span><span class="ff-en">Name</span><input name="name" required autocomplete="name"></label>
-        <label><span class="ff-ar">واتساب</span><span class="ff-en">WhatsApp</span><input name="whatsapp" required dir="ltr" inputmode="tel" placeholder="5xxxxxxxx"></label>
+        <label><span class="ff-ar">واتساب</span><span class="ff-en">WhatsApp</span><span class="phone-row" dir="ltr"><select class="country-code" name="whatsapp_country" data-country-code aria-label="Country code"></select><input name="whatsapp" required dir="ltr" inputmode="tel" placeholder="5xxxxxxxx"></span></label>
         <label><span class="ff-ar">البريد الإلكتروني (اختياري)</span><span class="ff-en">Email (optional)</span><input name="email" type="email" dir="ltr" autocomplete="email"></label>
         <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn gold" type="submit"><span class="ff-ar">سجّل في المتابعة المجانية</span><span class="ff-en">Register for the free follow-up</span></button><span class="muted" id="ffNote" role="status"></span></div>
       </form>
@@ -465,7 +465,7 @@ html:not([lang="ar"]) .tut-btn .tut-lbl > .tut-ar{display:none!important}
   <span data-i18n="footerText">Online Qur'an classes for Arabs and non-Arabs</span>
   <nav class="foot-links"><a href="#faq" data-i18n="faqTitle">Frequently asked questions</a><a href="#policies" data-i18n="policiesTitle">Policies</a></nav>
 </footer>
-<script src="assets/app-323.js?v=328"></script><script src="assets/name-dot.js?v=195"></script>
+<script src="assets/app-324.js?v=330"></script><script src="assets/name-dot.js?v=195"></script>
 <script>
 /* Rattil — class reminders over Web Push.
    Shows a small opt-in card to a signed-in student or teacher, stores the
